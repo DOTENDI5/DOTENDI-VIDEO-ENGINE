@@ -1,4 +1,14 @@
 import { Composition } from "remotion";
+import { BarChart } from "./BarChart/BarChart";
+import { CEOIntroduction } from "./CEOIntroduction";
+import { DrStudioEditor } from "./DrStudioEditor";
+import { DrStudioFinal } from "./DrStudioFinal";
+import { Main } from "./MyComp/Main";
+import { NextLogo } from "./MyComp/NextLogo";
+import { RealEstateEdit } from "./RealEstateEdit/RealEstateEdit";
+import { DrStudioIntro } from "../compositions/DrStudioIntro";
+import { SubtitlePlayer } from "../compositions/SubtitlePlayer";
+import { defaultDrStudioProject, DR_STUDIO_DURATION, DR_STUDIO_FPS, DR_STUDIO_HEIGHT, DR_STUDIO_WIDTH } from "../../types/dr-studio";
 import {
   COMP_NAME,
   defaultMyCompProps,
@@ -7,12 +17,35 @@ import {
   VIDEO_HEIGHT,
   VIDEO_WIDTH,
 } from "../../types/constants";
-import { Main } from "./MyComp/Main";
-import { NextLogo } from "./MyComp/NextLogo";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="DrStudioFinal"
+        component={DrStudioFinal}
+        durationInFrames={DR_STUDIO_DURATION}
+        fps={DR_STUDIO_FPS}
+        width={DR_STUDIO_WIDTH}
+        height={DR_STUDIO_HEIGHT}
+        defaultProps={defaultDrStudioProject}
+      />
+      <Composition
+        id="CEOIntroduction"
+        component={CEOIntroduction}
+        durationInFrames={240}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="RealEstateEdit"
+        component={RealEstateEdit}
+        durationInFrames={828}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
       <Composition
         id={COMP_NAME}
         component={Main}
@@ -29,9 +62,39 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={140}
         height={140}
-        defaultProps={{
-          outProgress: 0,
-        }}
+        defaultProps={{ outProgress: 0 }}
+      />
+      <Composition
+        id="BarChart"
+        component={BarChart}
+        durationInFrames={120}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="DrStudioIntro"
+        component={DrStudioIntro}
+        durationInFrames={900}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="SubtitlePlayer"
+        component={SubtitlePlayer}
+        durationInFrames={900}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="DrStudioEditor"
+        component={DrStudioEditor}
+        durationInFrames={900}
+        fps={30}
+        width={1080}
+        height={1920}
       />
     </>
   );

@@ -10,3 +10,4 @@ Config.setRspack(true);
 Config.setVideoImageFormat("jpeg");
 
 Config.overrideBundlerConfig(webpackOverride);
+Config.setPublicLicenseKey('free-license');

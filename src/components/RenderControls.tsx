@@ -1,5 +1,4 @@
-import { z } from "zod";
-import { COMP_NAME, CompositionProps } from "../../types/constants";
+import { COMP_NAME } from "../../types/constants";
 import { useRendering } from "../helpers/use-rendering";
 import { AlignEnd } from "./AlignEnd";
 import { Button } from "./Button";
@@ -11,11 +10,12 @@ import { ProgressBar } from "./ProgressBar";
 import { Spacing } from "./Spacing";
 
 export const RenderControls: React.FC<{
+  compositionId?: string;
   text: string;
   setText: React.Dispatch<React.SetStateAction<string>>;
-  inputProps: z.infer<typeof CompositionProps>;
-}> = ({ text, setText, inputProps }) => {
-  const { renderMedia, state, undo } = useRendering(COMP_NAME, inputProps);
+  inputProps: Record<string, unknown>;
+}> = ({ compositionId = COMP_NAME, text, setText, inputProps }) => {
+  const { renderMedia, state, undo } = useRendering(compositionId, inputProps);
 
   return (
     <InputContainer>

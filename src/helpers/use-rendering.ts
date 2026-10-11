@@ -1,6 +1,4 @@
 import { useCallback, useMemo, useState } from "react";
-import { z } from "zod";
-import { CompositionProps } from "../../types/constants";
 import { getProgress, renderVideo } from "../lambda/api";
 
 export type State =
@@ -37,7 +35,7 @@ const wait = async (milliSeconds: number) => {
 
 export const useRendering = (
   id: string,
-  inputProps: z.infer<typeof CompositionProps>,
+  inputProps: Record<string, unknown>,
 ) => {
   const [state, setState] = useState<State>({
     status: "init",

@@ -1,6 +1,5 @@
 import type { RenderMediaOnLambdaOutput } from "@remotion/lambda/client";
 import { z } from "zod";
-import { CompositionProps } from "../../types/constants";
 import {
   ProgressRequest,
   ProgressResponse,
@@ -32,7 +31,7 @@ export const renderVideo = async ({
   inputProps,
 }: {
   id: string;
-  inputProps: z.infer<typeof CompositionProps>;
+  inputProps: Record<string, unknown>;
 }) => {
   const body: z.infer<typeof RenderRequest> = {
     id,
