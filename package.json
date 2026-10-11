@@ -70,6 +70,10 @@
     "lint": "eslint .",
     "remotion": "remotion studio",
     "render": "remotion render",
-    "deploy": "node deploy.mjs"
+    "deploy": "node deploy.mjs",
+    "editor": "next dev -H 127.0.0.1 -p 3000",
+    "test": "node --test --no-warnings \"tests/editor/*.test.ts\" \"tests/server/*.test.ts\"",
+    "test:e2e": "node --no-warnings tests/e2e/pipeline.e2e.ts",
+    "typecheck": "tsc --noEmit --incremental false"
   }
 }

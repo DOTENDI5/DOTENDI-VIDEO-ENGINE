@@ -37,3 +37,5 @@ next-env.d.ts
 out/
 .env
 build
+# DOTENDI auto editor: projets, rendus et caches locaux
+/workspace/

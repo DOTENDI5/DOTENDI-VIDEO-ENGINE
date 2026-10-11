@@ -1,0 +1,89 @@
+import { buildCaptionPages } from "./captions.ts";
+import { buildEffects, resolveBrolls } from "./effects.ts";
+import { outputSize } from "./presets.ts";
+import { buildSfxEvents } from "./sfx.ts";
+import { complement, computeCutPlan } from "./silence.ts";
+import { buildTimeline, mapIntervals } from "./timeline.ts";
+import { sanitizeWords } from "./transcript.ts";
+import type { EditPlan, Interval, MediaInfo, MediaRef, ProjectSettings, SfxAsset, Transcript } from "./types.ts";
+import { alternateBaseScales, buildZoomEvents } from "./zoom.ts";
+
+export type PlanInputs = {
+  settings: ProjectSettings;
+  source: MediaRef;
+  info: MediaInfo;
+  /** Silences bruts détectés par FFmpeg (chronologie source). null = détection pas encore faite. */
+  silences: Interval[] | null;
+  transcript: Transcript | null;
+  sfxLibrary: SfxAsset[];
+};
+
+/**
+ * Construit le plan de montage complet. Fonction pure et déterministe : mêmes entrées → même
+ * plan. Elle est appelée par l'aperçu (navigateur) ET par le serveur avant le rendu, ce qui
+ * garantit que l'export correspond à ce qui a été prévisualisé.
+ */
+export const buildEditPlan = ({ settings: s, source, info, silences, transcript, sfxLibrary }: PlanInputs): EditPlan => {
+  const warnings: string[] = [];
+  const fps = s.fps;
+  const { width, height } = outputSize(s.format, info);
+
+  if (s.silence.enabled && silences === null) {
+    warnings.push("Suppression des silences activée mais détection pas encore lancée : aucune coupe appliquée.");
+  }
+  const cuts = computeCutPlan(silences ?? [], info.durationSec, { ...s.silence, enabled: s.silence.enabled && silences !== null });
+  const timeline = buildTimeline(cuts.kept, fps);
+  const totalSec = timeline.totalFrames / fps;
+
+  // Nettoyage systématique : les transcriptions enregistrées avant une correction en profitent aussi.
+  const words = transcript ? sanitizeWords(transcript.words) : [];
+  if (s.captions.enabled && !transcript) warnings.push("Sous-titres activés mais aucune transcription disponible.");
+  const { pages, droppedWords } = s.captions.enabled
+    ? buildCaptionPages(words, timeline, s.captions)
+    : { pages: [], droppedWords: 0 };
+  if (droppedWords > 0) {
+    warnings.push(`${droppedWords} mot(s) de la transcription sont situés dans des passages coupés : ils ne sont pas affichés. Si un mot manque, réduisez le seuil de silence ou augmentez les marges.`);
+  }
+  // Les mots-clés servent aux zooms même si les sous-titres sont masqués.
+  const keywordPages = s.captions.enabled ? pages : buildCaptionPages(words, timeline, { ...s.captions, enabled: true }).pages;
+
+  const zooms = buildZoomEvents(keywordPages, totalSec, s.zoom);
+  const baseScales = alternateBaseScales(timeline, s.zoom);
+  const effects = buildEffects(zooms, s.effects, totalSec);
+  const sfx = buildSfxEvents(zooms, pages, effects, sfxLibrary, s.sfx, totalSec);
+  for (const c of sfx.skipped) warnings.push(`Aucun fichier SFX disponible pour la catégorie « ${c} » : ces sons sont ignorés.`);
+
+  const brolls = resolveBrolls(s.brolls, words, timeline, totalSec);
+  warnings.push(...brolls.warnings);
+
+  if (s.music.enabled && !s.music.media) warnings.push("Musique activée mais aucun fichier choisi.");
+  if (!info.hasAudio) warnings.push("La vidéo source n'a pas de piste audio : voix, ducking et détection de silence indisponibles.");
+
+  // Présence réelle de la voix = tout ce qui n'est pas un silence détecté.
+  const voiceSrc = silences ? complement(silences, info.durationSec) : info.hasAudio ? [{ start: 0, end: info.durationSec }] : [];
+  const voiceIntervals = mapIntervals(timeline, voiceSrc);
+
+  return {
+    version: 1,
+    fps,
+    width,
+    height,
+    durationInFrames: Math.max(1, timeline.totalFrames),
+    source: { media: source, info },
+    timeline,
+    cuts,
+    baseScales,
+    captions: { settings: s.captions, pages },
+    zooms,
+    zoom: { maxScale: s.zoom.maxScale, anchorX: s.zoom.anchorX, anchorY: s.zoom.anchorY },
+    effects,
+    fades: s.effects.enabled ? { inSec: s.effects.fadeInSec, outSec: s.effects.fadeOutSec } : { inSec: 0, outSec: 0 },
+    brolls: brolls.clips,
+    sfx: sfx.events,
+    music: { ...s.music, enabled: s.music.enabled && s.music.media !== null },
+    audio: s.audio,
+    voiceIntervals,
+    theme: s.theme,
+    warnings,
+  };
+};

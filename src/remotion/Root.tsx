@@ -1,4 +1,6 @@
 import { Composition } from "remotion";
+import { AutoEdit } from "./AutoEdit/AutoEdit";
+import { demoAutoEditProps } from "./AutoEdit/demo";
 import { BarChart } from "./BarChart/BarChart";
 import { CEOIntroduction } from "./CEOIntroduction";
 import { DrStudioEditor } from "./DrStudioEditor";
@@ -21,6 +23,18 @@ import {
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      {/* Éditeur automatique : durée et dimensions viennent du plan de montage reçu en props. */}
+      <Composition
+        id="AutoEdit"
+        component={AutoEdit}
+        defaultProps={demoAutoEditProps()}
+        calculateMetadata={({ props }) => ({
+          durationInFrames: props.plan.durationInFrames,
+          fps: props.plan.fps,
+          width: props.plan.width,
+          height: props.plan.height,
+        })}
+      />
       <Composition
         id="DrStudioFinal"
         component={DrStudioFinal}

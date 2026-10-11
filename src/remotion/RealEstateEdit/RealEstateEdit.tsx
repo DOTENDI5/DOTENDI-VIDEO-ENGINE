@@ -167,7 +167,7 @@ export const RealEstateEdit: React.FC = () => {
       </AbsoluteFill>
 
       <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 42%, transparent 42%, rgba(0,0,0,.42) 100%)" }} />
-      <Sequence from={0} durationInFrames={times(2, fps)}><TopHook text="[ACCROCHE FORTE]" /></Sequence>
+      <Sequence durationInFrames={times(2, fps)}><TopHook text="[ACCROCHE FORTE]" /></Sequence>
       <Sequence from={times(6.4, fps)} durationInFrames={times(2.2, fps)}><ExplainerCard title="POINT CLÉ" subtitle="[Idée complexe résumée ici]" /></Sequence>
       <Sequence from={times(13.7, fps)} durationInFrames={times(2.3, fps)}><ExplainerCard title="À RETENIR" subtitle="[Deuxième explication visuelle]" /></Sequence>
       <Sequence from={times(20.4, fps)} durationInFrames={times(2.2, fps)}><ExplainerCard title="DÉCISION" subtitle="[Dernier point important]" /></Sequence>

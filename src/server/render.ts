@@ -1,0 +1,81 @@
+import { fork } from "node:child_process";
+import { existsSync } from "node:fs";
+import { mkdir } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import type { EditPlan, ExportSettings } from "../editor/types.ts";
+import { PUBLIC_DIR, ROOT, WORKSPACE } from "./paths.ts";
+
+export type RenderRequest = {
+  plan: EditPlan;
+  projectDir: string;
+  output: string;
+  mode: "apercu" | "final";
+  exportSettings: ExportSettings;
+  signal: AbortSignal;
+  onProgress: (p: number, message: string) => void;
+  onLog: (m: string) => Promise<void>;
+};
+
+/**
+ * Lance le rendu Remotion dans un processus séparé (scripts/render-worker.mjs).
+ * L'annulation passe par IPC : le worker arrête Chrome et FFmpeg proprement.
+ */
+export const renderPlan = async (r: RenderRequest): Promise<{ output: string; elapsedMs: number } | null> => {
+  await mkdir(path.dirname(r.output), { recursive: true });
+  if (existsSync(r.output)) throw new Error(`Le fichier de sortie existe déjà : ${r.output}`);
+  const worker = path.join(ROOT, "scripts", "render-worker.mjs");
+  if (!existsSync(worker)) throw new Error("Script de rendu introuvable (scripts/render-worker.mjs).");
+
+  const preview = r.mode === "apercu";
+  const payload = {
+    plan: r.plan,
+    root: ROOT,
+    cacheDir: path.join(WORKSPACE, "cache"),
+    projectDir: r.projectDir,
+    publicDir: PUBLIC_DIR,
+    output: r.output,
+    crf: preview ? 28 : r.exportSettings.crf,
+    x264Preset: preview ? "veryfast" : r.exportSettings.x264Preset,
+    audioBitrate: preview ? "128k" : r.exportSettings.audioBitrate,
+    scale: preview ? r.exportSettings.previewScale : 1,
+    // Moitié des cœurs : laisse de la marge au système (16 Go de RAM, GPU intégré).
+    concurrency: Math.max(1, Math.floor(os.cpus().length / 2)),
+  };
+
+  return new Promise((resolve, reject) => {
+    // Script exécuté tel quel par Node : Turbopack ne doit pas tenter de l'empaqueter.
+    const child = fork(/*turbopackIgnore: true*/ worker, [], { cwd: ROOT, stdio: ["ignore", "pipe", "pipe", "ipc"] });
+    let settled = false;
+    const finish = (fn: () => void) => {
+      if (settled) return;
+      settled = true;
+      r.signal.removeEventListener("abort", onAbort);
+      fn();
+    };
+    const onAbort = () => {
+      child.send({ type: "cancel" });
+      // Si le worker ne répond pas, on le force à s'arrêter.
+      setTimeout(() => child.kill(), 15000).unref();
+    };
+    r.signal.addEventListener("abort", onAbort, { once: true });
+    child.stderr?.setEncoding("utf8");
+    child.stderr?.on("data", (d: string) => void r.onLog(`[rendu] ${d.trim()}`));
+    child.stdout?.on("data", () => {});
+    child.on("message", (msg: { type: string; progress?: number; message?: string; stage?: string; result?: { output: string; elapsedMs: number }; stack?: string }) => {
+      if (msg.type === "ready") child.send({ type: "render", payload });
+      else if (msg.type === "progress") {
+        // Le bundle compte pour 10 % de la barre, le rendu pour 90 %.
+        const p = msg.stage === "bundle" ? (msg.progress ?? 0) * 0.1 : 0.1 + (msg.progress ?? 0) * 0.9;
+        r.onProgress(p, msg.message ?? "");
+      } else if (msg.type === "done") finish(() => resolve(msg.result ?? null));
+      else if (msg.type === "cancelled") finish(() => resolve(null));
+      else if (msg.type === "error") {
+        void r.onLog(`[rendu] ${msg.stack ?? msg.message}`);
+        finish(() => reject(new Error(`Rendu impossible : ${msg.message}`)));
+      }
+    });
+    child.on("error", (err) => finish(() => reject(err)));
+    child.on("exit", (code) => finish(() => (r.signal.aborted ? resolve(null) : reject(new Error(`Le processus de rendu s'est arrêté (code ${code}).`)))));
+  });
+};

@@ -1,0 +1,285 @@
+{
+ "params": {
+  "model": "ggml-medium.bin",
+  "language": "fr",
+  "translate": false
+ },
+ "result": {
+  "language": "fr"
+ },
+ "transcription": [
+  {
+   "offsets": {
+    "from": 0,
+    "to": 90
+   },
+   "text": ""
+  },
+  {
+   "offsets": {
+    "from": 90,
+    "to": 220
+   },
+   "text": " Si"
+  },
+  {
+   "offsets": {
+    "from": 220,
+    "to": 330
+   },
+   "text": " votre"
+  },
+  {
+   "offsets": {
+    "from": 330,
+    "to": 820
+   },
+   "text": " entreprise"
+  },
+  {
+   "offsets": {
+    "from": 820,
+    "to": 950
+   },
+   "text": " est"
+  },
+  {
+   "offsets": {
+    "from": 950,
+    "to": 1150
+   },
+   "text": " sur"
+  },
+  {
+   "offsets": {
+    "from": 1150,
+    "to": 1230
+   },
+   "text": " les"
+  },
+  {
+   "offsets": {
+    "from": 1230,
+    "to": 1610
+   },
+   "text": " réseaux"
+  },
+  {
+   "offsets": {
+    "from": 1610,
+    "to": 2270
+   },
+   "text": " sociaux,"
+  },
+  {
+   "offsets": {
+    "from": 2270,
+    "to": 2280
+   },
+   "text": " mais"
+  },
+  {
+   "offsets": {
+    "from": 2280,
+    "to": 2420
+   },
+   "text": " que"
+  },
+  {
+   "offsets": {
+    "from": 2420,
+    "to": 2660
+   },
+   "text": " cette"
+  },
+  {
+   "offsets": {
+    "from": 2660,
+    "to": 3090
+   },
+   "text": " présence"
+  },
+  {
+   "offsets": {
+    "from": 3090,
+    "to": 3180
+   },
+   "text": " ne"
+  },
+  {
+   "offsets": {
+    "from": 3180,
+    "to": 3400
+   },
+   "text": " vous"
+  },
+  {
+   "offsets": {
+    "from": 3400,
+    "to": 3840
+   },
+   "text": " rapporte"
+  },
+  {
+   "offsets": {
+    "from": 3840,
+    "to": 4440
+   },
+   "text": " rien,"
+  },
+  {
+   "offsets": {
+    "from": 4440,
+    "to": 4650
+   },
+   "text": " c'est"
+  },
+  {
+   "offsets": {
+    "from": 4650,
+    "to": 4960
+   },
+   "text": " qu'elle"
+  },
+  {
+   "offsets": {
+    "from": 4960,
+    "to": 5230
+   },
+   "text": " manque"
+  },
+  {
+   "offsets": {
+    "from": 5230,
+    "to": 5770
+   },
+   "text": " probablement"
+  },
+  {
+   "offsets": {
+    "from": 5770,
+    "to": 6100
+   },
+   "text": " quelque"
+  },
+  {
+   "offsets": {
+    "from": 6100,
+    "to": 6500
+   },
+   "text": " chose."
+  },
+  {
+   "offsets": {
+    "from": 6500,
+    "to": 6700
+   },
+   "text": " Le"
+  },
+  {
+   "offsets": {
+    "from": 6700,
+    "to": 7110
+   },
+   "text": " suis"
+  },
+  {
+   "offsets": {
+    "from": 7110,
+    "to": 7310
+   },
+   "text": " de"
+  },
+  {
+   "offsets": {
+    "from": 7310,
+    "to": 8000
+   },
+   "text": " Tendee"
+  },
+  {
+   "offsets": {
+    "from": 8000,
+    "to": 8030
+   },
+   "text": " et"
+  },
+  {
+   "offsets": {
+    "from": 8030,
+    "to": 8560
+   },
+   "text": " j'accompagne"
+  },
+  {
+   "offsets": {
+    "from": 8560,
+    "to": 8690
+   },
+   "text": " les"
+  },
+  {
+   "offsets": {
+    "from": 8690,
+    "to": 9190
+   },
+   "text": " entreprises"
+  },
+  {
+   "offsets": {
+    "from": 9190,
+    "to": 9280
+   },
+   "text": " à"
+  },
+  {
+   "offsets": {
+    "from": 9280,
+    "to": 9370
+   },
+   "text": " la"
+  },
+  {
+   "offsets": {
+    "from": 9370,
+    "to": 9990
+   },
+   "text": " communication"
+  },
+  {
+   "offsets": {
+    "from": 9990,
+    "to": 10220
+   },
+   "text": " à"
+  },
+  {
+   "offsets": {
+    "from": 10220,
+    "to": 11080
+   },
+   "text": " travers"
+  },
+  {
+   "offsets": {
+    "from": 11080,
+    "to": 11180
+   },
+   "text": " le"
+  },
+  {
+   "offsets": {
+    "from": 11180,
+    "to": 11460
+   },
+   "text": " dit"
+  },
+  {
+   "offsets": {
+    "from": 11460,
+    "to": 11980
+   },
+   "text": " digital"
+  }
+ ]
+}

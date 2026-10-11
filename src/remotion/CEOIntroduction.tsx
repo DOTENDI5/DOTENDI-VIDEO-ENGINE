@@ -2,7 +2,6 @@ import React from "react";
 import { loadFont } from "@remotion/google-fonts/Knewave";
 import {
   AbsoluteFill,
-  Easing,
   interpolate,
   spring,
   useCurrentFrame,
@@ -127,7 +126,7 @@ const JensenCutout: React.FC = () => {
   const float = Math.sin((frame - 40) * 0.06) * 14;
   const glitch = frame > 40 && frame % 97 < 5;
   return (
-    <div style={{ position: "absolute", right: 75, top: 105, width: 780, height: 850, opacity: entrance, scale: interpolate(entrance, [0, 1], [0.3, 1]), translate: `0 ${float}px`, skew: glitch ? "-4deg" : "0deg", filter: glitch ? "hue-rotate(90deg) saturate(2) contrast(1.5)" : "none" }}>
+    <div style={{ position: "absolute", right: 75, top: 105, width: 780, height: 850, opacity: entrance, scale: interpolate(entrance, [0, 1], [0.3, 1]), translate: `0 ${float}px`, filter: glitch ? "hue-rotate(90deg) saturate(2) contrast(1.5)" : "none" }}>
       <div style={{ position: "absolute", inset: 0, background: `linear-gradient(140deg, transparent 28%, ${GREEN} 28.5%, transparent 29%), linear-gradient(320deg, transparent 43%, rgba(118,185,0,.36) 43.5%, transparent 44%)`, clipPath: "polygon(28% 0, 83% 4%, 100% 22%, 90% 100%, 20% 92%, 0 35%)", opacity: 0.8 }} />
       <PortraitArt />
       <div style={{ position: "absolute", inset: 35, background: `linear-gradient(90deg, transparent 45%, ${GREEN} 45.4%, transparent 46%), linear-gradient(0deg, transparent 72%, rgba(118,185,0,.45) 72.4%, transparent 73%)`, clipPath: "polygon(28% 0, 80% 5%, 100% 24%, 90% 100%, 20% 92%, 0 35%)", mixBlendMode: "screen" }} />

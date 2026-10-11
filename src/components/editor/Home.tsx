@@ -1,0 +1,144 @@
+"use client";
+import React, { useCallback, useEffect, useState } from "react";
+import { type ProjectSummary, type ToolsReport, api, fmtTime, uploadFile } from "./api";
+import { Badge, Button, ProgressBar } from "./ui";
+
+const ACCEPT = ".mp4,.mov,.m4v,.mkv,.webm,.avi";
+
+const ToolLine: React.FC<{ name: string; ok: boolean; detail: string }> = ({ name, ok, detail }) => (
+  <li className="flex items-center justify-between gap-3 text-sm">
+    <span className="text-zinc-300">{name}</span>
+    <span className="flex min-w-0 items-center gap-2">
+      <span className="truncate text-xs text-zinc-500" title={detail}>
+        {detail}
+      </span>
+      <Badge tone={ok ? "ok" : "err"}>{ok ? "OK" : "Manquant"}</Badge>
+    </span>
+  </li>
+);
+
+/** Écran d'accueil : état des outils, import d'une vidéo, projets récents. */
+export const Home: React.FC<{ onOpen: (id: string) => void }> = ({ onOpen }) => {
+  const [tools, setTools] = useState<ToolsReport | null>(null);
+  const [projects, setProjects] = useState<ProjectSummary[]>([]);
+  const [upload, setUpload] = useState<{ name: string; progress: number } | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [drag, setDrag] = useState(false);
+
+  const refresh = useCallback(async (force = false) => {
+    try {
+      setTools(await api.tools(force));
+      setProjects(await api.projects());
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  }, []);
+  useEffect(() => {
+    void refresh();
+  }, [refresh]);
+
+  const importFile = async (file: File) => {
+    setError(null);
+    setUpload({ name: file.name, progress: 0 });
+    try {
+      const res = (await uploadFile("/api/editor/projects", file, (p) => setUpload({ name: file.name, progress: p }))) as { id: string };
+      onOpen(res.id);
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setUpload(null);
+    }
+  };
+
+  return (
+    <div className="mx-auto max-w-5xl px-6 py-10">
+      <header className="mb-8">
+        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-pink-400">DOTENDI</p>
+        <h1 className="mt-1 text-3xl font-bold text-white">Montage vidéo automatique</h1>
+        <p className="mt-2 max-w-2xl text-sm text-zinc-400">
+          Importez une vidéo face caméra : l&apos;outil coupe les silences, transcrit en français, ajoute sous-titres, zooms, effets et sons, puis exporte un MP4 prêt pour Reels, TikTok et Shorts. Tout reste sur ce PC.
+        </p>
+      </header>
+
+      <div className="grid gap-6 md:grid-cols-[1.4fr_1fr]">
+        <div
+          onDragOver={(e) => {
+            e.preventDefault();
+            setDrag(true);
+          }}
+          onDragLeave={() => setDrag(false)}
+          onDrop={(e) => {
+            e.preventDefault();
+            setDrag(false);
+            const f = e.dataTransfer.files[0];
+            if (f && !upload) void importFile(f);
+          }}
+          className={`flex min-h-64 flex-col items-center justify-center rounded-2xl border-2 border-dashed p-8 text-center transition ${drag ? "border-pink-400 bg-pink-500/10" : "border-white/15 bg-white/[0.02]"}`}
+        >
+          {upload ? (
+            <div className="w-full max-w-sm">
+              <p className="mb-2 truncate text-sm text-zinc-200">Import de « {upload.name} »…</p>
+              <ProgressBar value={upload.progress} />
+              <p className="mt-2 text-xs text-zinc-500">{upload.progress < 1 ? `${Math.round(upload.progress * 100)} %` : "Analyse du fichier…"}</p>
+            </div>
+          ) : (
+            <>
+              <p className="text-lg font-semibold text-white">Glissez une vidéo ici</p>
+              <p className="mt-1 text-sm text-zinc-400">ou</p>
+              <label className="mt-3 cursor-pointer rounded-md bg-pink-600 px-4 py-2 text-sm font-semibold text-white hover:bg-pink-500">
+                Choisir un fichier
+                <input type="file" accept={ACCEPT} className="hidden" onChange={(e) => e.target.files?.[0] && void importFile(e.target.files[0])} />
+              </label>
+              <p className="mt-4 text-xs text-zinc-500">MP4, MOV, M4V, MKV, WEBM, AVI. Le fichier d&apos;origine est copié, jamais modifié.</p>
+            </>
+          )}
+        </div>
+
+        <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+          <div className="mb-3 flex items-center justify-between">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-zinc-300">Outils détectés</h2>
+            <Button variant="ghost" onClick={() => void refresh(true)}>
+              Revérifier
+            </Button>
+          </div>
+          {tools ? (
+            <ul className="space-y-2">
+              <ToolLine name="FFmpeg" ok={tools.ffmpeg.ok} detail={tools.ffmpeg.version ?? tools.ffmpeg.message} />
+              <ToolLine name="FFprobe" ok={tools.ffprobe.ok} detail={tools.ffprobe.ok ? "OK" : tools.ffprobe.message} />
+              <ToolLine name="whisper.cpp" ok={tools.whisper.ok} detail={tools.whisper.path ?? tools.whisper.message} />
+              <ToolLine name="Modèle Whisper" ok={tools.whisperModel.ok} detail={tools.whisperModel.version ?? tools.whisperModel.message} />
+              <ToolLine name="Encodeur H.264 (CPU)" ok={tools.encoders.libx264} detail="libx264" />
+              <li className="pt-2 text-xs text-zinc-500">
+                Rendu en mode CPU (fiable). Accélérations listées par FFmpeg : {tools.hardware.join(", ") || "aucune"} — non utilisées tant qu&apos;elles ne sont pas vérifiées sur ce PC.
+              </li>
+            </ul>
+          ) : (
+            <p className="text-sm text-zinc-500">Vérification…</p>
+          )}
+        </div>
+      </div>
+
+      {error ? <p className="mt-6 rounded-md border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-200">{error}</p> : null}
+
+      <section className="mt-10">
+        <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-zinc-300">Projets récents</h2>
+        {projects.length === 0 ? (
+          <p className="text-sm text-zinc-500">Aucun projet pour l&apos;instant.</p>
+        ) : (
+          <ul className="divide-y divide-white/5 rounded-xl border border-white/10">
+            {projects.map((p) => (
+              <li key={p.id}>
+                <button type="button" onClick={() => onOpen(p.id)} className="flex w-full items-center justify-between gap-4 px-4 py-3 text-left hover:bg-white/5">
+                  <span className="truncate text-sm text-white">{p.name}</span>
+                  <span className="shrink-0 text-xs text-zinc-500">
+                    {fmtTime(p.durationSec)} · modifié le {new Date(p.updatedAt).toLocaleString("fr-FR")}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </div>
+  );
+};

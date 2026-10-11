@@ -1,0 +1,98 @@
+// Test de bout en bout du pipeline, sans interface : import → silences → transcription → rendu → vérification.
+// Utilise un dossier de travail dont le chemin contient des ESPACES et des ACCENTS.
+// Lancement : npm run test:e2e   (option : --sans-transcription pour réutiliser la fixture Whisper)
+import { strict as assert } from "node:assert";
+import { createReadStream, existsSync, readFileSync } from "node:fs";
+import { mkdir, rm } from "node:fs/promises";
+import path from "node:path";
+import { Readable } from "node:stream";
+
+const ROOT = path.resolve(import.meta.dirname, "..", "..");
+const TEST_WS = path.join(ROOT, "workspace", "tests e2e", "Dossier d'essai é à");
+process.env.DOTENDI_ROOT = ROOT;
+process.env.DOTENDI_WORKSPACE = TEST_WS;
+
+const { startJob, getJob } = await import("../../src/server/jobs.ts");
+const { createProject, loadProject, newProjectFile, saveProject, writeTranscript, readTranscript } = await import("../../src/server/projects.ts");
+const { probeMedia } = await import("../../src/server/media.ts");
+const { runSilenceDetection, runTranscription, runRender, planForProject } = await import("../../src/server/pipeline.ts");
+const { parseWhisperJson } = await import("../../src/editor/transcript.ts");
+const { checkTools } = await import("../../src/server/tools.ts");
+const { SILENCE_MODES } = await import("../../src/editor/silence.ts");
+
+const skipWhisper = process.argv.includes("--sans-transcription");
+const t0 = Date.now();
+const step = (m: string) => console.log(`[${((Date.now() - t0) / 1000).toFixed(1)} s] ${m}`);
+
+const waitJob = async (id: string) => {
+  let last = "";
+  for (;;) {
+    const j = getJob(id)!;
+    const line = `${j.kind} ${j.status} ${(j.progress * 100).toFixed(0)}% ${j.message}`;
+    if (line !== last) {
+      step(line);
+      last = line;
+    }
+    if (j.status === "termine" || j.status === "erreur" || j.status === "annule") return j;
+    await new Promise((r) => setTimeout(r, 1000));
+  }
+};
+
+await rm(path.join(ROOT, "workspace", "tests e2e"), { recursive: true, force: true });
+await mkdir(TEST_WS, { recursive: true });
+
+const tools = await checkTools(true);
+step(`outils : ffmpeg ${tools.ffmpeg.ok}, whisper ${tools.whisper.ok}, modèle ${tools.whisperModel.ok}, libx264 ${tools.encoders.libx264}`);
+assert.ok(tools.ffmpeg.ok && tools.ffprobe.ok, "FFmpeg requis");
+
+// 1. Import (copie en flux, la source n'est pas modifiée)
+const sourcePath = path.join(ROOT, "public", "video-source.mp4");
+const sourceSize = readFileSync(sourcePath).length;
+const body = Readable.toWeb(createReadStream(sourcePath)) as ReadableStream<Uint8Array>;
+const created = await createProject("Vidéo d'essai été.mp4", body);
+const info = await probeMedia(path.join(created.dir, created.sourceFile));
+await saveProject(newProjectFile(created.id, created.sourceFile, "Vidéo d'essai été.mp4", info));
+step(`projet ${created.id} : ${info.width}×${info.height}, ${info.durationSec.toFixed(2)} s, ${info.fps} i/s, audio ${info.hasAudio}`);
+assert.equal(readFileSync(sourcePath).length, sourceSize, "la source ne doit pas changer");
+
+// 2. Silences
+const sj = await waitJob(startJob(created.id, "silences", false, (ctx) => runSilenceDetection(created.id, ctx)).id);
+assert.equal(sj.status, "termine", sj.error ?? "");
+
+// 3. Transcription
+if (skipWhisper) {
+  const fixture = parseWhisperJson(JSON.parse(readFileSync(path.join(ROOT, "tests", "fixtures", "whisper-words-12s.json"), "utf8")));
+  await writeTranscript(created.id, fixture);
+  step("transcription : fixture réelle de 12 s réutilisée");
+} else {
+  const tj = await waitJob(startJob(created.id, "transcription", true, (ctx) => runTranscription(created.id, ctx, { prompt: "DOTENDI" })).id);
+  assert.equal(tj.status, "termine", tj.error ?? "");
+}
+const transcript = (await readTranscript(created.id))!;
+step(`transcription : ${transcript.words.length} mots — « ${transcript.words.slice(0, 14).map((w) => w.text).join(" ")} … »`);
+
+// 4. Plan
+const proj = await loadProject(created.id);
+// Mode dynamique : cette vidéo a un débit rapide, le mode prudent n'y trouve aucun silence ≥ 0,7 s.
+proj.settings.silence = { ...proj.settings.silence, mode: "dynamique", ...SILENCE_MODES.dynamique };
+proj.settings.captions.keywords = ["entreprise", "digital", "communication"];
+proj.settings.music = { ...proj.settings.music, enabled: false };
+await saveProject(proj);
+// Le seuil a changé : on relance la détection avec le nouveau seuil.
+const sj2 = await waitJob(startJob(created.id, "silences", false, (ctx) => runSilenceDetection(created.id, ctx)).id);
+assert.equal(sj2.status, "termine", sj2.error ?? "");
+const plan = await planForProject(proj);
+step(`plan : ${plan.timeline.segments.length} segments, ${(plan.durationInFrames / plan.fps).toFixed(2)} s (source ${info.durationSec.toFixed(2)} s), ${plan.captions.pages.length} pages de sous-titres, ${plan.zooms.length} zooms, ${plan.sfx.length} SFX`);
+for (const w of plan.warnings) step(`  avertissement : ${w}`);
+assert.ok(plan.durationInFrames < Math.round(info.durationSec * plan.fps), "les silences doivent raccourcir la vidéo");
+
+// 5. Rendu final + vérification
+const rj = await waitJob(startJob(created.id, "rendu-final", true, (ctx) => runRender(created.id, "final", ctx)).id);
+assert.equal(rj.status, "termine", rj.error ?? "");
+const res = rj.result as { file: string; check: { ok: boolean; problems: string[]; durationSec: number; videoDurationSec: number; audioDurationSec: number }; loudness: unknown };
+step(`export : ${res.file}`);
+step(`vérification : ${JSON.stringify(res.check)}`);
+step(`sonie : ${JSON.stringify(res.loudness)}`);
+assert.ok(existsSync(res.file));
+assert.ok(res.check.ok, res.check.problems.join(" ; "));
+step("OK — pipeline complet validé");
