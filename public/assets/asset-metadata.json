@@ -1,0 +1,22 @@
+{
+ "assets/lottie/demo-cercle-pulse.json": {
+  "tags": [
+   "démo",
+   "cercle",
+   "mise en évidence"
+  ],
+  "mood": [
+   "sobre"
+  ],
+  "useCases": [
+   "tester le rendu Lottie",
+   "mettre en évidence un élément"
+  ],
+  "license": {
+   "name": "Créé pour ce projet (démonstration)",
+   "source": "Écrit à la main par Claude Code pour DOTENDI, aucune ressource tierce"
+  },
+  "verified": true,
+  "notes": "Animation de démonstration, à remplacer par vos propres fichiers Lottie."
+ }
+}

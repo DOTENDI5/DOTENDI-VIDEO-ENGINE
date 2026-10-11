@@ -42,6 +42,13 @@ const MIME = {
 const startMediaServer = (roots) =>
   new Promise((resolve) => {
     const server = http.createServer((req, res) => {
+      // La page de rendu (autre port) lit certains médias avec fetch() (animations Lottie) :
+      // autorisation CORS nécessaire. Le serveur n'écoute que sur 127.0.0.1 et ne sert que deux dossiers.
+      res.setHeader("Access-Control-Allow-Origin", "*");
+      if (req.method === "OPTIONS") {
+        res.writeHead(204, { "Access-Control-Allow-Headers": "Range", "Access-Control-Allow-Methods": "GET, HEAD" }).end();
+        return;
+      }
       try {
         const url = new URL(req.url, "http://localhost");
         const [, rootKey, ...rest] = url.pathname.split("/");

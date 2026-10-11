@@ -8,6 +8,9 @@ import { SILENCE_MODES } from "../../editor/silence";
 import type { BrollMode, CaptionStyleId, EditPlan, EffectKind, FormatId, ProjectSettings, SfxCategory, Transcript, ZoomKind } from "../../editor/types";
 import { ZOOM_PRESETS, makeZoom } from "../../editor/zoom";
 import { type Asset, type Job, type ProjectState, api, fmtTime, uploadFile } from "./api";
+import { musicPacks } from "../../library/packs";
+import { recommendMusicVolume } from "../../library/recommend";
+import type { AssetEntry } from "../../library/types";
 import { Badge, Button, ColorInput, ProgressBar, Row, Section, Select, Slider, TextInput, Toggle, Unavailable } from "./ui";
 
 type Upd = (fn: (s: ProjectSettings) => ProjectSettings) => void;
@@ -348,7 +351,7 @@ export const CaptionPanel: React.FC<P> = ({ s, set }) => {
 const ZOOM_OPTIONS = (Object.keys(ZOOM_PRESETS) as ZoomKind[]).map((k) => ({ id: k, label: ZOOM_PRESETS[k].label }));
 const EFFECT_OPTIONS = (Object.keys(EFFECT_LABELS) as EffectKind[]).map((k) => ({ id: k, label: EFFECT_LABELS[k].label }));
 
-export const MotionPanel: React.FC<P & { currentEdit: number; plan: EditPlan | null }> = ({ s, set, currentEdit, plan }) => {
+export const MotionPanel: React.FC<P & { currentEdit: number; plan: EditPlan | null; catalog: AssetEntry[] | null }> = ({ s, set, currentEdit, plan, catalog }) => {
   const z = s.zoom;
   const e = s.effects;
   const setZ = (patch: Partial<typeof z>) => set((cur) => ({ ...cur, zoom: { ...cur.zoom, ...patch } }));
@@ -357,6 +360,8 @@ export const MotionPanel: React.FC<P & { currentEdit: number; plan: EditPlan | n
   const [fxKind, setFxKind] = useState<EffectKind>("carteTitre");
   const [fxText, setFxText] = useState("");
   const [fxDur, setFxDur] = useState(2);
+  const lotties = (catalog ?? []).filter((a) => a.type === "lottie" && a.validation.errors.length === 0);
+  const [lottiePath, setLottiePath] = useState<string>("");
   return (
     <>
       <Section title="Zooms (caméra virtuelle)" hint="Zooms déterministes, jamais en dessous du cadrage d'origine : aucune bande noire.">
@@ -388,6 +393,20 @@ export const MotionPanel: React.FC<P & { currentEdit: number; plan: EditPlan | n
         <Toggle label="Micro-zooms rythmiques" checked={z.rhythm} onChange={(v) => setZ({ rhythm: v })} />
         <Row label="Rythme">
           <Slider value={z.rhythmEverySec} min={2} max={15} step={0.5} unit=" s" onChange={(v) => setZ({ rhythmEverySec: v })} />
+        </Row>
+        <Row label="Transition aux coupes" hint="Appliquée à certaines coupes seulement, avec un son de transition">
+          <Select
+            value={z.cutTransition}
+            options={[
+              { id: "aucune", label: "Aucune (coupe franche)" },
+              { id: "zoom", label: "Petit zoom d'impact" },
+              { id: "glissement", label: "Glissement rapide avec flou" },
+            ]}
+            onChange={(cutTransition) => setZ({ cutTransition })}
+          />
+        </Row>
+        <Row label="Écart minimal entre transitions">
+          <Slider value={z.cutTransitionMinGapSec} min={1} max={15} step={0.5} unit=" s" onChange={(v) => setZ({ cutTransitionMinGapSec: v })} />
         </Row>
         <Row label="Écart minimal entre zooms">
           <Slider value={z.minGapSec} min={0} max={10} step={0.5} unit=" s" onChange={(v) => setZ({ minGapSec: v })} />
@@ -431,15 +450,41 @@ export const MotionPanel: React.FC<P & { currentEdit: number; plan: EditPlan | n
         <Row label="Ajouter un effet" hint={`À ${fmtTime(currentEdit)}`}>
           <span className="grid gap-2">
             <Select value={fxKind} options={EFFECT_OPTIONS} onChange={setFxKind} />
+            {fxKind === "lottie" ? (
+              lotties.length ? (
+                <Select value={lottiePath} options={[{ id: "", label: "— choisir une animation —" }, ...lotties.map((a) => ({ id: a.path, label: `${a.name} (${a.durationSec ?? "?"} s)` }))]} onChange={setLottiePath} />
+              ) : (
+                <span className="text-xs text-zinc-500">Aucune animation Lottie dans la bibliothèque (public/assets/lottie/).</span>
+              )
+            ) : null}
             <span className="flex gap-2">
-              <TextInput value={fxText} onChange={setFxText} placeholder="Texte / émoji / unité (optionnel)" />
+              <TextInput
+                value={fxText}
+                onChange={setFxText}
+                placeholder={fxKind === "graphique" ? "Valeurs : 30, 55, 80" : fxKind === "compteur" ? "Nombre cible, ex. 250" : fxKind === "emoji" ? "Émoji, ex. 🔥" : "Texte (optionnel)"}
+              />
               <input type="number" min={0.2} max={10} step={0.1} className="w-20 rounded border border-white/15 bg-zinc-900 px-2 text-sm text-white" value={fxDur} onChange={(ev) => setFxDur(Number(ev.target.value))} title="Durée (s)" />
               <Button
+                disabled={fxKind === "lottie" && !lottiePath}
                 onClick={() =>
                   setE({
                     manual: [
                       ...e.manual,
-                      { id: stableId("fx", fxKind, currentEdit.toFixed(3), e.manual.length), kind: fxKind, start: currentEdit, duration: fxDur, intensity: 0.6, text: fxText || undefined, x: 0.5, y: fxKind === "carteTitre" ? 0.18 : 0.35, value: fxKind === "compteur" ? Number(fxText.replace(/[^\d]/g, "")) || 100 : undefined, source: "manuel" },
+                      {
+                        id: stableId("fx", fxKind, currentEdit.toFixed(3), e.manual.length),
+                        kind: fxKind,
+                        start: currentEdit,
+                        duration: fxDur,
+                        intensity: 0.6,
+                        text: fxKind === "graphique" ? undefined : fxText || undefined,
+                        x: 0.5,
+                        y: fxKind === "carteTitre" ? 0.18 : fxKind === "texteAnime" ? 0.3 : 0.35,
+                        value: fxKind === "compteur" ? Number(fxText.replace(/[^\d]/g, "")) || 100 : undefined,
+                        values: fxKind === "graphique" ? fxText.split(/[,; ]+/).map(Number).filter((n) => Number.isFinite(n) && n >= 0).slice(0, 8) : undefined,
+                        media: fxKind === "lottie" && lottiePath ? { kind: "builtin", path: lottiePath } : undefined,
+                        scale: fxKind === "lottie" ? 0.35 : undefined,
+                        source: "manuel",
+                      },
                     ],
                   })
                 }
@@ -469,7 +514,7 @@ export const MotionPanel: React.FC<P & { currentEdit: number; plan: EditPlan | n
 // ---------------- Audio : musique + SFX ----------------
 const AudioPreview: React.FC<{ src: string }> = ({ src }) => <audio controls preload="none" src={src} className="h-8 w-full" />;
 
-export const AudioPanel: React.FC<P & { state: ProjectState; currentEdit: number; onAssetsChanged: () => void; plan: EditPlan | null }> = ({ s, set, state, currentEdit, onAssetsChanged, plan }) => {
+export const AudioPanel: React.FC<P & { state: ProjectState; currentEdit: number; onAssetsChanged: () => void; plan: EditPlan | null; catalog: AssetEntry[] | null }> = ({ s, set, state, currentEdit, onAssetsChanged, plan, catalog }) => {
   const m = s.music;
   const fx = s.sfx;
   const setM = (patch: Partial<typeof m>) => set((cur) => ({ ...cur, music: { ...cur.music, ...patch } }));
@@ -478,6 +523,7 @@ export const AudioPanel: React.FC<P & { state: ProjectState; currentEdit: number
   const [manualCat, setManualCat] = useState<SfxCategory>("impact");
   const [busy, setBusy] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
+  const [folderMsg, setFolderMsg] = useState<string | null>(null);
   const musics = state.assets.filter((a) => a.kind === "musique");
   const base = `/api/editor/projects/${state.project.id}/file/`;
   const urlOf = (ref: { kind: string; path: string }) => (ref.kind === "builtin" ? `/${ref.path}` : `${base}${ref.path.split("/").map(encodeURIComponent).join("/")}`);
@@ -507,19 +553,37 @@ export const AudioPanel: React.FC<P & { state: ProjectState; currentEdit: number
           <Slider value={s.audio.cutFadeFrames} min={0} max={4} step={1} digits={0} unit=" img" onChange={(v) => set((c) => ({ ...c, audio: { ...c.audio, cutFadeFrames: v } }))} />
         </Row>
         <Toggle label="Normaliser le niveau sonore à l'export" hint="Mesure EBU R128 en 2 passes ; la vidéo n'est pas réencodée" checked={s.audio.normalize} onChange={(v) => set((c) => ({ ...c, audio: { ...c.audio, normalize: v } }))} />
+        <Toggle
+          label="Protection anti-saturation"
+          hint="Mesure la crête après le rendu ; applique un limiteur seulement si elle dépasse l'objectif ci-dessous"
+          checked={s.audio.clipGuard}
+          onChange={(v) => set((c) => ({ ...c, audio: { ...c.audio, clipGuard: v } }))}
+        />
+        <Row label="Crête maximale (true peak)">
+          <Slider value={s.audio.truePeakDb} min={-6} max={-0.5} step={0.5} digits={1} unit=" dBTP" onChange={(v) => set((c) => ({ ...c, audio: { ...c.audio, truePeakDb: v } }))} />
+        </Row>
         <Row label="Objectif de sonie" hint="−14 LUFS : valeur courante des plateformes">
           <Slider value={s.audio.targetLufs} min={-24} max={-9} step={0.5} digits={1} unit=" LUFS" onChange={(v) => set((c) => ({ ...c, audio: { ...c.audio, targetLufs: v } }))} />
         </Row>
       </Section>
 
+      <LibraryMusicPicker s={s} set={set} state={state} catalog={catalog} />
       <Section title="Musique de fond" hint="Utilisez uniquement des musiques dont vous avez les droits.">
         <Toggle label="Ajouter une musique" checked={m.enabled} onChange={(v) => setM({ enabled: v })} />
         <Row label="Fichier">
           <span className="grid gap-2">
             <Select
-              value={m.media?.path ?? ""}
-              options={[{ id: "", label: musics.length ? "— choisir —" : "— aucune musique importée —" }, ...musics.map((a) => ({ id: a.path, label: a.name }))]}
-              onChange={(p) => setM({ media: p ? { kind: "project", path: p } : null })}
+              value={m.media ? `${m.media.kind}:${m.media.path}` : ""}
+              options={[
+                { id: "", label: musics.length || m.media ? "— choisir —" : "— aucune musique importée —" },
+                ...(m.media?.kind === "builtin" ? [{ id: `builtin:${m.media.path}`, label: `${m.media.path.split("/").pop()} (bibliothèque)` }] : []),
+                ...musics.map((a) => ({ id: `project:${a.path}`, label: `${a.name} (importée dans le projet)` })),
+              ]}
+              onChange={(v) => {
+                if (!v) return setM({ media: null });
+                const [kind, ...rest] = v.split(":");
+                setM({ media: { kind: kind as "project" | "builtin", path: rest.join(":") } });
+              }}
             />
             <label className="cursor-pointer text-xs text-pink-300 underline">
               {busy === "musique" ? "Import…" : "Importer une musique (MP3, WAV, M4A…)"}
@@ -533,6 +597,9 @@ export const AudioPanel: React.FC<P & { state: ProjectState; currentEdit: number
         </Row>
         <Row label="Démarrer la musique à" hint="Position dans le fichier musical">
           <Slider value={m.startOffsetSec} min={0} max={180} step={0.5} unit=" s" onChange={(v) => setM({ startOffsetSec: v })} />
+        </Row>
+        <Row label="Durée de la musique" hint="0 = jusqu'à la fin de la vidéo">
+          <Slider value={m.durationSec} min={0} max={Math.ceil(plan ? plan.durationInFrames / plan.fps : 60)} step={0.5} unit=" s" onChange={(v) => setM({ durationSec: v })} />
         </Row>
         <Row label="Fondu d'entrée">
           <Slider value={m.fadeInSec} min={0} max={5} step={0.1} unit=" s" onChange={(v) => setM({ fadeInSec: v })} />
@@ -550,6 +617,10 @@ export const AudioPanel: React.FC<P & { state: ProjectState; currentEdit: number
             <Slider value={m.duckAttackSec} min={0} max={1} step={0.05} unit=" s" onChange={(v) => setM({ duckAttackSec: v })} />
             <Slider value={m.duckReleaseSec} min={0} max={2} step={0.05} unit=" s" onChange={(v) => setM({ duckReleaseSec: v })} />
           </span>
+        </Row>
+        <Toggle label="Baisser encore la musique sur les punchlines et impacts" checked={m.dipOnPunchlines} onChange={(v) => setM({ dipOnPunchlines: v })} />
+        <Row label="Niveau sur les moments forts">
+          <Slider value={m.dipLevel} min={0} max={1} step={0.05} onChange={(v) => setM({ dipLevel: v })} />
         </Row>
         {m.ducking && !state.project.silenceRun ? <p className="text-xs text-amber-300">⚠ Sans détection des silences, la voix est considérée présente partout : la musique restera baissée.</p> : null}
       </Section>
@@ -588,6 +659,43 @@ export const AudioPanel: React.FC<P & { state: ProjectState; currentEdit: number
             </label>
           </span>
         </Row>
+        <Row label="Importer un dossier de SFX" hint="Catégorie devinée d'après le nom (whoosh, impact, pop, click…) ; sinon la catégorie choisie ci-dessus">
+          <label className="w-fit cursor-pointer rounded-md border border-white/15 bg-white/5 px-3 py-1.5 text-sm text-zinc-100 hover:bg-white/10">
+            {busy === "dossier" ? folderMsg ?? "Import…" : "Choisir un dossier…"}
+            <input
+              type="file"
+              multiple
+              className="hidden"
+              // Attribut non standard (pris en charge par Chrome et Edge) : sélection d'un dossier entier.
+              {...({ webkitdirectory: "" } as Record<string, string>)}
+              onChange={async (e) => {
+                const files = Array.from(e.target.files ?? []).filter((f) => /\.(mp3|wav|m4a|ogg|aac|flac)$/i.test(f.name));
+                if (!files.length) {
+                  setMsg("Aucun fichier audio dans ce dossier.");
+                  return;
+                }
+                setBusy("dossier");
+                setMsg(null);
+                let done = 0;
+                const skipped: string[] = [];
+                for (const f of files) {
+                  setFolderMsg(`Import ${done + 1}/${files.length}…`);
+                  const cat = guessSfxCategory(f.name) ?? upCat;
+                  try {
+                    await uploadFile(`/api/editor/projects/${state.project.id}/assets?kind=sfx`, new File([f], `${cat} - ${f.name}`, { type: f.type }), () => {});
+                    done++;
+                  } catch {
+                    skipped.push(f.name);
+                  }
+                }
+                setBusy(null);
+                setFolderMsg(null);
+                setMsg(`${done} son(s) importé(s)${skipped.length ? `, ${skipped.length} refusé(s) : ${skipped.slice(0, 3).join(", ")}` : ""}.`);
+                onAssetsChanged();
+              }}
+            />
+          </label>
+        </Row>
         <details className="text-sm text-zinc-300">
           <summary className="cursor-pointer text-xs text-zinc-400">Bibliothèque ({state.sfxLibrary.length} sons) — écouter</summary>
           <ul className="mt-2 space-y-1">
@@ -620,11 +728,118 @@ export const AudioPanel: React.FC<P & { state: ProjectState; currentEdit: number
           </ul>
         ) : null}
         {plan ? <p className="text-xs text-zinc-500">{plan.sfx.length} son(s) placés dans le montage actuel.</p> : null}
-        {msg ? <p className="text-xs text-red-300">{msg}</p> : null}
+        {msg ? <p className="text-xs text-zinc-300">{msg}</p> : null}
       </Section>
     </>
   );
 };
+
+/**
+ * Musiques de la bibliothèque, regroupées par pack thématique. La musique n'est JAMAIS choisie
+ * automatiquement : l'utilisateur écoute, compare et clique « Utiliser ce morceau ».
+ */
+const LibraryMusicPicker: React.FC<P & { state: ProjectState; catalog: AssetEntry[] | null }> = ({ s, set, state, catalog }) => {
+  const [voiceLufs, setVoiceLufs] = useState<number | null>(state.project.voiceLufs ?? null);
+  const [measuring, setMeasuring] = useState(false);
+  const [msg, setMsg] = useState<string | null>(null);
+  const [pack, setPack] = useState("tous");
+  const musics = (catalog ?? []).filter((a) => a.type === "music" && a.validation.errors.length === 0);
+  const packs = musicPacks(catalog ?? []);
+  const shown = pack === "tous" ? musics : musics.filter((a) => packs.find((p) => p.id === pack)?.assetIds.includes(a.id));
+  const currentPack = packs.find((p) => p.id === pack);
+  const measure = async () => {
+    setMeasuring(true);
+    setMsg(null);
+    try {
+      const r = await fetch(`/api/editor/projects/${state.project.id}/voice-loudness`, { method: "POST" }).then((x) => x.json());
+      if (!r.ok) throw new Error(r.error);
+      setVoiceLufs(r.data.voiceLufs);
+    } catch (e) {
+      setMsg((e as Error).message);
+    } finally {
+      setMeasuring(false);
+    }
+  };
+  return (
+    <Section title="Musiques de la bibliothèque" hint="Aucune musique n'est ajoutée sans votre choix. Le volume proposé est un point de départ calculé à partir des niveaux mesurés.">
+      {catalog === null ? <p className="text-xs text-zinc-500">Chargement de la bibliothèque…</p> : null}
+      <div className="flex flex-wrap gap-1">
+        <Button variant={pack === "tous" ? "secondary" : "ghost"} onClick={() => setPack("tous")}>
+          Toutes ({musics.length})
+        </Button>
+        {packs.map((p) => (
+          <Button key={p.id} variant={pack === p.id ? "secondary" : "ghost"} onClick={() => setPack(p.id)}>
+            {p.name} ({p.assetIds.length})
+          </Button>
+        ))}
+      </div>
+      {catalog !== null && musics.length === 0 ? (
+        <p className="text-xs text-zinc-400">Aucune musique dans la bibliothèque (public/assets/music/). Ajoutez des fichiers dont vous avez les droits, renseignez leur ambiance et leur licence, puis actualisez le catalogue.</p>
+      ) : null}
+      {currentPack && currentPack.coverage !== "correct" ? (
+        <p className="text-xs text-zinc-400">
+          Pack {currentPack.coverage === "vide" ? "vide" : "peu fourni"}. Pistes de recherche : {currentPack.searchKeywords.map((k) => `« ${k} »`).join(", ")} (vérifiez la licence avant tout téléchargement).
+        </p>
+      ) : null}
+      <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-400">
+        <span>Voix de la vidéo : {voiceLufs !== null ? `${voiceLufs} LUFS (mesuré)` : "non mesurée"}</span>
+        {voiceLufs === null ? (
+          <Button disabled={measuring} onClick={() => void measure()}>
+            {measuring ? "Mesure…" : "Mesurer la voix"}
+          </Button>
+        ) : null}
+      </div>
+      {shown.map((a) => {
+        const advice = recommendMusicVolume(voiceLufs, a.audio?.integratedLufs ?? null, s.music.ducking, s.music.duckLevel);
+        const active = s.music.media?.kind === "builtin" && s.music.media.path === a.path;
+        return (
+          <div key={a.id} className={`grid gap-1 rounded-lg border p-2 text-xs ${active ? "border-pink-500/60 bg-pink-500/10" : "border-white/10"}`}>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-sm text-white">{a.name}</span>
+              <span className="flex gap-1">
+                {a.license.status === "documentee" ? <Badge tone="ok">licence : {a.license.name}</Badge> : <Badge tone="err">licence inconnue</Badge>}
+                {active ? <Badge tone="info">utilisée</Badge> : null}
+              </span>
+            </div>
+            <p className="text-zinc-400">
+              {a.durationSec !== null ? `${Math.floor(a.durationSec / 60)} min ${Math.round(a.durationSec % 60)} s` : "durée inconnue"} · {a.mood.length ? `ambiance : ${a.mood.join(", ")}` : "ambiance non renseignée"} · sonie {a.audio?.integratedLufs ?? "?"} LUFS
+            </p>
+            <audio controls preload="none" src={`/api/library/file/${encodeURIComponent(a.id)}`} className="h-8 w-full" />
+            <p className="text-zinc-300">{advice.explanation}</p>
+            <Button
+              variant="primary"
+              className="w-fit"
+              onClick={() => {
+                set((cur) => ({ ...cur, music: { ...cur.music, enabled: true, media: { kind: "builtin", path: a.path }, volume: advice.volume } }));
+                setMsg(`« ${a.name} » utilisée avec le volume ${advice.volume}. Ajustez début, fin, fondus et ducking ci-dessous.`);
+              }}
+            >
+              Utiliser ce morceau (volume {advice.volume})
+            </Button>
+          </div>
+        );
+      })}
+      {msg ? <p className="text-xs text-zinc-300">{msg}</p> : null}
+    </Section>
+  );
+};
+
+/** Catégorie SFX devinée à partir du nom de fichier (français et anglais). */
+const SFX_NAME_HINTS: [SfxCategory, RegExp][] = [
+  ["swoosh", /swoosh|swish/i],
+  ["whoosh", /whoosh|woosh|wind/i],
+  ["impact", /impact|punch|boom|slam/i],
+  ["hit", /hit|bass|sub|grave/i],
+  ["pop", /pop|bubble|bulle/i],
+  ["click", /click|clic|tap|button|bouton/i],
+  ["transition", /transition|trans/i],
+  ["riser", /riser|rise|montee|montée|build/i],
+  ["notification", /notif|ding|bell|alert/i],
+  ["ambiance", /ambiance|ambient|ambience|room|atmos/i],
+  ["revelation", /reveal|revel|révél|shimmer|sparkle/i],
+  ["validation", /success|valid|correct|win|coin|chime/i],
+];
+export const guessSfxCategory = (name: string): SfxCategory | null => SFX_NAME_HINTS.find(([, re]) => re.test(name))?.[0] ?? null;
 
 // ---------------- B-roll ----------------
 export const BrollPanel: React.FC<P & { state: ProjectState; currentEdit: number; currentWordId: string | null; onAssetsChanged: () => void }> = ({ s, set, state, currentEdit, currentWordId, onAssetsChanged }) => {
@@ -666,6 +881,35 @@ export const BrollPanel: React.FC<P & { state: ProjectState; currentEdit: number
             } finally {
               setBusy(false);
             }
+          }}
+        />
+      </label>
+      <label className="w-fit cursor-pointer rounded-md border border-white/15 bg-white/5 px-3 py-1.5 text-sm text-zinc-100 hover:bg-white/10">
+        {busy ? "Import…" : "Importer un dossier de médias…"}
+        <input
+          type="file"
+          multiple
+          className="hidden"
+          {...({ webkitdirectory: "" } as Record<string, string>)}
+          onChange={async (e) => {
+            const files = Array.from(e.target.files ?? []).filter((f) => /\.(mp4|mov|m4v|webm|png|jpe?g|webp|gif)$/i.test(f.name));
+            if (!files.length) {
+              setMsg("Aucune vidéo ni image dans ce dossier.");
+              return;
+            }
+            setBusy(true);
+            setMsg(null);
+            const refused: string[] = [];
+            for (const f of files) {
+              try {
+                await uploadFile(`/api/editor/projects/${state.project.id}/assets?kind=broll`, f, () => {});
+              } catch {
+                refused.push(f.name);
+              }
+            }
+            setBusy(false);
+            setMsg(`${files.length - refused.length} média(s) importé(s)${refused.length ? `, refusés : ${refused.slice(0, 3).join(", ")}` : ""}.`);
+            onAssetsChanged();
           }}
         />
       </label>
@@ -732,6 +976,20 @@ export const BrollPanel: React.FC<P & { state: ProjectState; currentEdit: number
               onChange={(mode) => patch(b.id, { mode })}
             />
           </Row>
+          {b.mode === "incrustation" ? (
+            <Row label="Position de l'incrustation" hint="Choisissez un coin qui ne cache pas le visage">
+              <Select<NonNullable<typeof b.corner>>
+                value={b.corner ?? "hautDroite"}
+                options={[
+                  { id: "hautDroite", label: "Haut droite" },
+                  { id: "hautGauche", label: "Haut gauche" },
+                  { id: "milieuDroite", label: "Milieu droite" },
+                  { id: "milieuGauche", label: "Milieu gauche" },
+                ]}
+                onChange={(corner) => patch(b.id, { corner })}
+              />
+            </Row>
+          ) : null}
           <Row label="Recadrage">
             <Select<"cover" | "contain">
               value={b.fit}
@@ -755,7 +1013,7 @@ export const BrollPanel: React.FC<P & { state: ProjectState; currentEdit: number
           ) : null}
         </div>
       ))}
-      {msg ? <p className="text-xs text-red-300">{msg}</p> : null}
+      {msg ? <p className="text-xs text-zinc-300">{msg}</p> : null}
     </Section>
   );
 };
@@ -841,6 +1099,8 @@ export const ThemePanel: React.FC<P & { state: ProjectState; onAssetsChanged: ()
 export const ExportPanel: React.FC<P & { plan: EditPlan | null }> = ({ s, set, plan }) => {
   const e = s.export;
   const setE = (patch: Partial<typeof e>) => set((cur) => ({ ...cur, export: { ...cur.export, ...patch } }));
+  const [picking, setPicking] = useState(false);
+  const [pickMsg, setPickMsg] = useState<string | null>(null);
   // Estimation grossière (CRF ≈ débit variable) : indicative, la taille réelle est affichée après l'export.
   const estMb = plan ? ((plan.durationInFrames / plan.fps) * (plan.width * plan.height * plan.fps * 0.07 * Math.pow(0.89, e.crf - 18))) / 8 / 1e6 : null;
   return (
@@ -854,8 +1114,36 @@ export const ExportPanel: React.FC<P & { plan: EditPlan | null }> = ({ s, set, p
       <Row label="Nom du fichier" hint="Jamais d'écrasement : un numéro est ajouté si besoin">
         <TextInput value={e.fileName} onChange={(fileName) => setE({ fileName })} />
       </Row>
-      <Row label="Dossier d'export" hint="Chemin complet existant, ex. C:\Users\PC\Videos. Vide = dossier exports du logiciel">
-        <TextInput value={e.outputDir ?? ""} onChange={(v) => setE({ outputDir: v.trim() ? v : null })} placeholder="(dossier exports par défaut)" />
+      <Row label="Dossier d'export" hint="Vide = dossier exports du logiciel. La fenêtre Windows peut s'ouvrir derrière le navigateur.">
+        <span className="grid gap-1">
+          <span className="flex gap-2">
+            <TextInput value={e.outputDir ?? ""} onChange={(v) => setE({ outputDir: v.trim() ? v : null })} placeholder="(dossier exports par défaut)" />
+            <Button
+              disabled={picking}
+              onClick={async () => {
+                setPicking(true);
+                setPickMsg(null);
+                try {
+                  const r = await api.pickFolder();
+                  if (r.path) setE({ outputDir: r.path });
+                  else setPickMsg("Aucun dossier choisi.");
+                } catch (err) {
+                  setPickMsg((err as Error).message);
+                } finally {
+                  setPicking(false);
+                }
+              }}
+            >
+              {picking ? "Fenêtre ouverte…" : "Parcourir…"}
+            </Button>
+            {e.outputDir ? (
+              <Button variant="ghost" onClick={() => setE({ outputDir: null })}>
+                Par défaut
+              </Button>
+            ) : null}
+          </span>
+          {pickMsg ? <span className="text-xs text-zinc-400">{pickMsg}</span> : null}
+        </span>
       </Row>
       <Row label="Qualité (CRF)" hint="Plus bas = meilleure qualité, fichier plus lourd">
         <Slider value={e.crf} min={16} max={30} step={1} digits={0} onChange={(crf) => setE({ crf })} />

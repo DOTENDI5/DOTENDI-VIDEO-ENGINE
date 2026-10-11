@@ -1,5 +1,5 @@
 import { stableId } from "./math.ts";
-import type { CaptionPage, EffectEvent, SfxAsset, SfxCategory, SfxEvent, SfxSettings, ZoomEvent } from "./types.ts";
+import type { CaptionPage, EffectEvent, MediaRef, SfxAsset, SfxCategory, SfxEvent, SfxSettings, ZoomEvent } from "./types.ts";
 
 export const SFX_CATEGORIES: { id: SfxCategory; label: string }[] = [
   { id: "whoosh", label: "Whoosh (déplacements)" },
@@ -19,6 +19,7 @@ export const SFX_CATEGORIES: { id: SfxCategory; label: string }[] = [
 /** SFX fournis avec le projet (public/audio). Les catégories sans fichier restent vides. */
 export const BUILTIN_SFX: SfxAsset[] = [
   { id: "builtin-whoosh", category: "whoosh", label: "Whoosh", media: { kind: "builtin", path: "audio/whoosh.wav" }, durationSec: 0.25 },
+  { id: "builtin-whoosh-transition", category: "transition", label: "Whoosh (transition)", media: { kind: "builtin", path: "audio/whoosh.wav" }, durationSec: 0.25 },
   { id: "builtin-whoosh-swoosh", category: "swoosh", label: "Whoosh (zoom)", media: { kind: "builtin", path: "audio/whoosh.wav" }, durationSec: 0.25 },
   { id: "builtin-impact", category: "impact", label: "Impact", media: { kind: "builtin", path: "audio/impact.wav" }, durationSec: 0.3 },
   { id: "builtin-impact-hit", category: "hit", label: "Impact grave", media: { kind: "builtin", path: "audio/impact.wav" }, durationSec: 0.3 },
@@ -31,7 +32,7 @@ export const BUILTIN_SFX: SfxAsset[] = [
 
 const MIN_GLOBAL_GAP_SEC = 0.15;
 
-type Candidate ={ time: number; category: SfxCategory; volume: number; trigger: SfxEvent["trigger"] };
+type Candidate = { time: number; category: SfxCategory; volume: number; trigger: SfxEvent["trigger"]; media?: MediaRef; label?: string };
 
 /**
  * Moteur d'événements audio relié à la timeline : chaque son découle d'un événement visuel
@@ -47,9 +48,13 @@ export const buildSfxEvents = (
   library: SfxAsset[],
   s: SfxSettings,
   totalSec: number,
+  cutTransitions: number[] = [],
 ): { events: SfxEvent[]; skipped: string[] } => {
   if (!s.enabled) return { events: [], skipped: [] };
   const cands: Candidate[] = [];
+
+  // Transition visuelle à une coupe → son de transition, calé un peu avant la coupe.
+  for (const t of cutTransitions) cands.push({ time: t - 0.1, category: "transition", volume: 0.5, trigger: "effet" });
 
   if (s.onZoom) {
     for (const z of zooms) {
@@ -64,12 +69,15 @@ export const buildSfxEvents = (
         cands.push({ time: z.start + z.duration, category: "impact", volume: 0.7, trigger: "zoom" });
       }
     }
-    for (const e of effects) if (e.kind === "flash") cands.push({ time: e.start, category: "hit", volume: 0.6, trigger: "effet" });
+    for (const e of effects) {
+      if (e.kind === "flash") cands.push({ time: e.start, category: "hit", volume: 0.6, trigger: "effet" });
+      if (e.kind === "impact") cands.push({ time: e.start, category: "impact", volume: 0.75, trigger: "effet" });
+    }
   }
   if (s.onCaptionPop) {
     for (const p of pages) cands.push({ time: p.start, category: "pop", volume: 0.35, trigger: "sous-titre" });
   }
-  for (const m of s.manual) cands.push({ time: m.time, category: m.category, volume: m.volume, trigger: "manuel" });
+  for (const m of s.manual) cands.push({ time: m.time, category: m.category, volume: m.volume, trigger: "manuel", media: m.media, label: m.label });
 
   const byCat = new Map<SfxCategory, SfxAsset[]>();
   for (const a of library) byCat.set(a.category, [...(byCat.get(a.category) ?? []), a]);
@@ -82,6 +90,11 @@ export const buildSfxEvents = (
     const time = Math.max(0, c.time + s.offsetSec);
     if (time >= totalSec) continue;
     if (!s.categories[c.category]) continue;
+    if (c.media) {
+      // Fichier choisi précisément (assistant ou ajout manuel) : utilisé tel quel.
+      events.push({ id: stableId("sfx", c.category, time.toFixed(3), c.media.path), time, category: c.category, assetId: c.label ?? c.media.path, media: c.media, volume: c.volume * s.volume, trigger: c.trigger });
+      continue;
+    }
     const assets = byCat.get(c.category);
     if (!assets?.length) {
       skipped.add(c.category);

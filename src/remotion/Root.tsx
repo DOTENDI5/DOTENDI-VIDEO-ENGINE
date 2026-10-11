@@ -1,6 +1,7 @@
 import { Composition } from "remotion";
 import { AutoEdit } from "./AutoEdit/AutoEdit";
 import { demoAutoEditProps } from "./AutoEdit/demo";
+import { BibliothequeTest, defaultBibliothequeProps } from "./Bibliotheque/BibliothequeTest";
 import { BarChart } from "./BarChart/BarChart";
 import { CEOIntroduction } from "./CEOIntroduction";
 import { DrStudioEditor } from "./DrStudioEditor";
@@ -35,6 +36,8 @@ export const RemotionRoot: React.FC = () => {
           height: props.plan.height,
         })}
       />
+      {/* Test de la bibliothèque : animation Lottie + comparatif de polices. */}
+      <Composition id="BibliothequeTest" component={BibliothequeTest} durationInFrames={90} fps={30} width={1080} height={1920} defaultProps={defaultBibliothequeProps} />
       <Composition
         id="DrStudioFinal"
         component={DrStudioFinal}

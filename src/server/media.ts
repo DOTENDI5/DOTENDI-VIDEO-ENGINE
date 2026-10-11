@@ -132,6 +132,22 @@ export const normalizeLoudness = async (input: string, output: string, targetLuf
   return true;
 };
 
+/**
+ * Limiteur anti-saturation : l'audio est suréchantillonné (×4) pour attraper les crêtes
+ * inter-échantillons, limité sous l'objectif, puis ramené à 48 kHz. La vidéo est copiée telle quelle.
+ */
+export const limitPeaks = async (input: string, output: string, truePeakDb: number, signal?: AbortSignal) => {
+  const limit = Math.pow(10, (truePeakDb - 0.3) / 20).toFixed(4);
+  const r = await runProcess(
+    toolPaths().ffmpeg,
+    ["-hide_banner", "-loglevel", "error", "-y", "-i", input, "-map", "0", "-c:v", "copy", "-af", `aresample=192000,alimiter=limit=${limit}:level=false:attack=5:release=50,aresample=48000`, "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", output],
+    { signal },
+  );
+  if (r.cancelled) return false;
+  if (r.code !== 0) throw new Error(`Limiteur impossible : ${r.stderr.trim()}`);
+  return true;
+};
+
 export type ExportCheck = {
   ok: boolean;
   problems: string[];

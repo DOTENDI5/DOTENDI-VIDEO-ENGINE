@@ -127,6 +127,51 @@ export const cameraAt = (
   };
 };
 
+/** Demi-durée d'une transition de coupe (elle est centrée sur la coupe). */
+export const CUT_TRANSITION_HALF_SEC = 0.12;
+
+/**
+ * Coupes qui reçoivent une transition : une coupe sur deux au plus, en respectant un écart
+ * minimal, pour ne pas transformer chaque jump cut en effet.
+ */
+export const pickCutTransitions = (tl: Timeline, s: ZoomSettings): { time: number; kind: "zoom" | "glissement" }[] => {
+  if (!s.enabled || s.cutTransition === "aucune") return [];
+  const kind = s.cutTransition;
+  const out: { time: number; kind: "zoom" | "glissement" }[] = [];
+  let last = -Infinity;
+  for (const seg of tl.segments.slice(1)) {
+    const t = seg.editStartFrame / tl.fps;
+    if (t - last >= s.cutTransitionMinGapSec) {
+      out.push({ time: t, kind });
+      last = t;
+    }
+  }
+  return out;
+};
+
+/**
+ * Effet de caméra d'une transition à l'instant t (fonction pure) :
+ * - « zoom » : poussée d'échelle qui culmine sur la coupe ;
+ * - « glissement » : déplacement horizontal rapide + flou de mouvement, sortie d'un côté, entrée de l'autre.
+ */
+export const cutTransitionAt = (t: number, transitions: { time: number; kind: "zoom" | "glissement" }[], intensity: number, anchorX = 0.5) => {
+  for (const tr of transitions) {
+    const u = (t - tr.time) / CUT_TRANSITION_HALF_SEC; // -1 .. 1 autour de la coupe
+    if (u < -1 || u > 1) continue;
+    const bump = 1 - Math.abs(u); // 0 → 1 (coupe) → 0
+    const k = ease("easeOut", bump);
+    if (tr.kind === "zoom") return { scaleMul: 1 + 0.12 * intensity * k, shiftX: 0, blurPx: 6 * intensity * k };
+    // Avant la coupe l'image part vers la gauche, après elle arrive depuis la droite.
+    const dir = u < 0 ? -1 : 1;
+    const scaleMul = 1 + 0.14 * k;
+    // Décalage borné à la plus petite marge créée par l'agrandissement autour du point
+    // d'ancrage : aucune bande noire, même avec un cadrage décentré.
+    const shift = Math.min(0.06 * intensity * k, Math.min(anchorX, 1 - anchorX) * (scaleMul - 1));
+    return { scaleMul, shiftX: -dir * shift, blurPx: 14 * intensity * k };
+  }
+  return { scaleMul: 1, shiftX: 0, blurPx: 0 };
+};
+
 /** Échelle de base de chaque segment : alterne normal / rapproché à chaque coupe. */
 export const alternateBaseScales = (tl: Timeline, s: ZoomSettings): number[] =>
   tl.segments.map((_, i) => (s.enabled && s.alternateOnCuts && i % 2 === 1 ? 1 + (s.alternateScale - 1) * Math.max(0.3, s.intensity) : 1));

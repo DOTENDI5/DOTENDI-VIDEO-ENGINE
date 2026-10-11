@@ -1,13 +1,15 @@
 import { existsSync, statSync } from "node:fs";
-import { copyFile, mkdir, readFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { buildEditPlan } from "../editor/plan.ts";
 import { BUILTIN_SFX } from "../editor/sfx.ts";
 import type { EditPlan, SfxAsset, SfxCategory } from "../editor/types.ts";
 import type { JobContext } from "./jobs.ts";
-import { detectSilences, extractSpeechWav, measureLoudness, normalizeLoudness, probeMedia, verifyExport } from "./media.ts";
-import { EXPORTS_DIR, UserError, WORKSPACE, safeFileName } from "./paths.ts";
+import { detectSilences, extractSpeechWav, limitPeaks, measureLoudness, normalizeLoudness, probeMedia, verifyExport } from "./media.ts";
+import { EXPORTS_DIR, PUBLIC_DIR, UserError, WORKSPACE, safeFileName } from "./paths.ts";
+import { readCatalog } from "../library/catalog-build.ts";
+import { ROLE_TO_CATEGORY } from "../library/classify.ts";
 import { type ProjectFile, listAssets, loadProject, projectPaths, readSilences, readTranscript, saveProject, writeJson, writeSilences, writeTranscript } from "./projects.ts";
 import { renderPlan } from "./render.ts";
 import { checkTools } from "./tools.ts";
@@ -24,7 +26,23 @@ export const projectSfxLibrary = async (id: string): Promise<SfxAsset[]> => {
       const category = cats.find((c) => lower.startsWith(c));
       return category ? [{ id: `p-${a.name}`, category, label: a.name, media: { kind: "project", path: a.path }, durationSec: null }] : [];
     });
-  return [...own, ...BUILTIN_SFX];
+  return [...own, ...(await catalogSfx())];
+};
+
+/**
+ * SFX de la bibliothèque (public/assets) classés par leur rôle le plus probable. Un rôle de faible
+ * confiance est indiqué dans le libellé. Sans catalogue, on retombe sur les sons intégrés.
+ */
+const catalogSfx = async (): Promise<SfxAsset[]> => {
+  const catalog = await readCatalog(PUBLIC_DIR).catch(() => null);
+  const sfx = catalog?.assets.filter((a) => a.type === "sfx" && a.validation.errors.length === 0) ?? [];
+  if (!sfx.length) return BUILTIN_SFX;
+  return sfx.flatMap((a) => {
+    const top = a.roleHypotheses[0];
+    if (!top) return [];
+    const doubt = top.confidence < 0.6 ? ` (rôle supposé, confiance ${top.confidence})` : "";
+    return ROLE_TO_CATEGORY[top.role].map((category) => ({ id: `${a.id}-${category}`, category, label: `${a.name}${doubt}`, media: { kind: "builtin" as const, path: a.path }, durationSec: a.durationSec }));
+  });
 };
 
 /** Construit le plan à partir de l'état enregistré du projet (même fonction que l'aperçu). */
@@ -138,7 +156,7 @@ const resolveOutputDir = async (dir: string | null) => {
 export const uniqueOutput = (dir: string, baseName: string) => {
   const base = safeFileName(baseName, "montage").replace(/\.mp4$/i, "");
   let candidate = path.join(dir, `${base}.mp4`);
-  for (let i = 2; existsSync(candidate) || existsSync(candidate.replace(/\.mp4$/, ".normalise.mp4")); i++) candidate = path.join(dir, `${base} (${i}).mp4`);
+  for (let i = 2; existsSync(candidate); i++) candidate = path.join(dir, `${base} (${i}).mp4`);
   return candidate;
 };
 
@@ -152,34 +170,62 @@ export const runRender = async (id: string, mode: "apercu" | "final", ctx: JobCo
   const outDir = mode === "apercu" ? p.renders : await resolveOutputDir(proj.settings.export.outputDir);
   const name = mode === "apercu" ? `apercu-${new Date().toISOString().replace(/[:.]/g, "-")}` : proj.settings.export.fileName;
   const output = uniqueOutput(outDir, name);
+  // Le rendu brut va d'abord dans le dossier de travail ; le fichier final reçoit la version traitée.
+  await mkdir(p.work, { recursive: true });
+  const raw = path.join(p.work, `rendu-brut-${Date.now()}.mp4`);
   await ctx.log(`rendu ${mode} → ${output} (${plan.width}×${plan.height}, ${plan.durationInFrames} images)`);
 
-  const result = await renderPlan({
-    plan,
-    projectDir: p.dir,
-    output,
-    mode,
-    exportSettings: proj.settings.export,
-    signal: ctx.signal,
-    onProgress: (x, m) => ctx.progress(x * 0.92, m),
-    onLog: ctx.log,
-  });
+  const attempt = () =>
+    renderPlan({
+      plan,
+      projectDir: p.dir,
+      output: raw,
+      mode,
+      exportSettings: proj.settings.export,
+      signal: ctx.signal,
+      onProgress: (x, m) => ctx.progress(x * 0.9, m),
+      onLog: ctx.log,
+    });
+  let result;
+  try {
+    result = await attempt();
+  } catch (err) {
+    // Erreur observée une fois sur ce PC : un fichier temporaire interne de Remotion disparaît
+    // pendant le mixage audio (non reproduite au 2e essai). Une seule relance, uniquement dans ce cas.
+    const msg = err instanceof Error ? err.message : String(err);
+    if (ctx.signal.aborted || !/remotion-[\w-]+[\\/][\s\S]*(No such file or directory|ENOENT)/i.test(msg)) throw err;
+    await ctx.log("fichier temporaire de Remotion introuvable : nouvelle tentative automatique");
+    await rm(raw, { force: true });
+    ctx.progress(0, "Nouvelle tentative du rendu…");
+    result = await attempt();
+  }
   if (!result) return null;
 
-  let finalFile = output;
+  // Traitement audio final : normalisation demandée, sinon limiteur seulement si la crête dépasse.
+  const a = proj.settings.audio;
   let normalized = false;
-  ctx.progress(0.93, "Vérification du fichier exporté…");
-  if (mode === "final" && proj.settings.audio.normalize) {
-    ctx.progress(0.94, "Normalisation du niveau sonore…");
-    const norm = output.replace(/\.mp4$/, ".normalise.mp4");
-    if (await normalizeLoudness(output, norm, proj.settings.audio.targetLufs, proj.settings.audio.truePeakDb, ctx.signal)) {
-      finalFile = norm;
-      normalized = true;
-    }
+  let limited = false;
+  ctx.progress(0.91, "Mesure du niveau sonore…");
+  const rawLoudness = await measureLoudness(raw, ctx.signal);
+  if (rawLoudness) await ctx.log(`sonie du rendu brut : ${rawLoudness.integratedLufs} LUFS, crête ${rawLoudness.truePeakDb} dBTP`);
+  if (mode === "final" && a.normalize) {
+    ctx.progress(0.93, "Normalisation du niveau sonore…");
+    normalized = await normalizeLoudness(raw, output, a.targetLufs, a.truePeakDb, ctx.signal);
+    if (!normalized) return null;
+  } else if (mode === "final" && a.clipGuard && rawLoudness && rawLoudness.truePeakDb > a.truePeakDb) {
+    ctx.progress(0.93, "Limiteur anti-saturation…");
+    limited = await limitPeaks(raw, output, a.truePeakDb, ctx.signal);
+    if (!limited) return null;
+    await ctx.log(`crête ${rawLoudness.truePeakDb} dBTP > ${a.truePeakDb} dBTP : limiteur appliqué`);
+  } else {
+    await copyFile(raw, output);
   }
+  await rm(raw, { force: true }); // fichier temporaire créé par ce rendu
+
+  ctx.progress(0.96, "Vérification du fichier exporté…");
   const expectedDuration = plan.durationInFrames / plan.fps;
   const scale = mode === "apercu" ? proj.settings.export.previewScale : 1;
-  const check = await verifyExport(finalFile, {
+  const check = await verifyExport(output, {
     width: Math.round(plan.width * scale),
     height: Math.round(plan.height * scale),
     durationSec: expectedDuration,
@@ -188,16 +234,19 @@ export const runRender = async (id: string, mode: "apercu" | "final", ctx: JobCo
   });
   // Remotion arrondit les dimensions réduites à un nombre pair : tolérance de 1 px en aperçu.
   if (mode === "apercu") check.problems = check.problems.filter((x) => !x.startsWith("Dimensions") || Math.abs(check.width - plan.width * scale) > 2);
+  const loudness = await measureLoudness(output, ctx.signal);
+  if (loudness && mode === "final" && (normalized || limited) && loudness.truePeakDb > a.truePeakDb + 0.5) {
+    check.problems.push(`Crête audio encore à ${loudness.truePeakDb} dBTP après traitement (objectif ${a.truePeakDb} dBTP).`);
+  }
   check.ok = check.problems.length === 0;
-  const loudness = await measureLoudness(finalFile, ctx.signal);
   for (const pb of check.problems) await ctx.log(`vérification : ${pb}`);
-  if (loudness) await ctx.log(`sonie : ${loudness.integratedLufs} LUFS, true peak ${loudness.truePeakDb} dBTP`);
+  if (loudness) await ctx.log(`sonie finale : ${loudness.integratedLufs} LUFS, crête ${loudness.truePeakDb} dBTP`);
 
   const fresh = await loadProject(id);
-  fresh.renders.unshift({ id: path.basename(finalFile), mode, file: finalFile, createdAt: new Date().toISOString(), elapsedMs: result.elapsedMs, check, loudness, normalized });
+  fresh.renders.unshift({ id: path.basename(output), mode, file: output, createdAt: new Date().toISOString(), elapsedMs: result.elapsedMs, check, loudness, normalized, limited });
   fresh.renders = fresh.renders.slice(0, 20);
   await saveProject(fresh);
-  return { file: finalFile, check, loudness };
+  return { file: output, check, loudness, rawLoudness, normalized, limited };
 };
 
 /** Réanalyse de la source (utilisé à l'import). */

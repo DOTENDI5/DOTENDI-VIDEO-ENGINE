@@ -33,6 +33,7 @@ const waitJob = async (id: string) => {
       step(line);
       last = line;
     }
+    if (j.status === "erreur") console.error(`ÉCHEC ${j.kind} : ${j.error}`);
     if (j.status === "termine" || j.status === "erreur" || j.status === "annule") return j;
     await new Promise((r) => setTimeout(r, 1000));
   }

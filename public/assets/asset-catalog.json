@@ -1,0 +1,1089 @@
+{
+ "version": 1,
+ "analyzerVersion": 2,
+ "generatedAt": "2026-10-11T23:03:49.064Z",
+ "root": "public/assets",
+ "assets": [
+  {
+   "id": "font-e652818299",
+   "type": "font",
+   "name": "ariblk.ttf",
+   "path": "C:\\Windows\\Fonts\\ariblk.ttf",
+   "origin": "systeme",
+   "category": "FONTS (système)",
+   "subcategory": null,
+   "format": "ttf",
+   "sizeBytes": 167592,
+   "durationSec": null,
+   "width": null,
+   "height": null,
+   "fps": null,
+   "sampleRate": null,
+   "channels": null,
+   "hash": "e6528182997a46a5daf8008fab9ec5fed0a84ce2",
+   "mtimeMs": 1575709706097.2124,
+   "tags": [
+    {
+     "value": "arial",
+     "source": "mesure"
+    },
+    {
+     "value": "ariblk",
+     "source": "nom-de-fichier"
+    }
+   ],
+   "keywords": [],
+   "mood": [],
+   "intensity": null,
+   "energy": null,
+   "emotion": [],
+   "useCases": [],
+   "verifiedSubjects": [],
+   "momentsOfInterest": [],
+   "license": {
+    "status": "inconnue",
+    "name": null,
+    "source": null,
+    "url": null,
+    "restrictions": null
+   },
+   "roleHypotheses": [],
+   "audio": null,
+   "video": null,
+   "font": {
+    "family": "Arial",
+    "subfamily": "Black",
+    "fullName": "Arial Black",
+    "weight": 900,
+    "italic": false,
+    "serif": false,
+    "unitsPerEm": 2048,
+    "xHeightRatio": 0.519,
+    "capHeightRatio": 0.716,
+    "avgWidthRatio": 0.552,
+    "missingFrenchChars": [],
+    "glyphCount": 1030
+   },
+   "lottie": null,
+   "verified": false,
+   "validation": {
+    "status": "incomplet",
+    "missing": [
+     "tags (aucun tag saisi, seulement des hypothèses)"
+    ],
+    "errors": []
+   },
+   "duplicateOf": [],
+   "notes": "Police système Windows (sous-titres épais). Licence non documentée dans le projet : utilisable pour le rendu sur ce PC, ne pas copier ni redistribuer le fichier."
+  },
+  {
+   "id": "font-5818c435d0",
+   "type": "font",
+   "name": "georgia.ttf",
+   "path": "C:\\Windows\\Fonts\\georgia.ttf",
+   "origin": "systeme",
+   "category": "FONTS (système)",
+   "subcategory": null,
+   "format": "ttf",
+   "sizeBytes": 219712,
+   "durationSec": null,
+   "width": null,
+   "height": null,
+   "fps": null,
+   "sampleRate": null,
+   "channels": null,
+   "hash": "5818c435d0ff1333d98891690a83f50e56bc5a3b",
+   "mtimeMs": 1575709706146.6963,
+   "tags": [
+    {
+     "value": "georgia",
+     "source": "mesure"
+    },
+    {
+     "value": "georgia",
+     "source": "nom-de-fichier"
+    }
+   ],
+   "keywords": [],
+   "mood": [],
+   "intensity": null,
+   "energy": null,
+   "emotion": [],
+   "useCases": [],
+   "verifiedSubjects": [],
+   "momentsOfInterest": [],
+   "license": {
+    "status": "inconnue",
+    "name": null,
+    "source": null,
+    "url": null,
+    "restrictions": null
+   },
+   "roleHypotheses": [],
+   "audio": null,
+   "video": null,
+   "font": {
+    "family": "Georgia",
+    "subfamily": "Regular",
+    "fullName": "Georgia",
+    "weight": 400,
+    "italic": false,
+    "serif": true,
+    "unitsPerEm": 2048,
+    "xHeightRatio": 0.481,
+    "capHeightRatio": 0.693,
+    "avgWidthRatio": 0.44,
+    "missingFrenchChars": [],
+    "glyphCount": 864
+   },
+   "lottie": null,
+   "verified": false,
+   "validation": {
+    "status": "incomplet",
+    "missing": [
+     "tags (aucun tag saisi, seulement des hypothèses)"
+    ],
+    "errors": []
+   },
+   "duplicateOf": [],
+   "notes": "Police système Windows (style éditorial). Licence non documentée dans le projet : utilisable pour le rendu sur ce PC, ne pas copier ni redistribuer le fichier."
+  },
+  {
+   "id": "font-a539dd4fee",
+   "type": "font",
+   "name": "impact.ttf",
+   "path": "C:\\Windows\\Fonts\\impact.ttf",
+   "origin": "systeme",
+   "category": "FONTS (système)",
+   "subcategory": null,
+   "format": "ttf",
+   "sizeBytes": 206784,
+   "durationSec": null,
+   "width": null,
+   "height": null,
+   "fps": null,
+   "sampleRate": null,
+   "channels": null,
+   "hash": "a539dd4feed027f9511e5061cb56da83d0d6bcf5",
+   "mtimeMs": 1575709717581.7124,
+   "tags": [
+    {
+     "value": "impact",
+     "source": "mesure"
+    },
+    {
+     "value": "impact",
+     "source": "nom-de-fichier"
+    }
+   ],
+   "keywords": [],
+   "mood": [],
+   "intensity": null,
+   "energy": null,
+   "emotion": [],
+   "useCases": [],
+   "verifiedSubjects": [],
+   "momentsOfInterest": [],
+   "license": {
+    "status": "inconnue",
+    "name": null,
+    "source": null,
+    "url": null,
+    "restrictions": null
+   },
+   "roleHypotheses": [],
+   "audio": null,
+   "video": null,
+   "font": {
+    "family": "Impact",
+    "subfamily": "Regular",
+    "fullName": "Impact",
+    "weight": 400,
+    "italic": false,
+    "serif": false,
+    "unitsPerEm": 2048,
+    "xHeightRatio": 0.648,
+    "capHeightRatio": 0.791,
+    "avgWidthRatio": 0.597,
+    "missingFrenchChars": [],
+    "glyphCount": 1019
+   },
+   "lottie": null,
+   "verified": false,
+   "validation": {
+    "status": "incomplet",
+    "missing": [
+     "tags (aucun tag saisi, seulement des hypothèses)"
+    ],
+    "errors": []
+   },
+   "duplicateOf": [],
+   "notes": "Police système Windows (mots-clés percutants). Licence non documentée dans le projet : utilisable pour le rendu sur ce PC, ne pas copier ni redistribuer le fichier."
+  },
+  {
+   "id": "font-a132afa6a9",
+   "type": "font",
+   "name": "segoeui.ttf",
+   "path": "C:\\Windows\\Fonts\\segoeui.ttf",
+   "origin": "systeme",
+   "category": "FONTS (système)",
+   "subcategory": null,
+   "format": "ttf",
+   "sizeBytes": 955804,
+   "durationSec": null,
+   "width": null,
+   "height": null,
+   "fps": null,
+   "sampleRate": null,
+   "channels": null,
+   "hash": "a132afa6a9e4489e5758d9a23242d1aa69fc0464",
+   "mtimeMs": 1575709707612.5457,
+   "tags": [
+    {
+     "value": "segoe ui",
+     "source": "mesure"
+    },
+    {
+     "value": "segoeui",
+     "source": "nom-de-fichier"
+    }
+   ],
+   "keywords": [],
+   "mood": [],
+   "intensity": null,
+   "energy": null,
+   "emotion": [],
+   "useCases": [],
+   "verifiedSubjects": [],
+   "momentsOfInterest": [],
+   "license": {
+    "status": "inconnue",
+    "name": null,
+    "source": null,
+    "url": null,
+    "restrictions": null
+   },
+   "roleHypotheses": [],
+   "audio": null,
+   "video": null,
+   "font": {
+    "family": "Segoe UI",
+    "subfamily": "Regular",
+    "fullName": "Segoe UI",
+    "weight": 400,
+    "italic": false,
+    "serif": false,
+    "unitsPerEm": 2048,
+    "xHeightRatio": 0.5,
+    "capHeightRatio": 0.7,
+    "avgWidthRatio": 0.539,
+    "missingFrenchChars": [],
+    "glyphCount": 5344
+   },
+   "lottie": null,
+   "verified": false,
+   "validation": {
+    "status": "incomplet",
+    "missing": [
+     "tags (aucun tag saisi, seulement des hypothèses)"
+    ],
+    "errors": []
+   },
+   "duplicateOf": [],
+   "notes": "Police système Windows (texte courant). Licence non documentée dans le projet : utilisable pour le rendu sur ce PC, ne pas copier ni redistribuer le fichier."
+  },
+  {
+   "id": "font-f461deda88",
+   "type": "font",
+   "name": "seguibl.ttf",
+   "path": "C:\\Windows\\Fonts\\seguibl.ttf",
+   "origin": "systeme",
+   "category": "FONTS (système)",
+   "subcategory": null,
+   "format": "ttf",
+   "sizeBytes": 324260,
+   "durationSec": null,
+   "width": null,
+   "height": null,
+   "fps": null,
+   "sampleRate": null,
+   "channels": null,
+   "hash": "f461deda888100025ca701ce795fd966ce8e52a7",
+   "mtimeMs": 1575709707604.6426,
+   "tags": [
+    {
+     "value": "segoe ui",
+     "source": "mesure"
+    },
+    {
+     "value": "seguibl",
+     "source": "nom-de-fichier"
+    }
+   ],
+   "keywords": [],
+   "mood": [],
+   "intensity": null,
+   "energy": null,
+   "emotion": [],
+   "useCases": [],
+   "verifiedSubjects": [],
+   "momentsOfInterest": [],
+   "license": {
+    "status": "inconnue",
+    "name": null,
+    "source": null,
+    "url": null,
+    "restrictions": null
+   },
+   "roleHypotheses": [],
+   "audio": null,
+   "video": null,
+   "font": {
+    "family": "Segoe UI",
+    "subfamily": "Black",
+    "fullName": "Segoe UI Black",
+    "weight": 900,
+    "italic": false,
+    "serif": false,
+    "unitsPerEm": 2048,
+    "xHeightRatio": 0.5,
+    "capHeightRatio": 0.7,
+    "avgWidthRatio": 0.614,
+    "missingFrenchChars": [],
+    "glyphCount": 2443
+   },
+   "lottie": null,
+   "verified": false,
+   "validation": {
+    "status": "incomplet",
+    "missing": [
+     "tags (aucun tag saisi, seulement des hypothèses)"
+    ],
+    "errors": []
+   },
+   "duplicateOf": [],
+   "notes": "Police système Windows (titres épais). Licence non documentée dans le projet : utilisable pour le rendu sur ce PC, ne pas copier ni redistribuer le fichier."
+  },
+  {
+   "id": "font-2e18b1cbc8",
+   "type": "font",
+   "name": "trebuc.ttf",
+   "path": "C:\\Windows\\Fonts\\trebuc.ttf",
+   "origin": "systeme",
+   "category": "FONTS (système)",
+   "subcategory": null,
+   "format": "ttf",
+   "sizeBytes": 254396,
+   "durationSec": null,
+   "width": null,
+   "height": null,
+   "fps": null,
+   "sampleRate": null,
+   "channels": null,
+   "hash": "2e18b1cbc858120534910e769f29dd15c200907a",
+   "mtimeMs": 1575709707644.5305,
+   "tags": [
+    {
+     "value": "trebuchet ms",
+     "source": "mesure"
+    },
+    {
+     "value": "trebuc",
+     "source": "nom-de-fichier"
+    }
+   ],
+   "keywords": [],
+   "mood": [],
+   "intensity": null,
+   "energy": null,
+   "emotion": [],
+   "useCases": [],
+   "verifiedSubjects": [],
+   "momentsOfInterest": [],
+   "license": {
+    "status": "inconnue",
+    "name": null,
+    "source": null,
+    "url": null,
+    "restrictions": null
+   },
+   "roleHypotheses": [],
+   "audio": null,
+   "video": null,
+   "font": {
+    "family": "Trebuchet MS",
+    "subfamily": "Regular",
+    "fullName": "Trebuchet MS",
+    "weight": 400,
+    "italic": false,
+    "serif": false,
+    "unitsPerEm": 2048,
+    "xHeightRatio": 0.523,
+    "capHeightRatio": 0.715,
+    "avgWidthRatio": 0.454,
+    "missingFrenchChars": [],
+    "glyphCount": 1179
+   },
+   "lottie": null,
+   "verified": false,
+   "validation": {
+    "status": "incomplet",
+    "missing": [
+     "tags (aucun tag saisi, seulement des hypothèses)"
+    ],
+    "errors": []
+   },
+   "duplicateOf": [],
+   "notes": "Police système Windows (texte secondaire). Licence non documentée dans le projet : utilisable pour le rendu sur ce PC, ne pas copier ni redistribuer le fichier."
+  },
+  {
+   "id": "font-0919499ee7",
+   "type": "font",
+   "name": "verdana.ttf",
+   "path": "C:\\Windows\\Fonts\\verdana.ttf",
+   "origin": "systeme",
+   "category": "FONTS (système)",
+   "subcategory": null,
+   "format": "ttf",
+   "sizeBytes": 243304,
+   "durationSec": null,
+   "width": null,
+   "height": null,
+   "fps": null,
+   "sampleRate": null,
+   "channels": null,
+   "hash": "0919499ee7c5cbf6ec77d8d82f913df94962d415",
+   "mtimeMs": 1575709707644.5305,
+   "tags": [
+    {
+     "value": "verdana",
+     "source": "mesure"
+    },
+    {
+     "value": "verdana",
+     "source": "nom-de-fichier"
+    }
+   ],
+   "keywords": [],
+   "mood": [],
+   "intensity": null,
+   "energy": null,
+   "emotion": [],
+   "useCases": [],
+   "verifiedSubjects": [],
+   "momentsOfInterest": [],
+   "license": {
+    "status": "inconnue",
+    "name": null,
+    "source": null,
+    "url": null,
+    "restrictions": null
+   },
+   "roleHypotheses": [],
+   "audio": null,
+   "video": null,
+   "font": {
+    "family": "Verdana",
+    "subfamily": "Regular",
+    "fullName": "Verdana",
+    "weight": 400,
+    "italic": false,
+    "serif": false,
+    "unitsPerEm": 2048,
+    "xHeightRatio": 0.545,
+    "capHeightRatio": 0.727,
+    "avgWidthRatio": 0.508,
+    "missingFrenchChars": [],
+    "glyphCount": 1397
+   },
+   "lottie": null,
+   "verified": false,
+   "validation": {
+    "status": "incomplet",
+    "missing": [
+     "tags (aucun tag saisi, seulement des hypothèses)"
+    ],
+    "errors": []
+   },
+   "duplicateOf": [],
+   "notes": "Police système Windows (texte large lisible). Licence non documentée dans le projet : utilisable pour le rendu sur ce PC, ne pas copier ni redistribuer le fichier."
+  },
+  {
+   "id": "lottie-a8fcd9b2a7",
+   "type": "lottie",
+   "name": "demo-cercle-pulse.json",
+   "path": "assets/lottie/demo-cercle-pulse.json",
+   "origin": "bibliotheque",
+   "category": "LOTTIE",
+   "subcategory": null,
+   "format": "json",
+   "sizeBytes": 884,
+   "durationSec": 2,
+   "width": 400,
+   "height": 400,
+   "fps": 30,
+   "sampleRate": null,
+   "channels": null,
+   "hash": "a8fcd9b2a7f2341724808f1879aaaa8cf787f761",
+   "mtimeMs": 1791756952465.6155,
+   "tags": [
+    {
+     "value": "démo",
+     "source": "utilisateur"
+    },
+    {
+     "value": "cercle",
+     "source": "utilisateur"
+    },
+    {
+     "value": "mise en évidence",
+     "source": "utilisateur"
+    },
+    {
+     "value": "demo",
+     "source": "nom-de-fichier"
+    },
+    {
+     "value": "pulse",
+     "source": "nom-de-fichier"
+    }
+   ],
+   "keywords": [],
+   "mood": [
+    "sobre"
+   ],
+   "intensity": null,
+   "energy": null,
+   "emotion": [],
+   "useCases": [
+    "tester le rendu Lottie",
+    "mettre en évidence un élément"
+   ],
+   "verifiedSubjects": [],
+   "momentsOfInterest": [],
+   "license": {
+    "status": "documentee",
+    "name": "Créé pour ce projet (démonstration)",
+    "source": "Écrit à la main par Claude Code pour DOTENDI, aucune ressource tierce",
+    "url": null,
+    "restrictions": null
+   },
+   "roleHypotheses": [],
+   "audio": null,
+   "video": null,
+   "font": null,
+   "lottie": {
+    "version": "5.7.4",
+    "fps": 30,
+    "frames": 60,
+    "durationSec": 2,
+    "width": 400,
+    "height": 400,
+    "layers": 1,
+    "hasImages": false
+   },
+   "verified": true,
+   "validation": {
+    "status": "ok",
+    "missing": [],
+    "errors": []
+   },
+   "duplicateOf": [],
+   "notes": "Animation de démonstration, à remplacer par vos propres fichiers Lottie."
+  },
+  {
+   "id": "sfx-f998b69182",
+   "type": "sfx",
+   "name": "chime.wav",
+   "path": "assets/sound-effects/chime.wav",
+   "origin": "bibliotheque",
+   "category": "SOUND EFFECTS",
+   "subcategory": null,
+   "format": "wav",
+   "sizeBytes": 45942,
+   "durationSec": 0.52,
+   "width": null,
+   "height": null,
+   "fps": null,
+   "sampleRate": 44100,
+   "channels": 1,
+   "hash": "f998b69182774758e6aeba31a31c67d77f1dbc98",
+   "mtimeMs": 1791756136541.1296,
+   "tags": [
+    {
+     "value": "chime",
+     "source": "nom-de-fichier"
+    }
+   ],
+   "keywords": [],
+   "mood": [],
+   "intensity": null,
+   "energy": null,
+   "emotion": [],
+   "useCases": [],
+   "verifiedSubjects": [],
+   "momentsOfInterest": [],
+   "license": {
+    "status": "inconnue",
+    "name": null,
+    "source": null,
+    "url": null,
+    "restrictions": null
+   },
+   "roleHypotheses": [
+    {
+     "role": "reveal",
+     "confidence": 0.75,
+     "reasons": [
+      "« reveal / shimmer / chime » dans le nom (hypothèse tirée du nom)",
+      "mesure : timbre tonal (périodicité 0.99) qui décroît lentement, type carillon"
+     ]
+    }
+   ],
+   "audio": {
+    "periodicity": 0.99,
+    "analyzedSec": 0.52,
+    "peakDb": -41.9,
+    "rmsDb": -51.9,
+    "attackSec": 0.1,
+    "peakPosition": 0.28,
+    "slopeDbPerSec": -16.4,
+    "crestDb": 10,
+    "zeroCrossingRate": 0.117,
+    "sustain": 1,
+    "integratedLufs": null
+   },
+   "video": null,
+   "font": null,
+   "lottie": null,
+   "verified": false,
+   "validation": {
+    "status": "incomplet",
+    "missing": [
+     "licence non documentée",
+     "tags (aucun tag saisi, seulement des hypothèses)"
+    ],
+    "errors": []
+   },
+   "duplicateOf": [],
+   "notes": null
+  },
+  {
+   "id": "sfx-b2326aaf36",
+   "type": "sfx",
+   "name": "impact.wav",
+   "path": "assets/sound-effects/impact.wav",
+   "origin": "bibliotheque",
+   "category": "SOUND EFFECTS",
+   "subcategory": null,
+   "format": "wav",
+   "sizeBytes": 26538,
+   "durationSec": 0.3,
+   "width": null,
+   "height": null,
+   "fps": null,
+   "sampleRate": 44100,
+   "channels": 1,
+   "hash": "b2326aaf36ca37661e09652b9f9cf797e5b0d849",
+   "mtimeMs": 1791756136560.0222,
+   "tags": [
+    {
+     "value": "impact",
+     "source": "nom-de-fichier"
+    }
+   ],
+   "keywords": [],
+   "mood": [],
+   "intensity": null,
+   "energy": null,
+   "emotion": [],
+   "useCases": [],
+   "verifiedSubjects": [],
+   "momentsOfInterest": [],
+   "license": {
+    "status": "inconnue",
+    "name": null,
+    "source": null,
+    "url": null,
+    "restrictions": null
+   },
+   "roleHypotheses": [
+    {
+     "role": "impact",
+     "confidence": 0.8,
+     "reasons": [
+      "« impact / boom / punch » dans le nom (hypothèse tirée du nom)",
+      "mesure : attaque immédiate puis chute rapide (-80.8 dB/s), timbre grave"
+     ]
+    },
+    {
+     "role": "reveal",
+     "confidence": 0.35,
+     "reasons": [
+      "mesure : timbre tonal (périodicité 1) qui décroît lentement, type carillon"
+     ]
+    }
+   ],
+   "audio": {
+    "periodicity": 1,
+    "analyzedSec": 0.3,
+    "peakDb": -32,
+    "rmsDb": -39.3,
+    "attackSec": 0,
+    "peakPosition": 0,
+    "slopeDbPerSec": -80.8,
+    "crestDb": 7.2,
+    "zeroCrossingRate": 0.018,
+    "sustain": 1,
+    "integratedLufs": null
+   },
+   "video": null,
+   "font": null,
+   "lottie": null,
+   "verified": false,
+   "validation": {
+    "status": "incomplet",
+    "missing": [
+     "licence non documentée",
+     "tags (aucun tag saisi, seulement des hypothèses)"
+    ],
+    "errors": []
+   },
+   "duplicateOf": [],
+   "notes": null
+  },
+  {
+   "id": "sfx-e2363dc365",
+   "type": "sfx",
+   "name": "riser.wav",
+   "path": "assets/sound-effects/riser.wav",
+   "origin": "bibliotheque",
+   "category": "SOUND EFFECTS",
+   "subcategory": null,
+   "format": "wav",
+   "sizeBytes": 70638,
+   "durationSec": 0.8,
+   "width": null,
+   "height": null,
+   "fps": null,
+   "sampleRate": 44100,
+   "channels": 1,
+   "hash": "e2363dc36549cde2e9b05ea4fe5494a84d220a7c",
+   "mtimeMs": 1791756136573.3306,
+   "tags": [
+    {
+     "value": "riser",
+     "source": "nom-de-fichier"
+    }
+   ],
+   "keywords": [],
+   "mood": [],
+   "intensity": null,
+   "energy": null,
+   "emotion": [],
+   "useCases": [],
+   "verifiedSubjects": [],
+   "momentsOfInterest": [],
+   "license": {
+    "status": "inconnue",
+    "name": null,
+    "source": null,
+    "url": null,
+    "restrictions": null
+   },
+   "roleHypotheses": [
+    {
+     "role": "rise",
+     "confidence": 0.85,
+     "reasons": [
+      "« rise / riser / build » dans le nom (hypothèse tirée du nom)",
+      "mesure : le niveau monte (+13.2 dB/s) et culmine vers la fin (74 %)"
+     ]
+    },
+    {
+     "role": "whoosh",
+     "confidence": 0.4,
+     "reasons": [
+      "mesure : maximum au milieu du son (74 %) et timbre bruité (périodicité 0.1)"
+     ]
+    }
+   ],
+   "audio": {
+    "periodicity": 0.1,
+    "analyzedSec": 0.8,
+    "peakDb": -20.3,
+    "rmsDb": -33.9,
+    "attackSec": 0.52,
+    "peakPosition": 0.74,
+    "slopeDbPerSec": 13.2,
+    "crestDb": 13.6,
+    "zeroCrossingRate": 0.275,
+    "sustain": 0.98,
+    "integratedLufs": null
+   },
+   "video": null,
+   "font": null,
+   "lottie": null,
+   "verified": false,
+   "validation": {
+    "status": "incomplet",
+    "missing": [
+     "licence non documentée",
+     "tags (aucun tag saisi, seulement des hypothèses)"
+    ],
+    "errors": []
+   },
+   "duplicateOf": [],
+   "notes": null
+  },
+  {
+   "id": "sfx-3291a02ca9",
+   "type": "sfx",
+   "name": "tick.wav",
+   "path": "assets/sound-effects/tick.wav",
+   "origin": "bibliotheque",
+   "category": "SOUND EFFECTS",
+   "subcategory": null,
+   "format": "wav",
+   "sizeBytes": 5370,
+   "durationSec": 0.06,
+   "width": null,
+   "height": null,
+   "fps": null,
+   "sampleRate": 44100,
+   "channels": 1,
+   "hash": "3291a02ca940ae561483b46a6e349a85824d2f93",
+   "mtimeMs": 1791756136589.6936,
+   "tags": [
+    {
+     "value": "tick",
+     "source": "nom-de-fichier"
+    }
+   ],
+   "keywords": [],
+   "mood": [],
+   "intensity": null,
+   "energy": null,
+   "emotion": [],
+   "useCases": [],
+   "verifiedSubjects": [],
+   "momentsOfInterest": [],
+   "license": {
+    "status": "inconnue",
+    "name": null,
+    "source": null,
+    "url": null,
+    "restrictions": null
+   },
+   "roleHypotheses": [
+    {
+     "role": "click",
+     "confidence": 0.75,
+     "reasons": [
+      "« click / tick / tap » dans le nom (hypothèse tirée du nom)",
+      "mesure : très court (60 ms) et attaque nette"
+     ]
+    }
+   ],
+   "audio": {
+    "periodicity": 1,
+    "analyzedSec": 0.06,
+    "peakDb": -44.1,
+    "rmsDb": -50.1,
+    "attackSec": 0,
+    "peakPosition": 0,
+    "slopeDbPerSec": -290.2,
+    "crestDb": 6,
+    "zeroCrossingRate": 0.08,
+    "sustain": 1,
+    "integratedLufs": null
+   },
+   "video": null,
+   "font": null,
+   "lottie": null,
+   "verified": false,
+   "validation": {
+    "status": "incomplet",
+    "missing": [
+     "licence non documentée",
+     "tags (aucun tag saisi, seulement des hypothèses)"
+    ],
+    "errors": []
+   },
+   "duplicateOf": [],
+   "notes": null
+  },
+  {
+   "id": "sfx-052d36c6cb",
+   "type": "sfx",
+   "name": "whoosh.wav",
+   "path": "assets/sound-effects/whoosh.wav",
+   "origin": "bibliotheque",
+   "category": "SOUND EFFECTS",
+   "subcategory": null,
+   "format": "wav",
+   "sizeBytes": 22128,
+   "durationSec": 0.25,
+   "width": null,
+   "height": null,
+   "fps": null,
+   "sampleRate": 44100,
+   "channels": 1,
+   "hash": "052d36c6cba706abea2eb435719445e0624917f9",
+   "mtimeMs": 1791756136601.4224,
+   "tags": [
+    {
+     "value": "whoosh",
+     "source": "nom-de-fichier"
+    }
+   ],
+   "keywords": [],
+   "mood": [],
+   "intensity": null,
+   "energy": null,
+   "emotion": [],
+   "useCases": [],
+   "verifiedSubjects": [],
+   "momentsOfInterest": [],
+   "license": {
+    "status": "inconnue",
+    "name": null,
+    "source": null,
+    "url": null,
+    "restrictions": null
+   },
+   "roleHypotheses": [
+    {
+     "role": "whoosh",
+     "confidence": 0.4,
+     "reasons": [
+      "« whoosh / swoosh / swipe » dans le nom (hypothèse tirée du nom)"
+     ]
+    }
+   ],
+   "audio": {
+    "periodicity": 0.97,
+    "analyzedSec": 0.25,
+    "peakDb": -72.2,
+    "rmsDb": -81.5,
+    "attackSec": 0.04,
+    "peakPosition": 0.75,
+    "slopeDbPerSec": -12.1,
+    "crestDb": 9.3,
+    "zeroCrossingRate": 0.046,
+    "sustain": 1,
+    "integratedLufs": null
+   },
+   "video": null,
+   "font": null,
+   "lottie": null,
+   "verified": false,
+   "validation": {
+    "status": "incomplet",
+    "missing": [
+     "licence non documentée",
+     "tags (aucun tag saisi, seulement des hypothèses)",
+     "rôle sonore à confirmer"
+    ],
+    "errors": []
+   },
+   "duplicateOf": [],
+   "notes": null
+  }
+ ],
+ "report": {
+  "generatedAt": "2026-10-11T23:03:49.064Z",
+  "counts": {
+   "sfx": 5,
+   "music": 0,
+   "lottie": 1,
+   "broll": 0,
+   "image": 0,
+   "font": 7
+  },
+  "missingFiles": [],
+  "unsupported": [],
+  "duplicates": [],
+  "incomplete": [
+   {
+    "path": "assets/sound-effects/chime.wav",
+    "missing": [
+     "licence non documentée",
+     "tags (aucun tag saisi, seulement des hypothèses)"
+    ]
+   },
+   {
+    "path": "assets/sound-effects/impact.wav",
+    "missing": [
+     "licence non documentée",
+     "tags (aucun tag saisi, seulement des hypothèses)"
+    ]
+   },
+   {
+    "path": "assets/sound-effects/riser.wav",
+    "missing": [
+     "licence non documentée",
+     "tags (aucun tag saisi, seulement des hypothèses)"
+    ]
+   },
+   {
+    "path": "assets/sound-effects/tick.wav",
+    "missing": [
+     "licence non documentée",
+     "tags (aucun tag saisi, seulement des hypothèses)"
+    ]
+   },
+   {
+    "path": "assets/sound-effects/whoosh.wav",
+    "missing": [
+     "licence non documentée",
+     "tags (aucun tag saisi, seulement des hypothèses)",
+     "rôle sonore à confirmer"
+    ]
+   },
+   {
+    "path": "C:\\Windows\\Fonts\\segoeui.ttf",
+    "missing": [
+     "tags (aucun tag saisi, seulement des hypothèses)"
+    ]
+   },
+   {
+    "path": "C:\\Windows\\Fonts\\seguibl.ttf",
+    "missing": [
+     "tags (aucun tag saisi, seulement des hypothèses)"
+    ]
+   },
+   {
+    "path": "C:\\Windows\\Fonts\\ariblk.ttf",
+    "missing": [
+     "tags (aucun tag saisi, seulement des hypothèses)"
+    ]
+   },
+   {
+    "path": "C:\\Windows\\Fonts\\impact.ttf",
+    "missing": [
+     "tags (aucun tag saisi, seulement des hypothèses)"
+    ]
+   },
+   {
+    "path": "C:\\Windows\\Fonts\\georgia.ttf",
+    "missing": [
+     "tags (aucun tag saisi, seulement des hypothèses)"
+    ]
+   },
+   {
+    "path": "C:\\Windows\\Fonts\\verdana.ttf",
+    "missing": [
+     "tags (aucun tag saisi, seulement des hypothèses)"
+    ]
+   },
+   {
+    "path": "C:\\Windows\\Fonts\\trebuc.ttf",
+    "missing": [
+     "tags (aucun tag saisi, seulement des hypothèses)"
+    ]
+   }
+  ],
+  "errors": []
+ }
+}

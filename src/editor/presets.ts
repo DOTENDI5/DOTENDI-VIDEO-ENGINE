@@ -108,6 +108,8 @@ export const defaultSettings = (): ProjectSettings => ({
     rhythmEverySec: 6,
     minGapSec: 2.5,
     manual: [],
+    cutTransition: "aucune",
+    cutTransitionMinGapSec: 4,
   },
   effects: {
     enabled: true,
@@ -136,6 +138,7 @@ export const defaultSettings = (): ProjectSettings => ({
     media: null,
     volume: 0.22,
     startOffsetSec: 0,
+    durationSec: 0,
     fadeInSec: 1,
     fadeOutSec: 1.5,
     loop: true,
@@ -143,8 +146,12 @@ export const defaultSettings = (): ProjectSettings => ({
     duckLevel: 0.35,
     duckAttackSec: 0.15,
     duckReleaseSec: 0.4,
+    dipOnPunchlines: true,
+    dipLevel: 0.5,
   },
-  audio: { voiceVolume: 1, cutFadeFrames: 1, normalize: false, targetLufs: -14, truePeakDb: -1.5 },
+  // clipGuard : la mesure réelle des exports de test donnait une crête à −0,45 dBTP (risque de
+  // saturation après la compression des plateformes) ; le limiteur ne s'applique que si nécessaire.
+  audio: { voiceVolume: 1, cutFadeFrames: 1, normalize: false, targetLufs: -14, truePeakDb: -1.5, clipGuard: true },
   brolls: [],
   theme: DOTENDI_THEME,
   export: { fileName: "montage", outputDir: null, crf: 20, x264Preset: "medium", audioBitrate: "192k", previewScale: 0.5 },
@@ -178,7 +185,7 @@ export const BUILTIN_PRESETS: EditPreset[] = [
     patch: {
       silence: { enabled: true, mode: "prudent", ...SILENCE_MODES.prudent },
       captions: { style: "karaoke", maxWordsPerPage: 4 },
-      zoom: { enabled: true, intensity: 0.7, alternateOnCuts: true, onKeywords: true, keywordZoom: "punchline", onSentences: true, sentenceZoom: "rapideIn", rhythm: false },
+      zoom: { enabled: true, intensity: 0.7, alternateOnCuts: true, onKeywords: true, keywordZoom: "punchline", onSentences: true, sentenceZoom: "rapideIn", rhythm: false, cutTransition: "aucune" },
       sfx: { enabled: true, onZoom: true, onPunchline: true, onCaptionPop: false },
       music: { volume: 0.18 },
     },
@@ -204,7 +211,7 @@ export const BUILTIN_PRESETS: EditPreset[] = [
     patch: {
       silence: { enabled: true, mode: "dynamique", ...SILENCE_MODES.dynamique },
       captions: { style: "createur", maxWordsPerPage: 3, fontFamily: "Impact", fontWeight: 400 },
-      zoom: { enabled: true, intensity: 0.9, alternateOnCuts: true, onKeywords: true, keywordZoom: "punchline", onSentences: true, sentenceZoom: "rapideIn", rhythm: true, rhythmEverySec: 4, minGapSec: 1.8 },
+      zoom: { enabled: true, intensity: 0.9, alternateOnCuts: true, onKeywords: true, keywordZoom: "punchline", onSentences: true, sentenceZoom: "rapideIn", rhythm: true, rhythmEverySec: 4, minGapSec: 1.8, cutTransition: "glissement", cutTransitionMinGapSec: 3 },
       effects: { flashOnPunchline: true, shakeOnPunchline: true, progressBar: true },
       sfx: { enabled: true, onZoom: true, onPunchline: true, onCaptionPop: true, maxPerMinute: 20 },
     },

@@ -181,7 +181,13 @@ export type ZoomSettings = {
   rhythmEverySec: number;
   minGapSec: number;
   manual: ZoomEvent[];
+  /** Transition visuelle aux coupes : aucune, petit zoom d'impact ou glissement rapide. */
+  cutTransition: CutTransition;
+  /** Écart minimal entre deux transitions (évite d'en mettre à chaque coupe). */
+  cutTransitionMinGapSec: number;
 };
+
+export type CutTransition = "aucune" | "zoom" | "glissement";
 
 export type CameraState = { scale: number; anchorX: number; anchorY: number; translateX: number; translateY: number };
 
@@ -197,7 +203,12 @@ export type EffectKind =
   | "fleche"
   | "compteur"
   | "barreProgression"
-  | "emoji";
+  | "emoji"
+  | "impact"
+  | "encadre"
+  | "texteAnime"
+  | "graphique"
+  | "lottie";
 
 export type EffectEvent = {
   id: string;
@@ -209,6 +220,11 @@ export type EffectEvent = {
   x?: number; // 0..1
   y?: number; // 0..1
   value?: number;
+  /** Graphique : valeurs des barres (séparées par des virgules dans l'interface). */
+  values?: number[];
+  /** Animation Lottie (fichier JSON de la bibliothèque) et sa taille relative à la largeur. */
+  media?: MediaRef;
+  scale?: number;
   source: "auto" | "manuel";
 };
 
@@ -240,6 +256,8 @@ export type BrollClip = {
   keepAudio: boolean;
   /** Mot de la transcription auquel le B-roll est rattaché (il suit les coupes). */
   linkedWordId: string | null;
+  /** Coin de l'incrustation (mode « incrustation ») : à choisir pour ne pas couvrir le visage. */
+  corner?: "hautGauche" | "hautDroite" | "milieuGauche" | "milieuDroite";
 };
 
 // ---------- SFX ----------
@@ -280,7 +298,8 @@ export type SfxSettings = {
   maxPerMinute: number;
   /** Décalage global (négatif = avance le son). */
   offsetSec: number;
-  manual: { time: number; category: SfxCategory; volume: number }[];
+  /** Sons ajoutés à la main ou acceptés depuis l'assistant ; `media` = fichier précis choisi. */
+  manual: { time: number; category: SfxCategory; volume: number; media?: MediaRef; label?: string }[];
 };
 
 // ---------- Audio ----------
@@ -289,6 +308,8 @@ export type MusicSettings = {
   media: MediaRef | null;
   volume: number;
   startOffsetSec: number;
+  /** Durée de la musique dans le montage (0 = jusqu'à la fin). Le fondu de sortie s'y applique. */
+  durationSec: number;
   fadeInSec: number;
   fadeOutSec: number;
   loop: boolean;
@@ -297,6 +318,9 @@ export type MusicSettings = {
   duckLevel: number;
   duckAttackSec: number;
   duckReleaseSec: number;
+  /** Baisse supplémentaire de la musique sur les punchlines et impacts. */
+  dipOnPunchlines: boolean;
+  dipLevel: number;
 };
 
 export type AudioSettings = {
@@ -306,6 +330,8 @@ export type AudioSettings = {
   normalize: boolean;
   targetLufs: number;
   truePeakDb: number;
+  /** Si la crête mesurée dépasse truePeakDb sans normalisation, un limiteur est appliqué. */
+  clipGuard: boolean;
 };
 
 // ---------- Thème ----------
@@ -373,7 +399,7 @@ export type EditPlan = {
   baseScales: number[];
   captions: { settings: CaptionSettings; pages: CaptionPage[] };
   zooms: ZoomEvent[];
-  zoom: Pick<ZoomSettings, "maxScale" | "anchorX" | "anchorY">;
+  zoom: Pick<ZoomSettings, "maxScale" | "anchorX" | "anchorY" | "intensity">;
   effects: EffectEvent[];
   /** Fondus d'ouverture / de fermeture de la vidéo (0 = aucun). */
   fades: { inSec: number; outSec: number };
@@ -383,6 +409,10 @@ export type EditPlan = {
   audio: AudioSettings;
   /** Intervalles où la voix est réellement présente, en chronologie du montage. */
   voiceIntervals: Interval[];
+  /** Moments forts (punchlines, impacts) où la musique est baissée davantage. */
+  musicDips: Interval[];
+  /** Transitions aux coupes retenues (instant de la coupe dans le montage). */
+  cutTransitions: { time: number; kind: Exclude<CutTransition, "aucune"> }[];
   theme: Theme;
   warnings: string[];
 };

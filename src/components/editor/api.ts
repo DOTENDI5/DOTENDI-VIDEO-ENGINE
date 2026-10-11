@@ -18,7 +18,7 @@ export type Job = {
   result: unknown;
 };
 export type ExportCheck = { ok: boolean; problems: string[]; durationSec: number; videoDurationSec: number | null; audioDurationSec: number | null; width: number; height: number; videoCodec: string | null; audioCodec: string | null; sizeBytes: number };
-export type RenderRecord = { id: string; mode: "apercu" | "final"; file: string; createdAt: string; elapsedMs: number; check: ExportCheck | null; loudness: { integratedLufs: number; truePeakDb: number; lraLu: number } | null; normalized: boolean };
+export type RenderRecord = { id: string; mode: "apercu" | "final"; file: string; createdAt: string; elapsedMs: number; check: ExportCheck | null; loudness: { integratedLufs: number; truePeakDb: number; lraLu: number } | null; normalized: boolean; limited?: boolean };
 export type ProjectFile = {
   id: string;
   name: string;
@@ -31,6 +31,7 @@ export type ProjectFile = {
   silenceRun: { thresholdDb: number; at: string } | null;
   transcriptAt: string | null;
   renders: RenderRecord[];
+  voiceLufs?: number | null;
 };
 export type Asset = { kind: "musique" | "sfx" | "broll" | "logo"; path: string; name: string };
 export type ProjectState = { project: ProjectFile; silences: Interval[] | null; transcript: Transcript | null; assets: Asset[]; sfxLibrary: SfxAsset[]; jobs: Job[]; whisperSecondsPerSecond: number };
@@ -72,6 +73,7 @@ export const api = {
   job: (jobId: string) => call<Job>(`/api/editor/jobs/${jobId}`),
   cancel: (jobId: string) => call<Job>(`/api/editor/jobs/${jobId}`, json("DELETE")),
   log: (id: string) => call<string[]>(`/api/editor/projects/${id}/log`),
+  pickFolder: () => call<{ path: string | null }>("/api/editor/pick-folder", json("POST")),
   open: (id: string, target: "projet" | "exports" | "rendu", renderId?: string) => call<{ opened: boolean }>(`/api/editor/projects/${id}/open`, json("POST", { target, renderId })),
   presets: () => call<EditPreset[]>("/api/editor/presets"),
   savePreset: (name: string, settings: ProjectSettings) => call<EditPreset>("/api/editor/presets", json("POST", { name, settings })),

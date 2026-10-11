@@ -1,0 +1,86 @@
+# Bibliothèque de ressources DOTENDI
+
+Catalogue local des effets sonores, musiques, B-rolls, animations Lottie, images et polices,
+avec aperçus, packs thématiques et recommandations pour le montage. **Tout reste sur ce PC.**
+Le logiciel n'invente jamais un fichier, une licence, une durée ou un contenu.
+
+## Ouvrir la bibliothèque
+
+```
+npm run editor
+```
+
+Puis **http://localhost:3000/library**. L'éditeur (http://localhost:3000/editor) utilise la même
+bibliothèque : onglet **Assistant** (suggestions de SFX et de B-roll) et onglet **Audio**
+(choix de la musique avec volume recommandé).
+
+## Ajouter une ressource à la main
+
+1. Copier le fichier dans le bon dossier :
+
+| Type | Dossier | Formats |
+|---|---|---|
+| Effets sonores | `public/assets/sound-effects/` | wav, mp3, ogg, m4a, aac, flac |
+| Musiques | `public/assets/music/` | mp3, wav, ogg, m4a, aac, flac |
+| Animations Lottie | `public/assets/lottie/` | json (Lottie) |
+| B-rolls | `public/assets/videos/b-roll/` | mp4, mov, m4v, webm |
+| Images | `public/assets/images/` | png, jpg, webp, gif, svg |
+| Polices | `public/assets/fonts/` | ttf, otf (pas de WOFF/WOFF2) |
+
+2. Actualiser le catalogue : bouton **« Actualiser le catalogue »** dans `/library`, ou :
+
+```
+npm run catalog
+```
+
+   Seuls les fichiers nouveaux ou modifiés sont analysés (durée, format, niveaux sonores,
+   changements de plan, vignettes, tables de police…).
+
+3. Ouvrir la ressource dans `/library` et compléter **ses métadonnées** : tags, ambiance, sujets
+   visibles **vérifiés** (B-roll), rôle confirmé après écoute (SFX), licence, source.
+   Elles sont enregistrées dans `public/assets/asset-metadata.json` (modifiable aussi à la main).
+
+## Fichiers produits
+
+| Fichier | Rôle | Modifier à la main ? |
+|---|---|---|
+| `public/assets/asset-catalog.json` | Catalogue généré (mesures + métadonnées) | Non, il est régénéré |
+| `public/assets/asset-metadata.json` | Vos informations, par chemin de fichier | Oui |
+| `public/assets/asset-packs.json` | Vos packs | Oui (ou via l'interface) |
+| `public/assets/.cache/` | Vignettes vidéo | Non (ignoré par git) |
+
+## Ce que le catalogue signale
+
+- **Fichiers absents** : décrits dans `asset-metadata.json` mais introuvables.
+- **Fichiers ignorés** : format non pris en charge ou fichier hors des dossiers de type.
+- **Doublons** : même contenu sous deux noms.
+- **Métadonnées incomplètes** : licence non documentée, aucun tag saisi, ambiance manquante,
+  sujets non vérifiés, rôle sonore à confirmer.
+
+## Comment sont faites les suggestions
+
+- **Effets sonores** : à partir des événements visuels du montage (zoom rapide → whoosh juste
+  avant, punchline → impact, transition de coupe → son de transition, compteur ou graphique →
+  click/pop, mot-clé → pop discret). Le rythme de la parole limite le nombre de sons ; les longues
+  pauses restent silencieuses. Chaque suggestion indique sa raison, sa durée utile et une confiance.
+  Le rôle d'un son combine son nom (hypothèse) et une mesure du signal (montée, attaque,
+  décroissance, périodicité). Écoutez avant de confirmer.
+- **B-rolls** : correspondance entre les mots prononcés et les informations du clip ; un sujet
+  vérifié compte plus qu'un mot du nom de fichier.
+- **Musique** : jamais choisie automatiquement. Le volume proposé vise 12 dB sous la voix avec
+  ducking (18 dB sans), d'après les niveaux mesurés (LUFS). Le curseur de volume est un facteur,
+  pas un pourcentage de volume perçu.
+
+Rien n'est appliqué au montage sans clic sur **Accepter**.
+
+## Licences
+
+Le catalogue n'invente aucune licence : une licence non saisie reste « inconnue ». Les polices
+système Windows listées servent au rendu sur ce PC ; ne copiez pas leurs fichiers. Vérifiez la
+licence de toute ressource sur sa page d'origine avant de l'ajouter et de publier.
+
+## État actuel de la bibliothèque
+
+5 effets sonores (copies de `public/audio/`, origine non documentée), 1 animation Lottie de
+démonstration créée pour le projet, 7 polices système. **Aucune musique, aucun B-roll, aucune
+image** : les packs correspondants sont vides et affichent des pistes de recherche.

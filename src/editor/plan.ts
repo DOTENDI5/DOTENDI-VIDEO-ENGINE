@@ -6,7 +6,7 @@ import { complement, computeCutPlan } from "./silence.ts";
 import { buildTimeline, mapIntervals } from "./timeline.ts";
 import { sanitizeWords } from "./transcript.ts";
 import type { EditPlan, Interval, MediaInfo, MediaRef, ProjectSettings, SfxAsset, Transcript } from "./types.ts";
-import { alternateBaseScales, buildZoomEvents } from "./zoom.ts";
+import { alternateBaseScales, buildZoomEvents, pickCutTransitions } from "./zoom.ts";
 
 export type PlanInputs = {
   settings: ProjectSettings;
@@ -50,7 +50,8 @@ export const buildEditPlan = ({ settings: s, source, info, silences, transcript,
   const zooms = buildZoomEvents(keywordPages, totalSec, s.zoom);
   const baseScales = alternateBaseScales(timeline, s.zoom);
   const effects = buildEffects(zooms, s.effects, totalSec);
-  const sfx = buildSfxEvents(zooms, pages, effects, sfxLibrary, s.sfx, totalSec);
+  const cutTransitions = pickCutTransitions(timeline, s.zoom);
+  const sfx = buildSfxEvents(zooms, pages, effects, sfxLibrary, s.sfx, totalSec, cutTransitions.map((c) => c.time));
   for (const c of sfx.skipped) warnings.push(`Aucun fichier SFX disponible pour la catégorie « ${c} » : ces sons sont ignorés.`);
 
   const brolls = resolveBrolls(s.brolls, words, timeline, totalSec);
@@ -62,6 +63,13 @@ export const buildEditPlan = ({ settings: s, source, info, silences, transcript,
   // Présence réelle de la voix = tout ce qui n'est pas un silence détecté.
   const voiceSrc = silences ? complement(silences, info.durationSec) : info.hasAudio ? [{ start: 0, end: info.durationSec }] : [];
   const voiceIntervals = mapIntervals(timeline, voiceSrc);
+
+  // Moments forts : fin d'entrée des zooms punchline/réaction et effets d'impact (fenêtre de 0,6 s).
+  const strong = [
+    ...zooms.filter((z) => z.kind === "punchline" || z.kind === "reaction").map((z) => z.start + z.duration),
+    ...effects.filter((e) => e.kind === "impact" || e.kind === "flash").map((e) => e.start),
+  ];
+  const musicDips = strong.sort((a, b) => a - b).map((t) => ({ start: Math.max(0, t - 0.1), end: t + 0.5 }));
 
   return {
     version: 1,
@@ -75,7 +83,8 @@ export const buildEditPlan = ({ settings: s, source, info, silences, transcript,
     baseScales,
     captions: { settings: s.captions, pages },
     zooms,
-    zoom: { maxScale: s.zoom.maxScale, anchorX: s.zoom.anchorX, anchorY: s.zoom.anchorY },
+    zoom: { maxScale: s.zoom.maxScale, anchorX: s.zoom.anchorX, anchorY: s.zoom.anchorY, intensity: s.zoom.intensity },
+    cutTransitions,
     effects,
     fades: s.effects.enabled ? { inSec: s.effects.fadeInSec, outSec: s.effects.fadeOutSec } : { inSec: 0, outSec: 0 },
     brolls: brolls.clips,
@@ -83,6 +92,7 @@ export const buildEditPlan = ({ settings: s, source, info, silences, transcript,
     music: { ...s.music, enabled: s.music.enabled && s.music.media !== null },
     audio: s.audio,
     voiceIntervals,
+    musicDips,
     theme: s.theme,
     warnings,
   };

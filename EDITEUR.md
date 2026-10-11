@@ -57,7 +57,7 @@ est simplement ignorée : le logiciel n'invente jamais de son.
 ## Vérifications pour les développeurs
 
 ```
-npm test            # 64 tests unitaires (coupes, timestamps, sous-titres, zooms, SFX, audio, chemins)
+npm test            # 75 tests unitaires (coupes, timestamps, sous-titres, zooms, transitions, SFX, audio, chemins)
 npm run typecheck   # TypeScript
 npm run lint        # ESLint
 npm run test:e2e    # import → silences → transcription Whisper → rendu → vérification (≈ 10 min)
@@ -84,3 +84,15 @@ Chemins modifiables par variables d'environnement : `DOTENDI_FFMPEG`, `DOTENDI_F
 | `src/remotion/AutoEdit/` | Composition Remotion qui dessine le montage à partir du plan. |
 | `scripts/render-worker.mjs` | Processus de rendu séparé (annulable). |
 | `tests/` | Tests unitaires et test de bout en bout. |
+
+## Réglages ajoutés (version 1.1)
+
+- **Export** : bouton *Parcourir…* qui ouvre la fenêtre Windows de choix de dossier (elle peut
+  apparaître derrière le navigateur).
+- **Zooms & effets** : transition aux coupes (petit zoom ou glissement flouté, avec son), effets
+  *Impact*, *Encadré*, *Texte animé*, *Graphique* (saisir les valeurs : `30, 55, 80`).
+- **Audio** : durée de la musique, baisse de la musique sur les punchlines, protection
+  anti-saturation (limiteur appliqué seulement si la crête mesurée dépasse l'objectif),
+  import d'un **dossier** de SFX (catégorie devinée d'après le nom du fichier).
+- **B-roll** : import d'un **dossier** de médias, choix du coin de l'incrustation pour ne pas
+  couvrir le visage.

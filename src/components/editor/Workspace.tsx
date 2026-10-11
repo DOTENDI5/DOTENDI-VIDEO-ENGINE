@@ -8,6 +8,9 @@ import { AutoEdit } from "../../remotion/AutoEdit/AutoEdit";
 import { type Job, api, fmtBytes, fmtTime } from "./api";
 import { AudioPanel, BrollPanel, CaptionPanel, ExportPanel, MotionPanel, PresetPanel, SilencePanel, ThemePanel, TranscriptPanel } from "./Panels";
 import { Badge, Button, ProgressBar } from "./ui";
+import { AssistantPanel } from "./AssistantPanel";
+import { libraryApi } from "../library/libraryApi";
+import type { AssetEntry } from "../../library/types";
 import { useProject } from "./useProject";
 
 const TABS = [
@@ -18,6 +21,7 @@ const TABS = [
   { id: "broll", label: "B-roll" },
   { id: "theme", label: "Thème" },
   { id: "export", label: "Export" },
+  { id: "assistant", label: "Assistant ✦" },
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
 
@@ -52,6 +56,15 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
   const [tab, setTab] = useState<TabId>("montage");
   const [frame, setFrame] = useState(0);
   const [log, setLog] = useState<string[] | null>(null);
+  // Catalogue de la bibliothèque (public/assets) : musiques, SFX, B-rolls, Lottie pour l'assistant.
+  const [catalog, setCatalog] = useState<AssetEntry[] | null>(null);
+  const [catalogError, setCatalogError] = useState<string | null>(null);
+  useEffect(() => {
+    libraryApi
+      .view()
+      .then((v) => setCatalog(v.catalog.assets))
+      .catch((e: Error) => setCatalogError(e.message));
+  }, []);
   const playerRef = useRef<PlayerRef>(null);
 
   // Le plan est recalculé dans le navigateur à chaque réglage : aperçu immédiat, même fonction que le rendu.
@@ -210,6 +223,7 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
                       {r.check ? ` · ${r.check.width}×${r.check.height} · ${r.check.durationSec.toFixed(2)} s · ${fmtBytes(r.check.sizeBytes)} · écart A/V ${r.check.videoDurationSec !== null && r.check.audioDurationSec !== null ? Math.abs(r.check.videoDurationSec - r.check.audioDurationSec).toFixed(3) : "?"} s` : ""}
                       {r.loudness ? ` · ${r.loudness.integratedLufs} LUFS, crête ${r.loudness.truePeakDb} dBTP` : ""}
                       {r.normalized ? " · normalisé" : ""}
+                      {r.limited ? " · limiteur appliqué" : ""}
                     </p>
                     {r.check?.problems.map((p, i) => (
                       <p key={i} className="text-red-300">
@@ -299,11 +313,14 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
               <CaptionPanel s={settings} set={setSettings} />
             </>
           ) : null}
-          {tab === "mouvement" ? <MotionPanel s={settings} set={setSettings} currentEdit={currentEdit} plan={plan} /> : null}
-          {tab === "audio" ? <AudioPanel s={settings} set={setSettings} state={state} currentEdit={currentEdit} onAssetsChanged={() => void reload()} plan={plan} /> : null}
+          {tab === "mouvement" ? <MotionPanel s={settings} set={setSettings} currentEdit={currentEdit} plan={plan} catalog={catalog} /> : null}
+          {tab === "audio" ? <AudioPanel s={settings} set={setSettings} state={state} currentEdit={currentEdit} onAssetsChanged={() => void reload()} plan={plan} catalog={catalog} /> : null}
           {tab === "broll" ? <BrollPanel s={settings} set={setSettings} state={state} currentEdit={currentEdit} currentWordId={currentWord?.id ?? null} onAssetsChanged={() => void reload()} /> : null}
           {tab === "theme" ? <ThemePanel s={settings} set={setSettings} state={state} onAssetsChanged={() => void reload()} /> : null}
           {tab === "export" ? <ExportPanel s={settings} set={setSettings} plan={plan} /> : null}
+          {tab === "assistant" ? (
+            <AssistantPanel plan={plan} catalog={catalog} catalogError={catalogError} set={setSettings} onSeek={(sec) => playerRef.current?.seekTo(Math.round(sec * fps))} />
+          ) : null}
         </div>
       </div>
     </div>

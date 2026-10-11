@@ -30,12 +30,21 @@ export const duckGain = (t: number, voice: Interval[], level: number, attack: nu
   return g;
 };
 
-/** Volume final de la musique (0..1) à l'instant t du montage. */
-export const musicVolumeAt = (t: number, totalSec: number, m: MusicSettings, voice: Interval[]) => {
+/** Fin de la musique dans le montage (durée choisie, sinon fin de la vidéo). */
+export const musicEndSec = (totalSec: number, m: MusicSettings) => (m.durationSec > 0 ? Math.min(totalSec, m.durationSec) : totalSec);
+
+/**
+ * Volume final de la musique (0..1) à l'instant t du montage :
+ * fondus (sur la durée choisie) × ducking sous la voix × baisse sur les moments forts.
+ */
+export const musicVolumeAt = (t: number, totalSec: number, m: MusicSettings, voice: Interval[], dips: Interval[] = []) => {
   if (!m.enabled) return 0;
-  const fade = fadeGain(t, totalSec, m.fadeInSec, m.fadeOutSec);
+  const end = musicEndSec(totalSec, m);
+  if (t >= end) return 0;
+  const fade = fadeGain(t, end, m.fadeInSec, m.fadeOutSec);
   const duck = m.ducking ? duckGain(t, voice, m.duckLevel, m.duckAttackSec, m.duckReleaseSec) : 1;
-  return clamp(m.volume * fade * duck);
+  const dip = m.dipOnPunchlines && dips.length ? duckGain(t, dips, m.dipLevel, 0.1, 0.35) : 1;
+  return clamp(m.volume * fade * duck * dip);
 };
 
 /**

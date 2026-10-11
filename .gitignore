@@ -39,3 +39,4 @@ out/
 build
 # DOTENDI auto editor: projets, rendus et caches locaux
 /workspace/
+/public/assets/.cache/

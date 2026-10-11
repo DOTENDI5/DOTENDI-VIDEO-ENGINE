@@ -73,6 +73,43 @@ export const EffectsLayer: React.FC<{ effects: EffectEvent[]; theme: Theme; fade
           }
           case "barreProgression":
             return <div key={e.id} style={{ position: "absolute", left: 0, top: 0, height: 8 * k, width: `${(t / total) * 100}%`, background: theme.colors.accent }} />;
+          case "impact":
+            // Flash bref ; la secousse est appliquée à la caméra et le son par le moteur SFX.
+            return <AbsoluteFill key={e.id} style={{ background: theme.colors.accent, opacity: 0.35 * e.intensity * Math.max(0, 1 - u * 4) }} />;
+          case "encadre": {
+            const w = 520 * k;
+            const h = 300 * k;
+            const draw = ease("easeOut", clamp(u / 0.3));
+            return (
+              <svg key={e.id} width={width} height={height} style={{ position: "absolute", inset: 0 }}>
+                <rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx={24 * k} fill="none" stroke={theme.colors.accent} strokeWidth={9 * k} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - draw} />
+              </svg>
+            );
+          }
+          case "texteAnime": {
+            const s = ease("spring", clamp(u / 0.25));
+            const out = 1 - ease("easeIn", clamp((u - 0.85) / 0.15));
+            return (
+              <div key={e.id} style={{ position: "absolute", left: 0.08 * width, right: 0.08 * width, top: y, textAlign: "center", transform: `translateY(-50%) scale(${s})`, opacity: out, fontFamily: `"${theme.fonts.title}", "Arial Black", sans-serif`, fontWeight: 900, fontSize: 110 * k, lineHeight: 1.05, color: theme.colors.text, WebkitTextStroke: `${7 * k}px #000`, paintOrder: "stroke fill", textShadow: `0 ${6 * k}px ${24 * k}px ${theme.colors.shadow}` }}>
+                {e.text ?? ""}
+              </div>
+            );
+          }
+          case "graphique": {
+            const values = e.values?.length ? e.values : [30, 55, 80];
+            const max = Math.max(...values, 1);
+            const barW = (0.7 * width) / values.length;
+            const grow = ease("easeOut", clamp(u / 0.4));
+            return (
+              <div key={e.id} style={{ position: "absolute", left: 0.1 * width, width: 0.8 * width, top: y - 220 * k, height: 440 * k, background: `${theme.colors.background}E6`, borderRadius: 24 * k, padding: 30 * k, display: "flex", alignItems: "flex-end", justifyContent: "space-around" }}>
+                {values.map((v, i) => (
+                  <div key={i} style={{ width: barW * 0.6, height: `${(v / max) * 85 * grow}%`, background: i === values.length - 1 ? theme.colors.accent : theme.colors.accent2, borderRadius: 10 * k, position: "relative" }}>
+                    <span style={{ position: "absolute", top: -50 * k, left: 0, right: 0, textAlign: "center", color: theme.colors.text, fontFamily: `"${theme.fonts.title}", sans-serif`, fontWeight: 800, fontSize: 36 * k, opacity: grow }}>{Math.round(v * grow)}</span>
+                  </div>
+                ))}
+              </div>
+            );
+          }
           default:
             return null; // shake et flou : appliqués à la caméra
         }

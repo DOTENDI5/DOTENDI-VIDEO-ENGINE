@@ -66,6 +66,8 @@ export const sanitizeSettings = (raw: unknown): ProjectSettings => {
   z.keywordZoom = oneOf(z.keywordZoom, Object.keys(ZOOM_PRESETS) as (keyof typeof ZOOM_PRESETS)[], d.zoom.keywordZoom);
   z.sentenceZoom = oneOf(z.sentenceZoom, Object.keys(ZOOM_PRESETS) as (keyof typeof ZOOM_PRESETS)[], d.zoom.sentenceZoom);
   z.onSentences = Boolean(z.onSentences);
+  z.cutTransition = oneOf(z.cutTransition, ["aucune", "zoom", "glissement"] as const, d.zoom.cutTransition);
+  z.cutTransitionMinGapSec = num(z.cutTransitionMinGapSec, d.zoom.cutTransitionMinGapSec, 0.5, 30);
   z.rhythmEverySec = num(z.rhythmEverySec, d.zoom.rhythmEverySec, 1, 60);
   z.minGapSec = num(z.minGapSec, d.zoom.minGapSec, 0, 30);
   z.manual = Array.isArray(z.manual) ? z.manual.filter((e) => e && Number.isFinite(e.start) && e.kind in ZOOM_PRESETS) : [];
@@ -73,19 +75,37 @@ export const sanitizeSettings = (raw: unknown): ProjectSettings => {
   s.effects.fadeInSec = num(s.effects.fadeInSec, d.effects.fadeInSec, 0, 5);
   s.effects.fadeOutSec = num(s.effects.fadeOutSec, d.effects.fadeOutSec, 0, 5);
   s.effects.shakeIntensity = num(s.effects.shakeIntensity, d.effects.shakeIntensity, 0, 1);
-  s.effects.manual = Array.isArray(s.effects.manual) ? s.effects.manual.filter((e) => e && Number.isFinite(e.start) && Number.isFinite(e.duration)) : [];
+  s.effects.manual = Array.isArray(s.effects.manual)
+    ? s.effects.manual
+        .filter((e) => e && Number.isFinite(e.start) && Number.isFinite(e.duration))
+        .filter((e) => e.kind !== "lottie" || isSafeMediaRef(e.media))
+        .map((e) => ({
+          ...e,
+          values: Array.isArray(e.values) ? e.values.filter((v) => Number.isFinite(v)).slice(0, 8) : undefined,
+          media: isSafeMediaRef(e.media) ? e.media : undefined,
+          scale: e.scale === undefined ? undefined : num(e.scale, 0.4, 0.05, 1.5),
+        }))
+    : [];
 
   s.sfx.volume = num(s.sfx.volume, d.sfx.volume, 0, 2);
   s.sfx.minGapSec = num(s.sfx.minGapSec, d.sfx.minGapSec, 0, 10);
   s.sfx.maxPerMinute = Math.round(num(s.sfx.maxPerMinute, d.sfx.maxPerMinute, 0, 120));
   s.sfx.offsetSec = num(s.sfx.offsetSec, 0, -1, 1);
   s.sfx.categories = { ...d.sfx.categories, ...(s.sfx.categories ?? {}) };
-  s.sfx.manual = Array.isArray(s.sfx.manual) ? s.sfx.manual.filter((m) => m && Number.isFinite(m.time) && m.category in d.sfx.categories) : [];
+  s.sfx.manual = Array.isArray(s.sfx.manual)
+    ? s.sfx.manual
+        .filter((m) => m && Number.isFinite(m.time) && m.category in d.sfx.categories)
+        // Un fichier choisi doit être une référence sûre ; sinon on retombe sur la catégorie.
+        .map((m) => ({ ...m, volume: num(m.volume, 0.8, 0, 2), media: isSafeMediaRef(m.media) ? m.media : undefined, label: typeof m.label === "string" ? m.label.slice(0, 120) : undefined }))
+    : [];
 
   const m = s.music;
   m.media = isSafeMediaRef(m.media) ? m.media : null;
   m.volume = num(m.volume, d.music.volume, 0, 1);
   m.startOffsetSec = num(m.startOffsetSec, 0, 0, 36000);
+  m.durationSec = num(m.durationSec, 0, 0, 36000);
+  m.dipOnPunchlines = Boolean(m.dipOnPunchlines);
+  m.dipLevel = num(m.dipLevel, d.music.dipLevel, 0, 1);
   m.fadeInSec = num(m.fadeInSec, d.music.fadeInSec, 0, 20);
   m.fadeOutSec = num(m.fadeOutSec, d.music.fadeOutSec, 0, 20);
   m.duckLevel = num(m.duckLevel, d.music.duckLevel, 0, 1);
@@ -96,11 +116,18 @@ export const sanitizeSettings = (raw: unknown): ProjectSettings => {
   s.audio.cutFadeFrames = Math.round(num(s.audio.cutFadeFrames, 1, 0, 4));
   s.audio.targetLufs = num(s.audio.targetLufs, d.audio.targetLufs, -30, -6);
   s.audio.truePeakDb = num(s.audio.truePeakDb, d.audio.truePeakDb, -9, 0);
+  s.audio.clipGuard = Boolean(s.audio.clipGuard);
 
   s.brolls = Array.isArray(s.brolls)
     ? s.brolls
         .filter((b) => b && isSafeMediaRef(b.media) && Number.isFinite(b.start) && Number.isFinite(b.duration) && b.duration > 0)
-        .map((b) => ({ ...b, volume: num(b.volume, 0, 0, 2), fadeSec: num(b.fadeSec, 0.2, 0, 3), srcIn: num(b.srcIn, 0, 0, 36000) }))
+        .map((b) => ({
+          ...b,
+          volume: num(b.volume, 0, 0, 2),
+          fadeSec: num(b.fadeSec, 0.2, 0, 3),
+          srcIn: num(b.srcIn, 0, 0, 36000),
+          corner: oneOf(b.corner, ["hautGauche", "hautDroite", "milieuGauche", "milieuDroite"] as const, "hautDroite"),
+        }))
     : [];
 
   const t = s.theme;

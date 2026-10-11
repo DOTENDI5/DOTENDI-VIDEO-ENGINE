@@ -14,6 +14,11 @@ export const EFFECT_LABELS: Record<EffectKind, { label: string; available: boole
   compteur: { label: "Compteur animé", available: true },
   barreProgression: { label: "Barre de progression", available: true },
   emoji: { label: "Émoji animé", available: true },
+  impact: { label: "Impact visuel (flash + secousse + son)", available: true },
+  encadre: { label: "Encadré autour d'un élément", available: true },
+  texteAnime: { label: "Texte animé (apparition avec rebond)", available: true },
+  graphique: { label: "Graphique simple (barres)", available: true },
+  lottie: { label: "Animation Lottie (bibliothèque)", available: true },
 };
 
 /** Effets automatiques liés aux zooms "punchline" + effets manuels. */

@@ -28,7 +28,15 @@ export const POST = (req: Request) =>
     void _b;
     void _e;
     const patch = { ...rest, music: { ...rest.music, media: null }, theme: { ...rest.theme, logo: { ...rest.theme.logo, media: null } } };
-    const id = `perso-${name.toLowerCase().normalize("NFD").replace(/[^\w]+/g, "-").slice(0, 40)}`;
+    // Accents retirés AVANT de remplacer les autres caractères : « été » → « ete » (et non « e-te- »).
+    const slug = name
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[̀-ͯ]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 40);
+    const id = `perso-${slug || "profil"}`;
     const preset: EditPreset = { id, name, description: body.description?.slice(0, 200) ?? "Preset personnalisé", builtin: false, patch };
     const list = (await readCustom()).filter((p) => p.id !== id);
     await writeJson(FILE, [...list, preset]);

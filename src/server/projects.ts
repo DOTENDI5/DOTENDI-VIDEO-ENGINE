@@ -19,6 +19,8 @@ export type RenderRecord = {
   check: ExportCheck | null;
   loudness: LoudnessReport | null;
   normalized: boolean;
+  /** Limiteur anti-saturation appliqué (crête trop haute). */
+  limited?: boolean;
 };
 
 export type ProjectFile = {
@@ -33,6 +35,8 @@ export type ProjectFile = {
   silenceRun: { thresholdDb: number; at: string } | null;
   transcriptAt: string | null;
   renders: RenderRecord[];
+  /** Sonie intégrée de la piste audio source (voix), mesurée à la demande. */
+  voiceLufs?: number | null;
 };
 
 export type AssetKind = "musique" | "sfx" | "broll" | "logo";
