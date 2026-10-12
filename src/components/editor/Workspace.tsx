@@ -100,13 +100,35 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
     if (!p || !markingFace) return p;
     return { ...p, zooms: [], baseScales: p.baseScales.map(() => 1), cutTransitions: [], face: null, effects: p.effects.filter((e) => e.kind !== "shake" && e.kind !== "impact" && e.kind !== "flou") };
   }, [grading, markingFace]);
+  // Props du lecteur STABLES : un nouvel objet à chaque affichage forçait Remotion à tout recalculer.
+  const media = useMemo(() => ({ project: `/api/editor/projects/${id}/file/`, builtin: "/" }), [id]);
+  const inputProps = useMemo(() => (playerPlan ? { plan: playerPlan, media } : null), [playerPlan, media]);
 
   useEffect(() => {
     const p = playerRef.current;
     if (!p) return;
-    const onFrame = (e: { detail: { frame: number } }) => setFrame(e.detail.frame);
+    // La position affichée par l'éditeur est rafraîchie 4 fois par seconde pendant la lecture, pas à
+    // chaque image : ré-afficher tout l'éditeur 30 fois par seconde saturait le navigateur, et le
+    // lecteur Remotion recalait alors la vidéo en arrière (phrases rejouées). Immédiat à la pause.
+    let pending = 0;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const onFrame = (e: { detail: { frame: number } }) => {
+      pending = e.detail.frame;
+      timer ??= setTimeout(() => {
+        timer = null;
+        setFrame(pending);
+      }, 250);
+    };
+    const onStop = () => setFrame(p.getCurrentFrame());
     p.addEventListener("frameupdate", onFrame);
-    return () => p.removeEventListener("frameupdate", onFrame);
+    p.addEventListener("pause", onStop);
+    p.addEventListener("seeked", onStop);
+    return () => {
+      if (timer) clearTimeout(timer);
+      p.removeEventListener("frameupdate", onFrame);
+      p.removeEventListener("pause", onStop);
+      p.removeEventListener("seeked", onStop);
+    };
   }, [plan?.durationInFrames]);
 
   if (!state || !settings) {
@@ -128,7 +150,6 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
     }
     playerRef.current?.seekTo(Math.round(e * fps));
   };
-  const media = { project: `/api/editor/projects/${id}/file/`, builtin: "/" };
   // Conversion clic (calque sans zoom) → coordonnées de la vidéo source (recadrage « cover »).
   const srcAspect = state.project.info.width / Math.max(1, state.project.info.height);
   const layerToSource = (lx: number, ly: number) => {
@@ -175,11 +196,11 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
         {/* Colonne gauche : aperçu + rendu */}
         <div className="space-y-4">
           <div className="relative overflow-hidden rounded-xl border border-white/10 bg-black">
-            {plan && playerPlan ? (
+            {plan && inputProps ? (
               <Player
                 ref={playerRef}
                 component={AutoEdit}
-                inputProps={{ plan: playerPlan, media }}
+                inputProps={inputProps}
                 durationInFrames={plan.durationInFrames}
                 fps={plan.fps}
                 compositionWidth={plan.width}
@@ -189,8 +210,7 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
                 clickToPlay
                 doubleClickToFullscreen
                 spaceKeyToPlayOrPause
-                acknowledgeRemotionLicense
-              />
+                acknowledgeRemotionLicense              />
             ) : (
               <p className="p-6 text-sm text-red-300">{planResult.error ?? "Plan indisponible."}</p>
             )}
