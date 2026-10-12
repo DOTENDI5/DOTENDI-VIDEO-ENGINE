@@ -60,3 +60,18 @@
     }
   }
 }
+
+/*
+ * Charte DOTENDI : bleu nuit + jaune. SEUL endroit où sont définies les couleurs de marque.
+ * - night : fonds et surfaces sombres ; brand : accent, sélection active, identité.
+ * - Sémantique des actions (classes Tailwind standard) : vert = action principale / succès,
+ *   rouge = annuler / supprimer / erreur, bleu (sky) = action secondaire / navigation.
+ */
+@theme {
+  --color-night: #0a1230;
+  --color-night-raised: #111b42;
+  --color-night-sunken: #070d24;
+  --color-brand: #facc15;
+  --color-brand-strong: #eab308;
+  --color-brand-soft: #fde68a;
+}

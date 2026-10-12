@@ -19,7 +19,7 @@ export default function EditorPage() {
   };
 
   return (
-    <main lang="fr" className="min-h-screen bg-[#0b0d17] text-zinc-100">
+    <main lang="fr" className="min-h-screen bg-night text-zinc-100">
       {projectId ? <Workspace key={projectId} id={projectId} onClose={() => open(null)} /> : <Home onOpen={(id) => open(id)} />}
     </main>
   );

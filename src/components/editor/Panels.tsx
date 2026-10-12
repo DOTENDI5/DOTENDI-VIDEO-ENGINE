@@ -31,7 +31,7 @@ export const PresetPanel: React.FC<P> = ({ s, set }) => {
     <Section title="Profil de montage" hint="Un profil est un point de départ : tous les réglages restent modifiables ensuite.">
       <div className="grid gap-2">
         {presets.map((p) => (
-          <div key={p.id} className={`flex items-start justify-between gap-3 rounded-lg border px-3 py-2 ${p.id === s.presetId ? "border-pink-500/60 bg-pink-500/10" : "border-white/10"}`}>
+          <div key={p.id} className={`flex items-start justify-between gap-3 rounded-lg border px-3 py-2 ${p.id === s.presetId ? "border-brand/60 bg-brand/10" : "border-white/10"}`}>
             <div>
               <p className="text-sm font-semibold text-white">
                 {p.name} {p.builtin ? null : <Badge tone="info">personnalisé</Badge>}
@@ -244,7 +244,7 @@ export const TranscriptPanel: React.FC<{
                     onSeekSource(w.start);
                   }}
                   title={`${w.start.toFixed(2)} → ${w.end.toFixed(2)} s (${w.timing === "whisper" ? "Whisper" : w.timing === "manual" ? "manuel" : "estimé"})`}
-                  className={`mr-1 rounded px-1 text-sm ${w.id === selected ? "bg-pink-600 text-white" : playing ? "bg-pink-500/30 text-white" : w.timing === "estimated" ? "text-zinc-400 underline decoration-dotted" : "text-zinc-200 hover:bg-white/10"}`}
+                  className={`mr-1 rounded px-1 text-sm ${w.id === selected ? "bg-brand text-night font-semibold" : playing ? "bg-brand/30 text-white" : w.timing === "estimated" ? "text-zinc-400 underline decoration-dotted" : "text-zinc-200 hover:bg-white/10"}`}
                 >
                   {w.text}
                 </button>
@@ -252,14 +252,14 @@ export const TranscriptPanel: React.FC<{
             })}
           </div>
           {word ? (
-            <div className="grid gap-2 rounded-lg border border-pink-500/40 p-3">
+            <div className="grid gap-2 rounded-lg border border-brand/40 p-3">
               <Row label="Texte du mot" hint="Plusieurs mots possibles ; vide = supprimer">
                 <TextInput value={draft.text} onChange={(v) => setDraft({ ...draft, text: v })} />
               </Row>
               <Row label="Début / fin (s, vidéo d'origine)">
                 <span className="flex gap-2">
-                  <input type="number" step={0.01} className="w-24 rounded border border-white/15 bg-zinc-900 px-2 py-1 text-sm text-white" value={draft.start} onChange={(e) => setDraft({ ...draft, start: Number(e.target.value) })} />
-                  <input type="number" step={0.01} className="w-24 rounded border border-white/15 bg-zinc-900 px-2 py-1 text-sm text-white" value={draft.end} onChange={(e) => setDraft({ ...draft, end: Number(e.target.value) })} />
+                  <input type="number" step={0.01} className="w-24 rounded border border-white/15 bg-night-raised px-2 py-1 text-sm text-white" value={draft.start} onChange={(e) => setDraft({ ...draft, start: Number(e.target.value) })} />
+                  <input type="number" step={0.01} className="w-24 rounded border border-white/15 bg-night-raised px-2 py-1 text-sm text-white" value={draft.end} onChange={(e) => setDraft({ ...draft, end: Number(e.target.value) })} />
                 </span>
               </Row>
               <div className="flex gap-2">
@@ -546,7 +546,7 @@ export const MotionPanel: React.FC<P & { currentEdit: number; plan: EditPlan | n
                 onChange={setFxText}
                 placeholder={fxKind === "graphique" ? "Valeurs : 30, 55, 80" : fxKind === "compteur" ? "Nombre cible, ex. 250" : fxKind === "emoji" ? "Émoji, ex. 🔥" : "Texte (optionnel)"}
               />
-              <input type="number" min={0.2} max={10} step={0.1} className="w-20 rounded border border-white/15 bg-zinc-900 px-2 text-sm text-white" value={fxDur} onChange={(ev) => setFxDur(Number(ev.target.value))} title="Durée (s)" />
+              <input type="number" min={0.2} max={10} step={0.1} className="w-20 rounded border border-white/15 bg-night-raised px-2 text-sm text-white" value={fxDur} onChange={(ev) => setFxDur(Number(ev.target.value))} title="Durée (s)" />
               <Button
                 disabled={fxKind === "lottie" && !lottiePath}
                 onClick={() =>
@@ -668,7 +668,7 @@ export const AudioPanel: React.FC<P & { state: ProjectState; currentEdit: number
                 setM({ media: { kind: kind as "project" | "builtin", path: rest.join(":") } });
               }}
             />
-            <label className="cursor-pointer text-xs text-pink-300 underline">
+            <label className="cursor-pointer text-xs text-brand underline">
               {busy === "musique" ? "Import…" : "Importer une musique (MP3, WAV, M4A…)"}
               <input type="file" accept=".mp3,.wav,.m4a,.aac,.ogg,.flac" className="hidden" onChange={(e) => e.target.files?.[0] && void upload("musique", e.target.files[0])} />
             </label>
@@ -876,7 +876,7 @@ const LibraryMusicPicker: React.FC<P & { state: ProjectState; catalog: AssetEntr
         const advice = recommendMusicVolume(voiceLufs, a.audio?.integratedLufs ?? null, s.music.ducking, s.music.duckLevel);
         const active = s.music.media?.kind === "builtin" && s.music.media.path === a.path;
         return (
-          <div key={a.id} className={`grid gap-1 rounded-lg border p-2 text-xs ${active ? "border-pink-500/60 bg-pink-500/10" : "border-white/10"}`}>
+          <div key={a.id} className={`grid gap-1 rounded-lg border p-2 text-xs ${active ? "border-brand/60 bg-brand/10" : "border-white/10"}`}>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-sm text-white">{a.name}</span>
               <span className="flex gap-1">
@@ -1131,7 +1131,7 @@ export const ThemePanel: React.FC<P & { state: ProjectState; onAssetsChanged: ()
       <Row label="Logo image" hint="Sinon, le texte ci-dessous est affiché">
         <span className="grid gap-1">
           <Select value={t.logo.media?.path ?? ""} options={[{ id: "", label: "— texte —" }, ...logos.map((a) => ({ id: a.path, label: a.name }))]} onChange={(p) => setT((th) => ({ ...th, logo: { ...th.logo, media: p ? { kind: "project", path: p } : null } }))} />
-          <label className="cursor-pointer text-xs text-pink-300 underline">
+          <label className="cursor-pointer text-xs text-brand underline">
             Importer un logo (PNG transparent conseillé)
             <input
               type="file"

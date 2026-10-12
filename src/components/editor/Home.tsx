@@ -53,7 +53,7 @@ export const Home: React.FC<{ onOpen: (id: string) => void }> = ({ onOpen }) => 
   return (
     <div className="mx-auto max-w-5xl px-6 py-10">
       <header className="mb-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-pink-400">DOTENDI</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-brand">DOTENDI</p>
         <h1 className="mt-1 text-3xl font-bold text-white">Montage vidéo automatique</h1>
         <p className="mt-2 max-w-2xl text-sm text-zinc-400">
           Importez une vidéo face caméra : l&apos;outil coupe les silences, transcrit en français, ajoute sous-titres, zooms, effets et sons, puis exporte un MP4 prêt pour Reels, TikTok et Shorts. Tout reste sur ce PC.
@@ -73,7 +73,7 @@ export const Home: React.FC<{ onOpen: (id: string) => void }> = ({ onOpen }) => 
             const f = e.dataTransfer.files[0];
             if (f && !upload) void importFile(f);
           }}
-          className={`flex min-h-64 flex-col items-center justify-center rounded-2xl border-2 border-dashed p-8 text-center transition ${drag ? "border-pink-400 bg-pink-500/10" : "border-white/15 bg-white/[0.02]"}`}
+          className={`flex min-h-64 flex-col items-center justify-center rounded-2xl border-2 border-dashed p-8 text-center transition ${drag ? "border-brand bg-brand/10" : "border-white/15 bg-white/[0.02]"}`}
         >
           {upload ? (
             <div className="w-full max-w-sm">
@@ -85,7 +85,7 @@ export const Home: React.FC<{ onOpen: (id: string) => void }> = ({ onOpen }) => 
             <>
               <p className="text-lg font-semibold text-white">Glissez une vidéo ici</p>
               <p className="mt-1 text-sm text-zinc-400">ou</p>
-              <label className="mt-3 cursor-pointer rounded-md bg-pink-600 px-4 py-2 text-sm font-semibold text-white hover:bg-pink-500">
+              <label className="mt-3 cursor-pointer rounded-md bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-500 focus-within:ring-2 focus-within:ring-brand">
                 Choisir un fichier
                 <input type="file" accept={ACCEPT} className="hidden" onChange={(e) => e.target.files?.[0] && void importFile(e.target.files[0])} />
               </label>

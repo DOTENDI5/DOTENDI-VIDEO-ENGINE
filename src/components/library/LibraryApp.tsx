@@ -109,8 +109,8 @@ const MetadataForm: React.FC<{ a: AssetEntry; onSaved: () => void }> = ({ a, onS
       ) : null}
       <Row label="Intensité / énergie (1 à 5)" hint="0 = non renseigné">
         <span className="flex gap-2">
-          <input type="number" min={0} max={5} className="w-16 rounded border border-white/15 bg-zinc-900 px-2 py-1 text-sm text-white" value={f.intensity} onChange={(e) => setF({ ...f, intensity: Number(e.target.value) })} />
-          <input type="number" min={0} max={5} className="w-16 rounded border border-white/15 bg-zinc-900 px-2 py-1 text-sm text-white" value={f.energy} onChange={(e) => setF({ ...f, energy: Number(e.target.value) })} />
+          <input type="number" min={0} max={5} className="w-16 rounded border border-white/15 bg-night-raised px-2 py-1 text-sm text-white" value={f.intensity} onChange={(e) => setF({ ...f, intensity: Number(e.target.value) })} />
+          <input type="number" min={0} max={5} className="w-16 rounded border border-white/15 bg-night-raised px-2 py-1 text-sm text-white" value={f.energy} onChange={(e) => setF({ ...f, energy: Number(e.target.value) })} />
         </span>
       </Row>
       {field("licenseName", "Licence", "ex. Pixabay Content License — uniquement si documentée")}
@@ -188,7 +188,7 @@ const AssetDetail: React.FC<{ a: AssetEntry; packs: LibraryView["userPacks"]; on
         <div className="flex flex-wrap gap-1">
           {a.tags.length === 0 ? <span className="text-xs text-zinc-500">Aucun tag.</span> : null}
           {a.tags.map((t) => (
-            <span key={`${t.source}-${t.value}`} title={`source : ${t.source}`} className={`rounded px-1.5 py-0.5 text-[11px] ${t.source === "utilisateur" ? "bg-pink-500/20 text-pink-200" : "bg-white/5 text-zinc-400 italic"}`}>
+            <span key={`${t.source}-${t.value}`} title={`source : ${t.source}`} className={`rounded px-1.5 py-0.5 text-[11px] ${t.source === "utilisateur" ? "bg-brand/20 text-brand-soft" : "bg-white/5 text-zinc-400 italic"}`}>
               {t.value}
             </span>
           ))}
@@ -205,7 +205,7 @@ const AssetDetail: React.FC<{ a: AssetEntry; packs: LibraryView["userPacks"]; on
             {a.license.url ? (
               <li>
                 Lien :{" "}
-                <a className="text-pink-300 underline" href={a.license.url} target="_blank" rel="noreferrer">
+                <a className="text-brand underline" href={a.license.url} target="_blank" rel="noreferrer">
                   {a.license.url}
                 </a>
               </li>
@@ -328,7 +328,7 @@ export const LibraryApp: React.FC = () => {
     <div className="mx-auto max-w-7xl px-5 py-6">
       <header className="mb-5 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-pink-400">DOTENDI</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-brand">DOTENDI</p>
           <h1 className="text-2xl font-bold text-white">Bibliothèque de ressources</h1>
           <p className="text-xs text-zinc-500">
             {assets.length} ressource(s) réellement présente(s) · catalogue du {new Date(view.catalog.generatedAt).toLocaleString("fr-FR")} · dossier public/assets/
@@ -346,7 +346,7 @@ export const LibraryApp: React.FC = () => {
       {error ? <p className="mb-4 rounded-md border border-red-500/40 bg-red-500/10 px-4 py-2 text-sm text-red-200">{error}</p> : null}
       <nav className="mb-4 flex flex-wrap gap-1">
         {TABS.map((t) => (
-          <button key={t.id} type="button" onClick={() => setTab(t.id)} className={`rounded-md px-3 py-1.5 text-sm ${tab === t.id ? "bg-pink-600 text-white" : "text-zinc-300 hover:bg-white/5"}`}>
+          <button key={t.id} type="button" onClick={() => setTab(t.id)} className={`rounded-md px-3 py-1.5 text-sm ${tab === t.id ? "bg-brand text-night font-semibold" : "text-zinc-300 hover:bg-white/5"}`}>
             {t.label}
           </button>
         ))}
@@ -381,7 +381,7 @@ export const LibraryApp: React.FC = () => {
             <ul className="space-y-2">
               {filtered.map((a) => (
                 <li key={a.id}>
-                  <button type="button" onClick={() => setSelected(a.id)} className={`w-full rounded-lg border p-3 text-left ${a.id === selected ? "border-pink-500/70 bg-pink-500/10" : "border-white/10 hover:bg-white/5"}`}>
+                  <button type="button" onClick={() => setSelected(a.id)} className={`w-full rounded-lg border p-3 text-left ${a.id === selected ? "border-brand/70 bg-brand/10" : "border-white/10 hover:bg-white/5"}`}>
                     <div className="flex items-center justify-between gap-2">
                       <span className="truncate text-sm font-medium text-white">{a.font?.family ? `${a.font.family} ${a.font.subfamily ?? ""}` : a.name}</span>
                       <span className="flex shrink-0 gap-1">

@@ -255,7 +255,7 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
           ) : null}
 
           <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
-            <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-pink-300">Rendu</h3>
+            <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-brand">Rendu</h3>
             <div className="flex flex-wrap gap-2">
               <Button disabled={!!renderJob || !plan} onClick={() => void runJob(() => api.render(id, "apercu"))}>
                 Aperçu rapide ({Math.round(settings.export.previewScale * 100)} %)
@@ -306,10 +306,10 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
                     ))}
                     <video className="mt-2 max-h-56 w-full rounded bg-black" controls preload="none" src={`/api/editor/projects/${id}/renders/${encodeURIComponent(r.id)}`} />
                     <div className="mt-2 flex gap-2">
-                      <a className="text-pink-300 underline" href={`/api/editor/projects/${id}/renders/${encodeURIComponent(r.id)}?telecharger`}>
+                      <a className="text-brand underline" href={`/api/editor/projects/${id}/renders/${encodeURIComponent(r.id)}?telecharger`}>
                         Télécharger
                       </a>
-                      <button type="button" className="text-pink-300 underline" onClick={() => void api.open(id, "rendu", r.id).catch((e: Error) => setError(e.message))}>
+                      <button type="button" className="text-brand underline" onClick={() => void api.open(id, "rendu", r.id).catch((e: Error) => setError(e.message))}>
                         Afficher dans l&apos;Explorateur
                       </button>
                     </div>
@@ -321,7 +321,7 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
 
           <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
             <div className="mb-2 flex items-center justify-between">
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-pink-300">Tâches</h3>
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-brand">Tâches</h3>
               <Button variant="ghost" onClick={() => void api.log(id).then(setLog).catch((e: Error) => setError(e.message))}>
                 Journal technique
               </Button>
@@ -365,7 +365,7 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
         <div className="min-w-0">
           <nav className="mb-4 flex flex-wrap gap-1">
             {TABS.map((t) => (
-              <button key={t.id} type="button" onClick={() => setTab(t.id)} className={`rounded-md px-3 py-1.5 text-sm ${tab === t.id ? "bg-pink-600 text-white" : "text-zinc-300 hover:bg-white/5"}`}>
+              <button key={t.id} type="button" onClick={() => setTab(t.id)} className={`rounded-md px-3 py-1.5 text-sm ${tab === t.id ? "bg-brand text-night font-semibold" : "text-zinc-300 hover:bg-white/5"}`}>
                 {t.label}
               </button>
             ))}
