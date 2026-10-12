@@ -40,3 +40,15 @@ build
 # DOTENDI auto editor: projets, rendus et caches locaux
 /workspace/
 /public/assets/.cache/
+
+# Outils et modèles locaux (trop lourds pour git : ggml-medium.bin = 1,46 Go)
+/whisper.cpp/
+/models/
+
+# Médias sources de test et archives (copies locales, non versionnées)
+/public/video-source.mp4
+/public/VIDEO EPINGLER V02.mp4
+/src/remotion/remotion-real-estate-edit.zip
+
+# Projet Next.js séparé
+/dotendi-web/
