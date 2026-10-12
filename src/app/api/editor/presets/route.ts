@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { BUILTIN_PRESETS, type EditPreset } from "../../../../editor/presets.ts";
+import { BUILTIN_PRESETS, type EditPreset, stripProjectOnlySettings } from "../../../../editor/presets.ts";
 import { sanitizeSettings } from "../../../../editor/validate.ts";
 import { handle, ok } from "../../../../server/http.ts";
 import { UserError, WORKSPACE } from "../../../../server/paths.ts";
@@ -23,11 +23,11 @@ export const POST = (req: Request) =>
     const name = body.name?.trim();
     if (!name) throw new UserError("Donnez un nom au preset.");
     const settings = sanitizeSettings(body.settings);
-    // Un preset ne mémorise ni les médias propres au projet ni le dossier d'export.
+    // Un preset ne mémorise ni les médias propres au projet, ni le dossier d'export, ni le mode du cadrage.
     const { brolls: _b, export: _e, ...rest } = settings;
     void _b;
     void _e;
-    const patch = { ...rest, music: { ...rest.music, media: null }, theme: { ...rest.theme, logo: { ...rest.theme.logo, media: null } } };
+    const patch = { ...rest, zoom: stripProjectOnlySettings(settings).zoom, music: { ...rest.music, media: null }, theme: { ...rest.theme, logo: { ...rest.theme.logo, media: null } } };
     // Accents retirés AVANT de remplacer les autres caractères : « été » → « ete » (et non « e-te- »).
     const slug = name
       .toLowerCase()

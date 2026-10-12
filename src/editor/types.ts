@@ -218,6 +218,8 @@ export type ZoomSettings = {
   targetY: number;
   /** Cadrer les zooms sur le visage (repères ou détection), sinon sur le point d'ancrage. */
   followFace: boolean;
+  /** Source de la position du visage : détection automatique OU repères manuels (jamais mélangés). */
+  faceMode: "auto" | "manuel";
   /** Repères du visage saisis à la main (chronologie SOURCE, coordonnées normalisées). */
   faceKeyframes: { t: number; x: number; y: number; h: number }[];
 };

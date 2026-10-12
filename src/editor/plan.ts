@@ -57,8 +57,13 @@ export const buildEditPlan = ({ settings: s, source, info, silences, transcript,
     warnings.push(`Zoom arrière « ${z.kind} » à ${z.start.toFixed(2)} s sans effet : l'image n'est pas zoomée à ce moment (placez-le après un zoom avant ou sur une coupe).`);
   }
 
-  // Visage : repères manuels (ou détections fournies), stabilisés dans le temps.
-  const faceSource = faceInput ?? (s.zoom.faceKeyframes.length ? { source: "manuel" as const, detector: null, samples: s.zoom.faceKeyframes.map((k) => ({ ...k, confidence: 1 })) } : null);
+  // Visage : détection automatique OU repères manuels selon le mode, stabilisés dans le temps.
+  const auto = s.zoom.faceMode === "auto";
+  const faceSource: FaceTrackInput | null = auto
+    ? faceInput
+    : s.zoom.faceKeyframes.length
+      ? { source: "manuel", detector: null, samples: s.zoom.faceKeyframes.map((k) => ({ ...k, confidence: 1 })) }
+      : null;
   const face =
     // Indépendant de l'activation des zooms : sert aussi au recadrage et au contrôle visuel.
     s.zoom.followFace && faceSource
@@ -72,7 +77,13 @@ export const buildEditPlan = ({ settings: s, source, info, silences, transcript,
         })
       : null;
   if (s.zoom.enabled && s.zoom.followFace && !face) {
-    warnings.push("Cadrage sur le visage activé mais aucune position de visage connue : les zooms visent le point d'ancrage réglé à la main. Marquez le visage dans l'onglet Zooms.");
+    warnings.push(
+      !auto
+        ? "Cadrage sur le visage activé mais aucune position de visage connue : les zooms visent le point d'ancrage réglé à la main. Marquez le visage dans l'onglet Zooms."
+        : faceSource
+          ? "Aucun visage trouvé par la détection : les zooms visent le point d'ancrage."
+          : "Détection du visage non lancée : les zooms visent le point d'ancrage. Lancez *Détecter le visage* dans l'onglet Zooms.",
+    );
   }
   const baseScales = alternateBaseScales(timeline, s.zoom);
   const effects = buildEffects(zooms, s.effects, totalSec);

@@ -130,6 +130,7 @@ export const defaultSettings = (): ProjectSettings => ({
     recenter: 0.6,
     targetY: 0.36,
     followFace: true,
+    faceMode: "manuel",
     faceKeyframes: [],
   },
   effects: {
@@ -253,7 +254,15 @@ export const BUILTIN_PRESETS: EditPreset[] = [
   },
 ];
 
-export const applyPreset = (base: ProjectSettings, preset: EditPreset): ProjectSettings => ({
-  ...mergeSettings(base, preset.patch),
-  presetId: preset.id,
-});
+export const applyPreset = (base: ProjectSettings, preset: EditPreset): ProjectSettings => {
+  const merged = mergeSettings(base, preset.patch);
+  // Le mode du cadrage (auto / manuel) est propre au projet : un profil ne le change jamais.
+  return { ...merged, zoom: { ...merged.zoom, faceMode: base.zoom.faceMode }, presetId: preset.id };
+};
+
+/** Réglages à mémoriser dans un profil : sans ce qui est propre au projet (mode du cadrage). */
+export const stripProjectOnlySettings = (settings: ProjectSettings): SettingsPatch => {
+  const { faceMode: _f, ...zoom } = settings.zoom;
+  void _f;
+  return { ...settings, zoom };
+};

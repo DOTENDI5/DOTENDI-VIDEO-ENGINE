@@ -84,3 +84,74 @@ describe("détection du visage : échantillon", () => {
     assert.deepEqual(toSample(null, 1.2, { frameW: 320, frameH: 180, inputW: 320, inputH: 192 }), { t: 1.2, lost: true });
   });
 });
+
+// ---------------- Mode du cadrage : automatique ou manuel ----------------
+import { faceAt } from "../../src/editor/face.ts";
+import type { FaceTrackInput } from "../../src/editor/face.ts";
+import { buildEditPlan } from "../../src/editor/plan.ts";
+import { BUILTIN_PRESETS, applyPreset, defaultSettings, stripProjectOnlySettings } from "../../src/editor/presets.ts";
+import type { MediaInfo } from "../../src/editor/types.ts";
+import { sanitizeSettings } from "../../src/editor/validate.ts";
+
+const info: MediaInfo = { durationSec: 12, width: 1080, height: 1920, fps: 30, videoCodec: "h264", hasAudio: true, audioCodec: "aac", sampleRate: 48000, channels: 2, sizeBytes: 1, formatName: "mp4", rotation: 0 };
+const auto = (samples: FaceTrackInput["samples"]): FaceTrackInput => ({ source: "auto", detector: "test", samples });
+const steady = (x: number) => auto(Array.from({ length: 61 }, (_, i) => ({ t: i / 5, x, y: 0.4, h: 0.25, confidence: 0.9 })));
+const planWith = (mode: "auto" | "manuel", faceInput: FaceTrackInput | null) => {
+  const s = defaultSettings();
+  s.zoom.faceMode = mode;
+  s.zoom.faceKeyframes = [{ t: 0, x: 0.2, y: 0.4, h: 0.25 }];
+  return buildEditPlan({ settings: s, source: { kind: "project", path: "s.mp4" }, info, silences: [], transcript: null, sfxLibrary: [], faceInput });
+};
+const NOT_RUN = "Détection du visage non lancée : les zooms visent le point d'ancrage. Lancez *Détecter le visage* dans l'onglet Zooms.";
+const NONE_FOUND = "Aucun visage trouvé par la détection : les zooms visent le point d'ancrage.";
+
+describe("mode du cadrage sur le visage", () => {
+  it("un ancien projet sans faceMode s'ouvre en manuel", () => {
+    const raw = defaultSettings() as unknown as { zoom: Record<string, unknown> };
+    delete raw.zoom.faceMode;
+    assert.equal(sanitizeSettings(raw).zoom.faceMode, "manuel");
+  });
+  it("une valeur inconnue redevient manuel", () => {
+    const raw = defaultSettings() as unknown as { zoom: Record<string, unknown> };
+    raw.zoom.faceMode = "n'importe quoi";
+    assert.equal(sanitizeSettings(raw).zoom.faceMode, "manuel");
+  });
+  it("appliquer un profil ne change pas le mode du projet", () => {
+    const base = defaultSettings();
+    base.zoom.faceMode = "auto";
+    const preset = { ...BUILTIN_PRESETS[0], patch: { ...BUILTIN_PRESETS[0].patch, zoom: { ...BUILTIN_PRESETS[0].patch.zoom, faceMode: "manuel" as const } } };
+    assert.equal(applyPreset(base, preset).zoom.faceMode, "auto");
+  });
+  it("un profil enregistré ne capture pas le mode", () => {
+    const s = defaultSettings();
+    s.zoom.faceMode = "auto";
+    assert.ok(!("faceMode" in (stripProjectOnlySettings(s).zoom ?? {})));
+  });
+  it("mode manuel : les repères manuels sont utilisés, la détection est ignorée", () => {
+    assert.equal(planWith("manuel", steady(0.7)).face?.source, "manuel");
+  });
+  it("mode auto : la détection est utilisée, jamais les repères manuels", () => {
+    const p = planWith("auto", steady(0.7));
+    assert.equal(p.face?.source, "auto");
+    near(faceAt(p.face, 1).x, 0.7, 1e-3);
+  });
+  it("mode auto sans analyse : pas de visage et avertissement explicite", () => {
+    const p = planWith("auto", null);
+    assert.equal(p.face, null);
+    assert.ok(p.warnings.includes(NOT_RUN), p.warnings.join(" | "));
+  });
+  it("mode auto, aucun visage trouvé : avertissement dédié", () => {
+    const p = planWith("auto", auto(Array.from({ length: 10 }, (_, i) => ({ t: i / 5, lost: true as const }))));
+    assert.equal(p.face, null);
+    assert.ok(p.warnings.includes(NONE_FOUND), p.warnings.join(" | "));
+  });
+  it("mode auto, intro sans visage : point d'ancrage au début, visage ensuite", () => {
+    const samples: FaceTrackInput["samples"] = [
+      ...Array.from({ length: 15 }, (_, i) => ({ t: i / 5, lost: true as const })),
+      ...Array.from({ length: 46 }, (_, i) => ({ t: 3 + i / 5, x: 0.7, y: 0.4, h: 0.25, confidence: 0.9 })),
+    ];
+    const p = planWith("auto", auto(samples));
+    assert.equal(faceAt(p.face, 0.5).known, false);
+    near(faceAt(p.face, 5).x, 0.7, 1e-3);
+  });
+});

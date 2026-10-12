@@ -79,6 +79,7 @@ export const sanitizeSettings = (raw: unknown): ProjectSettings => {
   z.recenter = num(z.recenter, d.zoom.recenter, 0, 1);
   z.targetY = num(z.targetY, d.zoom.targetY, 0.2, 0.6);
   z.followFace = z.followFace === undefined ? d.zoom.followFace : Boolean(z.followFace);
+  z.faceMode = oneOf(z.faceMode, ["auto", "manuel"] as const, "manuel");
   z.faceKeyframes = Array.isArray(z.faceKeyframes)
     ? z.faceKeyframes
         .filter((k) => k && [k.t, k.x, k.y, k.h].every((v) => typeof v === "number" && Number.isFinite(v)) && k.t >= 0)
