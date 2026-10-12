@@ -114,3 +114,40 @@ describe("timeline et conversion des timestamps", () => {
     for (let i = 1; i < t.segments.length; i++) assert.equal(t.segments[i].editStartFrame, t.segments[i - 1].editEndFrame);
   });
 });
+
+describe("timeline sur une vidéo longue (8 min 17 s, 124 coupes successives)", () => {
+  // Même motif que la vidéo de reproduction des saccades : 3 s de parole, 1 s de silence.
+  const silences = Array.from({ length: 124 }, (_, i) => ({ start: 4 * i + 3, end: 4 * i + 4 }));
+  const plan = computeCutPlan(silences, 497, SILENCE_MODES.prudent ? { ...S, ...SILENCE_MODES.prudent, enabled: true } : S);
+  const tl = buildTimeline(plan.kept, 30);
+  const segs = tl.segments;
+
+  it("produit un segment par passage de parole", () => {
+    assert.equal(segs.length, 125);
+  });
+  it("aucune image source n'est jouée deux fois (pas de chevauchement source)", () => {
+    for (let i = 1; i < segs.length; i++) {
+      const prevLastSrcFrame = segs[i - 1].srcStartFrame + (segs[i - 1].editEndFrame - segs[i - 1].editStartFrame) - 1;
+      assert.ok(prevLastSrcFrame < segs[i].srcStartFrame, `segment ${i} rejoue la source (${prevLastSrcFrame} ≥ ${segs[i].srcStartFrame})`);
+    }
+  });
+  it("le montage est contigu : chaque segment commence où le précédent finit", () => {
+    for (let i = 1; i < segs.length; i++) assert.equal(segs[i].editStartFrame, segs[i - 1].editEndFrame);
+  });
+  it("bornes exactes au début, entre segments et à la fin", () => {
+    for (const s of segs) {
+      near(srcToEdit(tl, s.srcStart)!, s.editStartFrame / 30, 1e-9);
+      near(editToSrc(tl, s.editStartFrame / 30)!, s.srcStart, 1e-9);
+    }
+    near(editToSrc(tl, tl.totalFrames / 30)!, segs[segs.length - 1].srcEnd, 1e-9);
+  });
+  it("le temps du montage ne recule jamais quand le temps source avance", () => {
+    let prev = -1;
+    for (let t = 0; t <= 497; t += 0.05) {
+      const e = srcToEdit(tl, t);
+      if (e === null) continue;
+      assert.ok(e >= prev - 1e-9, `retour en arrière à t=${t.toFixed(2)} s : ${e} < ${prev}`);
+      prev = e;
+    }
+  });
+});

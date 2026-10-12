@@ -53,7 +53,9 @@ export const srcToEdit = (tl: Timeline, t: number): number | null => {
 
 /** Instant du montage → instant de la source. */
 export const editToSrc = (tl: Timeline, t: number): number | null => {
-  const frame = t * tl.fps;
+  // Arrondi à 1e-6 image : (8979 / 30) * 30 vaut 8978,9999…, ce qui faisait tomber un instant
+  // situé exactement sur une coupe dans le segment PRÉCÉDENT (0,5 s de source plus tôt).
+  const frame = Math.round(t * tl.fps * 1e6) / 1e6;
   for (const s of tl.segments) {
     if (frame >= s.editStartFrame && frame < s.editEndFrame) return s.srcStart + (frame - s.editStartFrame) / tl.fps;
   }
