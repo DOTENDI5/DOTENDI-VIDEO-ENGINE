@@ -3,6 +3,9 @@ import { Player, type PlayerRef } from "@remotion/player";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { buildEditPlan } from "../../editor/plan";
 import { editToSrc, srcToEdit } from "../../editor/timeline";
+import { applyGrading } from "../../editor/grading-plan";
+import { coverMapping, faceAt } from "../../editor/face";
+import { ColorPanel } from "./ColorPanel";
 import type { EditPlan } from "../../editor/types";
 import { AutoEdit } from "../../remotion/AutoEdit/AutoEdit";
 import { type Job, api, fmtBytes, fmtTime } from "./api";
@@ -19,6 +22,7 @@ const TABS = [
   { id: "mouvement", label: "Zooms & effets" },
   { id: "audio", label: "Audio" },
   { id: "broll", label: "B-roll" },
+  { id: "etalonnage", label: "Étalonnage" },
   { id: "theme", label: "Thème" },
   { id: "export", label: "Export" },
   { id: "assistant", label: "Assistant ✦" },
@@ -30,6 +34,7 @@ const JOB_LABEL: Record<Job["kind"], string> = {
   transcription: "Transcription",
   "rendu-apercu": "Aperçu rapide",
   "rendu-final": "Export final",
+  etalonnage: "Étalonnage (LUT)",
 };
 const STATUS: Record<Job["status"], { label: string; tone: "ok" | "warn" | "err" | "info" }> = {
   "en-attente": { label: "En attente", tone: "info" },
@@ -85,6 +90,16 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
     }
   }, [state, settings]);
   const plan = planResult.plan;
+  // Étalonnage : le lecteur montre les versions préparées par FFmpeg quand elles existent.
+  const grading = useMemo(() => (plan && settings && state ? applyGrading(plan, settings, state.project.graded ?? []) : null), [plan, settings, state]);
+  const [markingFace, setMarkingFace] = useState(false);
+  const [faceSize, setFaceSize] = useState(0.22);
+  // En mode marquage : image sans zoom, sans secousse ni transition (clic = position source).
+  const playerPlan = useMemo((): EditPlan | null => {
+    const p = grading?.plan ?? null;
+    if (!p || !markingFace) return p;
+    return { ...p, zooms: [], baseScales: p.baseScales.map(() => 1), cutTransitions: [], face: null, effects: p.effects.filter((e) => e.kind !== "shake" && e.kind !== "impact" && e.kind !== "flou") };
+  }, [grading, markingFace]);
 
   useEffect(() => {
     const p = playerRef.current;
@@ -114,6 +129,19 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
     playerRef.current?.seekTo(Math.round(e * fps));
   };
   const media = { project: `/api/editor/projects/${id}/file/`, builtin: "/" };
+  // Conversion clic (calque sans zoom) → coordonnées de la vidéo source (recadrage « cover »).
+  const srcAspect = state.project.info.width / Math.max(1, state.project.info.height);
+  const layerToSource = (lx: number, ly: number) => {
+    const m = coverMapping(srcAspect, (plan?.width ?? 1) / (plan?.height ?? 1), settings.zoom.anchorX, settings.zoom.anchorY).toSource(lx, ly);
+    return { x: Math.min(1, Math.max(0, m.x)), y: Math.min(1, Math.max(0, m.y)) };
+  };
+  // Position actuelle du visage (repères lissés), affichée pendant le marquage pour vérification.
+  const faceMarker = markingFace && plan?.face && currentSrc !== null ? (() => {
+    const f = faceAt(plan.face, currentSrc);
+    const l = coverMapping(srcAspect, plan.width / plan.height, settings.zoom.anchorX, settings.zoom.anchorY).toLayer(f.x, f.y, f.h);
+    // Coordonnées du calque vidéo ; le calque de marquage couvre 86 % de la hauteur (conversion à l'affichage).
+    return { x: l.x, y: l.y, h: l.h };
+  })() : null;
   const renderJob = jobs.find((j) => (j.kind === "rendu-final" || j.kind === "rendu-apercu") && (j.status === "en-cours" || j.status === "en-attente"));
   const lastFailed = jobs.find((j) => j.status === "erreur");
 
@@ -146,12 +174,12 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
       <div className="grid flex-1 gap-5 p-5 lg:grid-cols-[minmax(320px,420px)_1fr]">
         {/* Colonne gauche : aperçu + rendu */}
         <div className="space-y-4">
-          <div className="overflow-hidden rounded-xl border border-white/10 bg-black">
-            {plan ? (
+          <div className="relative overflow-hidden rounded-xl border border-white/10 bg-black">
+            {plan && playerPlan ? (
               <Player
                 ref={playerRef}
                 component={AutoEdit}
-                inputProps={{ plan, media }}
+                inputProps={{ plan: playerPlan, media }}
                 durationInFrames={plan.durationInFrames}
                 fps={plan.fps}
                 compositionWidth={plan.width}
@@ -166,6 +194,32 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
             ) : (
               <p className="p-6 text-sm text-red-300">{planResult.error ?? "Plan indisponible."}</p>
             )}
+            {markingFace && plan && currentSrc !== null ? (
+              // Calque de marquage : l'aperçu est affiché SANS zoom, un clic = une position dans la source.
+              <div
+                className="absolute inset-x-0 top-0 cursor-crosshair"
+                style={{ bottom: "14%" }}
+                onClick={(e) => {
+                  const r = e.currentTarget.getBoundingClientRect();
+                  // Le calque couvre 86 % de la hauteur du lecteur (les commandes restent utilisables).
+                  const lx = (e.clientX - r.left) / r.width;
+                  const ly = ((e.clientY - r.top) / r.height) * 0.86;
+                  const src = layerToSource(lx, ly);
+                  setSettings((cur) => ({
+                    ...cur,
+                    zoom: { ...cur.zoom, followFace: true, faceKeyframes: [...cur.zoom.faceKeyframes.filter((k) => Math.abs(k.t - currentSrc) > 0.05), { t: currentSrc, x: src.x, y: src.y, h: faceSize }].sort((a, b) => a.t - b.t) },
+                  }));
+                }}
+              >
+                {faceMarker ? (
+                  <div
+                    className="pointer-events-none absolute rounded-[40%] border-2 border-yellow-300"
+                    style={{ left: `${faceMarker.x * 100}%`, top: `${(faceMarker.y / 0.86) * 100}%`, width: `${((faceMarker.h * 1.5 * plan.height) / plan.width) * 0.75 * 100}%`, height: `${((faceMarker.h * 1.5) / 0.86) * 100}%`, transform: "translate(-50%, -50%)" }}
+                  />
+                ) : null}
+                <p className="pointer-events-none absolute left-2 top-2 rounded bg-black/70 px-2 py-1 text-xs text-yellow-200">Cliquez sur le centre du visage ({fmtTime(currentSrc)} source)</p>
+              </div>
+            ) : null}
           </div>
           <p className="text-xs text-zinc-500">
             Aperçu interactif : lecture dans le navigateur, peut saccader aux coupes. Le rendu final est calculé image par image. Position : {fmtTime(currentEdit)}
@@ -313,9 +367,12 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
               <CaptionPanel s={settings} set={setSettings} />
             </>
           ) : null}
-          {tab === "mouvement" ? <MotionPanel s={settings} set={setSettings} currentEdit={currentEdit} plan={plan} catalog={catalog} /> : null}
+          {tab === "mouvement" ? <MotionPanel s={settings} set={setSettings} currentEdit={currentEdit} plan={plan} catalog={catalog} face={{ marking: markingFace, setMarking: setMarkingFace, size: faceSize, setSize: setFaceSize, currentSrc }} /> : null}
           {tab === "audio" ? <AudioPanel s={settings} set={setSettings} state={state} currentEdit={currentEdit} onAssetsChanged={() => void reload()} plan={plan} catalog={catalog} /> : null}
           {tab === "broll" ? <BrollPanel s={settings} set={setSettings} state={state} currentEdit={currentEdit} currentWordId={currentWord?.id ?? null} onAssetsChanged={() => void reload()} /> : null}
+          {tab === "etalonnage" ? (
+            <ColorPanel s={settings} set={setSettings} state={state} catalog={catalog} currentSrc={currentSrc ?? 0} missing={(grading?.missing ?? []).map((m) => m.media.path)} preparing={running("etalonnage")} onPrepare={() => void runJob(() => api.grade(id))} />
+          ) : null}
           {tab === "theme" ? <ThemePanel s={settings} set={setSettings} state={state} onAssetsChanged={() => void reload()} /> : null}
           {tab === "export" ? <ExportPanel s={settings} set={setSettings} plan={plan} /> : null}
           {tab === "assistant" ? (

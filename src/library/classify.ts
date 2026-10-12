@@ -80,7 +80,7 @@ export const tagsFromFileName = (fileName: string): Tag[] =>
 
 /** Catégorie par défaut d'un type (modifiable par l'utilisateur). */
 export const defaultCategory = (type: AssetType) =>
-  ({ sfx: "SOUND EFFECTS", music: "MUSIC", lottie: "LOTTIE", broll: "B-ROLL", image: "IMAGES", font: "FONTS" })[type];
+  ({ sfx: "SOUND EFFECTS", music: "MUSIC", lottie: "LOTTIE", broll: "B-ROLL", image: "IMAGES", font: "FONTS", lut: "LUTS" })[type];
 
 /** Rôle sonore du catalogue → catégorie SFX de l'éditeur. */
 export const ROLE_TO_CATEGORY: Record<SfxRole, SfxCategory[]> = {

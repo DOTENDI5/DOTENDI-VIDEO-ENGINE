@@ -40,4 +40,5 @@ export const TYPE_LABELS: Record<AssetEntry["type"], string> = {
   lottie: "Lottie",
   image: "Images",
   font: "Polices",
+  lut: "LUTs (étalonnage)",
 };

@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import { buildEditPlan } from "../editor/plan.ts";
 import { BUILTIN_SFX } from "../editor/sfx.ts";
-import type { EditPlan, SfxAsset, SfxCategory } from "../editor/types.ts";
+import type { EditPlan, MediaRef, SfxAsset, SfxCategory } from "../editor/types.ts";
 import type { JobContext } from "./jobs.ts";
 import { detectSilences, extractSpeechWav, limitPeaks, measureLoudness, normalizeLoudness, probeMedia, verifyExport } from "./media.ts";
 import { EXPORTS_DIR, PUBLIC_DIR, UserError, WORKSPACE, safeFileName } from "./paths.ts";
@@ -12,6 +12,8 @@ import { readCatalog } from "../library/catalog-build.ts";
 import { ROLE_TO_CATEGORY } from "../library/classify.ts";
 import { type ProjectFile, listAssets, loadProject, projectPaths, readSilences, readTranscript, saveProject, writeJson, writeSilences, writeTranscript } from "./projects.ts";
 import { renderPlan } from "./render.ts";
+import { gradeMedia } from "./grading.ts";
+import { applyGrading, gradingNeeds } from "../editor/grading-plan.ts";
 import { checkTools } from "./tools.ts";
 import { transcribeWav } from "./whisper.ts";
 
@@ -43,6 +45,36 @@ const catalogSfx = async (): Promise<SfxAsset[]> => {
     const doubt = top.confidence < 0.6 ? ` (rôle supposé, confiance ${top.confidence})` : "";
     return ROLE_TO_CATEGORY[top.role].map((category) => ({ id: `${a.id}-${category}`, category, label: `${a.name}${doubt}`, media: { kind: "builtin" as const, path: a.path }, durationSec: a.durationSec }));
   });
+};
+
+/** Chemin réel d'un média (fichier du projet ou de public/). */
+const mediaFile = (projectDirPath: string, m: MediaRef) => (m.kind === "project" ? path.join(projectDirPath, ...m.path.split("/")) : path.join(PUBLIC_DIR, ...m.path.split("/")));
+
+/**
+ * Prépare les versions étalonnées manquantes (vidéo principale et B-rolls, chacun avec sa LUT et
+ * son intensité). Les originaux ne sont jamais modifiés ; les versions vont dans graded/.
+ */
+export const prepareGrading = async (id: string, ctx: JobContext) => {
+  const proj = await loadProject(id);
+  const p = projectPaths(id);
+  const needs = gradingNeeds(proj.settings, { kind: "project", path: proj.sourceFile });
+  const graded = proj.graded ?? [];
+  const todo = needs.filter((n) => !graded.some((g) => g.key === n.key && existsSync(path.join(p.dir, ...g.file.split("/")))));
+  let done = 0;
+  for (const n of todo) {
+    ctx.progress(done / Math.max(1, todo.length), `Étalonnage ${done + 1}/${todo.length}…`);
+    const input = mediaFile(p.dir, n.media);
+    if (!existsSync(input)) throw new UserError(`Média introuvable pour l'étalonnage : ${n.media.path}`);
+    const info = n.target === "principal" ? proj.info : n.mediaType === "video" ? await probeMedia(input).catch(() => null) : null;
+    const out = await gradeMedia({ input, kind: n.mediaType, lutFile: mediaFile(p.dir, n.lut), intensity: n.intensity, info, outDir: path.join(p.dir, "graded"), signal: ctx.signal, onLog: ctx.log });
+    if (!out) return null; // annulé
+    const rel = path.relative(p.dir, out).split(path.sep).join("/");
+    const fresh = await loadProject(id);
+    fresh.graded = [...(fresh.graded ?? []).filter((g) => g.key !== n.key), { key: n.key, file: rel }];
+    await saveProject(fresh);
+    done++;
+  }
+  return { prepared: done, total: needs.length };
 };
 
 /** Construit le plan à partir de l'état enregistré du projet (même fonction que l'aperçu). */
@@ -163,8 +195,15 @@ export const uniqueOutput = (dir: string, baseName: string) => {
 export const runRender = async (id: string, mode: "apercu" | "final", ctx: JobContext) => {
   const tools = await checkTools();
   if (!tools.ffmpeg.ok) throw new UserError(tools.ffmpeg.message);
+  // Étalonnage d'abord (FFmpeg, versions mises en cache), puis substitution dans le plan.
+  if (gradingNeeds((await loadProject(id)).settings, { kind: "project", path: (await loadProject(id)).sourceFile }).length) {
+    ctx.progress(0, "Étalonnage (LUT)…");
+    if ((await prepareGrading(id, ctx)) === null) return null;
+  }
   const proj = await loadProject(id);
-  const plan = await planForProject(proj);
+  const graded = applyGrading(await planForProject(proj), proj.settings, proj.graded ?? []);
+  if (graded.missing.length) throw new Error(`Étalonnage incomplet : ${graded.missing.map((m) => m.media.path).join(", ")}`);
+  const plan = graded.plan;
   for (const w of plan.warnings) await ctx.log(`avertissement plan : ${w}`);
   const p = projectPaths(id);
   const outDir = mode === "apercu" ? p.renders : await resolveOutputDir(proj.settings.export.outputDir);

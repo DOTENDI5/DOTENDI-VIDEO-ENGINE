@@ -9,6 +9,7 @@ import type { BrollMode, CaptionStyleId, EditPlan, EffectKind, FormatId, Project
 import { ZOOM_PRESETS, makeZoom } from "../../editor/zoom";
 import { type Asset, type Job, type ProjectState, api, fmtTime, uploadFile } from "./api";
 import { musicPacks } from "../../library/packs";
+import { TYPO_PRESETS, applyTypoPreset, fontIsAvailable } from "../../editor/typography";
 import { recommendMusicVolume } from "../../library/recommend";
 import type { AssetEntry } from "../../library/types";
 import { Badge, Button, ColorInput, ProgressBar, Row, Section, Select, Slider, TextInput, Toggle, Unavailable } from "./ui";
@@ -293,14 +294,62 @@ const CAPTION_STYLES: { id: CaptionStyleId; label: string }[] = [
   { id: "createur", label: "7. Créateur (épais, fort contraste)" },
 ];
 
+/** Réglages qui définissent un preset typographique (les modifier = preset « personnalisé »). */
+const TYPO_KEYS = new Set(["fontFamily", "fontWeight", "letterSpacingEm", "uppercase", "textColor", "highlightColor", "strokePx", "strokeColor", "shadowStrength", "glow", "glowColor", "gloss", "emphasisFontFamily"]);
+
 export const CaptionPanel: React.FC<P> = ({ s, set }) => {
   const c = s.captions;
-  const setC = (patch: Partial<typeof c>) => set((cur) => ({ ...cur, captions: { ...cur.captions, ...patch } }));
+  // Toute modification manuelle d'un réglage typographique fait passer le preset en « personnalisé ».
+  const setC = (patch: Partial<typeof c>) =>
+    set((cur) => ({ ...cur, captions: { ...cur.captions, ...patch, typoPreset: Object.keys(patch).some((k) => TYPO_KEYS.has(k)) ? "personnalise" : cur.captions.typoPreset } }));
+  const [available, setAvailable] = useState<Record<string, boolean>>({});
+  useEffect(() => {
+    // Vérification réelle dans le navigateur : la police est-elle installée et utilisée ?
+    const fams = [...new Set([c.fontFamily, c.emphasisFontFamily].filter(Boolean))];
+    setAvailable(Object.fromEntries(fams.map((f) => [f, fontIsAvailable(f, c.fontWeight)])));
+  }, [c.fontFamily, c.emphasisFontFamily, c.fontWeight]);
   return (
     <Section title="Sous-titres" hint="Placés automatiquement dans la zone sûre (hors des boutons de TikTok / Reels).">
       <Toggle label="Afficher les sous-titres" checked={c.enabled} onChange={(v) => setC({ enabled: v })} />
       <Row label="Style">
         <Select value={c.style} options={CAPTION_STYLES} onChange={(style) => setC({ style })} />
+      </Row>
+      <div className="grid gap-1">
+        <span className="text-sm text-zinc-200">Typographie</span>
+        <div className="flex flex-wrap gap-1">
+          {(Object.keys(TYPO_PRESETS) as (keyof typeof TYPO_PRESETS)[]).map((id) => (
+            <Button key={id} variant={c.typoPreset === id ? "primary" : "secondary"} title={TYPO_PRESETS[id].description} onClick={() => set((cur) => ({ ...cur, captions: applyTypoPreset(cur.captions, id) }))}>
+              {TYPO_PRESETS[id].label}
+            </Button>
+          ))}
+          {c.typoPreset === "personnalise" ? <Badge tone="info">personnalisé</Badge> : null}
+        </div>
+        <span className="text-[11px] text-zinc-500">{c.typoPreset !== "personnalise" ? TYPO_PRESETS[c.typoPreset].description : "Réglages modifiés à la main."}</span>
+      </div>
+      <Row label="Police des mots-clés" hint="Vide = même police que le texte">
+        <Select value={c.emphasisFontFamily} options={[{ id: "", label: "— même police —" }, ...FONT_CHOICES]} onChange={(emphasisFontFamily) => setC({ emphasisFontFamily })} />
+      </Row>
+      <div className="flex flex-wrap gap-1 text-xs">
+        {Object.entries(available).map(([f, ok]) => (
+          <Badge key={f} tone={ok ? "ok" : "err"}>
+            {f} : {ok ? "disponible" : "absente (police de secours utilisée)"}
+          </Badge>
+        ))}
+      </div>
+      <Row label="Couleur du contour">
+        <ColorInput value={c.strokeColor} onChange={(v) => setC({ strokeColor: v })} />
+      </Row>
+      <Row label="Ombre douce">
+        <Slider value={c.shadowStrength} min={0} max={1} step={0.05} onChange={(v) => setC({ shadowStrength: v })} />
+      </Row>
+      <Row label="Lueur" hint="0 = aucune">
+        <Slider value={c.glow} min={0} max={1} step={0.05} onChange={(v) => setC({ glow: v })} />
+      </Row>
+      <Row label="Couleur de la lueur">
+        <ColorInput value={c.glowColor} onChange={(v) => setC({ glowColor: v })} />
+      </Row>
+      <Row label="Reflet brillant" hint="0 = texte plat ; subtil vers 0,3 ; marqué au-delà de 0,6">
+        <Slider value={c.gloss} min={0} max={1} step={0.05} onChange={(v) => setC({ gloss: v })} />
       </Row>
       <Row label="Police">
         <Select value={c.fontFamily} options={FONT_CHOICES} onChange={(fontFamily) => setC({ fontFamily })} />
@@ -351,7 +400,9 @@ export const CaptionPanel: React.FC<P> = ({ s, set }) => {
 const ZOOM_OPTIONS = (Object.keys(ZOOM_PRESETS) as ZoomKind[]).map((k) => ({ id: k, label: ZOOM_PRESETS[k].label }));
 const EFFECT_OPTIONS = (Object.keys(EFFECT_LABELS) as EffectKind[]).map((k) => ({ id: k, label: EFFECT_LABELS[k].label }));
 
-export const MotionPanel: React.FC<P & { currentEdit: number; plan: EditPlan | null; catalog: AssetEntry[] | null }> = ({ s, set, currentEdit, plan, catalog }) => {
+type FaceMarking = { marking: boolean; setMarking: (v: boolean) => void; size: number; setSize: (v: number) => void; currentSrc: number | null };
+
+export const MotionPanel: React.FC<P & { currentEdit: number; plan: EditPlan | null; catalog: AssetEntry[] | null; face: FaceMarking }> = ({ s, set, currentEdit, plan, catalog, face }) => {
   const z = s.zoom;
   const e = s.effects;
   const setZ = (patch: Partial<typeof z>) => set((cur) => ({ ...cur, zoom: { ...cur.zoom, ...patch } }));
@@ -364,7 +415,39 @@ export const MotionPanel: React.FC<P & { currentEdit: number; plan: EditPlan | n
   const [lottiePath, setLottiePath] = useState<string>("");
   return (
     <>
-      <Section title="Zooms (caméra virtuelle)" hint="Zooms déterministes, jamais en dessous du cadrage d'origine : aucune bande noire.">
+      <Section title="Cadrage sur le visage" hint="Le zoom vise le visage : échelle et position sont animées ensemble, le front et le menton restent dans le cadre, jamais de bande noire.">
+        <Toggle label="Cadrer les zooms sur le visage" checked={z.followFace} onChange={(v) => setZ({ followFace: v })} />
+        <div className="flex flex-wrap items-center gap-2">
+          <Button variant={face.marking ? "primary" : "secondary"} onClick={() => face.setMarking(!face.marking)}>
+            {face.marking ? "Terminer le marquage" : "Marquer le visage sur l'aperçu"}
+          </Button>
+          <span className="text-xs text-zinc-400">{face.marking ? "Avancez la vidéo puis cliquez sur le visage. Un repère tous les quelques secondes suffit s'il bouge." : `${z.faceKeyframes.length} repère(s) de visage.`}</span>
+        </div>
+        <Row label="Taille du visage" hint="Hauteur menton → front, en part de l'image">
+          <Slider value={face.size} min={0.08} max={0.6} step={0.01} onChange={face.setSize} />
+        </Row>
+        {z.faceKeyframes.length ? (
+          <ul className="max-h-32 space-y-1 overflow-y-auto text-xs">
+            {z.faceKeyframes.map((k) => (
+              <li key={k.t} className="flex items-center justify-between rounded border border-white/10 px-2 py-1 text-zinc-300">
+                {k.t.toFixed(2)} s (source) · x {Math.round(k.x * 100)} % · y {Math.round(k.y * 100)} % · taille {Math.round(k.h * 100)} %
+                <Button variant="ghost" onClick={() => setZ({ faceKeyframes: z.faceKeyframes.filter((x) => x.t !== k.t) })}>Retirer</Button>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        {z.faceKeyframes.length ? <Button variant="ghost" className="w-fit" onClick={() => setZ({ faceKeyframes: [] })}>Effacer tous les repères</Button> : null}
+        <Row label="Fluidité" hint="Durée des mouvements (1 = normal, 2 = très doux)">
+          <Slider value={z.smoothness} min={0.6} max={2.5} step={0.05} unit="×" onChange={(v) => setZ({ smoothness: v })} />
+        </Row>
+        <Row label="Recentrage du visage" hint="0 = reste en place, 1 = rejoint la cible pendant le zoom">
+          <Slider value={z.recenter} min={0} max={1} step={0.05} onChange={(v) => setZ({ recenter: v })} />
+        </Row>
+        <Row label="Hauteur du visage à l'écran" hint="Position visée pendant le zoom (0 = haut)">
+          <Slider value={z.targetY} min={0.2} max={0.6} step={0.01} onChange={(v) => setZ({ targetY: v })} />
+        </Row>
+      </Section>
+      <Section title="Zooms (caméra virtuelle)" hint="Zooms déterministes et continus : chaque mouvement part de l'échelle réelle, courbes sans à-coup.">
         <Toggle label="Activer les zooms" checked={z.enabled} onChange={(v) => setZ({ enabled: v })} />
         <Row label="Intensité">
           <Slider value={z.intensity} min={0} max={1.5} step={0.05} onChange={(v) => setZ({ intensity: v })} />
@@ -430,7 +513,7 @@ export const MotionPanel: React.FC<P & { currentEdit: number; plan: EditPlan | n
           </ul>
         ) : null}
         {plan ? <p className="text-xs text-zinc-500">{plan.zooms.length} zoom(s) dans le montage actuel.</p> : null}
-        <Unavailable>suivi automatique du visage (le point d&apos;ancrage se règle à la main).</Unavailable>
+        <Unavailable>détection automatique du visage : aucune bibliothèque de détection n&apos;est installée et le navigateur n&apos;en fournit pas. Marquez le visage à la main ci-dessous (détection automatique possible avec un modèle à télécharger, sur votre accord).</Unavailable>
       </Section>
 
       <Section title="Effets visuels" hint="Chaque effet est optionnel. À utiliser quand il sert le propos.">

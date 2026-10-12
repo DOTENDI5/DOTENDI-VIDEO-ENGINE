@@ -1,7 +1,7 @@
 {
  "version": 1,
- "analyzerVersion": 2,
- "generatedAt": "2026-10-11T23:03:49.064Z",
+ "analyzerVersion": 3,
+ "generatedAt": "2026-10-12T00:07:28.027Z",
  "root": "public/assets",
  "assets": [
   {
@@ -65,6 +65,7 @@
     "glyphCount": 1030
    },
    "lottie": null,
+   "lut": null,
    "verified": false,
    "validation": {
     "status": "incomplet",
@@ -137,6 +138,7 @@
     "glyphCount": 864
    },
    "lottie": null,
+   "lut": null,
    "verified": false,
    "validation": {
     "status": "incomplet",
@@ -209,6 +211,7 @@
     "glyphCount": 1019
    },
    "lottie": null,
+   "lut": null,
    "verified": false,
    "validation": {
     "status": "incomplet",
@@ -281,6 +284,7 @@
     "glyphCount": 5344
    },
    "lottie": null,
+   "lut": null,
    "verified": false,
    "validation": {
     "status": "incomplet",
@@ -353,6 +357,7 @@
     "glyphCount": 2443
    },
    "lottie": null,
+   "lut": null,
    "verified": false,
    "validation": {
     "status": "incomplet",
@@ -425,6 +430,7 @@
     "glyphCount": 1179
    },
    "lottie": null,
+   "lut": null,
    "verified": false,
    "validation": {
     "status": "incomplet",
@@ -497,6 +503,7 @@
     "glyphCount": 1397
    },
    "lottie": null,
+   "lut": null,
    "verified": false,
    "validation": {
     "status": "incomplet",
@@ -582,6 +589,7 @@
     "layers": 1,
     "hasImages": false
    },
+   "lut": null,
    "verified": true,
    "validation": {
     "status": "ok",
@@ -590,6 +598,219 @@
    },
    "duplicateOf": [],
    "notes": "Animation de démonstration, à remplacer par vos propres fichiers Lottie."
+  },
+  {
+   "id": "lut-52998f497e",
+   "type": "lut",
+   "name": "chaud-doux-demo.cube",
+   "path": "assets/luts/chaud-doux-demo.cube",
+   "origin": "bibliotheque",
+   "category": "LUTS",
+   "subcategory": "créative",
+   "format": "cube",
+   "sizeBytes": 970386,
+   "durationSec": null,
+   "width": null,
+   "height": null,
+   "fps": null,
+   "sampleRate": null,
+   "channels": null,
+   "hash": "52998f497e789e38019cb221b6e1d148bda44eb3",
+   "mtimeMs": 1791763646465.354,
+   "tags": [
+    {
+     "value": "chaud",
+     "source": "utilisateur"
+    },
+    {
+     "value": "doux",
+     "source": "utilisateur"
+    },
+    {
+     "value": "demo",
+     "source": "nom-de-fichier"
+    }
+   ],
+   "keywords": [],
+   "mood": [
+    "chaleureux"
+   ],
+   "intensity": null,
+   "energy": null,
+   "emotion": [],
+   "useCases": [
+    "intérieur",
+    "portrait"
+   ],
+   "verifiedSubjects": [],
+   "momentsOfInterest": [],
+   "license": {
+    "status": "documentee",
+    "name": "Créé pour ce projet (démonstration)",
+    "source": "Calculé par Claude Code pour DOTENDI (src/editor/lut.ts → writeCube), aucune ressource tierce",
+    "url": null,
+    "restrictions": null
+   },
+   "roleHypotheses": [],
+   "audio": null,
+   "video": null,
+   "font": null,
+   "lottie": null,
+   "lut": {
+    "size": 33,
+    "title": "Chaud doux (demo)",
+    "guessedCategory": null,
+    "guessReason": null
+   },
+   "verified": true,
+   "validation": {
+    "status": "ok",
+    "missing": [],
+    "errors": []
+   },
+   "duplicateOf": [],
+   "notes": "Look de démonstration modéré : réchauffe les tons moyens, épargne les hautes lumières."
+  },
+  {
+   "id": "lut-3c70c9dbf6",
+   "type": "lut",
+   "name": "froid-contraste-demo.cube",
+   "path": "assets/luts/froid-contraste-demo.cube",
+   "origin": "bibliotheque",
+   "category": "LUTS",
+   "subcategory": "créative",
+   "format": "cube",
+   "sizeBytes": 970391,
+   "durationSec": null,
+   "width": null,
+   "height": null,
+   "fps": null,
+   "sampleRate": null,
+   "channels": null,
+   "hash": "3c70c9dbf6ee44a605939f7cd4c2532989db7406",
+   "mtimeMs": 1791763646508.438,
+   "tags": [
+    {
+     "value": "froid",
+     "source": "utilisateur"
+    },
+    {
+     "value": "contraste",
+     "source": "utilisateur"
+    },
+    {
+     "value": "demo",
+     "source": "nom-de-fichier"
+    }
+   ],
+   "keywords": [],
+   "mood": [
+    "sobre",
+    "corporate"
+   ],
+   "intensity": null,
+   "energy": null,
+   "emotion": [],
+   "useCases": [
+    "ambiance sérieuse"
+   ],
+   "verifiedSubjects": [],
+   "momentsOfInterest": [],
+   "license": {
+    "status": "documentee",
+    "name": "Créé pour ce projet (démonstration)",
+    "source": "Calculé par Claude Code pour DOTENDI (src/editor/lut.ts → writeCube), aucune ressource tierce",
+    "url": null,
+    "restrictions": null
+   },
+   "roleHypotheses": [],
+   "audio": null,
+   "video": null,
+   "font": null,
+   "lottie": null,
+   "lut": {
+    "size": 33,
+    "title": "Froid contraste (demo)",
+    "guessedCategory": null,
+    "guessReason": null
+   },
+   "verified": true,
+   "validation": {
+    "status": "ok",
+    "missing": [],
+    "errors": []
+   },
+   "duplicateOf": [],
+   "notes": "Look de démonstration : légère courbe en S, ombres froides, tons chair moins affectés."
+  },
+  {
+   "id": "lut-68c69fb703",
+   "type": "lut",
+   "name": "identite-test.cube",
+   "path": "assets/luts/identite-test.cube",
+   "origin": "bibliotheque",
+   "category": "LUTS",
+   "subcategory": "test technique",
+   "format": "cube",
+   "sizeBytes": 132746,
+   "durationSec": null,
+   "width": null,
+   "height": null,
+   "fps": null,
+   "sampleRate": null,
+   "channels": null,
+   "hash": "68c69fb70392983a81d42b3a474f0e49239e6c03",
+   "mtimeMs": 1791763646412.3694,
+   "tags": [
+    {
+     "value": "identité",
+     "source": "utilisateur"
+    },
+    {
+     "value": "test",
+     "source": "utilisateur"
+    },
+    {
+     "value": "identite",
+     "source": "nom-de-fichier"
+    }
+   ],
+   "keywords": [],
+   "mood": [],
+   "intensity": null,
+   "energy": null,
+   "emotion": [],
+   "useCases": [
+    "vérifier que le pipeline LUT ne modifie pas l'image"
+   ],
+   "verifiedSubjects": [],
+   "momentsOfInterest": [],
+   "license": {
+    "status": "documentee",
+    "name": "Créé pour ce projet (démonstration)",
+    "source": "Calculé par Claude Code pour DOTENDI (src/editor/lut.ts → writeCube), aucune ressource tierce",
+    "url": null,
+    "restrictions": null
+   },
+   "roleHypotheses": [],
+   "audio": null,
+   "video": null,
+   "font": null,
+   "lottie": null,
+   "lut": {
+    "size": 17,
+    "title": "Identite (test technique)",
+    "guessedCategory": null,
+    "guessReason": null
+   },
+   "verified": true,
+   "validation": {
+    "status": "ok",
+    "missing": [],
+    "errors": []
+   },
+   "duplicateOf": [],
+   "notes": "LUT neutre : à 100 %, l'image doit rester identique."
   },
   {
    "id": "sfx-f998b69182",
@@ -656,6 +877,7 @@
    "video": null,
    "font": null,
    "lottie": null,
+   "lut": null,
    "verified": false,
    "validation": {
     "status": "incomplet",
@@ -740,6 +962,7 @@
    "video": null,
    "font": null,
    "lottie": null,
+   "lut": null,
    "verified": false,
    "validation": {
     "status": "incomplet",
@@ -824,6 +1047,7 @@
    "video": null,
    "font": null,
    "lottie": null,
+   "lut": null,
    "verified": false,
    "validation": {
     "status": "incomplet",
@@ -901,6 +1125,7 @@
    "video": null,
    "font": null,
    "lottie": null,
+   "lut": null,
    "verified": false,
    "validation": {
     "status": "incomplet",
@@ -977,6 +1202,7 @@
    "video": null,
    "font": null,
    "lottie": null,
+   "lut": null,
    "verified": false,
    "validation": {
     "status": "incomplet",
@@ -992,14 +1218,15 @@
   }
  ],
  "report": {
-  "generatedAt": "2026-10-11T23:03:49.064Z",
+  "generatedAt": "2026-10-12T00:07:28.027Z",
   "counts": {
    "sfx": 5,
    "music": 0,
    "lottie": 1,
    "broll": 0,
    "image": 0,
-   "font": 7
+   "font": 7,
+   "lut": 3
   },
   "missingFiles": [],
   "unsupported": [],

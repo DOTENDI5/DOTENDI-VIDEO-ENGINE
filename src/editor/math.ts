@@ -29,6 +29,9 @@ export const ease = (id: EasingId, t: number): number => {
       return 1 - (1 - x) ** 3;
     case "easeInOut":
       return x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2;
+    case "smooth":
+      // « smootherstep » : vitesse ET accélération nulles aux deux extrémités (aucun à-coup).
+      return x * x * x * (x * (x * 6 - 15) + 10);
     case "spring":
       return springCurve(x);
   }

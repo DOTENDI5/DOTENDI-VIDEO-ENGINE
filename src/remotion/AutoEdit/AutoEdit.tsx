@@ -1,10 +1,9 @@
 import React from "react";
 import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
 import { cutFadeGain, fadeGain, musicVolumeAt } from "../../editor/audio.ts";
-import { shakeOffset } from "../../editor/effects.ts";
 import { clamp } from "../../editor/math.ts";
 import type { BrollClip, EditPlan } from "../../editor/types.ts";
-import { cameraAt, cutTransitionAt } from "../../editor/zoom.ts";
+import { frameTransformAt } from "../../editor/camera.ts";
 import { Captions } from "./Captions.tsx";
 import { EffectsLayer } from "./Effects.tsx";
 import { LottieOverlay } from "./LottieOverlay.tsx";
@@ -15,36 +14,19 @@ export type AutoEditProps = { plan: EditPlan; media: MediaBase };
 /** Vidéo principale découpée + caméra virtuelle (zoom, déplacement, shake, flou). */
 const MainVideo: React.FC<AutoEditProps> = ({ plan, media }) => {
   const frame = useCurrentFrame();
-  const { fps, width, height } = useVideoConfig();
-  const t = frame / fps;
+  const { width, height } = useVideoConfig();
   const segs = plan.timeline.segments;
-  const segIndex = Math.max(0, segs.findIndex((s) => frame >= s.editStartFrame && frame < s.editEndFrame));
-  const cam = cameraAt(t, plan.zooms, plan.baseScales[segIndex] ?? 1, plan.zoom);
-  const tr = cutTransitionAt(t, plan.cutTransitions, plan.zoom.intensity, cam.anchorX);
-
-  let shakeX = tr.shiftX * width;
-  let shakeY = 0;
-  let blur = tr.blurPx * (width / 1080);
-  for (const e of plan.effects) {
-    if (t < e.start || t >= e.start + e.duration) continue;
-    if (e.kind === "shake" || e.kind === "impact") {
-      const o = shakeOffset(t, e, 18 * (width / 1080));
-      shakeX += o.x;
-      shakeY += o.y;
-    } else if (e.kind === "flou") {
-      blur = Math.max(blur, 18 * e.intensity * Math.sin(Math.PI * clamp((t - e.start) / e.duration)));
-    }
-  }
+  // Cadrage complet (zoom + visage + transitions + secousses), calculé par une fonction pure testée.
+  const f = frameTransformAt(plan, frame, width, height);
   const src = mediaUrl(media, plan.source.media);
-  const objectPosition = `${plan.zoom.anchorX * 100}% ${plan.zoom.anchorY * 100}%`;
+  const objectPosition = `${f.objectX * 100}% ${f.objectY * 100}%`;
 
   return (
     <AbsoluteFill
       style={{
-        transformOrigin: `${cam.anchorX * 100}% ${cam.anchorY * 100}%`,
-        // La poussée de transition reste ≥ 1 : jamais de bande noire, même pendant un glissement.
-        transform: `translate(${cam.translateX * width + shakeX}px, ${cam.translateY * height + shakeY}px) scale(${cam.scale * tr.scaleMul})`,
-        filter: blur > 0.3 ? `blur(${blur}px)` : undefined,
+        transformOrigin: "0 0",
+        transform: `translate(${f.tx * width}px, ${f.ty * height}px) scale(${f.scale})`,
+        filter: f.blurPx > 0.3 ? `blur(${f.blurPx}px)` : undefined,
       }}
     >
       {segs.map((s, i) => (

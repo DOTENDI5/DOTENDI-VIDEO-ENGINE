@@ -20,6 +20,17 @@ export type MediaInfo = {
   sizeBytes: number;
   formatName: string;
   rotation: number;
+  /** Métadonnées colorimétriques lues par FFprobe (absentes sur les anciens projets). */
+  color?: {
+    pixFmt: string | null;
+    space: string | null;
+    transfer: string | null;
+    primaries: string | null;
+    range: string | null;
+    bitDepth: number | null;
+    /** Transfert PQ (smpte2084) ou HLG (arib-std-b67) : contenu HDR. */
+    hdr: boolean;
+  };
 };
 
 // ---------- Silences ----------
@@ -114,7 +125,21 @@ export type CaptionSettings = {
   maxPageDurationSec: number;
   /** Mots (sans accents ni casse) à mettre en évidence. */
   keywords: string[];
+  /** Preset typographique appliqué en dernier (les réglages restent modifiables ensuite). */
+  typoPreset: TypoPresetId;
+  /** Police des mots mis en évidence ("" = même police que le texte). */
+  emphasisFontFamily: string;
+  strokeColor: string;
+  /** Ombre portée 0..1. */
+  shadowStrength: number;
+  /** Lueur 0..1 (0 = aucune) et sa couleur. */
+  glow: number;
+  glowColor: string;
+  /** Reflet brillant 0..1 (0 = texte plat). */
+  gloss: number;
 };
+
+export type TypoPresetId = "clean" | "bold" | "cinematic" | "futuristicGloss" | "glamGloss" | "personnalise";
 
 export type CaptionWord = {
   text: string;
@@ -127,7 +152,7 @@ export type CaptionWord = {
 export type CaptionPage = { start: number; end: number; words: CaptionWord[] };
 
 // ---------- Zooms ----------
-export type EasingId = "linear" | "easeIn" | "easeOut" | "easeInOut" | "spring";
+export type EasingId = "linear" | "easeIn" | "easeOut" | "easeInOut" | "smooth" | "spring";
 
 export type ZoomKind =
   | "lentIn"
@@ -185,11 +210,22 @@ export type ZoomSettings = {
   cutTransition: CutTransition;
   /** Écart minimal entre deux transitions (évite d'en mettre à chaque coupe). */
   cutTransitionMinGapSec: number;
+  /** Fluidité : multiplie la durée des mouvements (0,6 = vif, 2 = très doux). */
+  smoothness: number;
+  /** Recentrage du visage pendant le zoom (0 = reste en place, 1 = rejoint la cible). */
+  recenter: number;
+  /** Hauteur à l'écran où placer le visage quand on zoome (0 = haut). */
+  targetY: number;
+  /** Cadrer les zooms sur le visage (repères ou détection), sinon sur le point d'ancrage. */
+  followFace: boolean;
+  /** Repères du visage saisis à la main (chronologie SOURCE, coordonnées normalisées). */
+  faceKeyframes: { t: number; x: number; y: number; h: number }[];
 };
 
 export type CutTransition = "aucune" | "zoom" | "glissement";
 
-export type CameraState = { scale: number; anchorX: number; anchorY: number; translateX: number; translateY: number };
+/** Zoom calculé à un instant (le cadrage autour du visage est calculé par computeFraming). */
+export type CameraState = { scale: number; panX: number; panY: number };
 
 // ---------- Effets graphiques ----------
 export type EffectKind =
@@ -256,6 +292,8 @@ export type BrollClip = {
   keepAudio: boolean;
   /** Mot de la transcription auquel le B-roll est rattaché (il suit les coupes). */
   linkedWordId: string | null;
+  /** Étalonnage propre à ce clip (indépendant de la vidéo principale). */
+  color?: ColorGrade;
   /** Coin de l'incrustation (mode « incrustation ») : à choisir pour ne pas couvrir le visage. */
   corner?: "hautGauche" | "hautDroite" | "milieuGauche" | "milieuDroite";
 };
@@ -369,6 +407,9 @@ export type ExportSettings = {
   previewScale: number;
 };
 
+/** Étalonnage par LUT 3D : fichier .cube de la bibliothèque, intensité 0..1. */
+export type ColorGrade = { enabled: boolean; lut: MediaRef | null; intensity: number };
+
 export type ProjectSettings = {
   presetId: string;
   format: FormatId;
@@ -381,6 +422,8 @@ export type ProjectSettings = {
   music: MusicSettings;
   audio: AudioSettings;
   brolls: BrollClip[];
+  /** Étalonnage de la vidéo principale. */
+  color: ColorGrade;
   theme: Theme;
   export: ExportSettings;
 };
@@ -399,7 +442,9 @@ export type EditPlan = {
   baseScales: number[];
   captions: { settings: CaptionSettings; pages: CaptionPage[] };
   zooms: ZoomEvent[];
-  zoom: Pick<ZoomSettings, "maxScale" | "anchorX" | "anchorY" | "intensity">;
+  zoom: Pick<ZoomSettings, "maxScale" | "anchorX" | "anchorY" | "intensity" | "recenter" | "targetY">;
+  /** Trajectoire lissée du visage (chronologie SOURCE) ; null = cadrage sur le point d'ancrage. */
+  face: import("./face.ts").FaceTrack | null;
   effects: EffectEvent[];
   /** Fondus d'ouverture / de fermeture de la vidéo (0 = aucun). */
   fades: { inSec: number; outSec: number };

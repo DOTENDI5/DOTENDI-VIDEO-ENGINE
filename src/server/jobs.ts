@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import { UserError } from "./paths.ts";
 import { log } from "./projects.ts";
 
-export type JobKind = "silences" | "transcription" | "rendu-apercu" | "rendu-final";
+export type JobKind = "silences" | "transcription" | "rendu-apercu" | "rendu-final" | "etalonnage";
 export type JobStatus = "en-attente" | "en-cours" | "termine" | "annule" | "erreur";
 
 export type Job = {

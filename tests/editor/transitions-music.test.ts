@@ -7,7 +7,7 @@ import { BUILTIN_SFX, buildSfxEvents } from "../../src/editor/sfx.ts";
 import { buildTimeline } from "../../src/editor/timeline.ts";
 import type { MediaInfo } from "../../src/editor/types.ts";
 import { sanitizeSettings } from "../../src/editor/validate.ts";
-import { CUT_TRANSITION_HALF_SEC, cutTransitionAt, pickCutTransitions } from "../../src/editor/zoom.ts";
+import { CUT_TRANSITION_HALF_SEC, computeFraming, cutTransitionAt, pickCutTransitions } from "../../src/editor/zoom.ts";
 
 const music = { ...defaultSettings().music, enabled: true, volume: 0.5, fadeInSec: 0, fadeOutSec: 1, ducking: false };
 
@@ -47,13 +47,12 @@ describe("transitions aux coupes", () => {
   });
   it("le glissement ne découvre jamais de bande noire, même avec un ancrage décentré", () => {
     const tr = [{ time: 5, kind: "glissement" as const }];
-    for (const anchorX of [0.1, 0.5, 0.9]) {
+    for (const faceX of [0.1, 0.5, 0.9]) {
       for (let t = 5 - CUT_TRANSITION_HALF_SEC; t <= 5 + CUT_TRANSITION_HALF_SEC; t += 0.01) {
-        const c = cutTransitionAt(t, tr, 1.5, anchorX);
-        // Marges créées par l'agrandissement autour du point d'ancrage.
-        const left = anchorX * (c.scaleMul - 1);
-        const right = (1 - anchorX) * (c.scaleMul - 1);
-        assert.ok(c.shiftX <= left + 1e-9 && -c.shiftX <= right + 1e-9, `t=${t.toFixed(2)} ancrage ${anchorX}`);
+        const c = cutTransitionAt(t, tr, 1.5);
+        const f = computeFraming({ scale: c.scaleMul, maxScale: 2, panX: 0, panY: 0, shiftX: c.shiftX, face: { x: faceX, y: 0.4, h: 0.2, known: true }, target: { x: 0.5, y: 0.36 }, recenter: 0.6 });
+        // Image couvrant le cadre : bord gauche ≤ 0 et bord droit ≥ 1 (idem en vertical).
+        assert.ok(f.tx <= 1e-9 && f.scale + f.tx >= 1 - 1e-9 && f.ty <= 1e-9 && f.scale + f.ty >= 1 - 1e-9, `t=${t.toFixed(2)} visage ${faceX}`);
       }
     }
   });

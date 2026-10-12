@@ -18,5 +18,64 @@
   },
   "verified": true,
   "notes": "Animation de démonstration, à remplacer par vos propres fichiers Lottie."
+ },
+ "assets/luts/identite-test.cube": {
+  "category": "LUTS",
+  "subcategory": "test technique",
+  "tags": [
+   "identité",
+   "test"
+  ],
+  "useCases": [
+   "vérifier que le pipeline LUT ne modifie pas l'image"
+  ],
+  "license": {
+   "name": "Créé pour ce projet (démonstration)",
+   "source": "Calculé par Claude Code pour DOTENDI (src/editor/lut.ts → writeCube), aucune ressource tierce"
+  },
+  "verified": true,
+  "notes": "LUT neutre : à 100 %, l'image doit rester identique."
+ },
+ "assets/luts/chaud-doux-demo.cube": {
+  "category": "LUTS",
+  "subcategory": "créative",
+  "tags": [
+   "chaud",
+   "doux"
+  ],
+  "mood": [
+   "chaleureux"
+  ],
+  "useCases": [
+   "intérieur",
+   "portrait"
+  ],
+  "license": {
+   "name": "Créé pour ce projet (démonstration)",
+   "source": "Calculé par Claude Code pour DOTENDI (src/editor/lut.ts → writeCube), aucune ressource tierce"
+  },
+  "verified": true,
+  "notes": "Look de démonstration modéré : réchauffe les tons moyens, épargne les hautes lumières."
+ },
+ "assets/luts/froid-contraste-demo.cube": {
+  "category": "LUTS",
+  "subcategory": "créative",
+  "tags": [
+   "froid",
+   "contraste"
+  ],
+  "mood": [
+   "sobre",
+   "corporate"
+  ],
+  "useCases": [
+   "ambiance sérieuse"
+  ],
+  "license": {
+   "name": "Créé pour ce projet (démonstration)",
+   "source": "Calculé par Claude Code pour DOTENDI (src/editor/lut.ts → writeCube), aucune ressource tierce"
+  },
+  "verified": true,
+  "notes": "Look de démonstration : légère courbe en S, ombres froides, tons chair moins affectés."
  }
 }

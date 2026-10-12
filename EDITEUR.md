@@ -96,3 +96,47 @@ Chemins modifiables par variables d'environnement : `DOTENDI_FFMPEG`, `DOTENDI_F
   import d'un **dossier** de SFX (catégorie devinée d'après le nom du fichier).
 - **B-roll** : import d'un **dossier** de médias, choix du coin de l'incrustation pour ne pas
   couvrir le visage.
+
+## Cadrage, étalonnage et typographie (version 1.2)
+
+### Zooms centrés sur le visage
+- Les zooms avant et arrière suivent une courbe douce (vitesse nulle au début et à la fin) ;
+  un zoom arrière refait exactement le chemin inverse du zoom avant. Deux zooms qui se
+  chevauchent sont fondus (0,5 s) au lieu de sauter.
+- Le cadrage ne laisse jamais de bande noire, garde le front et le menton dans l'image et
+  limite le grossissement si le visage est déjà grand.
+- **Il n'y a pas de détection automatique de visage** dans ce projet. On indique la position
+  du visage à la main : onglet *Zooms & effets* → *Cadrage sur le visage* → **Marquer le
+  visage**, puis cliquer sur le visage dans l'aperçu (un repère à chaque moment où la personne
+  bouge). Entre deux repères, la position est interpolée et lissée. Sans repère, le zoom se
+  centre sur le point d'ancrage réglé.
+- Réglages : douceur, recentrage (0 = aucun, 1 = visage au centre), hauteur des yeux visée,
+  taille du visage.
+
+### Étalonnage (LUT)
+- Onglet **Étalonnage** : choisir une LUT de la bibliothèque, régler l'intensité
+  (0 % = image d'origine, 100 % = look complet), comparer avant/après avec le curseur.
+  Chaque B-roll a son propre réglage. *Réinitialiser* remet l'image d'origine.
+- L'aperçu d'une image est calculé dans le navigateur ; le rendu final est fait par FFmpeg
+  avec la même formule (écart mesuré ≤ 1 niveau sur 255). *Préparer l'aperçu étalonné* permet
+  de voir la vidéo étalonnée dans le lecteur (environ 100 s pour 30 s de vidéo sur ce PC).
+- Les versions étalonnées sont mises en cache dans le dossier `graded/` du projet ;
+  l'original n'est jamais modifié.
+
+### HDR et espaces colorimétriques
+- Tout le pipeline est **SDR Rec.709, 8 bits**. Une LUT créative est un *look*, pas du HDR.
+- Les métadonnées couleur de chaque vidéo sont lues (matrice, transfert, primaires, plage,
+  profondeur). Une source HDR (PQ / HLG) ou Rec.2020 est **refusée** pour l'étalonnage, avec
+  un message, plutôt que de produire de fausses couleurs.
+- Un vrai export HDR demanderait : encodage 10 bits (HEVC Main10 ou ProRes), métadonnées
+  PQ/HLG et Rec.2020, conversion de tons (tone mapping) et de gamut, et une composition en
+  10 bits — Remotion compose en 8 bits. Non prévu à ce stade.
+
+### Typographie
+- Presets : **Clean**, **Bold**, **Cinematic**, **Futuristic Gloss** (brillance discrète) et
+  **Glam Gloss** (plus brillant, à choisir explicitement). Palette marine, jaune, blanc, gris ;
+  aucun rose imposé (l'ancien thème rose reste disponible au choix).
+- Réglables : police des mots-clés, couleur et épaisseur du contour, ombre, lueur, reflet.
+  Toute modification manuelle passe le preset en *Personnalisé*.
+- Seules des polices installées sur ce PC sont proposées ; un badge signale une police absente.
+  Au rendu, une police manquante est signalée dans le journal (« Police indisponible au rendu »).

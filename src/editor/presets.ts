@@ -28,13 +28,14 @@ export const FONT_CHOICES = [
   { id: "Trebuchet MS", label: "Trebuchet MS" },
 ];
 
+/** Palette de marque par défaut : bleu marine, jaune, blanc, gris neutres. */
 export const DOTENDI_THEME: Theme = {
   id: "dotendi",
-  name: "DOTENDI",
+  name: "DOTENDI (marine et jaune)",
   colors: {
-    accent: "#FF2D95",
-    accent2: "#7A5CFF",
-    background: "#0B1F5C",
+    accent: "#FFD23F",
+    accent2: "#9AA3B2",
+    background: "#0A1F44",
     text: "#FFFFFF",
     shadow: "rgba(0,0,0,0.75)",
   },
@@ -50,7 +51,15 @@ export const NEUTRAL_THEME: Theme = {
   logo: { enabled: false, media: null, text: "", position: "hautDroite", sizePx: 34, opacity: 0.8 },
 };
 
-export const THEMES: Theme[] = [DOTENDI_THEME, NEUTRAL_THEME];
+/** Ancienne palette rose, conservée comme choix explicite (plus jamais imposée). */
+export const DOTENDI_PINK_THEME: Theme = {
+  ...DOTENDI_THEME,
+  id: "dotendi-rose",
+  name: "DOTENDI rose (ancien)",
+  colors: { ...DOTENDI_THEME.colors, accent: "#FF2D95", accent2: "#7A5CFF", background: "#0B1F5C" },
+};
+
+export const THEMES: Theme[] = [DOTENDI_THEME, NEUTRAL_THEME, DOTENDI_PINK_THEME];
 
 const allSfx = (on: boolean): Record<SfxCategory, boolean> => ({
   whoosh: on,
@@ -82,7 +91,7 @@ export const defaultSettings = (): ProjectSettings => ({
     positionY: 0.66,
     textColor: "#FFFFFF",
     highlightColor: DOTENDI_THEME.colors.accent,
-    keywordColor: "#FFD400",
+    keywordColor: "#FFD23F",
     boxColor: DOTENDI_THEME.colors.background,
     shadow: true,
     strokePx: 6,
@@ -91,6 +100,13 @@ export const defaultSettings = (): ProjectSettings => ({
     maxCharsPerLine: 16,
     maxPageDurationSec: 2.2,
     keywords: [],
+    typoPreset: "bold",
+    emphasisFontFamily: "",
+    strokeColor: "#0A1F44",
+    shadowStrength: 0.7,
+    glow: 0,
+    glowColor: "#FFD23F",
+    gloss: 0,
   },
   zoom: {
     enabled: true,
@@ -110,6 +126,11 @@ export const defaultSettings = (): ProjectSettings => ({
     manual: [],
     cutTransition: "aucune",
     cutTransitionMinGapSec: 4,
+    smoothness: 1,
+    recenter: 0.6,
+    targetY: 0.36,
+    followFace: true,
+    faceKeyframes: [],
   },
   effects: {
     enabled: true,
@@ -153,6 +174,7 @@ export const defaultSettings = (): ProjectSettings => ({
   // saturation après la compression des plateformes) ; le limiteur ne s'applique que si nécessaire.
   audio: { voiceVolume: 1, cutFadeFrames: 1, normalize: false, targetLufs: -14, truePeakDb: -1.5, clipGuard: true },
   brolls: [],
+  color: { enabled: false, lut: null, intensity: 1 },
   theme: DOTENDI_THEME,
   export: { fileName: "montage", outputDir: null, crf: 20, x264Preset: "medium", audioBitrate: "192k", previewScale: 0.5 },
 });

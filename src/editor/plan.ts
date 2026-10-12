@@ -6,7 +6,8 @@ import { complement, computeCutPlan } from "./silence.ts";
 import { buildTimeline, mapIntervals } from "./timeline.ts";
 import { sanitizeWords } from "./transcript.ts";
 import type { EditPlan, Interval, MediaInfo, MediaRef, ProjectSettings, SfxAsset, Transcript } from "./types.ts";
-import { alternateBaseScales, buildZoomEvents, pickCutTransitions } from "./zoom.ts";
+import { alternateBaseScales, buildZoomEvents, pickCutTransitions, resolveZoomContinuity } from "./zoom.ts";
+import { DEFAULT_FACE_OPTIONS, type FaceTrackInput, buildFaceTrack } from "./face.ts";
 
 export type PlanInputs = {
   settings: ProjectSettings;
@@ -16,6 +17,8 @@ export type PlanInputs = {
   silences: Interval[] | null;
   transcript: Transcript | null;
   sfxLibrary: SfxAsset[];
+  /** Détections de visage fournies par un détecteur (prioritaires sur les repères manuels). */
+  faceInput?: FaceTrackInput | null;
 };
 
 /**
@@ -23,7 +26,7 @@ export type PlanInputs = {
  * plan. Elle est appelée par l'aperçu (navigateur) ET par le serveur avant le rendu, ce qui
  * garantit que l'export correspond à ce qui a été prévisualisé.
  */
-export const buildEditPlan = ({ settings: s, source, info, silences, transcript, sfxLibrary }: PlanInputs): EditPlan => {
+export const buildEditPlan = ({ settings: s, source, info, silences, transcript, sfxLibrary, faceInput = null }: PlanInputs): EditPlan => {
   const warnings: string[] = [];
   const fps = s.fps;
   const { width, height } = outputSize(s.format, info);
@@ -47,7 +50,30 @@ export const buildEditPlan = ({ settings: s, source, info, silences, transcript,
   // Les mots-clés servent aux zooms même si les sous-titres sont masqués.
   const keywordPages = s.captions.enabled ? pages : buildCaptionPages(words, timeline, { ...s.captions, enabled: true }).pages;
 
-  const zooms = buildZoomEvents(keywordPages, totalSec, s.zoom);
+  // Continuité des zooms : chaque mouvement part de l'échelle réelle à son début.
+  const cutTimes = timeline.segments.slice(1).map((seg) => seg.editStartFrame / fps);
+  const { events: zooms, noops } = resolveZoomContinuity(buildZoomEvents(keywordPages, totalSec, s.zoom), cutTimes, fps);
+  for (const z of noops) {
+    warnings.push(`Zoom arrière « ${z.kind} » à ${z.start.toFixed(2)} s sans effet : l'image n'est pas zoomée à ce moment (placez-le après un zoom avant ou sur une coupe).`);
+  }
+
+  // Visage : repères manuels (ou détections fournies), stabilisés dans le temps.
+  const faceSource = faceInput ?? (s.zoom.faceKeyframes.length ? { source: "manuel" as const, detector: null, samples: s.zoom.faceKeyframes.map((k) => ({ ...k, confidence: 1 })) } : null);
+  const face =
+    // Indépendant de l'activation des zooms : sert aussi au recadrage et au contrôle visuel.
+    s.zoom.followFace && faceSource
+      ? buildFaceTrack(faceSource, info.durationSec, {
+          ...DEFAULT_FACE_OPTIONS,
+          fallback: { x: s.zoom.anchorX, y: s.zoom.anchorY, h: DEFAULT_FACE_OPTIONS.fallback.h },
+          // Un repère manuel reste valable jusqu'au suivant (il n'y a pas de « perte » à gérer).
+          holdLostSec: faceSource.source === "manuel" ? Number.POSITIVE_INFINITY : DEFAULT_FACE_OPTIONS.holdLostSec,
+          // Entre deux repères manuels éloignés, une trajectoire plus douce.
+          smoothSec: faceSource.source === "manuel" ? 0.6 : DEFAULT_FACE_OPTIONS.smoothSec,
+        })
+      : null;
+  if (s.zoom.enabled && s.zoom.followFace && !face) {
+    warnings.push("Cadrage sur le visage activé mais aucune position de visage connue : les zooms visent le point d'ancrage réglé à la main. Marquez le visage dans l'onglet Zooms.");
+  }
   const baseScales = alternateBaseScales(timeline, s.zoom);
   const effects = buildEffects(zooms, s.effects, totalSec);
   const cutTransitions = pickCutTransitions(timeline, s.zoom);
@@ -83,7 +109,8 @@ export const buildEditPlan = ({ settings: s, source, info, silences, transcript,
     baseScales,
     captions: { settings: s.captions, pages },
     zooms,
-    zoom: { maxScale: s.zoom.maxScale, anchorX: s.zoom.anchorX, anchorY: s.zoom.anchorY, intensity: s.zoom.intensity },
+    zoom: { maxScale: s.zoom.maxScale, anchorX: s.zoom.anchorX, anchorY: s.zoom.anchorY, intensity: s.zoom.intensity, recenter: s.zoom.recenter, targetY: s.zoom.targetY },
+    face,
     cutTransitions,
     effects,
     fades: s.effects.enabled ? { inSec: s.effects.fadeInSec, outSec: s.effects.fadeOutSec } : { inSec: 0, outSec: 0 },

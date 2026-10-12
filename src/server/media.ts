@@ -17,6 +17,12 @@ type ProbeStream = {
   duration?: string;
   tags?: { rotate?: string };
   side_data_list?: { rotation?: number }[];
+  pix_fmt?: string;
+  color_space?: string;
+  color_transfer?: string;
+  color_primaries?: string;
+  color_range?: string;
+  bits_per_raw_sample?: string;
 };
 type ProbeJson = { streams?: ProbeStream[]; format?: { duration?: string; format_name?: string; size?: string } };
 
@@ -29,7 +35,7 @@ const rate = (r?: string) => {
 export const ffprobeJson = async (file: string, signal?: AbortSignal): Promise<ProbeJson> => {
   const r = await runProcess(
     toolPaths().ffprobe,
-    ["-v", "error", "-show_entries", "format=duration,format_name,size:stream=codec_type,codec_name,width,height,avg_frame_rate,r_frame_rate,sample_rate,channels,duration:stream_tags=rotate:stream_side_data=rotation", "-of", "json", file],
+    ["-v", "error", "-show_entries", "format=duration,format_name,size:stream=codec_type,codec_name,width,height,avg_frame_rate,r_frame_rate,sample_rate,channels,duration,pix_fmt,color_space,color_transfer,color_primaries,color_range,bits_per_raw_sample:stream_tags=rotate:stream_side_data=rotation", "-of", "json", file],
     { signal },
   );
   if (r.code !== 0) {
@@ -64,6 +70,16 @@ export const probeMedia = async (file: string): Promise<MediaInfo> => {
     sizeBytes: size,
     formatName: j.format?.format_name ?? "inconnu",
     rotation,
+    color: {
+      pixFmt: v.pix_fmt ?? null,
+      space: v.color_space ?? null,
+      transfer: v.color_transfer ?? null,
+      primaries: v.color_primaries ?? null,
+      range: v.color_range ?? null,
+      // Profondeur : champ explicite, sinon déduite du format de pixels (ex. yuv420p10le → 10).
+      bitDepth: v.bits_per_raw_sample ? Number(v.bits_per_raw_sample) : /p(\d{2})(le|be)$/.test(v.pix_fmt ?? "") ? Number(/p(\d{2})(le|be)$/.exec(v.pix_fmt ?? "")![1]) : 8,
+      hdr: /smpte2084|arib-std-b67/.test(v.color_transfer ?? ""),
+    },
   };
 };
 

@@ -54,6 +54,13 @@ export const sanitizeSettings = (raw: unknown): ProjectSettings => {
   c.maxWordsPerPage = Math.round(num(c.maxWordsPerPage, d.captions.maxWordsPerPage, 1, 12));
   c.maxCharsPerLine = Math.round(num(c.maxCharsPerLine, d.captions.maxCharsPerLine, 6, 40));
   c.maxPageDurationSec = num(c.maxPageDurationSec, d.captions.maxPageDurationSec, 0.5, 8);
+  c.typoPreset = oneOf(c.typoPreset, ["clean", "bold", "cinematic", "futuristicGloss", "glamGloss", "personnalise"] as const, d.captions.typoPreset);
+  c.emphasisFontFamily = typeof c.emphasisFontFamily === "string" && /^[\w\s-]{0,40}$/.test(c.emphasisFontFamily) ? c.emphasisFontFamily : "";
+  c.strokeColor = color(c.strokeColor, d.captions.strokeColor);
+  c.shadowStrength = num(c.shadowStrength, d.captions.shadowStrength, 0, 1);
+  c.glow = num(c.glow, 0, 0, 1);
+  c.glowColor = color(c.glowColor, d.captions.glowColor);
+  c.gloss = num(c.gloss, 0, 0, 1);
   c.keywords = Array.isArray(c.keywords) ? c.keywords.filter((k): k is string => typeof k === "string").slice(0, 200) : [];
   c.fontFamily = typeof c.fontFamily === "string" && /^[\w\s-]{1,40}$/.test(c.fontFamily) ? c.fontFamily : d.captions.fontFamily;
 
@@ -68,6 +75,16 @@ export const sanitizeSettings = (raw: unknown): ProjectSettings => {
   z.onSentences = Boolean(z.onSentences);
   z.cutTransition = oneOf(z.cutTransition, ["aucune", "zoom", "glissement"] as const, d.zoom.cutTransition);
   z.cutTransitionMinGapSec = num(z.cutTransitionMinGapSec, d.zoom.cutTransitionMinGapSec, 0.5, 30);
+  z.smoothness = num(z.smoothness, d.zoom.smoothness, 0.6, 2.5);
+  z.recenter = num(z.recenter, d.zoom.recenter, 0, 1);
+  z.targetY = num(z.targetY, d.zoom.targetY, 0.2, 0.6);
+  z.followFace = z.followFace === undefined ? d.zoom.followFace : Boolean(z.followFace);
+  z.faceKeyframes = Array.isArray(z.faceKeyframes)
+    ? z.faceKeyframes
+        .filter((k) => k && [k.t, k.x, k.y, k.h].every((v) => typeof v === "number" && Number.isFinite(v)) && k.t >= 0)
+        .map((k) => ({ t: k.t, x: clamp(k.x), y: clamp(k.y), h: clamp(k.h, 0.02, 1) }))
+        .slice(0, 500)
+    : [];
   z.rhythmEverySec = num(z.rhythmEverySec, d.zoom.rhythmEverySec, 1, 60);
   z.minGapSec = num(z.minGapSec, d.zoom.minGapSec, 0, 30);
   z.manual = Array.isArray(z.manual) ? z.manual.filter((e) => e && Number.isFinite(e.start) && e.kind in ZOOM_PRESETS) : [];
@@ -130,6 +147,14 @@ export const sanitizeSettings = (raw: unknown): ProjectSettings => {
         }))
     : [];
 
+  // Étalonnage : une LUT doit être une référence sûre vers un .cube ; intensité 0..1.
+  const grade = (g: unknown) => {
+    const x = (g ?? {}) as Partial<ProjectSettings["color"]>;
+    const lut = isSafeMediaRef(x.lut) && /\.cube$/i.test(x.lut.path) ? x.lut : null;
+    return { enabled: Boolean(x.enabled) && lut !== null, lut, intensity: num(x.intensity, 1, 0, 1) };
+  };
+  s.color = grade(s.color);
+  s.brolls = s.brolls.map((b) => (b.color ? { ...b, color: grade(b.color) } : b));
   const t = s.theme;
   for (const k of Object.keys(d.theme.colors) as (keyof typeof d.theme.colors)[]) t.colors[k] = color(t.colors[k], d.theme.colors[k]);
   t.logo.media = isSafeMediaRef(t.logo.media) ? t.logo.media : null;

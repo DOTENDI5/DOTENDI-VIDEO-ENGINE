@@ -26,6 +26,7 @@ bibliothèque : onglet **Assistant** (suggestions de SFX et de B-roll) et onglet
 | B-rolls | `public/assets/videos/b-roll/` | mp4, mov, m4v, webm |
 | Images | `public/assets/images/` | png, jpg, webp, gif, svg |
 | Polices | `public/assets/fonts/` | ttf, otf (pas de WOFF/WOFF2) |
+| LUTs (étalonnage) | `public/assets/luts/` | cube (LUT 3D uniquement) |
 
 2. Actualiser le catalogue : bouton **« Actualiser le catalogue »** dans `/library`, ou :
 
@@ -84,3 +85,18 @@ licence de toute ressource sur sa page d'origine avant de l'ajouter et de publie
 5 effets sonores (copies de `public/audio/`, origine non documentée), 1 animation Lottie de
 démonstration créée pour le projet, 7 polices système. **Aucune musique, aucun B-roll, aucune
 image** : les packs correspondants sont vides et affichent des pistes de recherche.
+
+## LUTs (étalonnage)
+
+- Aucune LUT n'est téléchargée automatiquement. Les 3 LUTs présentes (`identite-test.cube`,
+  `chaud-doux-demo.cube`, `froid-contraste-demo.cube`) ont été **générées pour ce projet**
+  à titre de démonstration ; ce ne sont pas des looks professionnels.
+- Pour ajouter une LUT : copier le `.cube` dans `public/assets/luts/`, lancer `npm run catalog`,
+  puis renseigner **sa licence et sa source** dans `/library`. Vérifiez la licence d'une LUT
+  achetée ou gratuite avant un usage commercial.
+- Le catalogue refuse les fichiers invalides (LUT 1D, taille absente ou hors 2–129, nombre de
+  valeurs incorrect) et affiche la raison.
+- Catégorie : *conversion technique* (Log → Rec.709), *transformation de gamut* (P3, 2020, ACES)
+  ou *créative*. La catégorie déduite du nom n'est qu'une **hypothèse** : confirmez-la. Une LUT
+  technique s'applique à une vidéo tournée dans le profil Log correspondant, pas à une vidéo
+  de téléphone ordinaire.

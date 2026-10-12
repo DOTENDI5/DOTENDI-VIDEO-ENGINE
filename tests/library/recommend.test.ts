@@ -10,7 +10,7 @@ const asset = (id: string, type: AssetEntry["type"], patch: Partial<AssetEntry> 
   id, type, name: `${id}.wav`, path: `assets/x/${id}`, origin: "bibliotheque", category: "", subcategory: null, format: "wav", sizeBytes: 1, durationSec: 0.3,
   width: null, height: null, fps: null, sampleRate: null, channels: null, hash: id, mtimeMs: 0, tags: [], keywords: [], mood: [], intensity: null, energy: null,
   emotion: [], useCases: [], verifiedSubjects: [], momentsOfInterest: [], license: { status: "inconnue", name: null, source: null, url: null, restrictions: null },
-  roleHypotheses: [], audio: null, video: null, font: null, lottie: null, verified: false, validation: { status: "incomplet", missing: [], errors: [] }, duplicateOf: [], notes: null, ...patch,
+  roleHypotheses: [], audio: null, video: null, font: null, lottie: null, lut: null, verified: false, validation: { status: "incomplet", missing: [], errors: [] }, duplicateOf: [], notes: null, ...patch,
 });
 const role = (r: RoleHypothesis["role"], c: number): RoleHypothesis[] => [{ role: r, confidence: c, reasons: [`test ${r}`] }];
 

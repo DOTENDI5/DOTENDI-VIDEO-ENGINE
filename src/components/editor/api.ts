@@ -7,7 +7,7 @@ export type JobStatus = "en-attente" | "en-cours" | "termine" | "annule" | "erre
 export type Job = {
   id: string;
   projectId: string;
-  kind: "silences" | "transcription" | "rendu-apercu" | "rendu-final";
+  kind: "silences" | "transcription" | "rendu-apercu" | "rendu-final" | "etalonnage";
   status: JobStatus;
   progress: number;
   message: string;
@@ -32,6 +32,7 @@ export type ProjectFile = {
   transcriptAt: string | null;
   renders: RenderRecord[];
   voiceLufs?: number | null;
+  graded?: { key: string; file: string }[];
 };
 export type Asset = { kind: "musique" | "sfx" | "broll" | "logo"; path: string; name: string };
 export type ProjectState = { project: ProjectFile; silences: Interval[] | null; transcript: Transcript | null; assets: Asset[]; sfxLibrary: SfxAsset[]; jobs: Job[]; whisperSecondsPerSecond: number };
@@ -69,6 +70,7 @@ export const api = {
   transcribe: (id: string, prompt: string) => call<Job>(`/api/editor/projects/${id}/transcribe`, json("POST", { prompt })),
   importSrt: (id: string, srt: string) => call<Transcript>(`/api/editor/projects/${id}/transcript`, json("PUT", { srt })),
   editWord: (id: string, wordId: string, patch: { text?: string; start?: number; end?: number }) => call<Transcript>(`/api/editor/projects/${id}/transcript`, json("PATCH", { wordId, ...patch })),
+  grade: (id: string) => call<Job>(`/api/editor/projects/${id}/grade`, json("POST")),
   render: (id: string, mode: "apercu" | "final") => call<Job>(`/api/editor/projects/${id}/render`, json("POST", { mode })),
   job: (jobId: string) => call<Job>(`/api/editor/jobs/${jobId}`),
   cancel: (jobId: string) => call<Job>(`/api/editor/jobs/${jobId}`, json("DELETE")),

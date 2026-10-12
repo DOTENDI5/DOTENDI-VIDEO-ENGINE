@@ -1,5 +1,6 @@
-import React from "react";
-import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
+import React, { useEffect, useState } from "react";
+import { AbsoluteFill, continueRender, delayRender, useCurrentFrame, useVideoConfig } from "remotion";
+import { fontIsAvailable, textLayers } from "../../editor/typography.ts";
 import { SAFE_ZONES, clampCaptionY, splitLines } from "../../editor/captions.ts";
 import { clamp, ease } from "../../editor/math.ts";
 import type { CaptionPage, CaptionSettings, CaptionWord, Theme } from "../../editor/types.ts";
@@ -19,10 +20,30 @@ const pageAt = (pages: CaptionPage[], t: number) => {
   return null;
 };
 
+/**
+ * Attend que les polices soient prêtes avant de rendre l'image (delayRender), puis vérifie
+ * qu'elles sont réellement disponibles. Une police absente est signalée dans le journal du
+ * rendu (console) au lieu d'être silencieusement remplacée.
+ */
+const useFontCheck = (families: string[], weight: number) => {
+  const key = families.join("|");
+  const [handle] = useState(() => delayRender(`Vérification des polices ${key}`));
+  useEffect(() => {
+    const list = key.split("|").filter(Boolean);
+    Promise.all(list.map((f) => document.fonts.load(`${weight} 48px "${f}"`, "Été « l’œil » 1 250 €").catch(() => [])))
+      .then(() => {
+        for (const f of list) if (!fontIsAvailable(f, weight)) console.warn(`Police indisponible au rendu : « ${f} » (police de secours utilisée).`);
+        continueRender(handle);
+      })
+      .catch(() => continueRender(handle));
+  }, [key, weight, handle]);
+};
+
 export const Captions: React.FC<{ pages: CaptionPage[]; s: CaptionSettings; theme: Theme }> = ({ pages, s, theme }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const t = frame / fps;
+  useFontCheck([s.fontFamily, s.emphasisFontFamily].filter(Boolean), s.fontWeight);
   const page = pageAt(pages, t);
   if (!page) return null;
 
@@ -90,28 +111,36 @@ export const Captions: React.FC<{ pages: CaptionPage[]; s: CaptionSettings; them
               // L'agrandissement ne doit pas manger l'espace entre les mots : marge compensatoire
               // (largeur estimée ≈ 0,62 × taille de police par caractère).
               const growth = ((pop - 1) * w.text.length * fontSize * 0.62) / 2;
+              // Police distincte pour les mots-clés si demandée (ex. Glam Gloss).
+              const family = w.emphasis && s.emphasisFontFamily ? s.emphasisFontFamily : s.fontFamily;
+              const layers = textLayers({ ...s, strokePx: stroke / scale, shadowStrength: s.shadow ? s.shadowStrength : 0 }, wordColor(w), scale, box);
+              const base: React.CSSProperties = {
+                fontFamily: `"${family}", "Segoe UI", Arial, sans-serif`,
+                fontWeight: s.fontWeight,
+                fontSize,
+                lineHeight: 1.15,
+                letterSpacing: `${s.letterSpacingEm}em`,
+                whiteSpace: "nowrap",
+              };
               return (
                 <span
                   key={wi}
                   style={{
-                    fontFamily: `"${s.fontFamily}", "Segoe UI", Arial, sans-serif`,
-                    fontWeight: s.fontWeight,
-                    fontSize,
-                    lineHeight: 1.15,
-                    letterSpacing: `${s.letterSpacingEm}em`,
-                    color: wordColor(w),
-                    opacity: visible ? appear : 0,
+                    position: "relative",
                     display: "inline-block",
+                    opacity: visible ? appear : 0,
                     marginLeft: growth,
                     marginRight: growth,
                     transform: `translateY(${(1 - appear) * fontSize * 0.3}px) scale(${pop})`,
-                    WebkitTextStroke: stroke > 0 && !box ? `${stroke}px #000` : undefined,
-                    paintOrder: "stroke fill",
-                    textShadow: s.shadow ? `0 ${4 * scale}px ${14 * scale}px ${theme.colors.shadow}` : undefined,
-                    whiteSpace: "nowrap",
                   }}
                 >
-                  {w.text}
+                  {/* Calque de contour / ombre / lueur sous le remplissage brillant (presets Gloss). */}
+                  {layers.under ? (
+                    <span aria-hidden style={{ ...base, ...layers.under, position: "absolute", left: 0, top: 0 } as React.CSSProperties}>
+                      {w.text}
+                    </span>
+                  ) : null}
+                  <span style={{ ...base, ...layers.fill, position: "relative" } as React.CSSProperties}>{w.text}</span>
                 </span>
               );
             })}

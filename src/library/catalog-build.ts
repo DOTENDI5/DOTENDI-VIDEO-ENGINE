@@ -10,6 +10,7 @@ import { analyzePcm, s16leToFloat } from "./audio-analysis.ts";
 import { defaultCategory, inferSfxRoles, tagsFromFileName } from "./classify.ts";
 import { parseFont } from "./font-parse.ts";
 import { parseLottie } from "./lottie-parse.ts";
+import { guessLutCategory, parseCube } from "../editor/lut.ts";
 import { ASSET_DIRS, type AssetEntry, type AssetType, type AudioAnalysis, type Catalog, type CatalogReport, SUPPORTED_EXT, type UserMetadata } from "./types.ts";
 
 export const CATALOG_FILE = "asset-catalog.json";
@@ -17,7 +18,7 @@ export const CATALOG_FILE = "asset-catalog.json";
  * Version des analyses. À incrémenter dès qu'une mesure change (nouveau champ, nouvelle règle) :
  * un catalogue d'une autre version est entièrement réanalysé au lieu de garder des mesures périmées.
  */
-export const ANALYZER_VERSION = 2;
+export const ANALYZER_VERSION = 3;
 export const METADATA_FILE = "asset-metadata.json";
 export const PACKS_FILE = "asset-packs.json";
 const ROOT_FILES = new Set([CATALOG_FILE, METADATA_FILE, PACKS_FILE, "README.md"]);
@@ -230,6 +231,7 @@ const baseEntry = (type: AssetType, name: string, p: string, origin: AssetEntry[
   video: null,
   font: null,
   lottie: null,
+  lut: null,
   verified: false,
   validation: { status: "ok", missing: [], errors: [] },
   duplicateOf: [],
@@ -242,6 +244,13 @@ const analyzeFile = async (type: AssetType, abs: string, entry: AssetEntry, o: B
   if (type === "font") {
     e.font = parseFont(new Uint8Array(await readFile(abs)));
     if (e.font.family) e.tags = [{ value: e.font.family.toLowerCase(), source: "mesure" }, ...e.tags];
+    return e;
+  }
+  if (type === "lut") {
+    const lut = parseCube(await readFile(abs, "utf8"));
+    const guess = guessLutCategory(e.name);
+    e.lut = { size: lut.size, title: lut.title, guessedCategory: guess?.category ?? null, guessReason: guess?.reason ?? null };
+    e.subcategory = guess ? `${guess.category} (hypothèse : ${guess.reason})` : null;
     return e;
   }
   if (type === "lottie") {
@@ -301,7 +310,7 @@ export const buildCatalog = async (o: BuildOptions): Promise<Catalog> => {
   const userMeta = await readUserMetadata(o.publicDir);
   const report: CatalogReport = {
     generatedAt: new Date().toISOString(),
-    counts: { sfx: 0, music: 0, lottie: 0, broll: 0, image: 0, font: 0 },
+    counts: { sfx: 0, music: 0, lottie: 0, broll: 0, image: 0, font: 0, lut: 0 },
     missingFiles: [],
     unsupported: [],
     duplicates: [],
@@ -327,8 +336,8 @@ export const buildCatalog = async (o: BuildOptions): Promise<Catalog> => {
   }
   if (o.systemFontsDir) {
     for (const f of SYSTEM_FONTS) {
-      const abs = path.join(o.systemFontsDir, f.file);
-      if (existsSync(abs)) candidates.push({ abs, type: "font", origin: "systeme", p: abs });
+      const abs = path.join(/*turbopackIgnore: true*/ o.systemFontsDir, f.file);
+      if (existsSync(/*turbopackIgnore: true*/ abs)) candidates.push({ abs, type: "font", origin: "systeme", p: abs });
     }
   }
 
@@ -358,6 +367,7 @@ export const buildCatalog = async (o: BuildOptions): Promise<Catalog> => {
           video: prev.video,
           font: prev.font,
           lottie: prev.lottie,
+          lut: prev.lut,
           momentsOfInterest: prev.video?.sceneChanges ?? [],
           roleHypotheses: prev.type === "sfx" ? inferSfxRoles(prev.name, prev.audio, prev.durationSec) : [],
         };

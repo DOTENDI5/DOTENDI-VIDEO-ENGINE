@@ -37,6 +37,8 @@ export type ProjectFile = {
   renders: RenderRecord[];
   /** Sonie intégrée de la piste audio source (voix), mesurée à la demande. */
   voiceLufs?: number | null;
+  /** Versions étalonnées préparées par FFmpeg (clé = média | LUT | intensité). */
+  graded?: { key: string; file: string }[];
 };
 
 export type AssetKind = "musique" | "sfx" | "broll" | "logo";

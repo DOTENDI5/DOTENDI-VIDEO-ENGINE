@@ -2,7 +2,7 @@
 // Règle centrale : chaque information indique sa SOURCE. Une hypothèse tirée d'un nom de fichier
 // n'a jamais le même statut qu'une information vérifiée par l'utilisateur ou mesurée.
 
-export type AssetType = "sfx" | "music" | "lottie" | "broll" | "image" | "font";
+export type AssetType = "sfx" | "music" | "lottie" | "broll" | "image" | "font" | "lut";
 
 /** Dossier de public/assets/ associé à chaque type. */
 export const ASSET_DIRS: Record<AssetType, string> = {
@@ -12,6 +12,7 @@ export const ASSET_DIRS: Record<AssetType, string> = {
   broll: "videos/b-roll",
   image: "images",
   font: "fonts",
+  lut: "luts",
 };
 
 export const SUPPORTED_EXT: Record<AssetType, string[]> = {
@@ -21,6 +22,7 @@ export const SUPPORTED_EXT: Record<AssetType, string[]> = {
   broll: [".mp4", ".mov", ".m4v", ".webm"],
   image: [".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"],
   font: [".ttf", ".otf"],
+  lut: [".cube"],
 };
 
 export type InfoSource = "utilisateur" | "nom-de-fichier" | "analyse" | "mesure";
@@ -130,6 +132,8 @@ export type AssetEntry = {
   video: VideoAnalysis | null;
   font: FontInfo | null;
   lottie: LottieInfo | null;
+  /** LUT 3D .cube : taille, titre, catégorie supposée d'après le nom (à confirmer). */
+  lut: { size: number; title: string | null; guessedCategory: string | null; guessReason: string | null } | null;
   verified: boolean;
   validation: { status: ValidationStatus; missing: string[]; errors: string[] };
   duplicateOf: string[];

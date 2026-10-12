@@ -5,7 +5,7 @@ import { buildEditPlan } from "../../src/editor/plan.ts";
 import { BUILTIN_PRESETS, applyPreset, defaultSettings } from "../../src/editor/presets.ts";
 import { BUILTIN_SFX, buildSfxEvents } from "../../src/editor/sfx.ts";
 import type { MediaInfo, Transcript } from "../../src/editor/types.ts";
-import { ZOOM_PRESETS, cameraAt, makeZoom, zoomEnd } from "../../src/editor/zoom.ts";
+import { ZOOM_PRESETS, cameraAt, computeFraming, makeZoom, zoomEnd } from "../../src/editor/zoom.ts";
 
 const anchor = { x: 0.5, y: 0.4 };
 const opts = { maxScale: 1.35, anchorX: 0.5, anchorY: 0.4 };
@@ -27,17 +27,18 @@ describe("zooms", () => {
     cameraAt(1.1, zs, 1, opts);
     assert.deepEqual(cameraAt(4.7, zs, 1.1, opts), a);
   });
-  it("ne descend jamais sous 1 et respecte le maximum (pas de bandes noires)", () => {
+  it("ne descend jamais sous 1 et respecte le maximum", () => {
     const z = { ...makeZoom("revelation", 0, 1.5, anchor, "manuel"), fromScale: 2 };
     for (let t = 0; t < 3; t += 0.05) {
       const c = cameraAt(t, [z], 1, opts);
       assert.ok(c.scale >= 1 && c.scale <= 1.35);
     }
   });
-  it("borne le déplacement pour que l'image couvre le cadre", () => {
+  it("borne le déplacement pour que l'image couvre le cadre, même avec un déplacement excessif", () => {
     const z = { ...makeZoom("panoramique", 0, 1, anchor, "manuel"), panX: 0.5 };
     const c = cameraAt(z.duration, [z], 1, opts);
-    assert.ok(c.translateX <= c.anchorX * (c.scale - 1) + 1e-9);
+    const f = computeFraming({ scale: c.scale, maxScale: 1.35, panX: c.panX, panY: c.panY, shiftX: 0, face: { x: 0.5, y: 0.4, h: 0.2, known: false }, target: { x: 0.5, y: 0.36 }, recenter: 0 });
+    assert.ok(f.tx <= 1e-9 && f.scale + f.tx >= 1 - 1e-9);
   });
 });
 
@@ -147,7 +148,8 @@ describe("plan de montage complet", () => {
     const zs = buildZoomEvents(pages, 10, s);
     // Débuts de phrase : « Bonjour » (0 s), « Aujourd'hui » (2,2 s, trop proche du 1er zoom),
     // « Enfin » (7,2 s). « Ensuite. » n'en est pas un : la page précédente n'a pas de ponctuation finale.
-    assert.deepEqual(zs.map((z) => [z.source, Math.round(z.start * 100) / 100]), [["auto-phrase", 0], ["auto-phrase", 7.15]]);
+    // Synchronisation : le zoom de phrase démarre SUR le premier mot de la phrase (7,2 s).
+    assert.deepEqual(zs.map((z) => [z.source, Math.round(z.start * 100) / 100]), [["auto-phrase", 0], ["auto-phrase", 7.2]]);
     // L'écart minimal se compte depuis la FIN du zoom précédent (entrée + maintien + retour).
     assert.ok(zs.every((z, i) => i === 0 || z.start - zoomEnd(zs[i - 1]) >= 2.5));
   });
