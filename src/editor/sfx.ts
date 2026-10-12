@@ -120,5 +120,13 @@ export const buildSfxEvents = (
       trigger: c.trigger,
     });
   }
+  // Deux sons au même instant (même fichier ou même déclencheur) auraient le même identifiant :
+  // on les rend uniques, sinon l'aperçu React peut en dupliquer ou en omettre un.
+  const seen = new Map<string, number>();
+  for (const e of events) {
+    const n = seen.get(e.id) ?? 0;
+    seen.set(e.id, n + 1);
+    if (n > 0) e.id = `${e.id}_${n}`;
+  }
   return { events, skipped: [...skipped] };
 };

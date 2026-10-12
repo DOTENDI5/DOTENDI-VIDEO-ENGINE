@@ -67,6 +67,13 @@ describe("événements SFX", () => {
     assert.deepEqual(none.skipped, ["ambiance"]);
     assert.equal(none.events.length, 0);
   });
+  it("deux sons identiques au même instant gardent des identifiants uniques", () => {
+    const media = { kind: "project" as const, path: "sfx/pop.wav" };
+    const twice = [1, 2].map(() => ({ time: 1, category: "pop" as const, volume: 1, media }));
+    const { events } = buildSfxEvents([], [], [], BUILTIN_SFX, { ...s, manual: twice }, 30);
+    assert.equal(events.length, 2);
+    assert.equal(new Set(events.map((e) => e.id)).size, 2);
+  });
   it("alterne les fichiers d'une catégorie", () => {
     const lib = [...BUILTIN_SFX, { id: "x2", category: "pop" as const, label: "pop 2", media: { kind: "project" as const, path: "sfx/pop2.wav" }, durationSec: 0.1 }];
     const pages = [0, 2, 4].map((t) => ({ start: t, end: t + 1, words: [] }));
