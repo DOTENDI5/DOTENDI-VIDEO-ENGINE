@@ -9,6 +9,7 @@ export type ToolsReport = {
   ffprobe: ToolStatus;
   whisper: ToolStatus;
   whisperModel: ToolStatus;
+  faceModel: ToolStatus;
   encoders: { libx264: boolean; aac: boolean };
   hardware: string[];
 };
@@ -26,6 +27,7 @@ export const toolPaths = () => {
     ffprobe: process.env.DOTENDI_FFPROBE ?? "ffprobe",
     whisper: whisperExe,
     whisperModel: model,
+    faceModel: process.env.DOTENDI_FACE_MODEL ?? path.join(ROOT, "models", "face_detection_yunet_2023mar.onnx"),
   };
 };
 
@@ -56,6 +58,9 @@ export const checkTools = async (force = false): Promise<ToolsReport> => {
   const whisperModel: ToolStatus = existsSync(/*turbopackIgnore: true*/ p.whisperModel)
     ? { ok: true, path: p.whisperModel, version: path.basename(p.whisperModel), message: "OK" }
     : { ok: false, path: p.whisperModel, version: null, message: "Modèle Whisper introuvable." };
+  const faceModel: ToolStatus = existsSync(/*turbopackIgnore: true*/ p.faceModel)
+    ? { ok: true, path: p.faceModel, version: path.basename(p.faceModel), message: "OK" }
+    : { ok: false, path: p.faceModel, version: null, message: "Modèle de détection introuvable : models\\face_detection_yunet_2023mar.onnx" };
 
   let encoders = { libx264: false, aac: false };
   let hardware: string[] = [];
@@ -69,7 +74,7 @@ export const checkTools = async (force = false): Promise<ToolsReport> => {
       .map((l) => l.trim())
       .filter(Boolean);
   }
-  const report = { ffmpeg, ffprobe, whisper, whisperModel, encoders, hardware };
+  const report = { ffmpeg, ffprobe, whisper, whisperModel, faceModel, encoders, hardware };
   cache = { at: Date.now(), report };
   return report;
 };
