@@ -69,3 +69,33 @@ describe("typographie", () => {
     }
   });
 });
+
+// Ancien thème par défaut rose (v1.0) hérité sans choix de l'utilisateur → charte bleu nuit et jaune.
+import { DOTENDI_PINK_THEME, defaultSettings as defaults } from "../../src/editor/presets.ts";
+import { sanitizeSettings as sanitize } from "../../src/editor/validate.ts";
+describe("migration de l'ancien thème rose par défaut", () => {
+  const legacy = () => {
+    const s = defaults();
+    s.theme = { ...s.theme, id: "dotendi", colors: { ...s.theme.colors, accent: "#FF2D95", accent2: "#7A5CFF", background: "#0B1F5C" } };
+    s.captions.highlightColor = "#FF2D95";
+    return s;
+  };
+  it("un projet v1.0 (thème « dotendi » rose) repasse en bleu nuit et jaune", () => {
+    const s = sanitize(legacy());
+    assert.deepEqual(s.theme.colors, DOTENDI_THEME.colors);
+    assert.equal(s.captions.highlightColor, DOTENDI_THEME.colors.accent);
+  });
+  it("le thème rose CHOISI explicitement (dotendi-rose) est conservé", () => {
+    const s = defaults();
+    s.theme = { ...DOTENDI_PINK_THEME };
+    s.captions.highlightColor = "#FF2D95";
+    const out = sanitize(s);
+    assert.equal(out.theme.colors.accent, "#FF2D95");
+    assert.equal(out.captions.highlightColor, "#FF2D95");
+  });
+  it("un rose choisi à la main sur le thème par défaut n'est pas touché s'il ne correspond pas à l'ancienne signature", () => {
+    const s = defaults();
+    s.captions.highlightColor = "#FF2D95";
+    assert.equal(sanitize(s).captions.highlightColor, "#FF2D95");
+  });
+});

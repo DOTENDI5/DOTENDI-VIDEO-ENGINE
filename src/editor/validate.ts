@@ -158,6 +158,13 @@ export const sanitizeSettings = (raw: unknown): ProjectSettings => {
   s.color = grade(s.color);
   s.brolls = s.brolls.map((b) => (b.color ? { ...b, color: grade(b.color) } : b));
   const t = s.theme;
+  // Thème par défaut de la v1.0 : id « dotendi » avec l'accent rose #FF2D95. Hérité sans choix de
+  // l'utilisateur (le rose n'a jamais été validé) → charte bleu nuit et jaune. Le rose reste
+  // disponible en le choisissant explicitement (« DOTENDI rose (ancien) », id dotendi-rose).
+  if (t.id === "dotendi" && String(t.colors.accent).toUpperCase() === "#FF2D95") {
+    t.colors = { ...d.theme.colors };
+    if (String(s.captions.highlightColor).toUpperCase() === "#FF2D95") s.captions.highlightColor = d.theme.colors.accent;
+  }
   for (const k of Object.keys(d.theme.colors) as (keyof typeof d.theme.colors)[]) t.colors[k] = color(t.colors[k], d.theme.colors[k]);
   t.logo.media = isSafeMediaRef(t.logo.media) ? t.logo.media : null;
   t.logo.sizePx = num(t.logo.sizePx, d.theme.logo.sizePx, 10, 400);
