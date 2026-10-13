@@ -1,6 +1,6 @@
 import { strict as assert } from "node:assert";
 import { describe, it } from "node:test";
-import { type TranscriptionRequest, isTranscriptCacheHit, pickWhisperModel, whisperArgs, whisperThreads } from "../../src/editor/transcription-mode.ts";
+import { type TranscriptionRequest, audioContextFor, estimateWhisperSpeed, pushWhisperSpeed, isTranscriptCacheHit, pickWhisperModel, whisperArgs, whisperThreads } from "../../src/editor/transcription-mode.ts";
 
 const req = (patch: Partial<TranscriptionRequest> = {}): TranscriptionRequest => ({ mode: "precis", model: "ggml-medium.bin", language: "fr", prompt: "DOTENDI", sourceFile: "source.mp4", ...patch });
 
@@ -70,5 +70,44 @@ describe("choix du modèle de secours (revue de branche, constat 6)", () => {
   });
   it("ignore les modèles de détection de voix (VAD)", () => {
     assert.equal(pickWhisperModel("precis", ["ggml-silero-v5.1.2.bin"]), null);
+  });
+});
+
+describe("fenêtre d'encodage réduite (-ac), d'après les mesures du 13/10/2026", () => {
+  it("dimensionnée à l'audio avec 10 % de marge, jamais sous 768 (448 dégradait le texte)", () => {
+    assert.equal(audioContextFor(8), 768); // 62 s → 27 s, texte identique
+    assert.equal(audioContextFor(16), 896); // 69 s → 39 s, texte identique
+    assert.equal(audioContextFor(24.8), 1408);
+    assert.equal(audioContextFor(1), 768);
+  });
+  it("aucune réduction au-delà d'une fenêtre de 30 s (le réglage s'appliquerait à chaque fenêtre et couperait l'audio)", () => {
+    assert.equal(audioContextFor(27.5), null);
+    assert.equal(audioContextFor(45), null);
+    assert.equal(audioContextFor(0), null);
+    assert.equal(audioContextFor(Number.NaN), null);
+  });
+  it("ajoutée aux arguments seulement quand elle s'applique", () => {
+    const base = { mode: "rapide" as const, modelPath: "m.bin", wav: "a.wav", outBase: "o", language: "fr", threads: 2, prompt: "" };
+    const short = whisperArgs({ ...base, audioSec: 8 });
+    assert.equal(short[short.indexOf("-ac") + 1], "768");
+    assert.ok(!whisperArgs({ ...base, audioSec: 60 }).includes("-ac"));
+    assert.ok(!whisperArgs(base).includes("-ac"));
+  });
+});
+
+describe("estimation de la durée de transcription", () => {
+  it("sans mesure : valeurs mesurées au repos sur ce PC", () => {
+    assert.equal(estimateWhisperSpeed(undefined, "rapide"), 2.6);
+    assert.equal(estimateWhisperSpeed([], "precis"), 4);
+  });
+  it("médiane : une transcription ralentie par un autre programme ne fausse pas l'estimation", () => {
+    // Cas réel : 2,6 s/s au repos, 25,7 s/s pendant un rendu en parallèle.
+    assert.equal(estimateWhisperSpeed([2.6, 25.7, 2.5], "rapide"), 2.6);
+    assert.equal(estimateWhisperSpeed([2.4, 2.8], "rapide"), 2.6);
+  });
+  it("historique borné aux 5 dernières mesures, valeurs aberrantes ignorées", () => {
+    let h: number[] = [];
+    for (const r of [1, 2, 3, 4, 5, 6, Number.NaN, -1, 500]) h = pushWhisperSpeed(h, r);
+    assert.deepEqual(h, [2, 3, 4, 5, 6]);
   });
 });

@@ -180,7 +180,9 @@ export const TranscriptPanel: React.FC<{
     if (word) setDraft({ text: word.text, start: word.start, end: word.end });
   }, [word]);
   const speed = state.whisperSpeeds[mode];
-  const estimate = Math.ceil((state.project.info.durationSec * speed) / 60);
+  const estimateSec = state.project.info.durationSec * speed;
+  // En secondes sous deux minutes : « environ 2 min » pour 65 s de calcul induisait en erreur.
+  const estimate = estimateSec < 120 ? `${Math.max(5, Math.round(estimateSec / 5) * 5)} s` : `${Math.ceil(estimateSec / 60)} min`;
 
   const save = async () => {
     if (!word) return;
@@ -245,7 +247,7 @@ export const TranscriptPanel: React.FC<{
             }}
           />
         </label>
-        <span className="text-xs text-zinc-500">Durée estimée sur ce PC : environ {estimate} min ({speed} s de calcul par seconde de vidéo, mode {TRANSCRIPTION_MODES[mode].label.toLowerCase()}).</span>
+        <span className="text-xs text-zinc-500">Durée estimée sur ce PC : environ {estimate} ({speed} s de calcul par seconde de vidéo, mode {TRANSCRIPTION_MODES[mode].label.toLowerCase()}).</span>
       </div>
       <InlineJob job={job} onCancel={onCancel} />
       {transcript ? (

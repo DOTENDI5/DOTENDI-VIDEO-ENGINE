@@ -23,6 +23,9 @@ Transcription trop lente, mauvaise reconnaissance, horodatages faux, transcripti
 | **q5_0, glouton, 2 fils (mode Rapide)** | **114 s** |
 - L'ENCODEUR domine (fenêtre de 30 s) : le décodage glouton seul ne gagne rien.
 - 2 fils > 4 fils : 2 cœurs physiques, l'hyper-threading ralentit whisper.cpp.
+- Mesures du 13/10/2026 (machine au repos) : la répartition d'un extrait de 8 s est encodeur 56 s / 62 s (92 %), décodage 2 s, chargement 2 s. **Fenêtre d'encodage `-ac`** (`audioContextFor`, `transcription-mode.ts`) : 8 s 62 → 27 s (768), 16 s 69 → 39 s (896), 24,8 s 68 → 58 s, texte identique ; 448 sur 8 s DÉGRADE le texte → plancher 768, marge 10 %, jamais au-delà de 30 s d'audio (l'option s'appliquerait à chaque fenêtre).
+- Chemin réel de l'éditeur, 24,9 s, au repos : rapide 63,8 s (2,6 s/s), précis 99,6 s (4,0 s/s). La même transcription a pris 638 s pendant un rendu lancé par un AUTRE processus (les tests e2e ont leur propre file de tâches) : toujours mesurer machine au repos.
+- Estimation affichée : médiane des 5 dernières mesures (`estimateWhisperSpeed`), fichier `workspace/whisper-vitesse.json` en version 2 ; l'ancienne moyenne glissante avait appris 29,9 s/s sous charge.
 - `ggml-medium-q5_0.bin` (539 Mo) a été créé localement avec `whisper.cpp/quantize.exe` (22 s), sans téléchargement.
 
 ## Méthode

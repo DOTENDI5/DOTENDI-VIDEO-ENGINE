@@ -20,7 +20,7 @@ import { applyDenoise } from "../editor/denoise.ts";
 import { denoiseMedia } from "./denoise.ts";
 import { checkTools, toolPaths } from "./tools.ts";
 import { resolveWhisperModel, transcribeWav } from "./whisper.ts";
-import { type TranscriptionMode, type TranscriptionRequest, TRANSCRIPTION_MODES, isTranscriptCacheHit } from "../editor/transcription-mode.ts";
+import { type TranscriptionMode, type TranscriptionRequest, TRANSCRIPTION_MODES, estimateWhisperSpeed, isTranscriptCacheHit, pushWhisperSpeed } from "../editor/transcription-mode.ts";
 
 /** Les SFX importés sont rangés par catégorie selon le préfixe du nom : « impact - coup sec.wav ». */
 export const projectSfxLibrary = async (id: string): Promise<SfxAsset[]> => {
@@ -186,39 +186,28 @@ const isAscii = (s: string) => /^[\x20-\x7e]*$/.test(s);
 
 const SPEED_FILE = path.join(WORKSPACE, "whisper-vitesse.json");
 
-/** Valeurs de départ (secondes de calcul par seconde d'audio), remplacées par les mesures réelles. */
-const DEFAULT_SPEED: Record<TranscriptionMode, number> = { precis: 17, rapide: 11 };
-
-type SpeedFile = { ratio?: number; modes?: Partial<Record<TranscriptionMode, number>> };
+/**
+ * Mesures réelles (secondes de calcul par seconde d'audio), par mode, version 2 : les valeurs de
+ * l'ancien format (moyenne glissante, prises avant la fenêtre -ac et en partie pendant d'autres
+ * calculs : 29,9 s/s au lieu de 2,6 mesurés au repos) sont ignorées.
+ */
+type SpeedFile = { version?: number; history?: Partial<Record<TranscriptionMode, number[]>> };
 const readSpeeds = async (): Promise<SpeedFile> => {
   try {
-    return JSON.parse(await readFile(SPEED_FILE, "utf8")) as SpeedFile;
+    const j = JSON.parse(await readFile(SPEED_FILE, "utf8")) as SpeedFile;
+    return j.version === 2 ? j : {};
   } catch {
     return {}; // pas encore de mesure
   }
 };
 
-/**
- * Secondes de calcul Whisper par seconde d'audio, MESURÉES sur ce PC, par mode. L'ancien fichier
- * (une seule valeur « ratio », mesurée en mode précis) est repris pour ce mode.
- */
-export const whisperSpeed = async (mode: TranscriptionMode = "precis") => {
-  const j = await readSpeeds();
-  const precis = j.modes?.precis ?? j.ratio;
-  const valid = (v: number | undefined): v is number => !!v && v > 0 && v < 200;
-  if (mode === "precis") return valid(precis) ? precis : DEFAULT_SPEED.precis;
-  if (valid(j.modes?.rapide)) return j.modes.rapide;
-  // Pas encore de mesure en mode rapide : 63 % du mode précis (mesuré sur ce PC : 114 s contre 179 s).
-  return valid(precis) ? Math.round(precis * 0.63 * 10) / 10 : DEFAULT_SPEED.rapide;
-};
+/** Secondes de calcul Whisper par seconde d'audio, estimées pour ce mode (médiane des mesures récentes). */
+export const whisperSpeed = async (mode: TranscriptionMode = "precis") => estimateWhisperSpeed((await readSpeeds()).history?.[mode], mode);
 
 const saveWhisperSpeed = async (mode: TranscriptionMode, ratio: number) => {
-  if (!(ratio > 0 && ratio < 200)) return;
   const j = await readSpeeds();
-  const prev = await whisperSpeed(mode);
-  // Moyenne glissante : une transcription isolée plus lente ne fausse pas tout.
-  const modes = { ...j.modes, precis: j.modes?.precis ?? j.ratio, [mode]: Math.round((prev * 0.5 + ratio * 0.5) * 10) / 10 };
-  await writeJson(SPEED_FILE, { modes, updatedAt: new Date().toISOString() });
+  const history = { ...j.history, [mode]: pushWhisperSpeed(j.history?.[mode], ratio) };
+  await writeJson(SPEED_FILE, { version: 2, history, updatedAt: new Date().toISOString() });
 };
 
 export const runTranscription = async (id: string, ctx: JobContext, opts: { prompt?: string; mode?: TranscriptionMode; force?: boolean }) => {
@@ -249,12 +238,13 @@ export const runTranscription = async (id: string, ctx: JobContext, opts: { prom
   if (!(await extractSpeechWav(path.join(p.dir, proj.sourceFile), wav, ctx.signal))) return null;
   const estimate = Math.round(proj.info.durationSec * (await whisperSpeed(mode)));
   const label = `${TRANSCRIPTION_MODES[mode].label}, ${model.name}`;
-  ctx.progress(0.05, `Transcription Whisper (${label}, environ ${Math.ceil(estimate / 60)} min sur ce PC)…`);
+  ctx.progress(0.05, `Transcription Whisper (${label}, environ ${estimate < 120 ? `${Math.max(5, Math.round(estimate / 5) * 5)} s` : `${Math.ceil(estimate / 60)} min`} sur ce PC)…`);
   await ctx.log(`whisper : ${proj.info.durationSec.toFixed(1)} s d'audio, mode ${mode}, estimation ${estimate} s`);
   const transcript = await transcribeWav(wav, path.join(workDir, "whisper"), {
     language: "fr",
     prompt: opts.prompt,
     mode,
+    audioSec: proj.info.durationSec,
     signal: ctx.signal,
     onProgress: (x) => ctx.progress(0.05 + x * 0.93, `Transcription Whisper (${label}) : ${Math.round(x * 100)} %`),
     onLog: (l) => void ctx.log(`whisper : ${l}`),

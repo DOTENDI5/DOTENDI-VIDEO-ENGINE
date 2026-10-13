@@ -14,6 +14,8 @@ export type WhisperOptions = {
   /** Texte d'amorce : noms propres à reconnaître (ex. « DOTENDI »). */
   prompt?: string;
   mode: TranscriptionMode;
+  /** Durée de l'audio : permet de réduire la fenêtre d'encodage aux fichiers de moins de 30 s. */
+  audioSec?: number;
   threads?: number;
   signal?: AbortSignal;
   onProgress?: (p: number) => void;
@@ -49,7 +51,7 @@ export const transcribeWav = async (wav: string, outBase: string, o: WhisperOpti
   const model = resolveWhisperModel(o.mode);
   if (!model || !existsSync(model.path)) throw new UserError(`Modèle Whisper introuvable dans ${path.dirname(p.whisperModel)} (fichier ggml-*.bin attendu).`);
   const threads = o.threads ?? whisperThreads(os.cpus().length);
-  const args = whisperArgs({ mode: o.mode, modelPath: model.path, wav, outBase, language: o.language, threads, prompt: o.prompt ?? "" });
+  const args = whisperArgs({ mode: o.mode, modelPath: model.path, wav, outBase, language: o.language, threads, prompt: o.prompt ?? "", audioSec: o.audioSec });
   o.onLog?.(`modèle ${model.name}, mode ${o.mode}, ${threads} fils : ${args.filter((a) => a !== wav && a !== outBase && a !== model.path).join(" ")}`);
   const r = await runProcess(p.whisper, args, {
     cwd: path.dirname(p.whisper), // whisper.dll et SDL2.dll sont à côté de l'exécutable

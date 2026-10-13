@@ -30,9 +30,30 @@ export const pickWhisperModel = (mode: TranscriptionMode, installed: string[]): 
   return installed.find((m) => /^ggml-.*\.bin$/.test(m) && !/\.en[.-]/.test(m) && !/silero|vad/i.test(m)) ?? null;
 };
 
-export const whisperArgs = (o: { mode: TranscriptionMode; modelPath: string; wav: string; outBase: string; language: string; threads: number; prompt: string }): string[] => {
+/** Fenêtre complète de l'encodeur Whisper : 1500 positions = 30 s d'audio. */
+const FULL_AUDIO_CTX = 1500;
+
+/**
+ * Fenêtre d'encodage réduite à la durée réelle de l'audio (option -ac de whisper.cpp).
+ * L'encodeur traite toujours 30 s, même pour 8 s de parole : 92 % du temps mesuré. Mesures sur ce
+ * PC (q5_0, glouton, 2 fils), texte comparé mot à mot :
+ *   8 s : 62 s → 27 s avec 768 (identique) ; 448 dégradait le texte (« tu prépare », « tu reçoit »)
+ *   16 s : 69 s → 39 s avec 896 (identique) ; 24,8 s : 68 s → 58 s avec 1280 (identique)
+ * D'où : 10 % de marge, jamais moins de 768. Au-delà d'une fenêtre, -ac s'appliquerait à CHAQUE
+ * fenêtre de 30 s et en couperait la fin : aucune réduction (null).
+ */
+export const audioContextFor = (audioSec: number): number | null => {
+  if (!(audioSec > 0)) return null;
+  const needed = Math.ceil(((audioSec / 30) * FULL_AUDIO_CTX * 1.1) / 64) * 64;
+  const ctx = Math.max(768, needed);
+  return ctx >= FULL_AUDIO_CTX ? null : ctx;
+};
+
+export const whisperArgs = (o: { mode: TranscriptionMode; modelPath: string; wav: string; outBase: string; language: string; threads: number; prompt: string; audioSec?: number }): string[] => {
   const m = TRANSCRIPTION_MODES[o.mode];
   const args = ["-m", o.modelPath, "-f", o.wav, "-l", o.language, "-t", String(o.threads), "-bs", String(m.beamSize), "-bo", String(m.bestOf), "-ml", "1", "-sow", "-oj", "-of", o.outBase, "-pp"];
+  const ctx = o.audioSec === undefined ? null : audioContextFor(o.audioSec);
+  if (ctx !== null) args.push("-ac", String(ctx));
   if (o.prompt.trim()) args.push("--prompt", o.prompt.trim());
   return args;
 };
@@ -54,3 +75,29 @@ export const isTranscriptCacheHit = (previous: TranscriptionRequest | null, next
  * l'hyper-threading ralentit whisper.cpp.
  */
 export const whisperThreads = (logicalCpus: number) => Math.max(1, Math.min(8, Math.floor(logicalCpus / 2)));
+
+/**
+ * Secondes de calcul par seconde d'audio, mesurées sur ce PC le 13/10/2026 (machine au repos, 24,9 s
+ * d'audio, chemin réel de l'éditeur, fenêtre -ac) : rapide 63,8 s, précis 99,6 s. Remplacées par les
+ * mesures des transcriptions suivantes.
+ */
+export const DEFAULT_WHISPER_SPEED: Record<TranscriptionMode, number> = { rapide: 2.6, precis: 4 };
+/** Nombre de mesures récentes conservées par mode. */
+export const SPEED_HISTORY = 5;
+
+/**
+ * Estimation : MÉDIANE des dernières mesures. Une transcription ralentie par un autre programme
+ * (mesuré : 638 s au lieu de 64 s pendant un rendu) ne fausse plus toutes les estimations suivantes,
+ * contrairement à la moyenne glissante utilisée auparavant.
+ */
+export const estimateWhisperSpeed = (history: number[] | undefined, mode: TranscriptionMode): number => {
+  const v = (history ?? []).filter((x) => Number.isFinite(x) && x > 0 && x < 200).sort((a, b) => a - b);
+  if (!v.length) return DEFAULT_WHISPER_SPEED[mode];
+  const mid = Math.floor(v.length / 2);
+  const median = v.length % 2 ? v[mid] : (v[mid - 1] + v[mid]) / 2;
+  return Math.round(median * 10) / 10;
+};
+
+/** Ajoute une mesure à l'historique (les plus anciennes sortent). Mesure aberrante ignorée. */
+export const pushWhisperSpeed = (history: number[] | undefined, ratio: number): number[] =>
+  Number.isFinite(ratio) && ratio > 0 && ratio < 200 ? [...(history ?? []), Math.round(ratio * 100) / 100].slice(-SPEED_HISTORY) : [...(history ?? [])];
