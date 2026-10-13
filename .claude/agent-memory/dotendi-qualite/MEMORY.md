@@ -1,0 +1,1 @@
+- [Validation concurrente](feedback_validation_concurrente.md) — lier chaque résultat au commit ; le coordinateur peut commiter pendant la validation

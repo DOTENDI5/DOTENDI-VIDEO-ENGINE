@@ -107,6 +107,9 @@ vérifiées.
    puis commite (un commit par mission).
 6. Conflit (deux agents veulent le même fichier) : le coordinateur tranche, consigne la décision
    dans le message de commit et redistribue.
+8. Pendant une mission de validation (agent qualité), le coordinateur ne commite pas et ne
+   modifie pas le dépôt : sinon les résultats ne portent plus sur l'état livré (constaté le
+   2026-10-13). Ne jamais arrêter le processus d'un autre agent sans le prévenir.
 7. Enquête (diagnostic) → rapport avec cause prouvée + test de régression rouge → mission de
    correction au propriétaire → test vert → qualité.
 

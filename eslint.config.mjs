@@ -16,8 +16,11 @@ export default [
     ignores: [
       "**/node_modules/**",
       "**/.next/**",
-      // Hors du logiciel : projet séparé, outils, médias et fichiers de travail locaux.
-      // (Sans ces exclusions, `npm run lint` parcourait dotendi-web/node_modules : plus de 15 min.)
+      // Hors du logiciel : projet séparé, outils, médias, fichiers de travail locaux et exemples
+      // des skills tiers (.agents). Mesuré avec l'ancienne config : workspace/cache (118 Mo de
+      // bundles Remotion générés) > 150 s à lui seul, cause du lint de plus de 15 min ;
+      // dotendi-web : 6 s (ESLint ignore déjà tous les node_modules).
+      ".agents/**",
       "dotendi-web/**",
       "whisper.cpp/**",
       "models/**",
