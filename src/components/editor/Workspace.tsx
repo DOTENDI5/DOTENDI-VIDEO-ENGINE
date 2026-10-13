@@ -175,7 +175,10 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
     return { x: l.x, y: l.y, h: l.h };
   })() : null;
   const renderJob = jobs.find((j) => (j.kind === "rendu-final" || j.kind === "rendu-apercu") && (j.status === "en-cours" || j.status === "en-attente"));
-  const lastFailed = jobs.find((j) => j.status === "erreur");
+  // Une erreur est « résolue » si un essai plus récent de la même tâche a réussi : on ne l'affiche
+  // plus comme un problème en cours (sinon un ancien échec semble toujours d'actualité).
+  const resolvedLater = (j: Job) => jobs.some((k) => k.kind === j.kind && k.status === "termine" && k.createdAt > j.createdAt);
+  const lastFailed = jobs.find((j) => j.status === "erreur" && !resolvedLater(j));
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -363,7 +366,13 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
                       <p className="mt-0.5 text-zinc-500">{j.message}</p>
                     </div>
                   ) : null}
-                  {j.error ? <p className="mt-1 text-red-300">{j.error}</p> : null}
+                  {j.error ? (
+                    resolvedLater(j) ? (
+                      <p className="mt-1 text-zinc-500">Échec résolu : un essai plus récent a réussi.</p>
+                    ) : (
+                      <p className="mt-1 text-red-300">{j.error}</p>
+                    )
+                  ) : null}
                 </li>
               ))}
             </ul>
