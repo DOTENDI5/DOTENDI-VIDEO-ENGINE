@@ -121,7 +121,7 @@ export const Captions: React.FC<{ pages: CaptionPage[]; s: CaptionSettings; them
                 fontFamily: `"${family}", "Segoe UI", Arial, sans-serif`,
                 fontWeight: s.fontWeight,
                 fontSize,
-                lineHeight: 1.15,
+                lineHeight: s.lineHeight ?? 1.15,
                 letterSpacing: `${s.letterSpacingEm}em`,
                 whiteSpace: "nowrap",
               };

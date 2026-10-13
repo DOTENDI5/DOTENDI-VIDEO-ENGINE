@@ -8,7 +8,7 @@ export type WorkflowState = "fait" | "a-faire" | "facultatif";
 export const WORKFLOW_STEPS: { id: WorkflowStepId; label: string; tabs: string[] }[] = [
   { id: "coupes", label: "Profil et coupes", tabs: ["montage"] },
   { id: "sous-titres", label: "Sous-titres", tabs: ["texte"] },
-  { id: "habillage", label: "Habillage", tabs: ["mouvement", "scenes", "broll", "audio", "etalonnage", "theme", "assistant"] },
+  { id: "habillage", label: "Habillage", tabs: ["mouvement", "scenes", "broll", "polices", "audio", "etalonnage", "theme", "assistant"] },
   { id: "export", label: "Export", tabs: ["export"] },
 ];
 

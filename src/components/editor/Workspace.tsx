@@ -12,6 +12,7 @@ import { AutoEdit } from "../../remotion/AutoEdit/AutoEdit";
 import { type Job, api, fmtBytes, fmtTime } from "./api";
 import { FaceStrip } from "./FaceStrip";
 import { WorkflowBar } from "./WorkflowBar";
+import { FontLibrary } from "./FontLibrary";
 import { ScenesPanel } from "./ScenesPanel";
 import { SceneStrip } from "./SceneStrip";
 import { AudioPanel, BrollPanel, CaptionPanel, ExportPanel, MotionPanel, PresetPanel, SilencePanel, ThemePanel, TranscriptPanel } from "./Panels";
@@ -33,6 +34,7 @@ const TABS = [
   { id: "broll", label: "B-roll" },
   { id: "etalonnage", label: "Étalonnage" },
   { id: "theme", label: "Thème" },
+  { id: "polices", label: "Polices" },
   { id: "export", label: "Export" },
   { id: "assistant", label: "Assistant ✦" },
 ] as const;
@@ -473,6 +475,7 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
             <ColorPanel s={settings} set={setSettings} state={state} catalog={catalog} currentSrc={currentSrc ?? 0} missing={(grading?.missing ?? []).map((m) => m.media.path)} preparing={running("etalonnage")} onPrepare={() => void runJob(() => api.grade(id))} />
           ) : null}
           {tab === "theme" ? <ThemePanel s={settings} set={setSettings} state={state} fontOptions={fontOptions} onAssetsChanged={() => void reload()} /> : null}
+          {tab === "polices" ? <FontLibrary s={settings} set={setSettings} catalog={catalog} /> : null}
           {tab === "export" ? <ExportPanel s={settings} set={setSettings} plan={plan} /> : null}
           {tab === "assistant" ? (
             <AssistantPanel plan={plan} catalog={catalog} catalogError={catalogError} set={setSettings} onSeek={(sec) => playerRef.current?.seekTo(Math.round(sec * fps))} />

@@ -63,6 +63,7 @@ export const sanitizeSettings = (raw: unknown): ProjectSettings => {
   c.glow = num(c.glow, 0, 0, 1);
   c.glowColor = color(c.glowColor, d.captions.glowColor);
   c.gloss = num(c.gloss, 0, 0, 1);
+  c.lineHeight = num(c.lineHeight, 1.15, 0.9, 1.8);
   c.paletteId = typeof c.paletteId === "string" && CAPTION_PALETTES.some((p) => p.id === c.paletteId) ? c.paletteId : "";
   c.keywords = Array.isArray(c.keywords) ? c.keywords.filter((k): k is string => typeof k === "string").slice(0, 200) : [];
   c.fontFamily = typeof c.fontFamily === "string" && /^[\w\s-]{1,40}$/.test(c.fontFamily) ? c.fontFamily : d.captions.fontFamily;
@@ -178,6 +179,9 @@ export const sanitizeSettings = (raw: unknown): ProjectSettings => {
   g.enabled = Boolean(g.enabled);
   g.preset = oneOf(g.preset, SCENE_PRESET_IDS, d.graphics.preset);
   g.dedupeCaptions = g.dedupeCaptions !== false;
+  const family = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim().slice(0, 80) : null);
+  g.titleFont = family(g.titleFont);
+  g.bodyFont = family(g.bodyFont);
   const gradientIds = GRADIENTS.map((x) => x.id);
   g.gradient = typeof g.gradient === "string" && gradientIds.includes(g.gradient) ? g.gradient : null;
   const palette = (p: unknown, fallback: ScenePalette): ScenePalette => {

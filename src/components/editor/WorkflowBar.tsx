@@ -12,7 +12,8 @@ export const WorkflowBar: React.FC<{ tabs: readonly Tab[]; tab: string; onTab: (
   const status = workflowStatus(input);
   const current = stepOfTab(tab);
   const step = WORKFLOW_STEPS.find((s) => s.id === current)!;
-  const subTabs = tabs.filter((t) => step.tabs.includes(t.id));
+  // Ordre de l'étape (du plus utile au plus avancé), pas l'ordre interne des onglets.
+  const subTabs = step.tabs.map((id) => tabs.find((t) => t.id === id)).filter((t): t is Tab => !!t);
   return (
     <nav aria-label="Étapes du montage" className="mb-4 space-y-2">
       <ol className="grid grid-cols-2 gap-2 sm:grid-cols-4">

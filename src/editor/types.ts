@@ -111,6 +111,8 @@ export type CaptionSettings = {
   fontWeight: number;
   fontSizePx: number;
   letterSpacingEm: number;
+  /** Interligne des sous-titres (1 = lignes serrées ; 1,15 par défaut). */
+  lineHeight: number;
   /** Position verticale du centre des sous-titres, en fraction de la hauteur (0 = haut). */
   positionY: number;
   textColor: string;
@@ -452,6 +454,9 @@ export type GraphicsSettings = {
   rejected: string[];
   /** Masquer les sous-titres pendant une scène qui affiche déjà ce qui est dit. */
   dedupeCaptions: boolean;
+  /** Polices des scènes choisies dans la bibliothèque (null = police du style). */
+  titleFont: string | null;
+  bodyFont: string | null;
   /** Dégradé du projet (null = fonds unis) : appliqué seulement aux titres, chiffres et mots-clés. */
   gradient: string | null;
 };

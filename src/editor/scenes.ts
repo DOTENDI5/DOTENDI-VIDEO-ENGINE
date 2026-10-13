@@ -124,13 +124,14 @@ export const paletteProblems = (p: ScenePalette): string[] => {
 };
 
 /** Apparence finale : preset de la scène (ou du projet), palette du projet, retouches de la scène. */
-export const sceneStyle = (g: Pick<GraphicsSettings, "preset" | "palette">, scene: Pick<GraphicScene, "preset" | "palette">): SceneStyle => {
+export const sceneStyle = (g: Pick<GraphicsSettings, "preset" | "palette"> & Partial<Pick<GraphicsSettings, "titleFont" | "bodyFont">>, scene: Pick<GraphicScene, "preset" | "palette">): SceneStyle => {
   const preset = scene.preset ?? g.preset;
   const def = SCENE_PRESETS[preset];
   const { label: _l, description: _d, palette: presetPalette, ...rest } = def;
   void _l;
   void _d;
-  return { ...rest, preset, palette: { ...(g.palette ?? presetPalette), ...(scene.palette ?? {}) } };
+  // Polices choisies dans la bibliothèque : elles remplacent celles du style pour toutes les scènes.
+  return { ...rest, titleFont: g.titleFont ?? rest.titleFont, bodyFont: g.bodyFont ?? rest.bodyFont, preset, palette: { ...(g.palette ?? presetPalette), ...(scene.palette ?? {}) } };
 };
 
 // ---------- Placement dans le montage ----------
