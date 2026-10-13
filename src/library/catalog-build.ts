@@ -242,6 +242,11 @@ const baseEntry = (type: AssetType, name: string, p: string, origin: AssetEntry[
 const analyzeFile = async (type: AssetType, abs: string, entry: AssetEntry, o: BuildOptions): Promise<AssetEntry> => {
   const e = { ...entry };
   if (type === "font") {
+    if (/\.woff2?$/i.test(abs)) {
+      // Format compressé : non analysable ici. Chargé et vérifié par le navigateur au moment de l'usage.
+      e.validation.missing.push("Police WOFF/WOFF2 : famille et graisse déduites du nom de fichier, caractères français non vérifiés.");
+      return e;
+    }
     e.font = parseFont(new Uint8Array(await readFile(abs)));
     if (e.font.family) e.tags = [{ value: e.font.family.toLowerCase(), source: "mesure" }, ...e.tags];
     return e;

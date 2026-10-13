@@ -447,6 +447,8 @@ export type EditPlan = {
   zoom: Pick<ZoomSettings, "maxScale" | "anchorX" | "anchorY" | "intensity" | "recenter" | "targetY">;
   /** Trajectoire lissée du visage (chronologie SOURCE) ; null = cadrage sur le point d'ancrage. */
   face: import("./face.ts").FaceTrack | null;
+  /** Polices des assets à charger (@font-face) avant de dessiner : seulement celles utilisées. */
+  fontFaces: import("./asset-fonts.ts").AssetFont[];
   effects: EffectEvent[];
   /** Fondus d'ouverture / de fermeture de la vidéo (0 = aucun). */
   fades: { inSec: number; outSec: number };

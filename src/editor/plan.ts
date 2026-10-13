@@ -8,6 +8,7 @@ import { sanitizeWords } from "./transcript.ts";
 import type { EditPlan, Interval, MediaInfo, MediaRef, ProjectSettings, SfxAsset, Transcript } from "./types.ts";
 import { alternateBaseScales, buildZoomEvents, pickCutTransitions, resolveZoomContinuity } from "./zoom.ts";
 import { DEFAULT_FACE_OPTIONS, type FaceTrackInput, buildFaceTrack } from "./face.ts";
+import { type AssetFont, usedAssetFonts } from "./asset-fonts.ts";
 
 export type PlanInputs = {
   settings: ProjectSettings;
@@ -19,6 +20,8 @@ export type PlanInputs = {
   sfxLibrary: SfxAsset[];
   /** Détections de visage fournies par un détecteur (prioritaires sur les repères manuels). */
   faceInput?: FaceTrackInput | null;
+  /** Polices trouvées dans public/assets/fonts (catalogue de la bibliothèque). */
+  assetFonts?: AssetFont[];
 };
 
 /**
@@ -26,7 +29,7 @@ export type PlanInputs = {
  * plan. Elle est appelée par l'aperçu (navigateur) ET par le serveur avant le rendu, ce qui
  * garantit que l'export correspond à ce qui a été prévisualisé.
  */
-export const buildEditPlan = ({ settings: s, source, info, silences, transcript, sfxLibrary, faceInput = null }: PlanInputs): EditPlan => {
+export const buildEditPlan = ({ settings: s, source, info, silences, transcript, sfxLibrary, faceInput = null, assetFonts = [] }: PlanInputs): EditPlan => {
   const warnings: string[] = [];
   const fps = s.fps;
   const { width, height } = outputSize(s.format, info);
@@ -122,6 +125,7 @@ export const buildEditPlan = ({ settings: s, source, info, silences, transcript,
     zooms,
     zoom: { maxScale: s.zoom.maxScale, anchorX: s.zoom.anchorX, anchorY: s.zoom.anchorY, intensity: s.zoom.intensity, recenter: s.zoom.recenter, targetY: s.zoom.targetY },
     face,
+    fontFaces: usedAssetFonts(assetFonts, [s.captions.fontFamily, s.captions.emphasisFontFamily, s.theme.fonts.caption, s.theme.fonts.title]),
     cutTransitions,
     effects,
     fades: s.effects.enabled ? { inSec: s.effects.fadeInSec, outSec: s.effects.fadeOutSec } : { inSec: 0, outSec: 0 },

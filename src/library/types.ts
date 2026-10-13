@@ -21,7 +21,8 @@ export const SUPPORTED_EXT: Record<AssetType, string[]> = {
   lottie: [".json"],
   broll: [".mp4", ".mov", ".m4v", ".webm"],
   image: [".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"],
-  font: [".ttf", ".otf"],
+  // WOFF/WOFF2 : chargeables par Chrome ; famille déduite du nom de fichier (pas d'analyse des glyphes).
+  font: [".ttf", ".otf", ".woff", ".woff2"],
   lut: [".cube"],
 };
 

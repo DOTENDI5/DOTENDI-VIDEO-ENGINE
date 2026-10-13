@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { AbsoluteFill, continueRender, delayRender, useCurrentFrame, useVideoConfig } from "remotion";
 import { fontIsAvailable, textLayers } from "../../editor/typography.ts";
+import { waitForAssetFonts } from "./AssetFonts.tsx";
 import { SAFE_ZONES, clampCaptionY, splitLines } from "../../editor/captions.ts";
 import { clamp, ease } from "../../editor/math.ts";
 import type { CaptionPage, CaptionSettings, CaptionWord, Theme } from "../../editor/types.ts";
@@ -30,7 +31,9 @@ const useFontCheck = (families: string[], weight: number) => {
   const [handle] = useState(() => delayRender(`Vérification des polices ${key}`));
   useEffect(() => {
     const list = key.split("|").filter(Boolean);
-    Promise.all(list.map((f) => document.fonts.load(`${weight} 48px "${f}"`, "Été « l’œil » 1 250 €").catch(() => [])))
+    // Les polices des assets sont d'abord enregistrées (@font-face), sinon on les croirait absentes.
+    waitForAssetFonts()
+      .then(() => Promise.all(list.map((f) => document.fonts.load(`${weight} 48px "${f}"`, "Été « l’œil » 1 250 €").catch(() => []))))
       .then(() => {
         for (const f of list) if (!fontIsAvailable(f, weight)) console.warn(`Police indisponible au rendu : « ${f} » (police de secours utilisée).`);
         continueRender(handle);

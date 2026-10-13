@@ -7,6 +7,7 @@ import { frameTransformAt } from "../../editor/camera.ts";
 import { Captions } from "./Captions.tsx";
 import { EffectsLayer } from "./Effects.tsx";
 import { LottieOverlay } from "./LottieOverlay.tsx";
+import { AssetFonts } from "./AssetFonts.tsx";
 import { type MediaBase, mediaUrl } from "./media.ts";
 
 export type AutoEditProps = { plan: EditPlan; media: MediaBase };
@@ -104,6 +105,8 @@ export const AutoEdit: React.FC<AutoEditProps> = ({ plan, media }) => {
   const totalSec = durationInFrames / fps;
   return (
     <AbsoluteFill style={{ backgroundColor: "#000", overflow: "hidden" }}>
+      {/* Avant les sous-titres : leurs polices d'assets sont enregistrées en premier. */}
+      <AssetFonts faces={plan.fontFaces ?? []} media={media} />
       <MainVideo plan={plan} media={media} />
       {plan.brolls.map((c) => (
         <Sequence key={c.id} from={Math.round(c.start * fps)} durationInFrames={Math.max(1, Math.round(c.duration * fps))} layout="none">
