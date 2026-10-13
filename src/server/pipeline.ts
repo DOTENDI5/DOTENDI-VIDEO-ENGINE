@@ -10,12 +10,14 @@ import { detectSilences, extractSpeechWav, limitPeaks, measureLoudness, normaliz
 import { EXPORTS_DIR, PUBLIC_DIR, UserError, WORKSPACE, safeFileName } from "./paths.ts";
 import { readCatalog } from "../library/catalog-build.ts";
 import { ROLE_TO_CATEGORY } from "../library/classify.ts";
+import { fontsFromCatalog } from "../library/fonts.ts";
 import { type ProjectFile, listAssets, loadProject, projectPaths, readSilences, readTranscript, saveProject, writeJson, writeSilences, writeTranscript } from "./projects.ts";
 import { renderPlan } from "./render.ts";
 import { gradeMedia } from "./grading.ts";
 import { applyGrading, gradingNeeds } from "../editor/grading-plan.ts";
 import { checkTools } from "./tools.ts";
-import { transcribeWav } from "./whisper.ts";
+import { resolveWhisperModel, transcribeWav } from "./whisper.ts";
+import { type TranscriptionMode, type TranscriptionRequest, TRANSCRIPTION_MODES, isTranscriptCacheHit } from "../editor/transcription-mode.ts";
 
 /** Les SFX importés sont rangés par catégorie selon le préfixe du nom : « impact - coup sec.wav ». */
 export const projectSfxLibrary = async (id: string): Promise<SfxAsset[]> => {
@@ -88,6 +90,8 @@ export const planForProject = async (proj: ProjectFile): Promise<EditPlan> => {
     silences,
     transcript,
     sfxLibrary: await projectSfxLibrary(proj.id),
+    // Mêmes polices d'assets que l'aperçu (catalogue de la bibliothèque).
+    assetFonts: fontsFromCatalog((await readCatalog(PUBLIC_DIR).catch(() => null))?.assets ?? []),
   });
 };
 
@@ -114,32 +118,55 @@ const isAscii = (s: string) => /^[\x20-\x7e]*$/.test(s);
 
 const SPEED_FILE = path.join(WORKSPACE, "whisper-vitesse.json");
 
-/**
- * Secondes de calcul Whisper par seconde d'audio, MESURÉES sur ce PC lors des transcriptions
- * précédentes (17 au premier essai avec le modèle medium sur 4 cœurs). Sert aux estimations.
- */
-export const whisperSpeed = async () => {
+/** Valeurs de départ (secondes de calcul par seconde d'audio), remplacées par les mesures réelles. */
+const DEFAULT_SPEED: Record<TranscriptionMode, number> = { precis: 17, rapide: 11 };
+
+type SpeedFile = { ratio?: number; modes?: Partial<Record<TranscriptionMode, number>> };
+const readSpeeds = async (): Promise<SpeedFile> => {
   try {
-    const j = JSON.parse(await readFile(SPEED_FILE, "utf8")) as { ratio: number };
-    if (j.ratio > 0 && j.ratio < 200) return j.ratio;
+    return JSON.parse(await readFile(SPEED_FILE, "utf8")) as SpeedFile;
   } catch {
-    // pas encore de mesure
+    return {}; // pas encore de mesure
   }
-  return 17;
 };
 
-const saveWhisperSpeed = async (ratio: number) => {
+/**
+ * Secondes de calcul Whisper par seconde d'audio, MESURÉES sur ce PC, par mode. L'ancien fichier
+ * (une seule valeur « ratio », mesurée en mode précis) est repris pour ce mode.
+ */
+export const whisperSpeed = async (mode: TranscriptionMode = "precis") => {
+  const j = await readSpeeds();
+  const precis = j.modes?.precis ?? j.ratio;
+  const valid = (v: number | undefined): v is number => !!v && v > 0 && v < 200;
+  if (mode === "precis") return valid(precis) ? precis : DEFAULT_SPEED.precis;
+  if (valid(j.modes?.rapide)) return j.modes.rapide;
+  // Pas encore de mesure en mode rapide : 63 % du mode précis (mesuré sur ce PC : 114 s contre 179 s).
+  return valid(precis) ? Math.round(precis * 0.63 * 10) / 10 : DEFAULT_SPEED.rapide;
+};
+
+const saveWhisperSpeed = async (mode: TranscriptionMode, ratio: number) => {
   if (!(ratio > 0 && ratio < 200)) return;
-  const prev = await whisperSpeed();
+  const j = await readSpeeds();
+  const prev = await whisperSpeed(mode);
   // Moyenne glissante : une transcription isolée plus lente ne fausse pas tout.
-  await writeJson(SPEED_FILE, { ratio: Math.round((prev * 0.5 + ratio * 0.5) * 10) / 10, updatedAt: new Date().toISOString() });
+  const modes = { ...j.modes, precis: j.modes?.precis ?? j.ratio, [mode]: Math.round((prev * 0.5 + ratio * 0.5) * 10) / 10 };
+  await writeJson(SPEED_FILE, { modes, updatedAt: new Date().toISOString() });
 };
 
-export const runTranscription = async (id: string, ctx: JobContext, opts: { prompt?: string }) => {
+export const runTranscription = async (id: string, ctx: JobContext, opts: { prompt?: string; mode?: TranscriptionMode; force?: boolean }) => {
+  const mode: TranscriptionMode = opts.mode ?? "precis";
   const tools = await checkTools();
-  if (!tools.whisper.ok || !tools.whisperModel.ok) throw new UserError(`${tools.whisper.message} ${tools.whisperModel.message}`.trim());
+  if (!tools.whisper.ok) throw new UserError(tools.whisper.message);
+  const model = resolveWhisperModel(mode);
+  if (!model) throw new UserError("Aucun modèle Whisper (ggml-*.bin) trouvé dans le dossier whisper.cpp.");
   const proj = await loadProject(id);
   if (!proj.info.hasAudio) throw new UserError("Pas de piste audio : rien à transcrire.");
+  // Cache : même vidéo, même modèle, même mode, même langue, même amorce → on réutilise.
+  const request: TranscriptionRequest = { mode, model: model.name, language: "fr", prompt: opts.prompt ?? "", sourceFile: proj.sourceFile };
+  if (!opts.force && isTranscriptCacheHit(proj.transcriptRequest ?? null, request) && (await readTranscript(id))) {
+    await ctx.log(`transcription réutilisée (${model.name}, mode ${mode}) : paramètres identiques, rien à recalculer`);
+    return { cached: true, words: (await readTranscript(id))?.words.length ?? 0 };
+  }
   const p = projectPaths(id);
   await mkdir(p.work, { recursive: true });
   // whisper.cpp (2024) lit les chemins en ANSI sous Windows : on lui donne un chemin ASCII.
@@ -152,22 +179,25 @@ export const runTranscription = async (id: string, ctx: JobContext, opts: { prom
   const started = Date.now();
   ctx.progress(0.02, "Extraction de l'audio…");
   if (!(await extractSpeechWav(path.join(p.dir, proj.sourceFile), wav, ctx.signal))) return null;
-  const estimate = Math.round(proj.info.durationSec * (await whisperSpeed()));
-  ctx.progress(0.05, `Transcription Whisper (modèle medium, environ ${Math.ceil(estimate / 60)} min sur ce PC)…`);
-  await ctx.log(`whisper : ${proj.info.durationSec.toFixed(1)} s d'audio, estimation ${estimate} s`);
+  const estimate = Math.round(proj.info.durationSec * (await whisperSpeed(mode)));
+  const label = `${TRANSCRIPTION_MODES[mode].label}, ${model.name}`;
+  ctx.progress(0.05, `Transcription Whisper (${label}, environ ${Math.ceil(estimate / 60)} min sur ce PC)…`);
+  await ctx.log(`whisper : ${proj.info.durationSec.toFixed(1)} s d'audio, mode ${mode}, estimation ${estimate} s`);
   const transcript = await transcribeWav(wav, path.join(workDir, "whisper"), {
     language: "fr",
     prompt: opts.prompt,
+    mode,
     signal: ctx.signal,
-    onProgress: (x) => ctx.progress(0.05 + x * 0.93, "Transcription Whisper en cours…"),
+    onProgress: (x) => ctx.progress(0.05 + x * 0.93, `Transcription Whisper (${label}) : ${Math.round(x * 100)} %`),
     onLog: (l) => void ctx.log(`whisper : ${l}`),
   });
   if (!transcript) return null;
-  await saveWhisperSpeed((Date.now() - started) / 1000 / proj.info.durationSec);
+  await saveWhisperSpeed(mode, (Date.now() - started) / 1000 / proj.info.durationSec);
   if (workDir !== p.work) await copyFile(path.join(workDir, "whisper.json"), path.join(p.work, "whisper.json"));
   await writeTranscript(id, transcript);
   const fresh = await loadProject(id);
   fresh.transcriptAt = new Date().toISOString();
+  fresh.transcriptRequest = request;
   await saveProject(fresh);
   await ctx.log(`${transcript.words.length} mot(s) transcrit(s)`);
   return { words: transcript.words.length, warnings: transcript.warnings };

@@ -1,4 +1,5 @@
 "use client";
+import type { TranscriptionRequest } from "../../editor/transcription-mode";
 import type { EditPreset } from "../../editor/presets";
 import type { Interval, ProjectSettings, SfxAsset, Transcript } from "../../editor/types";
 
@@ -30,12 +31,13 @@ export type ProjectFile = {
   settings: ProjectSettings;
   silenceRun: { thresholdDb: number; at: string } | null;
   transcriptAt: string | null;
+  transcriptRequest?: TranscriptionRequest | null;
   renders: RenderRecord[];
   voiceLufs?: number | null;
   graded?: { key: string; file: string }[];
 };
 export type Asset = { kind: "musique" | "sfx" | "broll" | "logo"; path: string; name: string };
-export type ProjectState = { project: ProjectFile; silences: Interval[] | null; transcript: Transcript | null; assets: Asset[]; sfxLibrary: SfxAsset[]; jobs: Job[]; whisperSecondsPerSecond: number };
+export type ProjectState = { project: ProjectFile; silences: Interval[] | null; transcript: Transcript | null; assets: Asset[]; sfxLibrary: SfxAsset[]; jobs: Job[]; whisperSecondsPerSecond: number; whisperSpeeds: { rapide: number; precis: number }; whisperModels: string[] };
 export type ToolStatus = { ok: boolean; path: string | null; version: string | null; message: string };
 export type ToolsReport = { ffmpeg: ToolStatus; ffprobe: ToolStatus; whisper: ToolStatus; whisperModel: ToolStatus; encoders: { libx264: boolean; aac: boolean }; hardware: string[] };
 export type ProjectSummary = { id: string; name: string; updatedAt: string; durationSec: number };
@@ -67,7 +69,7 @@ export const api = {
   project: (id: string) => call<ProjectState>(`/api/editor/projects/${id}`),
   saveSettings: (id: string, settings: ProjectSettings) => call<{ settings: ProjectSettings }>(`/api/editor/projects/${id}`, json("PATCH", { settings })),
   detectSilences: (id: string) => call<Job>(`/api/editor/projects/${id}/silences`, json("POST")),
-  transcribe: (id: string, prompt: string) => call<Job>(`/api/editor/projects/${id}/transcribe`, json("POST", { prompt })),
+  transcribe: (id: string, prompt: string, mode: "rapide" | "precis", force = false) => call<Job>(`/api/editor/projects/${id}/transcribe`, json("POST", { prompt, mode, force })),
   importSrt: (id: string, srt: string) => call<Transcript>(`/api/editor/projects/${id}/transcript`, json("PUT", { srt })),
   editWord: (id: string, wordId: string, patch: { text?: string; start?: number; end?: number }) => call<Transcript>(`/api/editor/projects/${id}/transcript`, json("PATCH", { wordId, ...patch })),
   grade: (id: string) => call<Job>(`/api/editor/projects/${id}/grade`, json("POST")),

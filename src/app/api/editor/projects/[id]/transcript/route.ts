@@ -9,10 +9,12 @@ export const dynamic = "force-dynamic";
 
 type Ctx = { params: Promise<{ id: string }> };
 
-const save = async (id: string, t: Transcript, what: string) => {
+const save = async (id: string, t: Transcript, what: string, imported = false) => {
   await writeTranscript(id, t);
   const p = await loadProject(id);
   p.transcriptAt = new Date().toISOString();
+  // Un import remplace la transcription Whisper : le cache (paramètres Whisper) ne la décrit plus.
+  if (imported) p.transcriptRequest = null;
   await saveProject(p);
   await log(id, `transcription : ${what}`);
   return ok(t);
@@ -24,8 +26,8 @@ export const PUT = (req: Request, { params }: Ctx) =>
     const { id } = await params;
     await loadProject(id);
     const body = (await req.json()) as { srt?: string; whisperJson?: unknown };
-    if (typeof body.srt === "string") return save(id, parseSrt(body.srt), "import SRT/VTT");
-    if (body.whisperJson) return save(id, parseWhisperJson(body.whisperJson), "import JSON whisper");
+    if (typeof body.srt === "string") return save(id, parseSrt(body.srt), "import SRT/VTT", true);
+    if (body.whisperJson) return save(id, parseWhisperJson(body.whisperJson), "import JSON whisper", true);
     throw new UserError("Contenu de transcription manquant.");
   });
 

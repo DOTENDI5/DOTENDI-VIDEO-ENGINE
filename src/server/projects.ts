@@ -7,6 +7,7 @@ import type { ReadableStream as WebReadableStream } from "node:stream/web";
 import { defaultSettings } from "../editor/presets.ts";
 import type { Interval, MediaInfo, ProjectSettings, Transcript } from "../editor/types.ts";
 import { sanitizeSettings } from "../editor/validate.ts";
+import type { TranscriptionRequest } from "../editor/transcription-mode.ts";
 import { AUDIO_EXTENSIONS, IMAGE_EXTENSIONS, PROJECTS_DIR, UserError, VIDEO_EXTENSIONS, newProjectId, projectDir, resolveInside, safeFileName } from "./paths.ts";
 import type { ExportCheck, LoudnessReport } from "./media.ts";
 
@@ -34,6 +35,8 @@ export type ProjectFile = {
   settings: ProjectSettings;
   silenceRun: { thresholdDb: number; at: string } | null;
   transcriptAt: string | null;
+  /** Paramètres de la dernière transcription Whisper (cache : rien n'est recalculé s'ils sont identiques). */
+  transcriptRequest?: TranscriptionRequest | null;
   renders: RenderRecord[];
   /** Sonie intégrée de la piste audio source (voix), mesurée à la demande. */
   voiceLufs?: number | null;

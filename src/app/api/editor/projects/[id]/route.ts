@@ -1,6 +1,7 @@
 import { handle, ok } from "../../../../../server/http.ts";
 import { listJobs } from "../../../../../server/jobs.ts";
 import { projectSfxLibrary, whisperSpeed } from "../../../../../server/pipeline.ts";
+import { installedWhisperModels } from "../../../../../server/whisper.ts";
 import { listAssets, loadProject, readSilences, readTranscript, saveProject } from "../../../../../server/projects.ts";
 import { sanitizeSettings } from "../../../../../editor/validate.ts";
 
@@ -21,7 +22,9 @@ export const GET = (_req: Request, { params }: Ctx) =>
       assets: await listAssets(id),
       sfxLibrary: await projectSfxLibrary(id),
       jobs: listJobs(id),
-      whisperSecondsPerSecond: await whisperSpeed(),
+      whisperSecondsPerSecond: await whisperSpeed("precis"),
+      whisperSpeeds: { rapide: await whisperSpeed("rapide"), precis: await whisperSpeed("precis") },
+      whisperModels: installedWhisperModels(),
     });
   });
 
