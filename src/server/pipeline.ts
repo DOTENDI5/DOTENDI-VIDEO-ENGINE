@@ -11,13 +11,14 @@ import { EXPORTS_DIR, PUBLIC_DIR, UserError, WORKSPACE, safeFileName } from "./p
 import { readCatalog } from "../library/catalog-build.ts";
 import { ROLE_TO_CATEGORY } from "../library/classify.ts";
 import { fontsFromCatalog } from "../library/fonts.ts";
-import { type ProjectFile, listAssets, loadProject, projectPaths, readSilences, readTranscript, saveProject, writeJson, writeSilences, writeTranscript } from "./projects.ts";
+import { type ProjectFile, listAssets, loadProject, projectPaths, readFace, readSilences, readTranscript, saveProject, writeFace, writeJson, writeSilences, writeTranscript } from "./projects.ts";
+import { detectFaces } from "./face-detect.ts";
 import { renderPlan } from "./render.ts";
 import { gradeMedia } from "./grading.ts";
 import { applyGrading, gradingNeeds } from "../editor/grading-plan.ts";
 import { applyDenoise } from "../editor/denoise.ts";
 import { denoiseMedia } from "./denoise.ts";
-import { checkTools } from "./tools.ts";
+import { checkTools, toolPaths } from "./tools.ts";
 import { resolveWhisperModel, transcribeWav } from "./whisper.ts";
 import { type TranscriptionMode, type TranscriptionRequest, TRANSCRIPTION_MODES, isTranscriptCacheHit } from "../editor/transcription-mode.ts";
 
@@ -116,7 +117,50 @@ export const planForProject = async (proj: ProjectFile): Promise<EditPlan> => {
     sfxLibrary: await projectSfxLibrary(proj.id),
     // Mêmes polices d'assets que l'aperçu (catalogue de la bibliothèque).
     assetFonts: fontsFromCatalog((await readCatalog(PUBLIC_DIR).catch(() => null))?.assets ?? []),
+    // Le plan n'utilise la détection qu'en mode Automatique (choix fait dans buildEditPlan).
+    faceInput: proj.faceRun ? await readFace(proj.id) : null,
   });
+};
+
+const FACE_SPEED_FILE = path.join(WORKSPACE, "visage-vitesse.json");
+
+/** Secondes de calcul de la détection du visage par seconde de vidéo, mesurées sur ce PC (0,5 par défaut). */
+export const faceSpeed = async () => {
+  try {
+    const r = (JSON.parse(await readFile(FACE_SPEED_FILE, "utf8")) as { ratio?: number }).ratio;
+    return r && r > 0 && r < 50 ? r : 0.5;
+  } catch {
+    return 0.5; // pas encore de mesure
+  }
+};
+
+export const runFaceDetection = async (id: string, ctx: JobContext) => {
+  const tools = await checkTools();
+  if (!tools.faceModel.ok) throw new UserError(tools.faceModel.message);
+  const proj = await loadProject(id);
+  const started = Date.now();
+  ctx.progress(0, "Détection du visage…");
+  const face = await detectFaces({
+    input: path.join(projectPaths(id).dir, proj.sourceFile),
+    info: proj.info,
+    modelPath: toolPaths().faceModel,
+    signal: ctx.signal,
+    onProgress: (p) => ctx.progress(p, `Détection du visage : ${Math.round(p * 100)} %`),
+    onLog: ctx.log,
+  });
+  // Annulé : l'ancien face.json et faceRun restent intacts.
+  if (!face || ctx.signal.aborted) return null;
+  const frames = face.samples.length;
+  const found = face.samples.filter((s) => !("lost" in s)).length;
+  await writeFace(id, face);
+  const fresh = await loadProject(id);
+  fresh.faceRun = { at: new Date().toISOString(), detector: face.detector ?? "", frames, found };
+  await saveProject(fresh);
+  await ctx.log(`${found} visage(s) trouvé(s) sur ${frames} image(s)`);
+  const ratio = (Date.now() - started) / 1000 / Math.max(1, proj.info.durationSec);
+  // Moyenne glissante, comme pour Whisper.
+  if (ratio > 0 && ratio < 50) await writeJson(FACE_SPEED_FILE, { ratio: Math.round(((await faceSpeed()) * 0.5 + ratio * 0.5) * 100) / 100, updatedAt: new Date().toISOString() });
+  return { frames, found };
 };
 
 export const runSilenceDetection = async (id: string, ctx: JobContext) => {

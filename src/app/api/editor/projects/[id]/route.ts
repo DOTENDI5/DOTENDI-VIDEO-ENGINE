@@ -1,8 +1,8 @@
 import { handle, ok } from "../../../../../server/http.ts";
 import { listJobs } from "../../../../../server/jobs.ts";
-import { existingDenoised, projectSfxLibrary, whisperSpeed } from "../../../../../server/pipeline.ts";
+import { existingDenoised, faceSpeed, projectSfxLibrary, whisperSpeed } from "../../../../../server/pipeline.ts";
 import { installedWhisperModels } from "../../../../../server/whisper.ts";
-import { listAssets, loadProject, readSilences, readTranscript, saveProject } from "../../../../../server/projects.ts";
+import { listAssets, loadProject, readFace, readSilences, readTranscript, saveProject } from "../../../../../server/projects.ts";
 import { sanitizeSettings } from "../../../../../editor/validate.ts";
 
 export const runtime = "nodejs";
@@ -25,6 +25,8 @@ export const GET = (_req: Request, { params }: Ctx) =>
       whisperSecondsPerSecond: await whisperSpeed("precis"),
       whisperSpeeds: { rapide: await whisperSpeed("rapide"), precis: await whisperSpeed("precis") },
       whisperModels: installedWhisperModels(),
+      face: project.faceRun ? await readFace(id) : null,
+      faceSecondsPerSecond: await faceSpeed(),
     });
   });
 

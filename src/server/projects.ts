@@ -4,6 +4,7 @@ import path from "node:path";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import type { ReadableStream as WebReadableStream } from "node:stream/web";
+import type { FaceTrackInput } from "../editor/face.ts";
 import { defaultSettings } from "../editor/presets.ts";
 import type { Interval, MediaInfo, ProjectSettings, Transcript } from "../editor/types.ts";
 import { sanitizeSettings } from "../editor/validate.ts";
@@ -46,6 +47,8 @@ export type ProjectFile = {
   denoised?: { key: string; file: string }[];
   /** Mesures des musiques (clé = type:chemin), faites une fois pour proposer un volume. */
   musicLoudness?: Record<string, { lufs: number; truePeakDb: number; durationSec: number | null }>;
+  /** Dernière détection automatique du visage terminée (résultats dans face.json). */
+  faceRun?: { at: string; detector: string; frames: number; found: number } | null;
 };
 
 export type AssetKind = "musique" | "sfx" | "broll" | "logo";
@@ -76,6 +79,7 @@ export const projectPaths = (id: string) => {
     project: path.join(dir, "project.json"),
     silences: path.join(dir, "silences.json"),
     transcript: path.join(dir, "transcript.json"),
+    face: path.join(dir, "face.json"),
     work: path.join(dir, "work"),
     assets: path.join(dir, "assets"),
     renders: path.join(dir, "renders"),
@@ -164,6 +168,8 @@ export const readSilences = (id: string) => readJson<Interval[]>(projectPaths(id
 export const readTranscript = (id: string) => readJson<Transcript>(projectPaths(id).transcript);
 export const writeSilences = (id: string, s: Interval[]) => writeJson(projectPaths(id).silences, s);
 export const writeTranscript = (id: string, t: Transcript) => writeJson(projectPaths(id).transcript, t);
+export const readFace = (id: string) => readJson<FaceTrackInput>(projectPaths(id).face);
+export const writeFace = (id: string, f: FaceTrackInput) => writeJson(projectPaths(id).face, f);
 
 export const saveAsset = async (id: string, kind: AssetKind, originalName: string, body: ReadableStream<Uint8Array>) => {
   const name = safeFileName(originalName, kind);
