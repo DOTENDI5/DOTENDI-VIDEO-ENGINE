@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { EFFECT_LABELS, suggestMedia } from "../../editor/effects";
 import { stableId } from "../../editor/math";
-import { BUILTIN_PRESETS, FONT_CHOICES, FORMATS, THEMES, type EditPreset, applyPreset } from "../../editor/presets";
+import { BUILTIN_PRESETS, FORMATS, THEMES, type EditPreset, applyPreset } from "../../editor/presets";
 import { SFX_CATEGORIES } from "../../editor/sfx";
 import { SILENCE_MODES } from "../../editor/silence";
 import type { BrollMode, CaptionStyleId, EditPlan, EffectKind, FormatId, ProjectSettings, SfxCategory, Transcript, ZoomKind } from "../../editor/types";
@@ -10,6 +10,7 @@ import { ZOOM_PRESETS, makeZoom } from "../../editor/zoom";
 import { type Asset, type Job, type ProjectState, api, fmtTime, uploadFile } from "./api";
 import { musicPacks } from "../../library/packs";
 import { TYPO_PRESETS, applyTypoPreset, fontIsAvailable } from "../../editor/typography";
+import { TRANSCRIPTION_MODES, type TranscriptionMode } from "../../editor/transcription-mode";
 import { recommendMusicVolume } from "../../library/recommend";
 import type { AssetEntry } from "../../library/types";
 import { Badge, Button, ColorInput, ProgressBar, Row, Section, Select, Slider, TextInput, Toggle, Unavailable } from "./ui";
@@ -158,12 +159,17 @@ export const TranscriptPanel: React.FC<{
   busy: boolean;
   job: Job | undefined;
   onCancel: (id: string) => void;
-  onTranscribe: (prompt: string) => void;
+  onTranscribe: (prompt: string, mode: TranscriptionMode, force: boolean) => void;
   onChanged: () => void;
   onSeekSource: (srcSec: number) => void;
   currentSrc: number | null;
 }> = ({ state, transcript, busy, job, onCancel, onTranscribe, onChanged, onSeekSource, currentSrc }) => {
-  const [prompt, setPrompt] = useState("DOTENDI");
+  const [prompt, setPrompt] = useState(state.project.transcriptRequest?.prompt ?? "DOTENDI");
+  const [mode, setMode] = useState<TranscriptionMode>(state.project.transcriptRequest?.mode ?? "rapide");
+  const hasFast = state.whisperModels.includes("ggml-medium-q5_0.bin");
+  const last = state.project.transcriptRequest ?? null;
+  // Même vidéo, même mode, même amorce : relancer réutiliserait le résultat (aucun calcul).
+  const sameAsLast = !!transcript && !!last && last.mode === mode && last.prompt.trim() === prompt.trim();
   const [selected, setSelected] = useState<string | null>(null);
   const [draft, setDraft] = useState({ text: "", start: 0, end: 0 });
   const [msg, setMsg] = useState<string | null>(null);
@@ -171,7 +177,8 @@ export const TranscriptPanel: React.FC<{
   useEffect(() => {
     if (word) setDraft({ text: word.text, start: word.start, end: word.end });
   }, [word]);
-  const estimate = Math.ceil((state.project.info.durationSec * state.whisperSecondsPerSecond) / 60);
+  const speed = state.whisperSpeeds[mode];
+  const estimate = Math.ceil((state.project.info.durationSec * speed) / 60);
 
   const save = async () => {
     if (!word) return;
@@ -194,11 +201,26 @@ export const TranscriptPanel: React.FC<{
       <Row label="Noms propres à reconnaître" hint="Aide Whisper à écrire les marques correctement">
         <TextInput value={prompt} onChange={setPrompt} placeholder="DOTENDI, Ouagadougou…" />
       </Row>
+      <Row label="Mode" hint={TRANSCRIPTION_MODES[mode].tradeoff}>
+        <Select
+          value={mode}
+          options={[
+            { id: "rapide", label: `Rapide${hasFast ? " (medium compressé, glouton)" : " (medium, glouton)"}` },
+            { id: "precis", label: "Précis (medium complet, faisceau 5)" },
+          ]}
+          onChange={setMode}
+        />
+      </Row>
+      {last && transcript ? (
+        <p className="text-xs text-zinc-400">
+          Transcription actuelle : mode {TRANSCRIPTION_MODES[last.mode].label}, modèle {last.model}. Elle est réutilisée telle quelle quand vous changez les couleurs, zooms, polices ou thèmes : rien n'est recalculé.
+        </p>
+      ) : null}
       <div className="flex flex-wrap items-center gap-2">
-        <Button variant="primary" disabled={busy || !state.project.info.hasAudio} onClick={() => onTranscribe(prompt)}>
-          {transcript ? "Retranscrire" : "Transcrire avec Whisper"}
+        <Button variant="primary" loading={busy} disabled={busy || !state.project.info.hasAudio} onClick={() => onTranscribe(prompt, mode, sameAsLast)}>
+          {!transcript ? "Transcrire avec Whisper" : sameAsLast ? "Retranscrire (forcer le recalcul)" : "Retranscrire avec ces réglages"}
         </Button>
-        <label className="cursor-pointer rounded-md border border-white/15 bg-white/5 px-3 py-1.5 text-sm text-zinc-100 hover:bg-white/10">
+        <label className="cursor-pointer rounded-md border border-sky-400/30 bg-sky-500/10 px-3 py-1.5 text-sm text-sky-100 hover:bg-sky-500/20 focus-within:ring-2 focus-within:ring-brand">
           Importer un SRT / VTT
           <input
             type="file"
@@ -217,7 +239,7 @@ export const TranscriptPanel: React.FC<{
             }}
           />
         </label>
-        <span className="text-xs text-zinc-500">Durée estimée sur ce PC : environ {estimate} min ({state.whisperSecondsPerSecond} s de calcul par seconde de vidéo, mesuré).</span>
+        <span className="text-xs text-zinc-500">Durée estimée sur ce PC : environ {estimate} min ({speed} s de calcul par seconde de vidéo, mode {TRANSCRIPTION_MODES[mode].label.toLowerCase()}).</span>
       </div>
       <InlineJob job={job} onCancel={onCancel} />
       {transcript ? (
@@ -297,7 +319,7 @@ const CAPTION_STYLES: { id: CaptionStyleId; label: string }[] = [
 /** Réglages qui définissent un preset typographique (les modifier = preset « personnalisé »). */
 const TYPO_KEYS = new Set(["fontFamily", "fontWeight", "letterSpacingEm", "uppercase", "textColor", "highlightColor", "strokePx", "strokeColor", "shadowStrength", "glow", "glowColor", "gloss", "emphasisFontFamily"]);
 
-export const CaptionPanel: React.FC<P> = ({ s, set }) => {
+export const CaptionPanel: React.FC<P & { fontOptions: { id: string; label: string }[] }> = ({ s, set, fontOptions }) => {
   const c = s.captions;
   // Toute modification manuelle d'un réglage typographique fait passer le preset en « personnalisé ».
   const setC = (patch: Partial<typeof c>) =>
@@ -327,7 +349,7 @@ export const CaptionPanel: React.FC<P> = ({ s, set }) => {
         <span className="text-[11px] text-zinc-500">{c.typoPreset !== "personnalise" ? TYPO_PRESETS[c.typoPreset].description : "Réglages modifiés à la main."}</span>
       </div>
       <Row label="Police des mots-clés" hint="Vide = même police que le texte">
-        <Select value={c.emphasisFontFamily} options={[{ id: "", label: "— même police —" }, ...FONT_CHOICES]} onChange={(emphasisFontFamily) => setC({ emphasisFontFamily })} />
+        <Select value={c.emphasisFontFamily} options={[{ id: "", label: "— même police —" }, ...fontOptions]} onChange={(emphasisFontFamily) => setC({ emphasisFontFamily })} />
       </Row>
       <div className="flex flex-wrap gap-1 text-xs">
         {Object.entries(available).map(([f, ok]) => (
@@ -352,7 +374,7 @@ export const CaptionPanel: React.FC<P> = ({ s, set }) => {
         <Slider value={c.gloss} min={0} max={1} step={0.05} onChange={(v) => setC({ gloss: v })} />
       </Row>
       <Row label="Police">
-        <Select value={c.fontFamily} options={FONT_CHOICES} onChange={(fontFamily) => setC({ fontFamily })} />
+        <Select value={c.fontFamily} options={fontOptions} onChange={(fontFamily) => setC({ fontFamily })} />
       </Row>
       <Row label="Taille" hint="Pour une largeur de 1080 px">
         <Slider value={c.fontSizePx} min={36} max={130} step={1} digits={0} unit=" px" onChange={(v) => setC({ fontSizePx: v })} />
@@ -736,14 +758,14 @@ export const AudioPanel: React.FC<P & { state: ProjectState; currentEdit: number
         <Row label="Importer un SFX" hint="Rangé dans la catégorie choisie">
           <span className="flex gap-2">
             <Select value={upCat} options={SFX_CATEGORIES} onChange={setUpCat} />
-            <label className="shrink-0 cursor-pointer rounded-md border border-white/15 bg-white/5 px-3 py-1.5 text-sm text-zinc-100 hover:bg-white/10">
+            <label className="shrink-0 cursor-pointer rounded-md border border-sky-400/30 bg-sky-500/10 px-3 py-1.5 text-sm text-sky-100 hover:bg-sky-500/20 focus-within:ring-2 focus-within:ring-brand">
               {busy === "sfx" ? "Import…" : "Fichier…"}
               <input type="file" accept=".mp3,.wav,.m4a,.ogg" className="hidden" onChange={(e) => e.target.files?.[0] && void upload("sfx", e.target.files[0], `${upCat} - ${e.target.files[0].name}`)} />
             </label>
           </span>
         </Row>
         <Row label="Importer un dossier de SFX" hint="Catégorie devinée d'après le nom (whoosh, impact, pop, click…) ; sinon la catégorie choisie ci-dessus">
-          <label className="w-fit cursor-pointer rounded-md border border-white/15 bg-white/5 px-3 py-1.5 text-sm text-zinc-100 hover:bg-white/10">
+          <label className="w-fit cursor-pointer rounded-md border border-sky-400/30 bg-sky-500/10 px-3 py-1.5 text-sm text-sky-100 hover:bg-sky-500/20 focus-within:ring-2 focus-within:ring-brand">
             {busy === "dossier" ? folderMsg ?? "Import…" : "Choisir un dossier…"}
             <input
               type="file"
@@ -945,7 +967,7 @@ export const BrollPanel: React.FC<P & { state: ProjectState; currentEdit: number
 
   return (
     <Section title="B-rolls et illustrations" hint="Vidéos, images, captures, logos. Les suggestions comparent le NOM du fichier aux mots prononcés : vérifiez toujours qu'elles conviennent.">
-      <label className="w-fit cursor-pointer rounded-md border border-white/15 bg-white/5 px-3 py-1.5 text-sm text-zinc-100 hover:bg-white/10">
+      <label className="w-fit cursor-pointer rounded-md border border-sky-400/30 bg-sky-500/10 px-3 py-1.5 text-sm text-sky-100 hover:bg-sky-500/20 focus-within:ring-2 focus-within:ring-brand">
         {busy ? "Import…" : "Importer des médias (vidéo ou image)…"}
         <input
           type="file"
@@ -967,7 +989,7 @@ export const BrollPanel: React.FC<P & { state: ProjectState; currentEdit: number
           }}
         />
       </label>
-      <label className="w-fit cursor-pointer rounded-md border border-white/15 bg-white/5 px-3 py-1.5 text-sm text-zinc-100 hover:bg-white/10">
+      <label className="w-fit cursor-pointer rounded-md border border-sky-400/30 bg-sky-500/10 px-3 py-1.5 text-sm text-sky-100 hover:bg-sky-500/20 focus-within:ring-2 focus-within:ring-brand">
         {busy ? "Import…" : "Importer un dossier de médias…"}
         <input
           type="file"
@@ -1102,7 +1124,7 @@ export const BrollPanel: React.FC<P & { state: ProjectState; currentEdit: number
 };
 
 // ---------------- Thème ----------------
-export const ThemePanel: React.FC<P & { state: ProjectState; onAssetsChanged: () => void }> = ({ s, set, state, onAssetsChanged }) => {
+export const ThemePanel: React.FC<P & { state: ProjectState; fontOptions: { id: string; label: string }[]; onAssetsChanged: () => void }> = ({ s, set, state, fontOptions, onAssetsChanged }) => {
   const t = s.theme;
   const setT = (fn: (th: typeof t) => typeof t) => set((cur) => ({ ...cur, theme: fn(structuredClone(cur.theme)) }));
   const logos = state.assets.filter((a) => a.kind === "logo");
@@ -1125,7 +1147,7 @@ export const ThemePanel: React.FC<P & { state: ProjectState; onAssetsChanged: ()
         <ColorInput value={t.colors.text} onChange={(v) => setT((th) => ({ ...th, colors: { ...th.colors, text: v } }))} />
       </Row>
       <Row label="Police des titres">
-        <Select value={t.fonts.title} options={FONT_CHOICES} onChange={(v) => setT((th) => ({ ...th, fonts: { ...th.fonts, title: v } }))} />
+        <Select value={t.fonts.title} options={fontOptions} onChange={(v) => setT((th) => ({ ...th, fonts: { ...th.fonts, title: v } }))} />
       </Row>
       <Toggle label="Afficher le logo" checked={t.logo.enabled} onChange={(v) => setT((th) => ({ ...th, logo: { ...th.logo, enabled: v } }))} />
       <Row label="Logo image" hint="Sinon, le texte ci-dessous est affiché">
@@ -1243,9 +1265,8 @@ export const ExportPanel: React.FC<P & { plan: EditPlan | null }> = ({ s, set, p
           onChange={(x264Preset) => setE({ x264Preset })}
         />
       </Row>
-      <Row label="Débit audio (AAC)">
-        <Select value={e.audioBitrate} options={(["128k", "192k", "256k"] as const).map((x) => ({ id: x, label: x.replace("k", " kb/s") }))} onChange={(audioBitrate) => setE({ audioBitrate })} />
-      </Row>
+      {/* Le débit audio n'est plus réglable ici : AAC 192 kb/s (export final) et 128 kb/s (aperçu),
+          adaptés aux réseaux sociaux. Le paramètre reste dans le moteur (export.audioBitrate). */}
       <Row label="Échelle de l'aperçu rapide">
         <Slider value={e.previewScale} min={0.25} max={1} step={0.05} unit="×" onChange={(previewScale) => setE({ previewScale })} />
       </Row>

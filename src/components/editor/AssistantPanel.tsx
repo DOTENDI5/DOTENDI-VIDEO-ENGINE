@@ -7,9 +7,30 @@ import { recommendBroll, recommendSfx } from "../../library/recommend";
 import type { AssetEntry } from "../../library/types";
 import { assetUrl } from "../library/libraryApi";
 import { fmtTime } from "./api";
-import { Badge, Button, Section } from "./ui";
+import { Badge, Button, Section, Toggle } from "./ui";
 
 type Upd = (fn: (s: ProjectSettings) => ProjectSettings) => void;
+
+/** Noms lisibles des déclencheurs calculés par le moteur (src/library/recommend.ts). */
+const TRIGGER_LABEL: Record<string, string> = {
+  "zoom-in": "Zoom avant rapide",
+  "zoom-out": "Zoom arrière",
+  impact: "Moment fort (punchline, impact)",
+  revelation: "Révélation",
+  transition: "Transition à une coupe",
+  chiffre: "Chiffre ou compteur",
+  graphique: "Apparition d'un élément graphique",
+  "mot-cle": "Mot-clé des sous-titres",
+};
+
+const HIDE_KEY = "dotendi-assistant-masque";
+const readHidden = () => {
+  try {
+    return localStorage.getItem(HIDE_KEY) === "1";
+  } catch {
+    return false;
+  }
+};
 
 /**
  * Assistant : affiche les suggestions du moteur avec leur raison et leur confiance.
@@ -18,6 +39,15 @@ type Upd = (fn: (s: ProjectSettings) => ProjectSettings) => void;
 export const AssistantPanel: React.FC<{ plan: EditPlan | null; catalog: AssetEntry[] | null; set: Upd; onSeek: (editSec: number) => void; catalogError: string | null }> = ({ plan, catalog, set, onSeek, catalogError }) => {
   const [refused, setRefused] = useState<Set<string>>(new Set());
   const [accepted, setAccepted] = useState<Set<string>>(new Set());
+  const [hidden, setHiddenState] = useState(readHidden);
+  const setHidden = (v: boolean) => {
+    setHiddenState(v);
+    try {
+      localStorage.setItem(HIDE_KEY, v ? "1" : "0");
+    } catch {
+      // stockage indisponible : le choix vaut pour cette session
+    }
+  };
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const sfx = useMemo(() => (plan && catalog ? recommendSfx(plan, catalog) : null), [plan, catalog]);
   const broll = useMemo(() => (plan && catalog ? recommendBroll(plan, catalog) : null), [plan, catalog]);
@@ -57,8 +87,25 @@ export const AssistantPanel: React.FC<{ plan: EditPlan | null; catalog: AssetEnt
   const sfxCount = catalog.filter((a) => a.type === "sfx").length;
   const brollCount = catalog.filter((a) => a.type === "broll" || a.type === "image").length;
 
+  const intro = (
+    <Section title="Assistant (expérimental)" hint="Des propositions calculées, jamais appliquées sans votre accord.">
+      <div className="grid gap-1 text-xs text-zinc-300">
+        <p>
+          <strong className="text-brand">Ce qu'il analyse :</strong> le plan de montage (zooms, transitions aux coupes, effets, mots-clés et chiffres des sous-titres) et les métadonnées de la bibliothèque (rôle mesuré de chaque son, tags et sujets vérifiés des B-rolls).
+        </p>
+        <p>
+          <strong className="text-brand">Ce qu'il ne fait pas :</strong> il ne regarde pas l'image et ne comprend pas le sens de la vidéo. Il associe des événements du montage à des fichiers, selon des règles affichées avec chaque suggestion.
+        </p>
+        <p>Accepter ajoute réellement l'élément au montage (onglet Audio pour les sons, onglet B-roll pour les médias), où il reste modifiable ou supprimable.</p>
+      </div>
+      <Toggle label="Masquer les suggestions" checked={hidden} onChange={setHidden} />
+    </Section>
+  );
+  if (hidden) return intro;
+
   return (
     <>
+      {intro}
       <Section title="Suggestions d'effets sonores" hint={`Calculées à partir des événements visuels du montage (zooms, transitions, mots-clés, graphiques) et de ${sfxCount} SFX de la bibliothèque. Le rythme de la parole limite la densité ; les longues pauses restent silencieuses.`}>
         {sfx.missing.length ? (
           <div className="rounded border border-amber-500/30 bg-amber-500/5 p-2 text-xs text-amber-200">
@@ -86,10 +133,13 @@ export const AssistantPanel: React.FC<{ plan: EditPlan | null; catalog: AssetEnt
               </span>
               <span className="flex gap-1">
                 <Badge tone={s.confidence >= 0.6 ? "ok" : s.confidence >= 0.35 ? "warn" : "err"}>confiance {s.confidence}</Badge>
-                <Badge tone="info">{s.trigger.type}</Badge>
+                <Badge tone="info">{TRIGGER_LABEL[s.trigger.type] ?? s.trigger.type}</Badge>
               </span>
             </div>
-            <p>{s.reason}</p>
+            <p>
+              <span className="text-zinc-500">Calculée à partir du montage — </span>
+              {s.reason}
+            </p>
             {s.usefulDurationSec !== null ? <p className="text-zinc-500">Durée utile : {s.usefulDurationSec.toFixed(2)} s</p> : null}
             {s.conflicts.map((c) => (
               <p key={c} className="text-amber-300">
@@ -97,16 +147,16 @@ export const AssistantPanel: React.FC<{ plan: EditPlan | null; catalog: AssetEnt
               </p>
             ))}
             <div className="flex flex-wrap gap-1">
-              <Button variant="ghost" onClick={() => play(byId(s.assetId))}>
+              <Button variant="secondary" onClick={() => play(byId(s.assetId))}>
                 ▶ Écouter le son
               </Button>
-              <Button variant="ghost" onClick={() => onSeek(s.trigger.at)}>
+              <Button variant="secondary" onClick={() => onSeek(s.trigger.at)}>
                 Voir le moment
               </Button>
               <Button variant="primary" onClick={() => acceptSfx(s.id)}>
                 Accepter
               </Button>
-              <Button variant="ghost" onClick={() => setRefused(new Set(refused).add(s.id))}>
+              <Button variant="danger" onClick={() => setRefused(new Set(refused).add(s.id))}>
                 Refuser
               </Button>
             </div>
@@ -131,13 +181,13 @@ export const AssistantPanel: React.FC<{ plan: EditPlan | null; catalog: AssetEnt
               <p>{s.reason}</p>
               {a && a.type === "broll" ? <video src={assetUrl(a)} controls preload="none" className="max-h-40 w-fit rounded bg-black" /> : null}
               <div className="flex gap-1">
-                <Button variant="ghost" onClick={() => onSeek(s.time)}>
+                <Button variant="secondary" onClick={() => onSeek(s.time)}>
                   Voir le moment
                 </Button>
                 <Button variant="primary" onClick={() => acceptBroll(s.id)}>
                   Accepter
                 </Button>
-                <Button variant="ghost" onClick={() => setRefused(new Set(refused).add(s.id))}>
+                <Button variant="danger" onClick={() => setRefused(new Set(refused).add(s.id))}>
                   Refuser
                 </Button>
               </div>

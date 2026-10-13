@@ -15,6 +15,9 @@ import { AssistantPanel } from "./AssistantPanel";
 import { libraryApi } from "../library/libraryApi";
 import type { AssetEntry } from "../../library/types";
 import { useProject } from "./useProject";
+import { fontsFromCatalog } from "../../library/fonts";
+import { fontChoicesWithAssets } from "../../editor/asset-fonts";
+import { FONT_CHOICES } from "../../editor/presets";
 
 const TABS = [
   { id: "montage", label: "Profil & silences" },
@@ -70,6 +73,9 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
       .then((v) => setCatalog(v.catalog.assets))
       .catch((e: Error) => setCatalogError(e.message));
   }, []);
+  // Polices des assets (public/assets/fonts) : chargées dans l'aperçu et proposées dans les menus.
+  const assetFonts = useMemo(() => (catalog ? fontsFromCatalog(catalog) : []), [catalog]);
+  const fontOptions = useMemo(() => fontChoicesWithAssets(FONT_CHOICES, assetFonts), [assetFonts]);
   const playerRef = useRef<PlayerRef>(null);
 
   // Le plan est recalculé dans le navigateur à chaque réglage : aperçu immédiat, même fonction que le rendu.
@@ -83,12 +89,13 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
         silences: state.project.silenceRun ? state.silences : null,
         transcript: state.transcript,
         sfxLibrary: state.sfxLibrary,
+        assetFonts,
       });
       return { plan, error: null };
     } catch (e) {
       return { plan: null, error: (e as Error).message };
     }
-  }, [state, settings]);
+  }, [state, settings, assetFonts]);
   const plan = planResult.plan;
   // Étalonnage : le lecteur montre les versions préparées par FFmpeg quand elles existent.
   const grading = useMemo(() => (plan && settings && state ? applyGrading(plan, settings, state.project.graded ?? []) : null), [plan, settings, state]);
@@ -383,8 +390,8 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
                 transcript={state.transcript}
                 busy={running("transcription")}
                 job={jobs.find((j) => j.kind === "transcription")}
-                onCancel={(jid) => void api.cancel(jid).then(reload).catch((e: Error) => setError(e.message))} onTranscribe={(prompt) => void runJob(() => api.transcribe(id, prompt))} onChanged={() => void reload()} onSeekSource={seekSource} currentSrc={currentSrc} />
-              <CaptionPanel s={settings} set={setSettings} />
+                onCancel={(jid) => void api.cancel(jid).then(reload).catch((e: Error) => setError(e.message))} onTranscribe={(prompt, mode, force) => void runJob(() => api.transcribe(id, prompt, mode, force))} onChanged={() => void reload()} onSeekSource={seekSource} currentSrc={currentSrc} />
+              <CaptionPanel s={settings} set={setSettings} fontOptions={fontOptions} />
             </>
           ) : null}
           {tab === "mouvement" ? <MotionPanel s={settings} set={setSettings} currentEdit={currentEdit} plan={plan} catalog={catalog} face={{ marking: markingFace, setMarking: setMarkingFace, size: faceSize, setSize: setFaceSize, currentSrc }} /> : null}
@@ -393,7 +400,7 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
           {tab === "etalonnage" ? (
             <ColorPanel s={settings} set={setSettings} state={state} catalog={catalog} currentSrc={currentSrc ?? 0} missing={(grading?.missing ?? []).map((m) => m.media.path)} preparing={running("etalonnage")} onPrepare={() => void runJob(() => api.grade(id))} />
           ) : null}
-          {tab === "theme" ? <ThemePanel s={settings} set={setSettings} state={state} onAssetsChanged={() => void reload()} /> : null}
+          {tab === "theme" ? <ThemePanel s={settings} set={setSettings} state={state} fontOptions={fontOptions} onAssetsChanged={() => void reload()} /> : null}
           {tab === "export" ? <ExportPanel s={settings} set={setSettings} plan={plan} /> : null}
           {tab === "assistant" ? (
             <AssistantPanel plan={plan} catalog={catalog} catalogError={catalogError} set={setSettings} onSeek={(sec) => playerRef.current?.seekTo(Math.round(sec * fps))} />
