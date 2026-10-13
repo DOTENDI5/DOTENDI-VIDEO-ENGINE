@@ -42,6 +42,8 @@ export type ProjectFile = {
   voiceLufs?: number | null;
   /** Versions étalonnées préparées par FFmpeg (clé = média | LUT | intensité). */
   graded?: { key: string; file: string }[];
+  /** Version débruitée de la vidéo principale (clé = média d'entrée | mode). */
+  denoised?: { key: string; file: string }[];
 };
 
 export type AssetKind = "musique" | "sfx" | "broll" | "logo";

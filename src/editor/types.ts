@@ -372,6 +372,8 @@ export type AudioSettings = {
   truePeakDb: number;
   /** Si la crête mesurée dépasse truePeakDb sans normalisation, un limiteur est appliqué. */
   clipGuard: boolean;
+  /** Réduction du bruit de fond de la voix (traitement FFmpeg non destructif). */
+  denoise: "off" | "moderee" | "forte";
 };
 
 // ---------- Thème ----------

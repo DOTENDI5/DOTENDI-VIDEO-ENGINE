@@ -15,6 +15,8 @@ import { type ProjectFile, listAssets, loadProject, projectPaths, readSilences, 
 import { renderPlan } from "./render.ts";
 import { gradeMedia } from "./grading.ts";
 import { applyGrading, gradingNeeds } from "../editor/grading-plan.ts";
+import { applyDenoise } from "../editor/denoise.ts";
+import { denoiseMedia } from "./denoise.ts";
 import { checkTools } from "./tools.ts";
 import { resolveWhisperModel, transcribeWav } from "./whisper.ts";
 import { type TranscriptionMode, type TranscriptionRequest, TRANSCRIPTION_MODES, isTranscriptCacheHit } from "../editor/transcription-mode.ts";
@@ -77,6 +79,28 @@ export const prepareGrading = async (id: string, ctx: JobContext) => {
     done++;
   }
   return { prepared: done, total: needs.length };
+};
+
+/**
+ * Prépare la version débruitée de la vidéo principale (celle que le plan utilise : originale ou
+ * étalonnée). Déjà prête → rien à faire. L'original n'est jamais modifié.
+ */
+/** Versions débruitées dont le fichier existe encore (une copie supprimée à la main est ignorée). */
+export const existingDenoised = (proj: ProjectFile) => (proj.denoised ?? []).filter((d) => existsSync(path.join(projectPaths(proj.id).dir, ...d.file.split("/"))));
+
+export const prepareDenoise = async (id: string, ctx: JobContext) => {
+  const proj = await loadProject(id);
+  const base = applyGrading(await planForProject(proj), proj.settings, proj.graded ?? []).plan;
+  const { missing } = applyDenoise(base, proj.settings, existingDenoised(proj));
+  if (!missing) return { prepared: false };
+  ctx.progress(0.05, `Réduction de bruit (${missing.mode === "forte" ? "forte" : "modérée"})…`);
+  const file = await denoiseMedia({ projectDir: projectPaths(id).dir, need: missing, signal: ctx.signal, onLog: ctx.log });
+  if (!file) return null; // annulé
+  const fresh = await loadProject(id);
+  // Une seule version gardée (les autres fichiers viennent d'être supprimés).
+  fresh.denoised = [{ key: missing.key, file }];
+  await saveProject(fresh);
+  return { prepared: true, file };
 };
 
 /** Construit le plan à partir de l'état enregistré du projet (même fonction que l'aperçu). */
@@ -222,6 +246,8 @@ export const uniqueOutput = (dir: string, baseName: string) => {
   return candidate;
 };
 
+const proj0NeedsDenoise = (p: ProjectFile) => p.settings.audio.denoise !== "off" && p.info.hasAudio;
+
 export const runRender = async (id: string, mode: "apercu" | "final", ctx: JobContext) => {
   const tools = await checkTools();
   if (!tools.ffmpeg.ok) throw new UserError(tools.ffmpeg.message);
@@ -230,10 +256,17 @@ export const runRender = async (id: string, mode: "apercu" | "final", ctx: JobCo
     ctx.progress(0, "Étalonnage (LUT)…");
     if ((await prepareGrading(id, ctx)) === null) return null;
   }
+  // Réduction de bruit ensuite (sur la vidéo étalonnée si besoin), puis substitution dans le plan.
+  if (proj0NeedsDenoise(await loadProject(id))) {
+    ctx.progress(0, "Réduction de bruit…");
+    if ((await prepareDenoise(id, ctx)) === null) return null;
+  }
   const proj = await loadProject(id);
   const graded = applyGrading(await planForProject(proj), proj.settings, proj.graded ?? []);
   if (graded.missing.length) throw new Error(`Étalonnage incomplet : ${graded.missing.map((m) => m.media.path).join(", ")}`);
-  const plan = graded.plan;
+  const denoised = applyDenoise(graded.plan, proj.settings, existingDenoised(proj));
+  if (denoised.missing) throw new Error("Réduction de bruit non préparée.");
+  const plan = denoised.plan;
   for (const w of plan.warnings) await ctx.log(`avertissement plan : ${w}`);
   const p = projectPaths(id);
   const outDir = mode === "apercu" ? p.renders : await resolveOutputDir(proj.settings.export.outputDir);

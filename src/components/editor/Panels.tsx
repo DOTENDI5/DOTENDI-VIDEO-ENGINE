@@ -11,6 +11,7 @@ import { type Asset, type Job, type ProjectState, api, fmtTime, uploadFile } fro
 import { musicPacks } from "../../library/packs";
 import { TYPO_PRESETS, applyTypoPreset, fontIsAvailable } from "../../editor/typography";
 import { TRANSCRIPTION_MODES, type TranscriptionMode } from "../../editor/transcription-mode";
+import { DENOISE_LABELS } from "../../editor/denoise";
 import { recommendMusicVolume } from "../../library/recommend";
 import type { AssetEntry } from "../../library/types";
 import { Badge, Button, ColorInput, ProgressBar, Row, Section, Select, Slider, TextInput, Toggle, Unavailable } from "./ui";
@@ -619,7 +620,7 @@ export const MotionPanel: React.FC<P & { currentEdit: number; plan: EditPlan | n
 // ---------------- Audio : musique + SFX ----------------
 const AudioPreview: React.FC<{ src: string }> = ({ src }) => <audio controls preload="none" src={src} className="h-8 w-full" />;
 
-export const AudioPanel: React.FC<P & { state: ProjectState; currentEdit: number; onAssetsChanged: () => void; plan: EditPlan | null; catalog: AssetEntry[] | null }> = ({ s, set, state, currentEdit, onAssetsChanged, plan, catalog }) => {
+export const AudioPanel: React.FC<P & { state: ProjectState; currentEdit: number; onAssetsChanged: () => void; plan: EditPlan | null; catalog: AssetEntry[] | null; denoise: { missing: boolean; preparing: boolean; onPrepare: () => void } }> = ({ s, set, state, currentEdit, onAssetsChanged, plan, catalog, denoise }) => {
   const m = s.music;
   const fx = s.sfx;
   const setM = (patch: Partial<typeof m>) => set((cur) => ({ ...cur, music: { ...cur.music, ...patch } }));
@@ -673,6 +674,26 @@ export const AudioPanel: React.FC<P & { state: ProjectState; currentEdit: number
       </Section>
 
       <LibraryMusicPicker s={s} set={set} state={state} catalog={catalog} />
+      <Section title="Réduction du bruit de fond" hint="Filtre FFmpeg (afftdn) sur la voix. Le fichier original n'est jamais modifié : une copie traitée est créée et peut être abandonnée à tout moment.">
+        <Row label="Niveau">
+          <Select value={s.audio.denoise} options={(["off", "moderee", "forte"] as const).map((id) => ({ id, label: DENOISE_LABELS[id] }))} onChange={(denoise) => set((cur) => ({ ...cur, audio: { ...cur.audio, denoise } }))} />
+        </Row>
+        {s.audio.denoise !== "off" ? (
+          <>
+            <p className="text-xs text-amber-200">Une réduction forte peut adoucir les consonnes (s, ch, f) et créer un son « métallique ». Écoutez le résultat ; revenez à « Désactivée » pour retrouver le son original.</p>
+            <div className="flex flex-wrap items-center gap-2">
+              {denoise.missing ? (
+                <Button variant="primary" loading={denoise.preparing} disabled={denoise.preparing || !state.project.info.hasAudio} onClick={denoise.onPrepare}>
+                  Préparer l'aperçu traité
+                </Button>
+              ) : (
+                <Badge tone="ok">Traitement actif dans l'aperçu et l'export</Badge>
+              )}
+              <span className="text-xs text-zinc-400">{denoise.missing ? "L'aperçu joue encore le son original. L'export applique le traitement automatiquement." : "Vous entendez la version traitée."}</span>
+            </div>
+          </>
+        ) : null}
+      </Section>
       <Section title="Musique de fond" hint="Utilisez uniquement des musiques dont vous avez les droits.">
         <Toggle label="Ajouter une musique" checked={m.enabled} onChange={(v) => setM({ enabled: v })} />
         <Row label="Fichier">

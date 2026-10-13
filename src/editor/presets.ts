@@ -173,7 +173,7 @@ export const defaultSettings = (): ProjectSettings => ({
   },
   // clipGuard : la mesure réelle des exports de test donnait une crête à −0,45 dBTP (risque de
   // saturation après la compression des plateformes) ; le limiteur ne s'applique que si nécessaire.
-  audio: { voiceVolume: 1, cutFadeFrames: 1, normalize: false, targetLufs: -14, truePeakDb: -1.5, clipGuard: true },
+  audio: { voiceVolume: 1, cutFadeFrames: 1, normalize: false, targetLufs: -14, truePeakDb: -1.5, clipGuard: true, denoise: "off" },
   brolls: [],
   color: { enabled: false, lut: null, intensity: 1 },
   theme: DOTENDI_THEME,

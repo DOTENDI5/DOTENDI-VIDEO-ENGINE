@@ -135,6 +135,7 @@ export const sanitizeSettings = (raw: unknown): ProjectSettings => {
   s.audio.targetLufs = num(s.audio.targetLufs, d.audio.targetLufs, -30, -6);
   s.audio.truePeakDb = num(s.audio.truePeakDb, d.audio.truePeakDb, -9, 0);
   s.audio.clipGuard = Boolean(s.audio.clipGuard);
+  s.audio.denoise = oneOf(s.audio.denoise, ["off", "moderee", "forte"] as const, "off");
 
   s.brolls = Array.isArray(s.brolls)
     ? s.brolls

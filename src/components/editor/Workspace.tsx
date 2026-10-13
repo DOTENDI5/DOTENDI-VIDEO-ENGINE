@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { buildEditPlan } from "../../editor/plan";
 import { editToSrc, srcToEdit } from "../../editor/timeline";
 import { applyGrading } from "../../editor/grading-plan";
+import { applyDenoise } from "../../editor/denoise";
 import { coverMapping, faceAt } from "../../editor/face";
 import { ColorPanel } from "./ColorPanel";
 import type { EditPlan } from "../../editor/types";
@@ -38,6 +39,7 @@ const JOB_LABEL: Record<Job["kind"], string> = {
   "rendu-apercu": "Aperçu rapide",
   "rendu-final": "Export final",
   etalonnage: "Étalonnage (LUT)",
+  debruitage: "Réduction de bruit",
 };
 const STATUS: Record<Job["status"], { label: string; tone: "ok" | "warn" | "err" | "info" }> = {
   "en-attente": { label: "En attente", tone: "info" },
@@ -99,14 +101,16 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
   const plan = planResult.plan;
   // Étalonnage : le lecteur montre les versions préparées par FFmpeg quand elles existent.
   const grading = useMemo(() => (plan && settings && state ? applyGrading(plan, settings, state.project.graded ?? []) : null), [plan, settings, state]);
+  // Réduction de bruit : l'aperçu utilise la version traitée dès qu'elle est prête (sinon l'original).
+  const denoising = useMemo(() => (grading && settings && state ? applyDenoise(grading.plan, settings, state.project.denoised ?? []) : null), [grading, settings, state]);
   const [markingFace, setMarkingFace] = useState(false);
   const [faceSize, setFaceSize] = useState(0.22);
   // En mode marquage : image sans zoom, sans secousse ni transition (clic = position source).
   const playerPlan = useMemo((): EditPlan | null => {
-    const p = grading?.plan ?? null;
+    const p = denoising?.plan ?? grading?.plan ?? null;
     if (!p || !markingFace) return p;
     return { ...p, zooms: [], baseScales: p.baseScales.map(() => 1), cutTransitions: [], face: null, effects: p.effects.filter((e) => e.kind !== "shake" && e.kind !== "impact" && e.kind !== "flou") };
-  }, [grading, markingFace]);
+  }, [grading, denoising, markingFace]);
   // Props du lecteur STABLES : un nouvel objet à chaque affichage forçait Remotion à tout recalculer.
   const media = useMemo(() => ({ project: `/api/editor/projects/${id}/file/`, builtin: "/" }), [id]);
   const inputProps = useMemo(() => (playerPlan ? { plan: playerPlan, media } : null), [playerPlan, media]);
@@ -395,7 +399,7 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
             </>
           ) : null}
           {tab === "mouvement" ? <MotionPanel s={settings} set={setSettings} currentEdit={currentEdit} plan={plan} catalog={catalog} face={{ marking: markingFace, setMarking: setMarkingFace, size: faceSize, setSize: setFaceSize, currentSrc }} /> : null}
-          {tab === "audio" ? <AudioPanel s={settings} set={setSettings} state={state} currentEdit={currentEdit} onAssetsChanged={() => void reload()} plan={plan} catalog={catalog} /> : null}
+          {tab === "audio" ? <AudioPanel s={settings} set={setSettings} state={state} denoise={{ missing: !!denoising?.missing, preparing: running("debruitage"), onPrepare: () => void runJob(() => api.denoise(id)) }} currentEdit={currentEdit} onAssetsChanged={() => void reload()} plan={plan} catalog={catalog} /> : null}
           {tab === "broll" ? <BrollPanel s={settings} set={setSettings} state={state} currentEdit={currentEdit} currentWordId={currentWord?.id ?? null} onAssetsChanged={() => void reload()} /> : null}
           {tab === "etalonnage" ? (
             <ColorPanel s={settings} set={setSettings} state={state} catalog={catalog} currentSrc={currentSrc ?? 0} missing={(grading?.missing ?? []).map((m) => m.media.path)} preparing={running("etalonnage")} onPrepare={() => void runJob(() => api.grade(id))} />

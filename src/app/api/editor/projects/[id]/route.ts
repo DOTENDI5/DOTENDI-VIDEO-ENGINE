@@ -1,6 +1,6 @@
 import { handle, ok } from "../../../../../server/http.ts";
 import { listJobs } from "../../../../../server/jobs.ts";
-import { projectSfxLibrary, whisperSpeed } from "../../../../../server/pipeline.ts";
+import { existingDenoised, projectSfxLibrary, whisperSpeed } from "../../../../../server/pipeline.ts";
 import { installedWhisperModels } from "../../../../../server/whisper.ts";
 import { listAssets, loadProject, readSilences, readTranscript, saveProject } from "../../../../../server/projects.ts";
 import { sanitizeSettings } from "../../../../../editor/validate.ts";
@@ -16,7 +16,7 @@ export const GET = (_req: Request, { params }: Ctx) =>
     const { id } = await params;
     const project = await loadProject(id);
     return ok({
-      project,
+      project: { ...project, denoised: existingDenoised(project) },
       silences: project.silenceRun ? await readSilences(id) : null,
       transcript: await readTranscript(id),
       assets: await listAssets(id),
