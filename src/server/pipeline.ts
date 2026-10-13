@@ -301,7 +301,14 @@ export const runRender = async (id: string, mode: "apercu" | "final", ctx: JobCo
     ctx.progress(0, "Nouvelle tentative du rendu…");
     result = await attempt();
   }
-  if (!result) return null;
+  if (!result) {
+    await rm(raw, { force: true }); // annulé : pas de fichier brut abandonné
+    return null;
+  }
+
+  // Le dossier de destination peut ne pas exister encore (premier aperçu d'un projet) : sans lui,
+  // la copie finale échouait en ENOENT après un rendu réussi (défaut présent depuis e07ba91).
+  await mkdir(outDir, { recursive: true });
 
   // Traitement audio final : normalisation demandée, sinon limiteur seulement si la crête dépasse.
   const a = proj.settings.audio;
@@ -310,19 +317,23 @@ export const runRender = async (id: string, mode: "apercu" | "final", ctx: JobCo
   ctx.progress(0.91, "Mesure du niveau sonore…");
   const rawLoudness = await measureLoudness(raw, ctx.signal);
   if (rawLoudness) await ctx.log(`sonie du rendu brut : ${rawLoudness.integratedLufs} LUFS, crête ${rawLoudness.truePeakDb} dBTP`);
-  if (mode === "final" && a.normalize) {
-    ctx.progress(0.93, "Normalisation du niveau sonore…");
-    normalized = await normalizeLoudness(raw, output, a.targetLufs, a.truePeakDb, ctx.signal);
-    if (!normalized) return null;
-  } else if (mode === "final" && a.clipGuard && rawLoudness && rawLoudness.truePeakDb > a.truePeakDb) {
-    ctx.progress(0.93, "Limiteur anti-saturation…");
-    limited = await limitPeaks(raw, output, a.truePeakDb, ctx.signal);
-    if (!limited) return null;
-    await ctx.log(`crête ${rawLoudness.truePeakDb} dBTP > ${a.truePeakDb} dBTP : limiteur appliqué`);
-  } else {
-    await copyFile(raw, output);
+  try {
+    if (mode === "final" && a.normalize) {
+      ctx.progress(0.93, "Normalisation du niveau sonore…");
+      normalized = await normalizeLoudness(raw, output, a.targetLufs, a.truePeakDb, ctx.signal);
+      if (!normalized) return null;
+    } else if (mode === "final" && a.clipGuard && rawLoudness && rawLoudness.truePeakDb > a.truePeakDb) {
+      ctx.progress(0.93, "Limiteur anti-saturation…");
+      limited = await limitPeaks(raw, output, a.truePeakDb, ctx.signal);
+      if (!limited) return null;
+      await ctx.log(`crête ${rawLoudness.truePeakDb} dBTP > ${a.truePeakDb} dBTP : limiteur appliqué`);
+    } else {
+      await copyFile(raw, output);
+    }
+  } finally {
+    // Fichier temporaire créé par ce rendu : supprimé aussi en cas d'échec ou d'annulation.
+    await rm(raw, { force: true });
   }
-  await rm(raw, { force: true }); // fichier temporaire créé par ce rendu
 
   ctx.progress(0.96, "Vérification du fichier exporté…");
   const expectedDuration = plan.durationInFrames / plan.fps;
