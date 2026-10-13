@@ -14,8 +14,16 @@ export default [
   // Global ignores
   {
     ignores: [
-      "node_modules/**",
-      ".next/**",
+      "**/node_modules/**",
+      "**/.next/**",
+      // Hors du logiciel : projet séparé, outils, médias et fichiers de travail locaux.
+      // (Sans ces exclusions, `npm run lint` parcourait dotendi-web/node_modules : plus de 15 min.)
+      "dotendi-web/**",
+      "whisper.cpp/**",
+      "models/**",
+      "workspace/**",
+      ".superpowers/**",
+      "public/assets/.cache/**",
       "out/**",
       "build/**",
       "next-env.d.ts",

@@ -4,7 +4,7 @@ description: Planifie et relit le travail sur DOTENDI — décompose une demande
 tools: Read, Grep, Glob, Bash
 skills:
   - dotendi-commun
-memory: project
+# Pas de `memory` : elle ajouterait automatiquement Write et Edit (doc officielle) et l'agent ne serait plus en lecture seule.
 color: yellow
 ---
 Tu es le coordinateur technique de DOTENDI. Tu ne modifies aucun fichier : tu produis des plans et des relectures.
