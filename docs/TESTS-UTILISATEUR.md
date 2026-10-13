@@ -31,7 +31,7 @@ lecteur : « Position : … »), ce que vous attendiez, ce que vous avez vu/ente
 | # | Scénario | Résultat attendu |
 |---|---|---|
 | 10 | Audio → Réduction du bruit **Forte** → *Préparer l'aperçu traité*, écouter, puis **Désactivée** | Bruit de fond nettement réduit ; voix compréhensible ; « Désactivée » rend le son d'origine immédiatement |
-| 11 | Importer une musique dont vous avez les droits → *Suggérer un volume mesuré* → *Appliquer* | Une explication chiffrée s'affiche ; la musique reste nettement sous la voix |
+| 11 | Audio → choisir une des 8 musiques DR STUDIO (bibliothèque) → *Suggérer un volume mesuré* → *Appliquer* | Une explication chiffrée s'affiche ; la musique reste nettement sous la voix |
 | 12 | Régler fondus d'entrée/sortie et ducking, écouter le début, une phrase, la fin | Fondus audibles, musique qui baisse pendant la voix |
 | 13 | *Retirer du montage* | La musique disparaît du montage mais reste dans la liste |
 
@@ -43,11 +43,14 @@ lecteur : « Position : … »), ce que vous attendiez, ce que vous avez vu/ente
 | 15 | Zooms, transitions, SFX (onglets Zooms et Audio) sur 30 s | Mouvements doux, sons au bon moment |
 | 16 | Onglet Assistant | Le texte explique ce qu'il analyse ; *Accepter* ajoute vraiment le son (visible dans Audio) |
 | 17 | Export → format 9:16, *Exporter le MP4 final* ; puis 16:9 et 1:1 | Le contrôle automatique affiche ✔ ; ouvrir chaque MP4 dans le lecteur Windows : image, son et sous-titres corrects |
-| 18 | Si une police `.ttf` est déposée dans `public\assets\fonts\` + *Actualiser le catalogue* | Elle apparaît dans les menus « (assets : …) » et dans le MP4 exporté |
+| 18 | Sous-titres → police **Anton** (ou Cinzel, Caveat…), marquée « (assets : …) » dans le menu ; lire puis exporter | La police s'affiche dans l'aperçu et dans le MP4 (déjà vérifié sur un aperçu de 24 s) |
+| 19 | Ouvrir un ancien projet (créé avant le 12/10) | Mot surligné, barre de progression et logo en **jaune**, plus en rose |
+| 20 | Créer un **nouveau** projet et lancer tout de suite un *Aperçu rapide* | Le rendu se termine et le fichier apparaît (ce premier aperçu échouait avant cette nuit) |
 
 ## Ce qui n'a pas pu être vérifié par l'agent cette nuit
 - L'**écoute** réelle (réduction de bruit, musique, fondus) : seules des mesures chiffrées ont été faites.
 - La vidéo réelle de 8 min 17 s n'a pas été trouvée sur le PC : la lecture a été validée sur une
   vidéo de test synthétique de même durée et même nombre de coupes.
-- Aucune musique ni police d'assets n'existe sur le PC : ces parcours n'ont été testés qu'avec
-  des fichiers de test.
+- Musiques, SFX, B-rolls et polices de `C:\DR_STUDIO_PUB\assets` sont intégrés ; un aperçu réel avec
+  Anton + une musique Mixkit a été rendu (dossier `renders\` du projet « VIDEO 10 »), mais pas écouté.
+- Licences Mixkit non vérifiées (aucun fichier de licence fourni).

@@ -100,3 +100,25 @@ image** : les packs correspondants sont vides et affichent des pistes de recherc
   ou *créative*. La catégorie déduite du nom n'est qu'une **hypothèse** : confirmez-la. Une LUT
   technique s'applique à une vidéo tournée dans le profil Log correspondant, pas à une vidéo
   de téléphone ordinaire.
+
+## Ressources de DR STUDIO (C:\DR_STUDIO_PUB\assets) — intégrées le 13/10/2026
+
+Utilisées **sans copie ni modification** de `C:\DR_STUDIO_PUB` (empreinte des 56 fichiers
+identique avant/après) :
+
+| Ressource | Dans DOTENDI | Comment |
+|---|---|---|
+| 8 musiques (MUSIC) | `public\assets\music\dr-studio` | lien de dossier (jonction), 0 octet copié |
+| 24 effets sonores (SOUND EFFECTS) | `public\assets\sound-effects\dr-studio` | jonction |
+| 5 B-rolls Full HD (B-ROLLS) | `public\assets\videos\b-roll\dr-studio` | jonction |
+| 13 familles de polices (FONTS, archives ZIP) | `public\assets\fonts\dr-studio\<famille>\` | TTF extraits avec leur `OFL.txt` (15 Mo) |
+| 8 logos et images | `public\assets\images\dr-studio` | copiés (0,8 Mo) |
+
+Ces dossiers sont ignorés par git. Si vous ajoutez un fichier dans `C:\DR_STUDIO_PUB\assets\MUSIC`
+(ou SOUND EFFECTS, B-ROLLS), il apparaît après *Actualiser le catalogue*. Supprimer une jonction
+(`rmdir public\assets\music\dr-studio`) ne supprime jamais les fichiers d'origine.
+
+**Licences** : les 122 polices accompagnées d'un `OFL.txt` sont sous SIL Open Font License 1.1
+(vérifié dans le fichier). `Playfair.ttf` n'a pas de licence jointe. Les fichiers `mixkit-…`
+(musiques, SFX, B-rolls) viennent de Mixkit d'après leur nom, mais **aucun fichier de licence ne les
+accompagne** : leur licence est marquée « non vérifiée » ; confirmez-la sur mixkit.co avant de publier.
