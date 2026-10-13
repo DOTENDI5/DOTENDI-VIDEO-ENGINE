@@ -24,9 +24,9 @@ d'origine écoute aussi sur le réseau Wi-Fi : à éviter pour l'éditeur.
 2. **Profil & silences** : choisir un profil (Facecam dynamique, pédagogique, Publicité courte,
    Montage sobre ou un profil enregistré), puis **Détecter les silences**. La barre verte/rouge
    montre ce qui est gardé/coupé. Si vous changez le seuil (dB), relancez la détection.
-3. **Transcription & sous-titres** : **Transcrire avec Whisper** (≈ 17 s de calcul par seconde de
-   vidéo mesurées sur ce PC avec le modèle medium : une vidéo d'1 min ≈ 17 min ; l'estimation se met à jour). Cliquez un mot pour
-   l'écouter et le corriger. On peut aussi importer un fichier SRT/VTT.
+3. **Transcription & sous-titres** : choisir le **mode** (Rapide ou Précis, voir version 1.3) puis
+   **Transcrire avec Whisper**. La durée estimée s'affiche et se met à jour avec les mesures réelles
+   de ce PC. Cliquez un mot pour l'écouter et le corriger. On peut aussi importer un fichier SRT/VTT.
 4. **Zooms & effets**, **Audio**, **B-roll**, **Thème** : réglages appliqués immédiatement à
    l'aperçu (lecteur à gauche).
 5. **Rendu** : *Aperçu rapide* (résolution réduite) pour vérifier, puis *Exporter le MP4 final*.
@@ -57,7 +57,8 @@ est simplement ignorée : le logiciel n'invente jamais de son.
 ## Vérifications pour les développeurs
 
 ```
-npm test            # 75 tests unitaires (coupes, timestamps, sous-titres, zooms, transitions, SFX, audio, chemins)
+npm test            # 189 tests unitaires (coupes, timestamps, sous-titres, zooms, SFX, audio, bruit, polices, Whisper…)
+node scripts/check-agents.mjs   # configuration multi-agents (.claude/) et propriété des fichiers
 npm run typecheck   # TypeScript
 npm run lint        # ESLint
 npm run test:e2e    # import → silences → transcription Whisper → rendu → vérification (≈ 10 min)
@@ -67,7 +68,9 @@ npm run test:e2e -- --sans-transcription   # même chose avec une transcription 
 ## Outils utilisés (déjà présents, rien à réinstaller)
 
 - **FFmpeg / FFprobe** (dans le PATH) : analyse, extraction audio, silences, sonie, normalisation.
-- **whisper.cpp** : `whisper.cpp\main.exe` + `whisper.cpp\ggml-medium.bin`.
+- **whisper.cpp** : `whisper.cpp\main.exe` + `whisper.cpp\ggml-medium.bin` (mode Précis) et
+  `whisper.cpp\ggml-medium-q5_0.bin` (mode Rapide, créé sur ce PC avec `quantize.exe`, 539 Mo).
+  Si ce fichier est supprimé, le mode Rapide utilise le modèle medium en décodage simple.
 - **Remotion** (navigateur Chrome headless déjà téléchargé) : rendu des images et encodage H.264.
 
 Chemins modifiables par variables d'environnement : `DOTENDI_FFMPEG`, `DOTENDI_FFPROBE`,
@@ -140,3 +143,54 @@ Chemins modifiables par variables d'environnement : `DOTENDI_FFMPEG`, `DOTENDI_F
   Toute modification manuelle passe le preset en *Personnalisé*.
 - Seules des polices installées sur ce PC sont proposées ; un badge signale une police absente.
   Au rendu, une police manquante est signalée dans le journal (« Police indisponible au rendu »).
+
+## Corrections et nouveautés (version 1.3, nuit du 13 octobre 2026)
+
+### Aperçu : phrases qui revenaient en arrière (corrigé)
+Sur une vidéo longue (8 min 17 s, 124 coupes), l'aperçu rejouait des morceaux de phrase : la
+vidéo était ramenée de 0,7 à 0,9 s en arrière environ toutes les 1,2 s. Cause mesurée : l'éditeur
+entier se ré-affichait à chaque image, ce qui saturait le navigateur ; le lecteur recalait alors
+la vidéo en arrière. Après correction : **0 retour en arrière** en 25 s de lecture, au début, au
+milieu et à la fin, et lecture en temps réel. Le fichier exporté n'était pas concerné (le rendu
+est calculé image par image). Une courte attente reste possible à certaines coupes dans l'aperçu.
+
+### Transcription : mode Rapide ou Précis
+| Mode | Réglage | Mesuré sur ce PC (extrait de 8 s) |
+|---|---|---|
+| Rapide (défaut) | modèle medium compressé (q5_0), décodage simple, 2 fils | 114 s |
+| Précis | modèle medium complet, 5 hypothèses, 2 fils | 179 s |
+Le texte obtenu était identique sur l'extrait testé, mais le mode Rapide peut moins bien reconnaître
+des mots rares ou des noms propres : relisez la transcription. Une transcription n'est **jamais
+relancée** pour un changement de couleur, de zoom, de police ou de thème : le bouton indique
+« Retranscrire (forcer le recalcul) » quand rien n'a changé. Vos corrections de mots sont conservées.
+
+### Réduction du bruit de fond (onglet Audio)
+Désactivée / Modérée / Forte. Mesuré sur une voix avec un bruit de fond à −40 dB : le bruit
+descend à −50 dB (modérée) ou −60 dB (forte), le niveau de la voix ne bouge presque pas.
+*Préparer l'aperçu traité* crée une copie dans `denoised\` (l'image n'est pas réencodée,
+quelques secondes) ; l'original n'est jamais modifié et « Désactivée » le rétablit aussitôt.
+**À écouter** : une réduction forte peut adoucir les consonnes (s, ch, f).
+
+### Musique
+Liste fondée sur les fichiers réellement présents (importés dans le projet ou dans
+`public\assets\music\` + *Actualiser le catalogue*). Pour la musique choisie :
+*Suggérer un volume mesuré* mesure la sonie de la voix et de la musique (LUFS) et propose un volume
+pour rester environ 12 dB sous la voix (18 dB sans ducking), avec l'explication du calcul ;
+*Retirer du montage* enlève la musique sans supprimer le fichier. Si aucune musique n'existe,
+l'interface le dit (rien n'est téléchargé).
+
+### Polices des assets
+Déposez des polices `.ttf` ou `.otf` (ou `.woff`/`.woff2`) dans `public\assets\fonts\`, puis
+*Actualiser le catalogue* dans `/library`. Elles apparaissent dans les menus de police avec leurs
+graisses et sont chargées dans l'aperçu comme dans l'export. Le dossier est vide aujourd'hui.
+
+### Interface et export
+- Charte bleu nuit et jaune ; boutons : vert = action principale, bleu = secondaire, rouge =
+  annuler/supprimer, jaune = élément sélectionné.
+- Le débit audio n'est plus réglable (AAC 192 kb/s à l'export, adapté aux réseaux sociaux).
+- Onglet Assistant : explique ce qu'il analyse (le plan de montage, pas le sens de la vidéo),
+  marqué expérimental, peut être masqué. Accepter ajoute réellement l'élément au montage.
+
+### Espace disque
+Le disque C: est presque plein. Un rendu demande au moins 2 Go libres ; une copie débruitée a
+la taille de la vidéo source.
