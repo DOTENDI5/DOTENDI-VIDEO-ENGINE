@@ -257,7 +257,7 @@ export const AVAILABLE_FONTS: { family: string; style: string; license: string; 
   { family: "Archivo Condensed", style: "Sans condensée, 9 graisses", license: "SIL OFL 1.1", uses: "Sous-titres compacts, listes", captions: true },
   { family: "Archivo ExtraCondensed", style: "Sans très condensée", license: "SIL OFL 1.1", uses: "Titres hauts et étroits", captions: false },
   { family: "Archivo Expanded", style: "Sans large", license: "SIL OFL 1.1", uses: "Titres larges", captions: false },
-  { family: "Playfair Display", style: "Serif à fort contraste", license: "À VÉRIFIER : Playfair.ttf est livré sans fichier de licence (la famille est sous SIL OFL 1.1 sur Google Fonts, mais l’origine de ce fichier n’est pas prouvée)", uses: "Titres éditoriaux, citations", captions: false },
+  { family: "Playfair Display", style: "Serif à fort contraste", license: "SIL OFL 1.1 (fichier identique à la version officielle Google Fonts, licence jointe : Playfair-OFL.txt)", uses: "Titres éditoriaux, citations", captions: false },
   { family: "Cinzel", style: "Capitales romaines", license: "SIL OFL 1.1", uses: "Titres premium courts", captions: false },
 ];
 

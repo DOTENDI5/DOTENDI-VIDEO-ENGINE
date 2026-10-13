@@ -269,7 +269,8 @@ Détail complet, tableaux générés depuis le code : [docs/DESIGN_SYSTEM.md](do
   sécurité 9:16 / 16:9 / 1:1, aperçu d'une proposition avant de l'accepter.
 - **Polices demandées** (Comming, Godplan, Branche, Sigana, Tungsten, Kirgina) : toutes commerciales,
   **aucune téléchargée** ; alternatives libres déjà présentes : Anton, Archivo Condensed /
-  ExtraCondensed / Expanded. `Playfair.ttf` n'a pas de fichier de licence : à vérifier.
+  ExtraCondensed / Expanded. `Playfair.ttf` est identique au fichier officiel de Google Fonts ; sa licence
+  (SIL OFL 1.1) est jointe : `Playfair-OFL.txt`.
 
 ### Espace disque
 Le disque C: est presque plein. Un rendu demande au moins 2 Go libres ; une copie débruitée a

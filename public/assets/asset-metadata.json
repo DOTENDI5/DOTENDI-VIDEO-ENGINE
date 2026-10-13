@@ -1116,5 +1116,12 @@
   "license": {
    "source": "Mixkit, d'après le nom du fichier (C:DR_STUDIO_PUBassets). Licence NON vérifiée : à confirmer sur mixkit.co avant publication."
   }
+ },
+ "assets/fonts/dr-studio/Playfair.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "Fichier identique à PlayfairDisplay[wght].ttf de google/fonts (ofl/playfairdisplay, empreinte git 7a09eb71f106) ; OFL.txt officiel joint : Playfair-OFL.txt",
+   "url": "https://github.com/google/fonts/tree/main/ofl/playfairdisplay"
+  }
  }
 }

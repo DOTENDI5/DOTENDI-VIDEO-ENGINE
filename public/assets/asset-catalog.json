@@ -1,7 +1,7 @@
 {
  "version": 1,
  "analyzerVersion": 3,
- "generatedAt": "2026-10-13T04:25:31.840Z",
+ "generatedAt": "2026-10-13T12:01:04.786Z",
  "root": "public/assets",
  "assets": [
   {
@@ -10366,10 +10366,10 @@
    "verifiedSubjects": [],
    "momentsOfInterest": [],
    "license": {
-    "status": "inconnue",
-    "name": null,
-    "source": null,
-    "url": null,
+    "status": "documentee",
+    "name": "SIL Open Font License 1.1",
+    "source": "Fichier identique à PlayfairDisplay[wght].ttf de google/fonts (ofl/playfairdisplay, empreinte git 7a09eb71f106) ; OFL.txt officiel joint : Playfair-OFL.txt",
+    "url": "https://github.com/google/fonts/tree/main/ofl/playfairdisplay",
     "restrictions": null
    },
    "roleHypotheses": [],
@@ -10395,7 +10395,6 @@
    "validation": {
     "status": "incomplet",
     "missing": [
-     "licence non documentée",
      "tags (aucun tag saisi, seulement des hypothèses)"
     ],
     "errors": []
@@ -14772,7 +14771,7 @@
   }
  ],
  "report": {
-  "generatedAt": "2026-10-13T04:25:31.840Z",
+  "generatedAt": "2026-10-13T12:01:04.786Z",
   "counts": {
    "sfx": 29,
    "music": 8,
@@ -14806,6 +14805,10 @@
    },
    {
     "path": "assets/fonts/dr-studio/Isometra/OFL.txt",
+    "reason": "Format .txt non pris en charge pour font (acceptés : .ttf, .otf, .woff, .woff2)."
+   },
+   {
+    "path": "assets/fonts/dr-studio/Playfair-OFL.txt",
     "reason": "Format .txt non pris en charge pour font (acceptés : .ttf, .otf, .woff, .woff2)."
    },
    {
@@ -15544,7 +15547,6 @@
    {
     "path": "assets/fonts/dr-studio/Playfair.ttf",
     "missing": [
-     "licence non documentée",
      "tags (aucun tag saisi, seulement des hypothèses)"
     ]
    },
