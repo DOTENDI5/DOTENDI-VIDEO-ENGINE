@@ -1,6 +1,7 @@
 import { clamp } from "./math.ts";
 import { FORMATS, defaultSettings, mergeSettings } from "./presets.ts";
 import { ZOOM_PRESETS } from "./zoom.ts";
+import { CAPTION_PALETTES, GRADIENTS, GRID_IDS } from "./design-system.ts";
 import { SCENE_PRESETS, SCENE_PRESET_IDS } from "./scenes.ts";
 import type { CaptionStyleId, MediaRef, ProjectSettings, ScenePalette } from "./types.ts";
 
@@ -62,6 +63,7 @@ export const sanitizeSettings = (raw: unknown): ProjectSettings => {
   c.glow = num(c.glow, 0, 0, 1);
   c.glowColor = color(c.glowColor, d.captions.glowColor);
   c.gloss = num(c.gloss, 0, 0, 1);
+  c.paletteId = typeof c.paletteId === "string" && CAPTION_PALETTES.some((p) => p.id === c.paletteId) ? c.paletteId : "";
   c.keywords = Array.isArray(c.keywords) ? c.keywords.filter((k): k is string => typeof k === "string").slice(0, 200) : [];
   c.fontFamily = typeof c.fontFamily === "string" && /^[\w\s-]{1,40}$/.test(c.fontFamily) ? c.fontFamily : d.captions.fontFamily;
 
@@ -176,6 +178,8 @@ export const sanitizeSettings = (raw: unknown): ProjectSettings => {
   g.enabled = Boolean(g.enabled);
   g.preset = oneOf(g.preset, SCENE_PRESET_IDS, d.graphics.preset);
   g.dedupeCaptions = g.dedupeCaptions !== false;
+  const gradientIds = GRADIENTS.map((x) => x.id);
+  g.gradient = typeof g.gradient === "string" && gradientIds.includes(g.gradient) ? g.gradient : null;
   const palette = (p: unknown, fallback: ScenePalette): ScenePalette => {
     const x = (p ?? {}) as Partial<ScenePalette>;
     return { background: color(x.background, fallback.background), text: color(x.text, fallback.text), accent: color(x.accent, fallback.accent), secondary: color(x.secondary, fallback.secondary) };
@@ -202,6 +206,8 @@ export const sanitizeSettings = (raw: unknown): ProjectSettings => {
           palette: x.palette && typeof x.palette === "object" ? Object.fromEntries(Object.entries(x.palette).filter(([k, v]) => ["background", "text", "accent", "secondary"].includes(k) && typeof v === "string" && COLOR.test(v))) : null,
           enter: oneOf(x.enter, ["fondu", "montee", "revelation"] as const, "fondu"),
           exit: oneOf(x.exit, ["fondu", "rapide"] as const, "fondu"),
+          gradient: x.gradient === "uni" || (typeof x.gradient === "string" && gradientIds.includes(x.gradient)) ? x.gradient : null,
+          grid: typeof x.grid === "string" && (GRID_IDS as string[]).includes(x.grid) ? x.grid : null,
         }))
     : [];
 

@@ -1,5 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Img, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
+import { safeAreaFor } from "../../editor/design-system.ts";
 import { fallbackStack, readableOn, sceneEnvelope } from "../../editor/scenes.ts";
 import type { PlannedScene, SceneStyle } from "../../editor/types.ts";
 import { type MediaBase, mediaUrl } from "./media.ts";
@@ -70,32 +71,6 @@ const Ornament: React.FC<Ctx & { draw: number }> = ({ k, width, height, style, d
   }
 };
 
-const Title: React.FC<Ctx & { size: number; reveal: number; color?: string }> = ({ scene, style, k, size, reveal, color }) => (
-  <div
-    style={{
-      fontFamily: fallbackStack(style.titleFont),
-      fontWeight: style.titleWeight,
-      fontSize: size,
-      lineHeight: 1.08,
-      letterSpacing: style.uppercaseTitle ? "0.01em" : "-0.01em",
-      textTransform: style.uppercaseTitle ? "uppercase" : "none",
-      color: color ?? style.palette.text,
-      textAlign: style.align === "centre" ? "center" : "left",
-      textWrap: "balance",
-      ...enterStyle(scene, reveal, k),
-    }}
-  >
-    {scene.title}
-  </div>
-);
-
-const Subtitle: React.FC<Ctx & { reveal: number }> = ({ scene, style, k, reveal }) =>
-  scene.subtitle ? (
-    <div style={{ fontFamily: fallbackStack(style.bodyFont), fontWeight: style.bodyWeight, fontSize: 38 * k, lineHeight: 1.3, color: readableOn(style.palette.secondary, style.palette.background, style.palette.text), marginTop: 26 * k, textAlign: style.align === "centre" ? "center" : "left", opacity: reveal, transform: `translateY(${(1 - reveal) * 14 * k}px)` }}>
-      {scene.subtitle}
-    </div>
-  ) : null;
-
 /** Filet d'accent sous le titre : la seule touche de couleur vive de la composition. */
 const Rule: React.FC<Ctx & { reveal: number }> = ({ style, k, reveal }) => (
   <div style={{ width: 84 * k * reveal, height: 5 * k, background: style.palette.accent, marginTop: 30 * k, marginLeft: style.align === "centre" ? "auto" : 0, marginRight: style.align === "centre" ? "auto" : 0 }} />
@@ -109,62 +84,220 @@ const titleSize = (scene: PlannedScene, k: number) => {
   return (n <= 14 ? 104 : n <= 32 ? 84 : 68) * k;
 };
 
+type Zone = { left: number; top: number; width: number; height: number };
+
+/**
+ * Zone de composition : marges de sécurité du format (interface des réseaux sociaux), sans la bande
+ * des sous-titres encore visibles. Toutes les grilles travaillent dans cette zone.
+ */
+const compositionZone = (scene: PlannedScene, width: number, height: number, k: number): Zone => {
+  const safe = safeAreaFor(width, height);
+  const band = scene.captionsBand;
+  const top = Math.max(safe.top, 64 * k, band && band.top < 0.5 ? band.bottom * height + 40 * k : 0);
+  const bottom = Math.max(safe.bottom, 64 * k, band && band.top >= 0.5 ? (1 - band.top) * height + 40 * k : 0);
+  const left = Math.max(safe.left, 64 * k);
+  const right = Math.max(safe.right, 64 * k);
+  return { left, top, width: width - left - right, height: Math.max(120 * k, height - top - bottom) };
+};
+
+/** Géométrie de la grille radiale : cercle central et ellipse des informations, dans la zone. */
+const radialGeometry = (zone: Zone, k: number) => {
+  const labelW = Math.min(zone.width * 0.3, 320 * k);
+  const core = Math.min(zone.height * 0.42, zone.width * 0.34, 320 * k);
+  const rx = zone.width / 2 - labelW / 2;
+  const ry = zone.height / 2 - 26 * k;
+  // Assez de place si les étiquettes latérales et verticales restent hors du cercle central.
+  const fits = rx >= core / 2 + labelW / 2 + 12 * k && ry >= core / 2 + 44 * k;
+  return { core, labelW, rx, ry, fits };
+};
+
 const FullScene: React.FC<Ctx & { media: MediaBase }> = (c) => {
   const { scene, style, k, width, height, t, media } = c;
   const env = (i: number) => sceneEnvelope(t, scene.duration, scene.enter, scene.exit, i).reveal;
-  const pad = Math.max(72 * k, width * 0.09);
+  const zone = compositionZone(scene, width, height, k);
+  // Deux colonnes possibles dès le carré ; empilées en vertical.
+  const landscape = width >= height * 0.95;
   const centre = style.align === "centre";
+  const lowContrast = scene.background.kind === "degrade" && scene.background.minContrast < 4.5;
+  // Dégradé peu contrasté : ombre douce sous le texte (réservé aux grands titres, voir l'avertissement du plan).
+  const textShadow = lowContrast ? `0 ${2 * k}px ${16 * k}px rgba(0,0,0,0.38)` : undefined;
+  const soft = readableOn(style.palette.secondary, style.palette.background, style.palette.text);
+  const items = scene.items;
+  const font = (title: boolean, size: number, extra: React.CSSProperties = {}): React.CSSProperties => ({
+    fontFamily: fallbackStack(title ? style.titleFont : style.bodyFont),
+    fontWeight: title ? style.titleWeight : style.bodyWeight,
+    fontSize: size,
+    color: style.palette.text,
+    textShadow,
+    ...extra,
+  });
+  const image = scene.layout === "carte" && scene.media ? scene.media : null;
+
   let body: React.ReactNode;
-  if (scene.layout === "etapes") {
-    const items = scene.items.length ? scene.items : [scene.title];
-    const line = env(0);
-    body = (
-      <div>
-        {scene.subtitle ? <div style={{ fontFamily: fallbackStack(style.bodyFont), fontSize: 36 * k, color: readableOn(style.palette.secondary, style.palette.background, style.palette.text), marginBottom: 40 * k, opacity: env(0) }}>{scene.subtitle}</div> : null}
-        <div style={{ position: "relative", paddingLeft: 56 * k }}>
-          <div style={{ position: "absolute", left: 12 * k, top: 18 * k, width: 3 * k, height: `calc(${line * 100}% - ${36 * k}px)`, background: style.palette.secondary }} />
-          {items.map((it, i) => {
-            const r = env(i + 1);
+  // Pas la place pour la grille radiale (zone trop basse) : modules, plutôt que des textes qui se chevauchent.
+  const grid = scene.grid === "radial" && !radialGeometry(zone, k).fits ? "modulaire" : scene.grid;
+  switch (grid) {
+    case "baseline": {
+      // Rythme vertical : interlignes et espacements multiples d'une unité de ligne de base.
+      const unit = Math.round(12 * k);
+      const snap = (v: number) => Math.ceil(v / unit) * unit;
+      if (scene.layout === "etapes") {
+        const lh = snap(64 * k);
+        const list = items.length ? items : [scene.title];
+        const head = scene.subtitle ? snap(48 * k) + unit * 2 : 0;
+        body = (
+          <div style={{ position: "relative", paddingLeft: snap(48 * k) }}>
+            {scene.subtitle ? <div style={font(false, 34 * k, { color: soft, lineHeight: `${snap(48 * k)}px`, marginBottom: unit * 2, opacity: env(0) })}>{scene.subtitle}</div> : null}
+            <div style={{ position: "absolute", left: 10 * k, top: head + lh / 2, width: 3 * k, height: Math.max(0, (list.length - 1) * (lh + unit * 2) * env(0)), background: style.palette.secondary }} />
+            {list.map((it, i) => {
+              const r = env(i + 1);
+              return (
+                <div key={i} style={{ position: "relative", height: lh, marginBottom: unit * 2, opacity: r, transform: `translateX(${(1 - r) * 20 * k}px)`, display: "flex", alignItems: "center" }}>
+                  <div style={{ position: "absolute", left: -snap(48 * k) + 0.5 * k, width: 22 * k, height: 22 * k, borderRadius: "50%", background: i === list.length - 1 ? style.palette.accent : style.palette.background, border: `${3 * k}px solid ${style.palette.accent}` }} />
+                  <div style={font(true, (it.length <= 12 ? 60 : 46) * k, { lineHeight: `${lh}px`, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" })}>{it}</div>
+                </div>
+              );
+            })}
+          </div>
+        );
+      } else {
+        const size = (scene.title.length <= 40 ? 80 : 64) * k;
+        body = (
+          <div>
+            <div style={{ width: 56 * k * env(0), height: 4 * k, background: style.palette.accent, marginBottom: unit * 3 }} />
+            <div style={{ ...font(true, size, { lineHeight: `${snap(size * 1.18)}px`, textWrap: "balance" }), ...enterStyle(scene, env(0), k) }}>{scene.title}</div>
+            {scene.subtitle ? <div style={font(false, 36 * k, { color: soft, lineHeight: `${snap(36 * k * 1.4)}px`, marginTop: unit * 3, opacity: env(1) })}>{scene.subtitle}</div> : null}
+          </div>
+        );
+      }
+      break;
+    }
+    case "axial": {
+      // Axe horizontal tracé depuis le centre : le titre s'appuie dessus, le texte secondaire en dessous.
+      body = (
+        <div style={{ position: "relative", height: zone.height }}>
+          <div style={{ position: "absolute", left: 0, right: 0, top: "50%", height: 3 * k, background: style.palette.accent, transform: `scaleX(${env(0)})` }} />
+          <div style={{ position: "absolute", left: 0, right: 0, bottom: `calc(50% + ${28 * k}px)`, textAlign: "center", ...enterStyle(scene, env(0), k) }}>
+            <span style={font(true, titleSize(scene, k), { lineHeight: 1.02, textTransform: style.uppercaseTitle ? "uppercase" : "none" })}>{scene.title}</span>
+          </div>
+          {scene.subtitle ? <div style={{ position: "absolute", left: 0, right: 0, top: `calc(50% + ${30 * k}px)`, textAlign: "center", ...font(false, 36 * k, { color: soft, opacity: env(1) }) }}>{scene.subtitle}</div> : null}
+        </div>
+      );
+      break;
+    }
+    case "modulaire": {
+      const list = items.length ? items : [scene.title];
+      const cols = landscape ? Math.min(3, list.length) : list.length <= 2 ? 1 : 2;
+      body = (
+        <div>
+          {scene.title && items.length ? <div style={{ ...font(true, 64 * k, { lineHeight: 1.1, marginBottom: 40 * k }), ...enterStyle(scene, env(0), k) }}>{scene.title}</div> : null}
+          <div style={{ display: "grid", gridTemplateColumns: `repeat(${cols}, 1fr)`, gap: 28 * k }}>
+            {list.map((it, i) => {
+              const r = env(i + 1);
+              return (
+                <div key={i} style={{ borderTop: `${6 * k}px solid ${i === list.length - 1 ? style.palette.accent : style.palette.secondary}`, background: `${style.palette.text}0F`, padding: `${24 * k}px ${26 * k}px`, opacity: r, transform: `translateY(${(1 - r) * 18 * k}px)` }}>
+                  <div style={font(false, 30 * k, { color: style.palette.accent, fontWeight: 700, marginBottom: 10 * k })}>{String(i + 1).padStart(2, "0")}</div>
+                  <div style={font(true, (it.length <= 14 ? 50 : 40) * k, { lineHeight: 1.15 })}>{it}</div>
+                </div>
+              );
+            })}
+          </div>
+          {scene.subtitle ? <div style={font(false, 32 * k, { color: soft, marginTop: 32 * k, opacity: env(list.length + 1) })}>{scene.subtitle}</div> : null}
+        </div>
+      );
+      break;
+    }
+    case "radial": {
+      // Concept central, informations réparties autour (au plus 6), reliées par des traits fins.
+      // Ellipse adaptée à la zone : en 16:9 ou en carré (zone large et basse), les informations
+      // s'écartent sur les côtés au lieu de recouvrir le cercle central.
+      const list = items.slice(0, 6);
+      const { core, labelW, rx, ry } = radialGeometry(zone, k);
+      const cx = zone.width / 2;
+      const cy = zone.height / 2;
+      body = (
+        <div style={{ position: "relative", width: zone.width, height: zone.height }}>
+          <svg width={zone.width} height={zone.height} style={{ position: "absolute", inset: 0 }}>
+            {list.map((_, i) => {
+              const a = -Math.PI / 2 + (2 * Math.PI * i) / list.length;
+              const r = env(i + 1);
+              const from = { x: cx + Math.cos(a) * (core / 2), y: cy + Math.sin(a) * (core / 2) };
+              const to = { x: cx + Math.cos(a) * rx * 0.72, y: cy + Math.sin(a) * ry * 0.72 };
+              return <line key={i} x1={from.x} y1={from.y} x2={from.x + (to.x - from.x) * r} y2={from.y + (to.y - from.y) * r} stroke={style.palette.secondary} strokeWidth={2 * k} />;
+            })}
+          </svg>
+          <div style={{ position: "absolute", left: cx - core / 2, top: cy - core / 2, width: core, height: core, borderRadius: "50%", border: `${3 * k}px solid ${style.palette.accent}`, display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", padding: 16 * k, opacity: env(0) }}>
+            {/* Taille bornée par le diamètre : un mot en capitales larges (Cinzel) ne déborde pas du cercle. */}
+            <span style={font(true, Math.min(52 * k, (core * 0.88) / (Math.max(4, scene.title.length) * (style.uppercaseTitle || style.titleFont === "Cinzel" ? 0.66 : 0.56))), { lineHeight: 1.08 })}>{scene.title}</span>
+          </div>
+          {list.map((it, i) => {
+            const a = -Math.PI / 2 + (2 * Math.PI * i) / list.length;
+            const w = labelW;
             return (
-              <div key={i} style={{ position: "relative", marginBottom: 46 * k, opacity: r, transform: `translateX(${(1 - r) * 20 * k}px)` }}>
-                <div style={{ position: "absolute", left: -56 * k + 2 * k, top: 14 * k, width: 24 * k, height: 24 * k, borderRadius: "50%", background: i === items.length - 1 ? style.palette.accent : style.palette.background, border: `${3 * k}px solid ${style.palette.accent}` }} />
-                <div style={{ fontFamily: fallbackStack(style.titleFont), fontWeight: style.titleWeight, fontSize: (it.length <= 10 ? 72 : 52) * k, color: style.palette.text, lineHeight: 1.15 }}>{it}</div>
+              <div key={i} style={{ position: "absolute", left: cx + Math.cos(a) * rx - w / 2, top: cy + Math.sin(a) * ry - 22 * k, width: w, textAlign: "center", opacity: env(i + 1), ...font(false, (it.length <= 12 ? 36 : 28) * k, { fontWeight: 600, lineHeight: 1.15 }) }}>
+                {it}
               </div>
             );
           })}
         </div>
-      </div>
-    );
-  } else {
-    const isNumber = scene.layout === "chiffre";
-    body = (
-      <div>
-        {scene.layout === "carte" && scene.media ? (
-          <div style={{ display: "flex", justifyContent: centre ? "center" : "flex-start", marginBottom: 56 * k, opacity: env(0) }}>
-            <Img src={mediaUrl(media, scene.media)} style={{ maxWidth: width - 2 * pad, maxHeight: height * 0.32, objectFit: "contain" }} />
+      );
+      break;
+    }
+    case "colonnes": {
+      const first = image ? (
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", opacity: env(0) }}>
+          <Img src={mediaUrl(media, image)} style={{ maxWidth: "100%", maxHeight: zone.height * 0.8, objectFit: "contain" }} />
+        </div>
+      ) : (
+        <div style={{ ...font(true, titleSize(scene, k), { lineHeight: 1.05 }), ...enterStyle(scene, env(0), k) }}>{scene.title}</div>
+      );
+      const second = image ? (
+        <div>
+          <div style={{ ...font(true, titleSize(scene, k) * 0.85, { lineHeight: 1.08 }), ...enterStyle(scene, env(1), k) }}>{scene.title}</div>
+          <div style={{ width: 84 * k * env(1), height: 5 * k, background: style.palette.accent, marginTop: 28 * k }} />
+          {scene.subtitle ? <div style={font(false, 34 * k, { color: soft, marginTop: 24 * k, opacity: env(2) })}>{scene.subtitle}</div> : null}
+        </div>
+      ) : (
+        <div style={{ borderLeft: `${3 * k}px solid ${style.palette.accent}`, paddingLeft: 32 * k }}>
+          {(items.length ? items : [scene.subtitle]).filter(Boolean).map((it, i) => (
+            <div key={i} style={font(false, 36 * k, { color: soft, marginBottom: 18 * k, opacity: env(i + 1) })}>{it}</div>
+          ))}
+        </div>
+      );
+      body = (
+        <div style={{ display: "grid", gridTemplateColumns: landscape ? "1fr 1.15fr" : "1fr", gap: landscape ? width * 0.05 : 48 * k, alignItems: "center" }}>
+          {first}
+          {second}
+        </div>
+      );
+      break;
+    }
+    default: {
+      // Hiérarchique : un élément principal, un repère d'accent, un texte secondaire.
+      const isNumber = scene.layout === "chiffre";
+      const heading = scene.layout === "etapes" && !scene.title ? items.join(" · ") : scene.title;
+      body = (
+        <div>
+          {image ? (
+            <div style={{ display: "flex", justifyContent: centre ? "center" : "flex-start", marginBottom: 56 * k, opacity: env(0) }}>
+              <Img src={mediaUrl(media, image)} style={{ maxWidth: zone.width, maxHeight: zone.height * 0.4, objectFit: "contain" }} />
+            </div>
+          ) : null}
+          <div style={{ ...font(true, titleSize({ ...scene, title: heading }, k), { lineHeight: 1.08, letterSpacing: style.uppercaseTitle ? "0.01em" : "-0.01em", textTransform: style.uppercaseTitle ? "uppercase" : "none", textAlign: centre ? "center" : "left", textWrap: "balance", color: isNumber ? style.palette.accent : style.palette.text }), ...enterStyle(scene, env(image ? 1 : 0), k) }}>
+            {heading}
           </div>
-        ) : null}
-        <Title {...c} size={titleSize(scene, k)} reveal={env(scene.layout === "carte" && scene.media ? 1 : 0)} color={isNumber ? style.palette.accent : undefined} />
-        {style.ornament !== "aucun" && !isNumber ? <Rule {...c} reveal={env(1)} /> : null}
-        <Subtitle {...c} reveal={env(2)} />
-      </div>
-    );
+          {style.ornament !== "aucun" && !isNumber ? <Rule {...c} reveal={env(1)} /> : null}
+          {scene.subtitle ? <div style={font(false, 38 * k, { color: soft, lineHeight: 1.3, marginTop: 26 * k, textAlign: centre ? "center" : "left", opacity: env(2), transform: `translateY(${(1 - env(2)) * 14 * k}px)` })}>{scene.subtitle}</div> : null}
+        </div>
+      );
+    }
   }
   return (
-    <AbsoluteFill style={{ background: style.palette.background }}>
+    <AbsoluteFill style={{ background: scene.background.kind === "degrade" ? scene.background.css : style.palette.background }}>
       <Ornament {...c} draw={env(0)} />
-      {/* Zone de composition : à l'écart de la bande des sous-titres encore visibles (jamais de texte superposé). */}
-      <AbsoluteFill
-        style={{
-          padding: pad,
-          paddingBottom: scene.captionsBand && scene.captionsBand.top >= 0.5 ? height * (1 - scene.captionsBand.top) + 40 * k : pad,
-          paddingTop: scene.captionsBand && scene.captionsBand.top < 0.5 ? height * scene.captionsBand.bottom + 40 * k : pad,
-          justifyContent: "center",
-          alignItems: centre ? "center" : "stretch",
-        }}
-      >
-        <div style={{ width: "100%", maxWidth: centre ? width * 0.86 : undefined, marginTop: centre ? 0 : -height * 0.04 }}>{body}</div>
-      </AbsoluteFill>
+      <div style={{ position: "absolute", left: zone.left, top: zone.top, width: zone.width, height: zone.height, display: "flex", flexDirection: "column", justifyContent: "center" }}>
+        <div style={{ width: "100%" }}>{body}</div>
+      </div>
     </AbsoluteFill>
   );
 };

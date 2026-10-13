@@ -7,6 +7,8 @@ import type { EditPlan, GraphicScene, ProjectSettings, ScenePalette, ScenePreset
 import type { AssetEntry } from "../../library/types";
 import { type ProjectState, fmtTime } from "./api";
 import { Badge, Button, ColorInput, Row, Section, Select, TextInput, Toggle } from "./ui";
+import { GRADIENTS, GRIDS, GRID_IDS, type GridId } from "../../editor/design-system";
+import { GradientPicker, PaletteChips } from "./DesignSwatches";
 
 type Upd = (fn: (s: ProjectSettings) => ProjectSettings) => void;
 
@@ -33,7 +35,7 @@ const COLOR_FIELDS: { key: keyof ScenePalette; label: string }[] = [
 ];
 
 /** Scènes graphiques : propositions à valider, scènes retenues modifiables, style du projet. */
-export const ScenesPanel: React.FC<{ s: ProjectSettings; set: Upd; state: ProjectState; plan: EditPlan | null; catalog: AssetEntry[] | null; onSeek: (editSec: number) => void }> = ({ s, set, state, plan, catalog, onSeek }) => {
+export const ScenesPanel: React.FC<{ s: ProjectSettings; set: Upd; state: ProjectState; plan: EditPlan | null; catalog: AssetEntry[] | null; onSeek: (editSec: number) => void; preview: GraphicScene | null; onPreview: (scene: GraphicScene | null, editSec?: number) => void }> = ({ s, set, state, plan, catalog, onSeek, preview, onPreview }) => {
   const g = s.graphics;
   const setG = (patch: Partial<typeof g> | ((cur: typeof g) => Partial<typeof g>)) => set((cur) => ({ ...cur, graphics: { ...cur.graphics, ...(typeof patch === "function" ? patch(cur.graphics) : patch) } }));
   const setScene = (id: string, patch: Partial<GraphicScene>) => setG((cur) => ({ scenes: cur.scenes.map((x) => (x.id === id ? { ...x, ...patch } : x)) }));
@@ -54,8 +56,16 @@ export const ScenesPanel: React.FC<{ s: ProjectSettings; set: Upd; state: Projec
     const b = words.findIndex((w) => w.id === sc.toWordId);
     return a >= 0 && b >= a ? words.slice(a, b + 1).map((w) => w.text).join(" ") : "";
   };
-  const accept = (p: SceneProposal, keepFace = false) => p.scene && setG((cur) => ({ enabled: true, scenes: [...cur.scenes.filter((x) => x.id !== p.scene!.id), { ...p.scene!, keepFace }] }));
-  const reject = (p: SceneProposal) => setG((cur) => ({ rejected: [...cur.rejected, p.id] }));
+  const accept = (p: SceneProposal, keepFace = false) => {
+    const scene = p.scene;
+    if (!scene) return;
+    onPreview(null);
+    setG((cur) => ({ enabled: true, scenes: [...cur.scenes.filter((x) => x.id !== scene.id), { ...scene, keepFace }] }));
+  };
+  const reject = (p: SceneProposal) => {
+    onPreview(null);
+    setG((cur) => ({ rejected: [...cur.rejected, p.id] }));
+  };
   const projectPalette = g.palette ?? SCENE_PRESETS[g.preset].palette;
   const problems = paletteProblems(projectPalette);
 
@@ -80,7 +90,14 @@ export const ScenesPanel: React.FC<{ s: ProjectSettings; set: Upd; state: Projec
             </Row>
           ))}
         </div>
+        <PaletteChips palette={projectPalette} />
         {problems.length ? problems.map((p) => <p key={p} className="text-xs text-amber-200">⚠ Palette : {p}.</p>) : <Badge tone="ok">Contraste vérifié (texte ≥ 4,5:1, accent ≥ 3:1)</Badge>}
+        <Row label="Dégradé" hint="Appliqué seulement aux titres, chiffres et mots-clés : les phrases, cartes et étapes restent sobres (fond uni). Chaque scène peut changer ce choix.">
+          <GradientPicker value={g.gradient} onChange={(gradient) => setG({ gradient })} />
+        </Row>
+        <Button variant="ghost" className="w-fit" onClick={() => setG({ preset: "editorialBlanc", palette: null, gradient: null })}>
+          Réinitialiser le style du projet
+        </Button>
         <Toggle label="Pas de doublon avec les sous-titres" hint="Sous-titres masqués pendant une scène qui affiche déjà ce qui est dit" checked={g.dedupeCaptions} onChange={(dedupeCaptions) => setG({ dedupeCaptions })} />
       </Section>
 
@@ -108,6 +125,10 @@ export const ScenesPanel: React.FC<{ s: ProjectSettings; set: Upd; state: Projec
                 <Button variant="ghost" onClick={() => onSeek(p.edit.start)}>Voir</Button>
                 {p.scene ? (
                   <>
+                    {/* Aperçu réel avant d'accepter : la scène est ajoutée au plan de l'aperçu seulement, rien n'est enregistré. */}
+                    <Button variant={preview?.id === p.scene.id ? "primary" : "secondary"} onClick={() => (preview?.id === p.scene!.id ? onPreview(null) : onPreview(p.scene, p.edit.start))}>
+                      {preview?.id === p.scene.id ? "Fin de l'aperçu" : "Prévisualiser"}
+                    </Button>
                     <Button variant="primary" onClick={() => accept(p)}>Accepter</Button>
                     {p.scene.layout !== "nom" ? <Button variant="secondary" onClick={() => accept(p, true)}>Garder le visage</Button> : null}
                     <Button variant="danger" onClick={() => reject(p)}>Rejeter</Button>
@@ -173,6 +194,22 @@ export const ScenesPanel: React.FC<{ s: ProjectSettings; set: Upd; state: Projec
                       <Select value={sc.exit} options={[{ id: "fondu", label: "Fondu" }, { id: "rapide", label: "Rapide" }]} onChange={(exit) => setScene(sc.id, { exit })} />
                     </Row>
                   </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <Row label="Fond">
+                      <Select
+                        value={sc.gradient === "uni" ? "uni" : (sc.gradient ?? "projet")}
+                        options={[{ id: "projet", label: "Règle du projet" }, { id: "uni", label: "Couleur unie" }, ...GRADIENTS.map((x) => ({ id: x.id, label: `Dégradé ${x.name}` }))]}
+                        onChange={(v) => setScene(sc.id, { gradient: v === "projet" ? null : v })}
+                      />
+                    </Row>
+                    <Row label="Grille">
+                      <Select
+                        value={sc.grid ?? "auto"}
+                        options={[{ id: "auto", label: `Automatique${placed && !sc.grid ? ` (${GRIDS[placed.grid].label})` : ""}` }, ...GRID_IDS.map((id) => ({ id, label: GRIDS[id].label }))]}
+                        onChange={(v) => setScene(sc.id, { grid: v === "auto" ? null : (v as GridId) })}
+                      />
+                    </Row>
+                  </div>
                   <Toggle label="Couleurs propres à cette scène" checked={sc.palette !== null} onChange={(v) => setScene(sc.id, { palette: v ? { ...style.palette } : null })} />
                   {sc.palette ? (
                     <div className="grid grid-cols-2 gap-2">
@@ -196,6 +233,9 @@ export const ScenesPanel: React.FC<{ s: ProjectSettings; set: Upd; state: Projec
                       onClick={() => setG((cur) => ({ scenes: cur.scenes.map((x) => ((x.layout === "nom") === (sc.layout === "nom") ? { ...x, preset: sc.preset, palette: sc.palette } : x)) }))}
                     >
                       Appliquer ce style aux scènes compatibles
+                    </Button>
+                    <Button variant="ghost" onClick={() => setScene(sc.id, { preset: null, palette: null, gradient: null, grid: null })}>
+                      Réinitialiser le style
                     </Button>
                     <Button variant="danger" onClick={() => setG((cur) => ({ scenes: cur.scenes.filter((x) => x.id !== sc.id) }))}>
                       Supprimer

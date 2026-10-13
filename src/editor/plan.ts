@@ -9,6 +9,7 @@ import type { EditPlan, Interval, MediaInfo, MediaRef, ProjectSettings, SfxAsset
 import { alternateBaseScales, buildZoomEvents, pickCutTransitions, resolveZoomContinuity } from "./zoom.ts";
 import { DEFAULT_FACE_OPTIONS, type FaceTrackInput, buildFaceTrack } from "./face.ts";
 import { type AssetFont, usedAssetFonts } from "./asset-fonts.ts";
+import { captionColorProblems } from "./design-system.ts";
 import { duplicateCaptionIntervals, effectsOutsideScenes, hideCaptionsIn, planScenes, sceneFontFamilies } from "./scenes.ts";
 
 export type PlanInputs = {
@@ -45,6 +46,7 @@ export const buildEditPlan = ({ settings: s, source, info, silences, transcript,
   // Nettoyage systématique : les transcriptions enregistrées avant une correction en profitent aussi.
   const words = transcript ? sanitizeWords(transcript.words) : [];
   if (s.captions.enabled && !transcript) warnings.push("Sous-titres activés mais aucune transcription disponible.");
+  if (s.captions.enabled) for (const p of captionColorProblems(s.captions)) warnings.push(`Sous-titres : ${p}.`);
   const { pages, droppedWords } = s.captions.enabled
     ? buildCaptionPages(words, timeline, s.captions)
     : { pages: [], droppedWords: 0 };
@@ -99,7 +101,7 @@ export const buildEditPlan = ({ settings: s, source, info, silences, transcript,
   warnings.push(...brolls.warnings);
 
   // Scènes graphiques : plein écran par-dessus la vidéo, qui continue dessous (voix intacte).
-  const scenes = planScenes(s.graphics, words, timeline, totalSec);
+  const scenes = planScenes(s.graphics, words, timeline, totalSec, { width, height });
   warnings.push(...scenes.warnings);
   for (const b of brolls.clips) {
     if (b.mode === "pleinEcran" && scenes.scenes.some((sc) => sc.fullScreen && b.start < sc.start + sc.duration && sc.start < b.start + b.duration)) {

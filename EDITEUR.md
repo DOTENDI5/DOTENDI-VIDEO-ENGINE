@@ -260,6 +260,17 @@ pour la vidéo (cadres, flèches, textes animés, Lottie) sont masqués pendant 
 avec un avertissement ; barre de progression et fondus restent. Une scène s'affiche au-dessus d'un
 B-roll plein écran qui la chevauche (avertissement).
 
+### Système de design (palettes, dégradés, grilles, polices)
+Détail complet, tableaux générés depuis le code : [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md).
+- **Sous-titres** : 14 palettes avec aperçu réel ; les rôles (texte, mot important, contour, bandeau)
+  sont choisis par le contraste ; une couleur ajoutée pour la lisibilité est signalée « dérivée ».
+- **Scènes** : 8 palettes graphiques, 9 dégradés (seulement sur titres, chiffres et mots-clés par
+  défaut), 6 grilles choisies selon le contenu, la durée et le format (ou imposées), marges de
+  sécurité 9:16 / 16:9 / 1:1, aperçu d'une proposition avant de l'accepter.
+- **Polices demandées** (Comming, Godplan, Branche, Sigana, Tungsten, Kirgina) : toutes commerciales,
+  **aucune téléchargée** ; alternatives libres déjà présentes : Anton, Archivo Condensed /
+  ExtraCondensed / Expanded. `Playfair.ttf` n'a pas de fichier de licence : à vérifier.
+
 ### Espace disque
 Le disque C: est presque plein. Un rendu demande au moins 2 Go libres ; une copie débruitée a
 la taille de la vidéo source.

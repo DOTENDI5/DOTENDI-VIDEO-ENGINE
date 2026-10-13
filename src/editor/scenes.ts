@@ -1,5 +1,10 @@
 // Scènes graphiques : presets, palettes, lisibilité et placement dans le montage.
 // Module pur et déterministe : mêmes réglages → mêmes scènes, dans l'aperçu comme à l'export.
+import { contrastRatio } from "./color.ts";
+import { GRADIENTS, GRAPHIC_PALETTES, gradientCss, pickGrid, textOnGradient } from "./design-system.ts";
+
+/** Mises en page qui reçoivent le dégradé du projet ; les autres restent sobres (fond uni). */
+export const GRADIENT_LAYOUTS = new Set(["titre", "chiffre", "motCle"]);
 import { normalizeWord } from "./math.ts";
 import { mapInterval } from "./timeline.ts";
 import type { CaptionPage, GraphicScene, GraphicsSettings, Interval, PlannedScene, ScenePalette, ScenePresetId, SceneStyle, Timeline, Word } from "./types.ts";
@@ -97,30 +102,16 @@ export const SCENE_PALETTES: { id: string; label: string; palette: ScenePalette 
   { id: "blanc-marine", label: "Blanc et marine", palette: SCENE_PRESETS.carteIllustree.palette },
   { id: "ardoise-corail", label: "Ardoise et corail", palette: { background: "#23272F", text: "#F3F1EC", accent: "#E8735A", secondary: "#9AA3B0" } },
   { id: "olive-lin", label: "Olive et lin", palette: { background: "#ECE6D8", text: "#2B2A22", accent: "#5E6B2E", secondary: "#8A8270" } },
+  // Palettes graphiques du système de design (rôles calculés par contraste).
+  ...GRAPHIC_PALETTES.map((p) => ({ id: p.id, label: p.name, palette: p.palette })),
 ];
 
 /** Police système de secours quand la police du preset n'est pas installée. */
 export const fallbackStack = (family: string) => (/Playfair|Cinzel/.test(family) ? `"${family}", Georgia, "Times New Roman", serif` : `"${family}", "Segoe UI", Arial, sans-serif`);
 
 // ---------- Lisibilité (contraste WCAG 2.x) ----------
-const channel = (v: number) => {
-  const c = v / 255;
-  return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-};
-/** Luminance relative d'une couleur #RGB ou #RRGGBB ; null si la couleur n'est pas lisible. */
-export const luminance = (hex: string): number | null => {
-  const m = hex.trim().match(/^#([0-9a-f]{3}|[0-9a-f]{6})([0-9a-f]{2})?$/i);
-  if (!m) return null;
-  const h = m[1].length === 3 ? m[1].replace(/./g, (c) => c + c) : m[1];
-  const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
-  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
-};
-export const contrastRatio = (a: string, b: string): number | null => {
-  const la = luminance(a);
-  const lb = luminance(b);
-  if (la === null || lb === null) return null;
-  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
-};
+// Calculs partagés avec les sous-titres et le système de design (src/editor/color.ts).
+export { contrastRatio, luminance } from "./color.ts";
 
 /** Problèmes de lisibilité d'une palette (texte : 4,5:1 ; accent, élément graphique : 3:1). */
 export const paletteProblems = (p: ScenePalette): string[] => {
@@ -156,7 +147,7 @@ const SCENE_DROP_SEC = 0.6;
  * Une scène dont un mot a été coupé est retirée et signalée ; deux scènes ne se chevauchent
  * jamais (la plus tardive commence à la fin de la précédente).
  */
-export const planScenes = (g: GraphicsSettings, words: Word[], tl: Timeline, totalSec: number): { scenes: PlannedScene[]; warnings: string[] } => {
+export const planScenes = (g: GraphicsSettings, words: Word[], tl: Timeline, totalSec: number, frame: { width: number; height: number } = { width: 1080, height: 1920 }): { scenes: PlannedScene[]; warnings: string[] } => {
   const warnings: string[] = [];
   if (!g.enabled) return { scenes: [], warnings };
   const byId = new Map(words.map((w) => [w.id, w]));
@@ -179,9 +170,23 @@ export const planScenes = (g: GraphicsSettings, words: Word[], tl: Timeline, tot
       warnings.push(`Scène « ${label} » retirée : trop courte à la fin du montage.`);
       continue;
     }
-    const style = sceneStyle(g, s);
-    for (const p of paletteProblems(style.palette)) warnings.push(`Scène « ${label} » : ${p}.`);
-    placed.push({ id: s.id, layout: s.layout, title: s.title, subtitle: s.subtitle, items: s.items, media: s.media, start, duration: end - start, fullScreen: s.layout !== "nom", captionsBand: null, style, enter: s.enter, exit: s.exit });
+    let style = sceneStyle(g, s);
+    const fullScreen = s.layout !== "nom";
+    // Fond : un dégradé seulement là où il sert (titres, chiffres, mots-clés) ou si la scène le demande.
+    const gid = !fullScreen || s.gradient === "uni" ? null : (s.gradient ?? (GRADIENT_LAYOUTS.has(s.layout) ? g.gradient : null));
+    const grad = gid ? GRADIENTS.find((x) => x.id === gid) : undefined;
+    let background: PlannedScene["background"] = { kind: "uni" };
+    if (grad) {
+      const t = textOnGradient(grad, [style.palette.text, "#FFFFFF", "#111111"]);
+      const accentOk = Math.min(...grad.stops.map((c) => contrastRatio(style.palette.accent, c) ?? 1)) >= 3;
+      style = { ...style, palette: { ...style.palette, text: t.color, accent: accentOk ? style.palette.accent : t.color, secondary: t.color } };
+      background = { kind: "degrade", id: grad.id, css: gradientCss(grad), minContrast: t.minContrast };
+      if (t.minContrast < 4.5) warnings.push(`Scène « ${label} » : dégradé « ${grad.name} » peu contrasté (${t.minContrast.toFixed(1)}:1) : texte agrandi avec une ombre légère, à réserver aux titres courts.`);
+    } else {
+      for (const p of paletteProblems(style.palette)) warnings.push(`Scène « ${label} » : ${p}.`);
+    }
+    const grid = !fullScreen ? "hierarchique" : (s.grid ?? pickGrid({ layout: s.layout, items: s.items.length, hasTitle: !!s.title, hasMedia: !!s.media, durationSec: end - start, landscape: frame.width > frame.height * 1.2, preset: style.preset, enter: s.enter }));
+    placed.push({ id: s.id, layout: s.layout, title: s.title, subtitle: s.subtitle, items: s.items, media: s.media, start, duration: end - start, fullScreen, captionsBand: null, style, enter: s.enter, exit: s.exit, background, grid });
   }
   placed.sort((x, y) => x.start - y.start || x.id.localeCompare(y.id));
   const out: PlannedScene[] = [];

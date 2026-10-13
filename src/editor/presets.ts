@@ -107,6 +107,7 @@ export const defaultSettings = (): ProjectSettings => ({
     glow: 0,
     glowColor: "#FFD23F",
     gloss: 0,
+    paletteId: "",
   },
   zoom: {
     enabled: true,
@@ -175,7 +176,7 @@ export const defaultSettings = (): ProjectSettings => ({
   // saturation après la compression des plateformes) ; le limiteur ne s'applique que si nécessaire.
   audio: { voiceVolume: 1, cutFadeFrames: 1, normalize: false, targetLufs: -14, truePeakDb: -1.5, clipGuard: true, denoise: "off" },
   brolls: [],
-  graphics: { enabled: false, preset: "editorialBlanc", palette: null, scenes: [], rejected: [], dedupeCaptions: true },
+  graphics: { enabled: false, preset: "editorialBlanc", palette: null, scenes: [], rejected: [], dedupeCaptions: true, gradient: null },
   color: { enabled: false, lut: null, intensity: 1 },
   theme: DOTENDI_THEME,
   export: { fileName: "montage", outputDir: null, crf: 20, x264Preset: "medium", audioBitrate: "192k", previewScale: 0.5 },

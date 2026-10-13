@@ -137,6 +137,8 @@ export type CaptionSettings = {
   glowColor: string;
   /** Reflet brillant 0..1 (0 = texte plat). */
   gloss: number;
+  /** Palette du système de design appliquée en dernier ("" = couleurs choisies à la main). */
+  paletteId: string;
 };
 
 export type TypoPresetId = "clean" | "bold" | "cinematic" | "futuristicGloss" | "glamGloss" | "personnalise";
@@ -432,6 +434,10 @@ export type GraphicScene = {
   palette: Partial<ScenePalette> | null;
   enter: SceneEnter;
   exit: SceneExit;
+  /** Fond : null = règle du projet, "uni" = couleur unie, sinon identifiant d'un dégradé. */
+  gradient?: string | null;
+  /** Grille de composition : null = choisie automatiquement. */
+  grid?: import("./design-system.ts").GridId | null;
 };
 
 export type GraphicsSettings = {
@@ -446,6 +452,8 @@ export type GraphicsSettings = {
   rejected: string[];
   /** Masquer les sous-titres pendant une scène qui affiche déjà ce qui est dit. */
   dedupeCaptions: boolean;
+  /** Dégradé du projet (null = fonds unis) : appliqué seulement aux titres, chiffres et mots-clés. */
+  gradient: string | null;
 };
 
 /** Apparence calculée d'une scène (preset + palette + polices). */
@@ -478,6 +486,9 @@ export type PlannedScene = {
   style: SceneStyle;
   enter: SceneEnter;
   exit: SceneExit;
+  /** Fond calculé : uni, ou dégradé avec la couleur de texte lisible sur tous ses arrêts. */
+  background: { kind: "uni" } | { kind: "degrade"; id: string; css: string; minContrast: number };
+  grid: import("./design-system.ts").GridId;
 };
 
 // ---------- Formats ----------

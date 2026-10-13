@@ -7,7 +7,7 @@ import { applyGrading } from "../../editor/grading-plan";
 import { applyDenoise } from "../../editor/denoise";
 import { coverMapping, faceAt } from "../../editor/face";
 import { ColorPanel } from "./ColorPanel";
-import type { EditPlan } from "../../editor/types";
+import type { EditPlan, GraphicScene } from "../../editor/types";
 import { AutoEdit } from "../../remotion/AutoEdit/AutoEdit";
 import { type Job, api, fmtBytes, fmtTime } from "./api";
 import { FaceStrip } from "./FaceStrip";
@@ -85,12 +85,19 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
   const fontOptions = useMemo(() => fontChoicesWithAssets(FONT_CHOICES, assetFonts), [assetFonts]);
   const playerRef = useRef<PlayerRef>(null);
 
+  // Proposition de scène prévisualisée avant d'être acceptée : ajoutée au plan de l'APERÇU seulement
+  // (jamais enregistrée dans le projet), dessinée par le même moteur que l'export.
+  const [previewScene, setPreviewScene] = useState<GraphicScene | null>(null);
+  const planSettings = useMemo(
+    () => (previewScene && settings ? { ...settings, graphics: { ...settings.graphics, enabled: true, scenes: [...settings.graphics.scenes.filter((x) => x.id !== previewScene.id), previewScene] } } : settings),
+    [settings, previewScene],
+  );
   // Le plan est recalculé dans le navigateur à chaque réglage : aperçu immédiat, même fonction que le rendu.
   const planResult = useMemo((): { plan: EditPlan | null; error: string | null } => {
-    if (!state || !settings) return { plan: null, error: null };
+    if (!state || !planSettings) return { plan: null, error: null };
     try {
       const plan = buildEditPlan({
-        settings,
+        settings: planSettings,
         source: { kind: "project", path: state.project.sourceFile },
         info: state.project.info,
         silences: state.project.silenceRun ? state.silences : null,
@@ -104,7 +111,7 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
     } catch (e) {
       return { plan: null, error: (e as Error).message };
     }
-  }, [state, settings, assetFonts]);
+  }, [state, planSettings, assetFonts]);
   const plan = planResult.plan;
   // Étalonnage : le lecteur montre les versions préparées par FFmpeg quand elles existent.
   const grading = useMemo(() => (plan && settings && state ? applyGrading(plan, settings, state.project.graded ?? []) : null), [plan, settings, state]);
@@ -267,6 +274,12 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
             ) : null}
           </div>
           {plan && settings.zoom.faceMode === "auto" && state.project.faceRun && state.face ? <FaceStrip plan={plan} input={state.face} /> : null}
+          {previewScene ? (
+            <p className="flex items-center justify-between gap-2 rounded-md border border-brand/40 bg-brand/10 px-3 py-1.5 text-xs text-brand">
+              <span>Aperçu d'une proposition de scène : rien n'est enregistré tant qu'elle n'est pas acceptée.</span>
+              <Button variant="ghost" onClick={() => setPreviewScene(null)}>Fermer l'aperçu</Button>
+            </p>
+          ) : null}
           {plan && plan.scenes.length ? <SceneStrip plan={plan} onSeek={(sec) => playerRef.current?.seekTo(Math.round(sec * fps))} /> : null}
           <p className="text-xs text-zinc-500">
             Aperçu interactif : lecture dans le navigateur, peut saccader aux coupes. Le rendu final est calculé image par image. Position : {fmtTime(currentEdit)}
@@ -422,7 +435,7 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
           ) : null}
           {tab === "mouvement" ? <MotionPanel s={settings} set={setSettings} currentEdit={currentEdit} plan={plan} catalog={catalog} face={{ marking: markingFace, setMarking: setMarkingFace, size: faceSize, setSize: setFaceSize, currentSrc }} auto={{ run: state.project.faceRun ?? null, durationSec: state.project.info.durationSec, secondsPerSecond: state.faceSecondsPerSecond, detecting: running("visage"), onDetect: () => void runJob(() => api.detectFace(id)) }} /> : null}
           {tab === "audio" ? <AudioPanel s={settings} set={setSettings} state={state} denoise={{ missing: !!denoising?.missing, preparing: running("debruitage"), onPrepare: () => void runJob(() => api.denoise(id)) }} currentEdit={currentEdit} onAssetsChanged={() => void reload()} plan={plan} catalog={catalog} /> : null}
-          {tab === "scenes" ? <ScenesPanel s={settings} set={setSettings} state={state} plan={plan} catalog={catalog} onSeek={(sec) => playerRef.current?.seekTo(Math.round(sec * fps))} /> : null}
+          {tab === "scenes" ? <ScenesPanel s={settings} set={setSettings} state={state} plan={plan} catalog={catalog} onSeek={(sec) => playerRef.current?.seekTo(Math.round(sec * fps))} preview={previewScene} onPreview={(sc, sec) => { setPreviewScene(sc); if (sc && sec !== undefined) playerRef.current?.seekTo(Math.round((sec + 0.8) * fps)); }} /> : null}
           {tab === "broll" ? <BrollPanel s={settings} set={setSettings} state={state} currentEdit={currentEdit} currentWordId={currentWord?.id ?? null} onAssetsChanged={() => void reload()} /> : null}
           {tab === "etalonnage" ? (
             <ColorPanel s={settings} set={setSettings} state={state} catalog={catalog} currentSrc={currentSrc ?? 0} missing={(grading?.missing ?? []).map((m) => m.media.path)} preparing={running("etalonnage")} onPrepare={() => void runJob(() => api.grade(id))} />

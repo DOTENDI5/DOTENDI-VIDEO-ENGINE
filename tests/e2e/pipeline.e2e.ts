@@ -116,11 +116,12 @@ const withScenes = await loadProject(created.id);
 // Aucune règle déclenchée sur cette transcription (phrases longues, nom mal transcrit) : on crée à la
 // main, comme un utilisateur, une carte sur des mots réels de la 2e phrase pour valider l'export.
 const ws = sanitizeWords(transcript.words);
-const manual = { id: "e2e-carte", proposalId: null, layout: "carte" as const, preset: null, title: "DOTENDI", subtitle: "Communication digitale", items: [], media: null, fromWordId: ws[ws.length - 12].id, toWordId: ws[ws.length - 6].id, keepFace: false, palette: null, enter: "montee" as const, exit: "fondu" as const };
+const manual = { id: "e2e-carte", proposalId: null, layout: "carte" as const, preset: null, title: "DOTENDI", subtitle: "Communication digitale", items: [], media: null, fromWordId: ws[ws.length - 12].id, toWordId: ws[ws.length - 6].id, keepFace: false, palette: null, enter: "montee" as const, exit: "fondu" as const, gradient: "mint-eclipse", grid: null };
 withScenes.settings.graphics = { ...withScenes.settings.graphics, enabled: true, preset: "premiumSombre", scenes: [...proposals.flatMap((p) => (p.scene ? [p.scene] : [])), ...(proposals.some((p) => p.scene) ? [] : [manual])] };
 await saveProject(withScenes);
 const scenePlan = await planForProject(withScenes);
-step(`scènes placées : ${scenePlan.scenes.map((s) => `${s.layout}/${s.style.preset} ${s.start.toFixed(2)}+${s.duration.toFixed(2)}`).join(" | ")}`);
+step(`scènes placées : ${scenePlan.scenes.map((s) => `${s.layout}/${s.style.preset}/${s.grid}/${s.background.kind} ${s.start.toFixed(2)}+${s.duration.toFixed(2)}`).join(" | ")}`);
+assert.ok(scenePlan.scenes.some((s) => s.background.kind === "degrade"), "le dégradé est bien dans le plan exporté");
 assert.ok(scenePlan.scenes.length > 0, "au moins une scène placée");
 assert.equal(scenePlan.durationInFrames, plan.durationInFrames, "les scènes ne changent pas la durée du montage");
 assert.deepEqual(scenePlan.voiceIntervals, plan.voiceIntervals, "la voix n'est pas modifiée par les scènes");

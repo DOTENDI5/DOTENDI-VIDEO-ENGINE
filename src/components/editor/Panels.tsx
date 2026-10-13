@@ -12,6 +12,7 @@ import { musicPacks } from "../../library/packs";
 import { TYPO_PRESETS, applyTypoPreset, fontIsAvailable } from "../../editor/typography";
 import { TRANSCRIPTION_MODES, type TranscriptionMode } from "../../editor/transcription-mode";
 import { DENOISE_LABELS } from "../../editor/denoise";
+import { CaptionPaletteSection } from "./DesignSwatches";
 import { recommendMusicVolume } from "../../library/recommend";
 import type { AssetEntry } from "../../library/types";
 import { Badge, Button, ColorInput, ProgressBar, Row, Section, Select, Slider, TextInput, Toggle, Unavailable } from "./ui";
@@ -322,13 +323,15 @@ const CAPTION_STYLES: { id: CaptionStyleId; label: string }[] = [
 ];
 
 /** Réglages qui définissent un preset typographique (les modifier = preset « personnalisé »). */
+/** Couleurs des sous-titres : les modifier à la main détache la palette (elle reste réinitialisable). */
+const COLOR_KEYS = new Set(["textColor", "keywordColor", "highlightColor", "strokeColor", "boxColor", "glowColor"]);
 const TYPO_KEYS = new Set(["fontFamily", "fontWeight", "letterSpacingEm", "uppercase", "textColor", "highlightColor", "strokePx", "strokeColor", "shadowStrength", "glow", "glowColor", "gloss", "emphasisFontFamily"]);
 
 export const CaptionPanel: React.FC<P & { fontOptions: { id: string; label: string }[] }> = ({ s, set, fontOptions }) => {
   const c = s.captions;
   // Toute modification manuelle d'un réglage typographique fait passer le preset en « personnalisé ».
   const setC = (patch: Partial<typeof c>) =>
-    set((cur) => ({ ...cur, captions: { ...cur.captions, ...patch, typoPreset: Object.keys(patch).some((k) => TYPO_KEYS.has(k)) ? "personnalise" : cur.captions.typoPreset } }));
+    set((cur) => ({ ...cur, captions: { ...cur.captions, ...patch, typoPreset: Object.keys(patch).some((k) => TYPO_KEYS.has(k)) ? "personnalise" : cur.captions.typoPreset, paletteId: Object.keys(patch).some((k) => COLOR_KEYS.has(k)) ? "" : cur.captions.paletteId } }));
   const [available, setAvailable] = useState<Record<string, boolean>>({});
   useEffect(() => {
     // Vérification réelle dans le navigateur : la police est-elle installée et utilisée ?
@@ -345,7 +348,7 @@ export const CaptionPanel: React.FC<P & { fontOptions: { id: string; label: stri
         <span className="text-sm text-zinc-200">Typographie</span>
         <div className="flex flex-wrap gap-1">
           {(Object.keys(TYPO_PRESETS) as (keyof typeof TYPO_PRESETS)[]).map((id) => (
-            <Button key={id} variant={c.typoPreset === id ? "primary" : "secondary"} title={TYPO_PRESETS[id].description} onClick={() => set((cur) => ({ ...cur, captions: applyTypoPreset(cur.captions, id) }))}>
+            <Button key={id} variant={c.typoPreset === id ? "primary" : "secondary"} title={TYPO_PRESETS[id].description} onClick={() => set((cur) => ({ ...cur, captions: { ...applyTypoPreset(cur.captions, id), paletteId: "" } }))}>
               {TYPO_PRESETS[id].label}
             </Button>
           ))}
@@ -353,6 +356,7 @@ export const CaptionPanel: React.FC<P & { fontOptions: { id: string; label: stri
         </div>
         <span className="text-[11px] text-zinc-500">{c.typoPreset !== "personnalise" ? TYPO_PRESETS[c.typoPreset].description : "Réglages modifiés à la main."}</span>
       </div>
+      <CaptionPaletteSection c={c} set={set} />
       <Row label="Police des mots-clés" hint="Vide = même police que le texte">
         <Select value={c.emphasisFontFamily} options={[{ id: "", label: "— même police —" }, ...fontOptions]} onChange={(emphasisFontFamily) => setC({ emphasisFontFamily })} />
       </Row>
