@@ -43,7 +43,7 @@ export type ProjectFile = {
 export type Asset = { kind: "musique" | "sfx" | "broll" | "logo"; path: string; name: string };
 export type ProjectState = { project: ProjectFile; silences: Interval[] | null; transcript: Transcript | null; assets: Asset[]; sfxLibrary: SfxAsset[]; jobs: Job[]; whisperSecondsPerSecond: number; whisperSpeeds: { rapide: number; precis: number }; whisperModels: string[]; face: FaceTrackInput | null; faceSecondsPerSecond: number };
 export type ToolStatus = { ok: boolean; path: string | null; version: string | null; message: string };
-export type ToolsReport = { ffmpeg: ToolStatus; ffprobe: ToolStatus; whisper: ToolStatus; whisperModel: ToolStatus; encoders: { libx264: boolean; aac: boolean }; hardware: string[] };
+export type ToolsReport = { ffmpeg: ToolStatus; ffprobe: ToolStatus; whisper: ToolStatus; whisperModel: ToolStatus; faceModel: ToolStatus; encoders: { libx264: boolean; aac: boolean }; hardware: string[] };
 export type ProjectSummary = { id: string; name: string; updatedAt: string; durationSec: number };
 
 type Envelope<T> = { ok: true; data: T } | { ok: false; error: string };

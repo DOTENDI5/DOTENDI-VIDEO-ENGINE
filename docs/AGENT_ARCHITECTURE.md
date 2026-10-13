@@ -44,7 +44,7 @@ mission (« fichiers autorisés »).
 | Propriétaire | Fichiers |
 |---|---|
 | Coordinateur (contrats partagés, intégration) | `src/editor/types.ts`, `src/editor/presets.ts`, `src/editor/validate.ts`, `src/server/pipeline.ts`, `src/server/projects.ts`, `src/server/jobs.ts`, `src/server/tools.ts`, `src/server/paths.ts`, `src/server/http.ts`, `src/server/proc.ts`, `src/app/api/**`, `package.json`, `package-lock.json`, `CLAUDE.md`, `AGENTS.md`, `docs/**`, `.claude/**`, `EDITEUR.md`, `BIBLIOTHEQUE.md` |
-| Remotion | `src/remotion/AutoEdit/**`, `src/editor/{plan,timeline,camera,zoom,captions,effects,typography,face,face-detect-decode,face-strip,scenes,scene-proposals,color,design-system,asset-fonts,grading-plan,lut,math}.ts`, `src/server/{render,grading,face-detect}.ts`, `scripts/render-worker.mjs` |
+| Remotion | `src/remotion/AutoEdit/**`, `src/editor/{plan,timeline,camera,zoom,captions,effects,typography,face,face-detect-decode,face-strip,scenes,scene-proposals,color,design-system,workflow,asset-fonts,grading-plan,lut,math}.ts`, `src/server/{render,grading,face-detect}.ts`, `scripts/render-worker.mjs` |
 | Diagnostic vidéo | Aucun fichier source. Écrit seulement des tests de régression `tests/editor/*.test.ts` **nouveaux** et des scripts `scripts/diag/**` ; le correctif est fait par le propriétaire (ou délégué explicitement) |
 | Audio et FFmpeg | `src/editor/{silence,audio,sfx,denoise}.ts`, `src/server/{media,denoise,library}.ts`, `src/library/**`, `public/audio/**`, `public/assets/*.json` |
 | Whisper | `src/server/whisper.ts`, `src/editor/{transcript,transcription-mode}.ts`, réglages dans `whisper.cpp/` (jamais les binaires ni les modèles) |

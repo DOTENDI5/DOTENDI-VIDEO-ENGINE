@@ -94,26 +94,40 @@ export const Home: React.FC<{ onOpen: (id: string) => void }> = ({ onOpen }) => 
           )}
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-          <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-zinc-300">Outils détectés</h2>
-            <Button variant="ghost" onClick={() => void refresh(true)}>
-              Revérifier
-            </Button>
-          </div>
-          {tools ? (
-            <ul className="space-y-2">
-              <ToolLine name="FFmpeg" ok={tools.ffmpeg.ok} detail={tools.ffmpeg.version ?? tools.ffmpeg.message} />
-              <ToolLine name="FFprobe" ok={tools.ffprobe.ok} detail={tools.ffprobe.ok ? "OK" : tools.ffprobe.message} />
-              <ToolLine name="whisper.cpp" ok={tools.whisper.ok} detail={tools.whisper.path ?? tools.whisper.message} />
-              <ToolLine name="Modèle Whisper" ok={tools.whisperModel.ok} detail={tools.whisperModel.version ?? tools.whisperModel.message} />
-              <ToolLine name="Encodeur H.264 (CPU)" ok={tools.encoders.libx264} detail="libx264" />
-              <li className="pt-2 text-xs text-zinc-500">
-                Rendu en mode CPU (fiable). Accélérations listées par FFmpeg : {tools.hardware.join(", ") || "aucune"} — non utilisées tant qu&apos;elles ne sont pas vérifiées sur ce PC.
-              </li>
-            </ul>
-          ) : (
-            <p className="text-sm text-zinc-500">Vérification…</p>
+        <div className="rounded-2xl border border-line bg-surface p-5">
+          {tools ? (() => {
+            const essentials = [tools.ffmpeg.ok, tools.ffprobe.ok, tools.whisper.ok, tools.whisperModel.ok, tools.encoders.libx264];
+            const ready = essentials.every(Boolean);
+            return (
+              // Détails techniques repliés quand tout va bien, ouverts d'office dès qu'un outil manque.
+              <details open={!ready}>
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3">
+                  <span>
+                    <span className="block text-sm font-semibold uppercase tracking-wider text-ink-soft">Outils</span>
+                    <span className={`block text-sm ${ready ? "text-emerald-300" : "text-red-300"}`}>
+                      {ready ? "✓ Tout est prêt : coupes, transcription et export fonctionnent sur ce PC." : "⚠ Un outil manque : voir le détail ci-dessous."}
+                    </span>
+                  </span>
+                  <span className="shrink-0 text-xs text-sky-300 underline">Détails</span>
+                </summary>
+                <ul className="mt-3 space-y-2">
+                  <ToolLine name="FFmpeg" ok={tools.ffmpeg.ok} detail={tools.ffmpeg.version ?? tools.ffmpeg.message} />
+                  <ToolLine name="FFprobe" ok={tools.ffprobe.ok} detail={tools.ffprobe.ok ? "OK" : tools.ffprobe.message} />
+                  <ToolLine name="whisper.cpp" ok={tools.whisper.ok} detail={tools.whisper.path ?? tools.whisper.message} />
+                  <ToolLine name="Modèle Whisper" ok={tools.whisperModel.ok} detail={tools.whisperModel.version ?? tools.whisperModel.message} />
+                  <ToolLine name="Encodeur H.264 (CPU)" ok={tools.encoders.libx264} detail="libx264" />
+                  <ToolLine name="Détection du visage (facultatif)" ok={tools.faceModel.ok} detail={tools.faceModel.version ?? tools.faceModel.message} />
+                  <li className="pt-2 text-xs text-ink-muted">
+                    Rendu en mode CPU (fiable). Accélérations listées par FFmpeg : {tools.hardware.join(", ") || "aucune"} — non utilisées tant qu&apos;elles ne sont pas vérifiées sur ce PC.
+                  </li>
+                </ul>
+                <Button variant="ghost" className="mt-2" onClick={() => void refresh(true)}>
+                  Revérifier
+                </Button>
+              </details>
+            );
+          })() : (
+            <p className="text-sm text-ink-muted">Vérification des outils…</p>
           )}
         </div>
       </div>

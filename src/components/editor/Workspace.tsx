@@ -11,6 +11,7 @@ import type { EditPlan, GraphicScene } from "../../editor/types";
 import { AutoEdit } from "../../remotion/AutoEdit/AutoEdit";
 import { type Job, api, fmtBytes, fmtTime } from "./api";
 import { FaceStrip } from "./FaceStrip";
+import { WorkflowBar } from "./WorkflowBar";
 import { ScenesPanel } from "./ScenesPanel";
 import { SceneStrip } from "./SceneStrip";
 import { AudioPanel, BrollPanel, CaptionPanel, ExportPanel, MotionPanel, PresetPanel, SilencePanel, ThemePanel, TranscriptPanel } from "./Panels";
@@ -196,7 +197,7 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-3">
+      <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-line px-5 py-3">
         <div className="flex min-w-0 items-center gap-3">
           <Button variant="ghost" onClick={onClose}>
             ← Projets
@@ -208,7 +209,27 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
             </p>
           </div>
         </div>
-        <span className="text-xs text-zinc-500">{saving === "pending" ? "Enregistrement…" : saving === "saved" ? "Réglages enregistrés" : saving === "error" ? "⚠ Non enregistré" : ""}</span>
+        <div className="flex flex-wrap items-center justify-end gap-2">
+          <span className="text-xs text-zinc-500" aria-live="polite">{saving === "pending" ? "Enregistrement…" : saving === "saved" ? "Réglages enregistrés" : saving === "error" ? "⚠ Non enregistré" : ""}</span>
+          {/* Export toujours accessible (le bloc Rendu détaillé reste sous l'aperçu). */}
+          {renderJob ? (
+            <span className="flex items-center gap-2 text-xs text-ink-soft">
+              <span className="w-24">
+                <ProgressBar value={renderJob.progress} />
+              </span>
+              {renderJob.kind === "rendu-final" ? "Export" : "Aperçu"} {Math.round(renderJob.progress * 100)} %
+            </span>
+          ) : (
+            <>
+              <Button disabled={!plan} onClick={() => void runJob(() => api.render(id, "apercu"))}>
+                Aperçu
+              </Button>
+              <Button variant="primary" disabled={!plan} onClick={() => void runJob(() => api.render(id, "final"))}>
+                Exporter le MP4
+              </Button>
+            </>
+          )}
+        </div>
       </header>
 
       {error ? (
@@ -220,9 +241,11 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
         </div>
       ) : null}
 
-      <div className="grid flex-1 gap-5 p-5 lg:grid-cols-[minmax(320px,420px)_1fr]">
+      {/* minmax(0, …) : sans cela, le lecteur Remotion (canevas interne de 1080 px) élargissait la
+          colonne au-delà de l'écran sur téléphone (383 px pour 335 disponibles, mesuré en 375 px). */}
+      <div className="grid flex-1 grid-cols-[minmax(0,1fr)] gap-5 p-4 sm:p-5 lg:grid-cols-[minmax(320px,420px)_minmax(0,1fr)]">
         {/* Colonne gauche : aperçu + rendu */}
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           <div className="relative overflow-hidden rounded-xl border border-white/10 bg-black">
             {plan && inputProps ? (
               <Player
@@ -409,13 +432,22 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
 
         {/* Colonne droite : réglages */}
         <div className="min-w-0">
-          <nav className="mb-4 flex flex-wrap gap-1">
-            {TABS.map((t) => (
-              <button key={t.id} type="button" onClick={() => setTab(t.id)} className={`rounded-md px-3 py-1.5 text-sm ${tab === t.id ? "bg-brand text-night font-semibold" : "text-zinc-300 hover:bg-white/5"}`}>
-                {t.label}
-              </button>
-            ))}
-          </nav>
+          <WorkflowBar
+            tabs={TABS}
+            tab={tab}
+            onTab={(t) => setTab(t as TabId)}
+            input={{
+              silenceEnabled: settings.silence.enabled,
+              silenceDetected: !!state.project.silenceRun,
+              captionsEnabled: settings.captions.enabled,
+              hasTranscript: !!state.transcript?.words.length,
+              zoomsEnabled: settings.zoom.enabled,
+              sceneCount: settings.graphics.enabled ? settings.graphics.scenes.filter((x) => !x.keepFace).length : 0,
+              brollCount: settings.brolls.length,
+              musicChosen: settings.music.enabled && !!settings.music.media,
+              renders: state.project.renders,
+            }}
+          />
           {tab === "montage" ? (
             <>
               <PresetPanel s={settings} set={setSettings} />

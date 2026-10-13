@@ -75,3 +75,30 @@
   --color-brand-strong: #eab308;
   --color-brand-soft: #fde68a;
 }
+
+/*
+ * Système de design de l'INTERFACE (pas des vidéos : les palettes des créations sont dans
+ * src/editor/design-system.ts). Une seule source pour les surfaces, traits, textes et états.
+ */
+@theme {
+  /* Police d'interface : polices système (Segoe UI sur Windows, Roboto sur Android), aucun
+     téléchargement, rendu immédiat. Les polices des vidéos sont gérées à part (bibliothèque). */
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --color-surface: rgb(255 255 255 / 0.03);
+  --color-surface-strong: rgb(255 255 255 / 0.06);
+  --color-line: rgb(255 255 255 / 0.1);
+  --color-line-strong: rgb(255 255 255 / 0.18);
+  --color-ink: #f4f4f5;
+  --color-ink-soft: #d4d4d8;
+  --color-ink-muted: #a1a1aa;
+  --radius-panel: 0.75rem;
+  /* Rayon commun des panneaux et cartes de l'éditeur. */
+}
+
+@layer base {
+  /* Focus clavier visible sur TOUS les champs (les boutons ont déjà leur anneau). */
+  :where(input, select, textarea, summary, [role="tab"]):focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}

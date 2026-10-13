@@ -4,7 +4,7 @@ import React from "react";
 // Petits contrôles de formulaire cohérents pour l'éditeur (thème sombre).
 
 export const Section: React.FC<{ title: string; hint?: string; children: React.ReactNode }> = ({ title, hint, children }) => (
-  <section className="mb-5 rounded-xl border border-white/10 bg-white/[0.03] p-4">
+  <section className="mb-5 rounded-panel border border-line bg-surface p-4">
     <h3 className="text-sm font-semibold uppercase tracking-wider text-brand">{title}</h3>
     {hint ? <p className="mt-1 text-xs text-zinc-400">{hint}</p> : null}
     <div className="mt-3 grid gap-3">{children}</div>
@@ -42,7 +42,7 @@ export const Slider: React.FC<{ value: number; min: number; max: number; step: n
 );
 
 export const Select = <T extends string>({ value, options, onChange }: { value: T; options: { id: T; label: string; disabled?: boolean }[]; onChange: (v: T) => void }) => (
-  <select className="w-full rounded-md border border-white/15 bg-night-raised px-2 py-1.5 text-sm text-white" value={value} onChange={(e) => onChange(e.target.value as T)}>
+  <select className="w-full rounded-md border border-line-strong bg-night-raised px-2 py-1.5 text-sm text-white" value={value} onChange={(e) => onChange(e.target.value as T)}>
     {options.map((o) => (
       <option key={o.id} value={o.id} disabled={o.disabled}>
         {o.label}
@@ -52,7 +52,7 @@ export const Select = <T extends string>({ value, options, onChange }: { value: 
 );
 
 export const TextInput: React.FC<{ value: string; onChange: (v: string) => void; placeholder?: string }> = ({ value, onChange, placeholder }) => (
-  <input className="w-full rounded-md border border-white/15 bg-night-raised px-2 py-1.5 text-sm text-white placeholder:text-zinc-600" value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />
+  <input className="w-full rounded-md border border-line-strong bg-night-raised px-2 py-1.5 text-sm text-white placeholder:text-zinc-500" value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />
 );
 
 export const ColorInput: React.FC<{ value: string; onChange: (v: string) => void }> = ({ value, onChange }) => (
