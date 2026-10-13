@@ -52,3 +52,11 @@ build
 
 # Projet Next.js séparé
 /dotendi-web/
+
+# Ressources de C:\DR_STUDIO_PUB\assets : liens (jonctions, sans copie) et polices extraites.
+# Fichiers de l'utilisateur, pas du code : non versionnés. DR_STUDIO_PUB n'est jamais modifié.
+/public/assets/music/dr-studio
+/public/assets/sound-effects/dr-studio
+/public/assets/videos/b-roll/dr-studio
+/public/assets/fonts/dr-studio/
+/public/assets/images/dr-studio/

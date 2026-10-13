@@ -2,7 +2,7 @@
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
-import { mkdir, open, readdir, readFile, rename, stat, writeFile } from "node:fs/promises";
+import { mkdir, open, readdir, readFile, realpath, rename, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { ffprobeJson, measureLoudness } from "../server/media.ts";
 import { toolPaths } from "../server/tools.ts";
@@ -115,17 +115,27 @@ const analyzeVideo = async (file: string, id: string, durationSec: number, cache
   return { sceneChanges, thumbnails };
 };
 
-const walk = async (dir: string): Promise<string[]> => {
+/**
+ * Fichiers des assets, en suivant aussi les dossiers reliés par lien ou jonction Windows (ressources
+ * externes en lecture seule, ex. C:\DR_STUDIO_PUB\assets, sans copie). Chaque dossier réel n'est
+ * parcouru qu'une fois : un lien qui boucle vers un parent est ignoré.
+ */
+export const listAssetFiles = async (dir: string, seen = new Set<string>()): Promise<string[]> => {
   if (!existsSync(dir)) return [];
+  const real = await realpath(dir);
+  if (seen.has(real)) return [];
+  seen.add(real);
   const out: string[] = [];
   for (const d of await readdir(dir, { withFileTypes: true })) {
     if (d.name.startsWith(".")) continue;
     const p = path.join(dir, d.name);
-    if (d.isDirectory()) out.push(...(await walk(p)));
-    else out.push(p);
+    const isDir = d.isDirectory() || (d.isSymbolicLink() && (await stat(p).then((s) => s.isDirectory()).catch(() => false)));
+    if (isDir) out.push(...(await listAssetFiles(p, seen)));
+    else if (d.isFile() || d.isSymbolicLink()) out.push(p);
   }
   return out;
 };
+const walk = (dir: string) => listAssetFiles(dir);
 
 const typeOfPath = (relInAssets: string): AssetType | null => {
   for (const [type, dir] of Object.entries(ASSET_DIRS) as [AssetType, string][]) {

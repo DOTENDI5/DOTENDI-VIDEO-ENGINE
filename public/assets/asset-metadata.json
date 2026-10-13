@@ -77,5 +77,1044 @@
   },
   "verified": true,
   "notes": "Look de démonstration : légère courbe en S, ombres froides, tons chair moins affectés."
+ },
+ "assets/videos/b-roll/dr-studio/mixkit-clouds-and-blue-sky-background-2408-full-hd.mp4": {
+  "license": {
+   "source": "Mixkit, d'après le nom du fichier (C:DR_STUDIO_PUBassets). Licence NON vérifiée : à confirmer sur mixkit.co avant publication."
+  }
+ },
+ "assets/videos/b-roll/dr-studio/mixkit-countryside-meadow-4075-full-hd.mp4": {
+  "license": {
+   "source": "Mixkit, d'après le nom du fichier (C:DR_STUDIO_PUBassets). Licence NON vérifiée : à confirmer sur mixkit.co avant publication."
+  }
+ },
+ "assets/videos/b-roll/dr-studio/mixkit-street-with-people-walking-at-dusk-3428-full-hd.mp4": {
+  "license": {
+   "source": "Mixkit, d'après le nom du fichier (C:DR_STUDIO_PUBassets). Licence NON vérifiée : à confirmer sur mixkit.co avant publication."
+  }
+ },
+ "assets/videos/b-roll/dr-studio/mixkit-stunning-sunset-seen-from-the-sea-4119-full-hd.mp4": {
+  "license": {
+   "source": "Mixkit, d'après le nom du fichier (C:DR_STUDIO_PUBassets). Licence NON vérifiée : à confirmer sur mixkit.co avant publication."
+  }
+ },
+ "assets/videos/b-roll/dr-studio/mixkit-traffic-in-an-underground-tunnel-4067-full-hd.mp4": {
+  "license": {
+   "source": "Mixkit, d'après le nom du fichier (C:DR_STUDIO_PUBassets). Licence NON vérifiée : à confirmer sur mixkit.co avant publication."
+  }
+ },
+ "assets/fonts/dr-studio/Anton/Anton-Regular.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_Condensed-Black.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_Condensed-BlackItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_Condensed-Bold.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_Condensed-BoldItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_Condensed-ExtraBold.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_Condensed-ExtraBoldItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_Condensed-ExtraLight.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_Condensed-ExtraLightItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_Condensed-Italic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_Condensed-Light.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_Condensed-LightItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_Condensed-Medium.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_Condensed-MediumItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_Condensed-Regular.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_Condensed-SemiBold.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_Condensed-SemiBoldItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_Condensed-Thin.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_Condensed-ThinItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_Expanded-Black.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_Expanded-BlackItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_Expanded-Bold.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_Expanded-BoldItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_Expanded-ExtraBold.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_Expanded-ExtraBoldItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_Expanded-ExtraLight.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_Expanded-ExtraLightItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_Expanded-Italic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_Expanded-Light.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_Expanded-LightItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_Expanded-Medium.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_Expanded-MediumItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_Expanded-Regular.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_Expanded-SemiBold.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_Expanded-SemiBoldItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_Expanded-Thin.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_Expanded-ThinItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_ExtraCondensed-Black.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_ExtraCondensed-BlackItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_ExtraCondensed-Bold.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_ExtraCondensed-BoldItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_ExtraCondensed-ExtraBold.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_ExtraCondensed-ExtraBoldItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_ExtraCondensed-ExtraLight.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_ExtraCondensed-ExtraLightItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_ExtraCondensed-Italic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_ExtraCondensed-Light.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_ExtraCondensed-LightItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_ExtraCondensed-Medium.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_ExtraCondensed-MediumItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_ExtraCondensed-Regular.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_ExtraCondensed-SemiBold.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_ExtraCondensed-SemiBoldItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_ExtraCondensed-Thin.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_ExtraCondensed-ThinItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_SemiCondensed-Black.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_SemiCondensed-BlackItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_SemiCondensed-Bold.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_SemiCondensed-BoldItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_SemiCondensed-ExtraBold.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_SemiCondensed-ExtraBoldItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_SemiCondensed-ExtraLight.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_SemiCondensed-ExtraLightItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_SemiCondensed-Italic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_SemiCondensed-Light.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_SemiCondensed-LightItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_SemiCondensed-Medium.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_SemiCondensed-MediumItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_SemiCondensed-Regular.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_SemiCondensed-SemiBold.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_SemiCondensed-SemiBoldItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_SemiCondensed-Thin.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_SemiCondensed-ThinItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_SemiExpanded-Black.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_SemiExpanded-BlackItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_SemiExpanded-Bold.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_SemiExpanded-BoldItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_SemiExpanded-ExtraBold.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_SemiExpanded-ExtraBoldItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_SemiExpanded-ExtraLight.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_SemiExpanded-ExtraLightItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_SemiExpanded-Italic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_SemiExpanded-Light.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_SemiExpanded-LightItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_SemiExpanded-Medium.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_SemiExpanded-MediumItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_SemiExpanded-Regular.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_SemiExpanded-SemiBold.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_SemiExpanded-SemiBoldItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_SemiExpanded-Thin.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo_SemiExpanded-ThinItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo-Black.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo-BlackItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo-Bold.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo-BoldItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo-ExtraBold.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo-ExtraBoldItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo-ExtraLight.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo-ExtraLightItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo-Italic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo-Light.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo-LightItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo-Medium.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo-MediumItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo-Regular.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo-SemiBold.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo-SemiBoldItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo-Thin.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Archivo/Archivo-ThinItalic.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Caveat/Caveat-Bold.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Caveat/Caveat-Medium.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Caveat/Caveat-Regular.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Caveat/Caveat-SemiBold.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Cinzel/Cinzel-Black.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Cinzel/Cinzel-Bold.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Cinzel/Cinzel-ExtraBold.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Cinzel/Cinzel-Medium.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Cinzel/Cinzel-Regular.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Cinzel/Cinzel-SemiBold.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/EagleLake/EagleLake-Regular.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/Isometra/Isometra-Regular.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/fonts/dr-studio/ShadowsIntoLight/ShadowsIntoLight-Regular.ttf": {
+  "license": {
+   "name": "SIL Open Font License 1.1",
+   "source": "OFL.txt fourni avec la police (archive Google Fonts de C:DR_STUDIO_PUBassetsFONTS), vérifié dans le fichier",
+   "url": "https://openfontlicense.org"
+  }
+ },
+ "assets/music/dr-studio/mixkit-dirty-thinkin-989.mp3": {
+  "license": {
+   "source": "Mixkit, d'après le nom du fichier (C:DR_STUDIO_PUBassets). Licence NON vérifiée : à confirmer sur mixkit.co avant publication."
+  }
+ },
+ "assets/music/dr-studio/mixkit-driving-ambition-32.mp3": {
+  "license": {
+   "source": "Mixkit, d'après le nom du fichier (C:DR_STUDIO_PUBassets). Licence NON vérifiée : à confirmer sur mixkit.co avant publication."
+  }
+ },
+ "assets/music/dr-studio/mixkit-games-worldbeat-466.mp3": {
+  "license": {
+   "source": "Mixkit, d'après le nom du fichier (C:DR_STUDIO_PUBassets). Licence NON vérifiée : à confirmer sur mixkit.co avant publication."
+  }
+ },
+ "assets/music/dr-studio/mixkit-happy-home-801.mp3": {
+  "license": {
+   "source": "Mixkit, d'après le nom du fichier (C:DR_STUDIO_PUBassets). Licence NON vérifiée : à confirmer sur mixkit.co avant publication."
+  }
+ },
+ "assets/music/dr-studio/mixkit-little-birds-singing-in-the-trees-17.wav": {
+  "license": {
+   "source": "Mixkit, d'après le nom du fichier (C:DR_STUDIO_PUBassets). Licence NON vérifiée : à confirmer sur mixkit.co avant publication."
+  }
+ },
+ "assets/music/dr-studio/mixkit-piano-reflections-22.mp3": {
+  "license": {
+   "source": "Mixkit, d'après le nom du fichier (C:DR_STUDIO_PUBassets). Licence NON vérifiée : à confirmer sur mixkit.co avant publication."
+  }
+ },
+ "assets/music/dr-studio/mixkit-silent-descent-614.mp3": {
+  "license": {
+   "source": "Mixkit, d'après le nom du fichier (C:DR_STUDIO_PUBassets). Licence NON vérifiée : à confirmer sur mixkit.co avant publication."
+  }
+ },
+ "assets/music/dr-studio/mixkit-sun-and-his-daughter-580.mp3": {
+  "license": {
+   "source": "Mixkit, d'après le nom du fichier (C:DR_STUDIO_PUBassets). Licence NON vérifiée : à confirmer sur mixkit.co avant publication."
+  }
+ },
+ "assets/sound-effects/dr-studio/mixkit-air-woosh-1489.wav": {
+  "license": {
+   "source": "Mixkit, d'après le nom du fichier (C:DR_STUDIO_PUBassets). Licence NON vérifiée : à confirmer sur mixkit.co avant publication."
+  }
+ },
+ "assets/sound-effects/dr-studio/mixkit-air-zoom-vacuum-2608.wav": {
+  "license": {
+   "source": "Mixkit, d'après le nom du fichier (C:DR_STUDIO_PUBassets). Licence NON vérifiée : à confirmer sur mixkit.co avant publication."
+  }
+ },
+ "assets/sound-effects/dr-studio/mixkit-arrow-whoosh-1491.wav": {
+  "license": {
+   "source": "Mixkit, d'après le nom du fichier (C:DR_STUDIO_PUBassets). Licence NON vérifiée : à confirmer sur mixkit.co avant publication."
+  }
+ },
+ "assets/sound-effects/dr-studio/mixkit-cinematic-riser-helicopter-engine-2719.wav": {
+  "license": {
+   "source": "Mixkit, d'après le nom du fichier (C:DR_STUDIO_PUBassets). Licence NON vérifiée : à confirmer sur mixkit.co avant publication."
+  }
+ },
+ "assets/sound-effects/dr-studio/mixkit-cinematic-trailer-riser-790.wav": {
+  "license": {
+   "source": "Mixkit, d'après le nom du fichier (C:DR_STUDIO_PUBassets). Licence NON vérifiée : à confirmer sur mixkit.co avant publication."
+  }
+ },
+ "assets/sound-effects/dr-studio/mixkit-cinematic-tunnel-reverb-woosh-1486.wav": {
+  "license": {
+   "source": "Mixkit, d'après le nom du fichier (C:DR_STUDIO_PUBassets). Licence NON vérifiée : à confirmer sur mixkit.co avant publication."
+  }
+ },
+ "assets/sound-effects/dr-studio/mixkit-cinematic-whoosh-fast-transition-1492.wav": {
+  "license": {
+   "source": "Mixkit, d'après le nom du fichier (C:DR_STUDIO_PUBassets). Licence NON vérifiée : à confirmer sur mixkit.co avant publication."
+  }
+ },
+ "assets/sound-effects/dr-studio/mixkit-cybernetic-technology-affirmation-3116.wav": {
+  "license": {
+   "source": "Mixkit, d'après le nom du fichier (C:DR_STUDIO_PUBassets). Licence NON vérifiée : à confirmer sur mixkit.co avant publication."
+  }
+ },
+ "assets/sound-effects/dr-studio/mixkit-fast-small-sweep-transition-166.wav": {
+  "license": {
+   "source": "Mixkit, d'après le nom du fichier (C:DR_STUDIO_PUBassets). Licence NON vérifiée : à confirmer sur mixkit.co avant publication."
+  }
+ },
+ "assets/sound-effects/dr-studio/mixkit-fast-whoosh-transition-1490.wav": {
+  "license": {
+   "source": "Mixkit, d'après le nom du fichier (C:DR_STUDIO_PUBassets). Licence NON vérifiée : à confirmer sur mixkit.co avant publication."
+  }
+ },
+ "assets/sound-effects/dr-studio/mixkit-futuristic-sci-fi-computer-ambience-2507.wav": {
+  "license": {
+   "source": "Mixkit, d'après le nom du fichier (C:DR_STUDIO_PUBassets). Licence NON vérifiée : à confirmer sur mixkit.co avant publication."
+  }
+ },
+ "assets/sound-effects/dr-studio/mixkit-futuristic-zoom-move-2626.wav": {
+  "license": {
+   "source": "Mixkit, d'après le nom du fichier (C:DR_STUDIO_PUBassets). Licence NON vérifiée : à confirmer sur mixkit.co avant publication."
+  }
+ },
+ "assets/sound-effects/dr-studio/mixkit-game-show-suspense-waiting-667.wav": {
+  "license": {
+   "source": "Mixkit, d'après le nom du fichier (C:DR_STUDIO_PUBassets). Licence NON vérifiée : à confirmer sur mixkit.co avant publication."
+  }
+ },
+ "assets/sound-effects/dr-studio/mixkit-high-tech-notification-bleep-2519.wav": {
+  "license": {
+   "source": "Mixkit, d'après le nom du fichier (C:DR_STUDIO_PUBassets). Licence NON vérifiée : à confirmer sur mixkit.co avant publication."
+  }
+ },
+ "assets/sound-effects/dr-studio/mixkit-interface-device-click-2577.wav": {
+  "license": {
+   "source": "Mixkit, d'après le nom du fichier (C:DR_STUDIO_PUBassets). Licence NON vérifiée : à confirmer sur mixkit.co avant publication."
+  }
+ },
+ "assets/sound-effects/dr-studio/mixkit-keyboard-typing-1386.wav": {
+  "license": {
+   "source": "Mixkit, d'après le nom du fichier (C:DR_STUDIO_PUBassets). Licence NON vérifiée : à confirmer sur mixkit.co avant publication."
+  }
+ },
+ "assets/sound-effects/dr-studio/mixkit-light-rain-loop-2393.wav": {
+  "license": {
+   "source": "Mixkit, d'après le nom du fichier (C:DR_STUDIO_PUBassets). Licence NON vérifiée : à confirmer sur mixkit.co avant publication."
+  }
+ },
+ "assets/sound-effects/dr-studio/mixkit-mechanical-technology-movements-3117.wav": {
+  "license": {
+   "source": "Mixkit, d'après le nom du fichier (C:DR_STUDIO_PUBassets). Licence NON vérifiée : à confirmer sur mixkit.co avant publication."
+  }
+ },
+ "assets/sound-effects/dr-studio/mixkit-morning-birds-2472.wav": {
+  "license": {
+   "source": "Mixkit, d'après le nom du fichier (C:DR_STUDIO_PUBassets). Licence NON vérifiée : à confirmer sur mixkit.co avant publication."
+  }
+ },
+ "assets/sound-effects/dr-studio/mixkit-retro-game-notification-212.wav": {
+  "license": {
+   "source": "Mixkit, d'après le nom du fichier (C:DR_STUDIO_PUBassets). Licence NON vérifiée : à confirmer sur mixkit.co avant publication."
+  }
+ },
+ "assets/sound-effects/dr-studio/mixkit-sci-fi-futuristic-object-open-2528.wav": {
+  "license": {
+   "source": "Mixkit, d'après le nom du fichier (C:DR_STUDIO_PUBassets). Licence NON vérifiée : à confirmer sur mixkit.co avant publication."
+  }
+ },
+ "assets/sound-effects/dr-studio/mixkit-sci-fi-loading-operative-system-2529.wav": {
+  "license": {
+   "source": "Mixkit, d'après le nom du fichier (C:DR_STUDIO_PUBassets). Licence NON vérifiée : à confirmer sur mixkit.co avant publication."
+  }
+ },
+ "assets/sound-effects/dr-studio/mixkit-ui-zoom-in-2617.wav": {
+  "license": {
+   "source": "Mixkit, d'après le nom du fichier (C:DR_STUDIO_PUBassets). Licence NON vérifiée : à confirmer sur mixkit.co avant publication."
+  }
+ },
+ "assets/sound-effects/dr-studio/mixkit-ui-zoom-in-long-sound-2621.wav": {
+  "license": {
+   "source": "Mixkit, d'après le nom du fichier (C:DR_STUDIO_PUBassets). Licence NON vérifiée : à confirmer sur mixkit.co avant publication."
+  }
  }
 }
