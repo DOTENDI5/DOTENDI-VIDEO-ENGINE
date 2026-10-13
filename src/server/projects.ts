@@ -44,6 +44,8 @@ export type ProjectFile = {
   graded?: { key: string; file: string }[];
   /** Version débruitée de la vidéo principale (clé = média d'entrée | mode). */
   denoised?: { key: string; file: string }[];
+  /** Mesures des musiques (clé = type:chemin), faites une fois pour proposer un volume. */
+  musicLoudness?: Record<string, { lufs: number; truePeakDb: number; durationSec: number | null }>;
 };
 
 export type AssetKind = "musique" | "sfx" | "broll" | "logo";

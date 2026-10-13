@@ -1,7 +1,7 @@
 "use client";
 import type { TranscriptionRequest } from "../../editor/transcription-mode";
 import type { EditPreset } from "../../editor/presets";
-import type { Interval, ProjectSettings, SfxAsset, Transcript } from "../../editor/types";
+import type { Interval, MediaRef, ProjectSettings, SfxAsset, Transcript } from "../../editor/types";
 
 // Types renvoyés par le serveur (copies légères : l'interface n'importe pas le code serveur).
 export type JobStatus = "en-attente" | "en-cours" | "termine" | "annule" | "erreur";
@@ -36,6 +36,7 @@ export type ProjectFile = {
   voiceLufs?: number | null;
   graded?: { key: string; file: string }[];
   denoised?: { key: string; file: string }[];
+  musicLoudness?: Record<string, { lufs: number; truePeakDb: number; durationSec: number | null }>;
 };
 export type Asset = { kind: "musique" | "sfx" | "broll" | "logo"; path: string; name: string };
 export type ProjectState = { project: ProjectFile; silences: Interval[] | null; transcript: Transcript | null; assets: Asset[]; sfxLibrary: SfxAsset[]; jobs: Job[]; whisperSecondsPerSecond: number; whisperSpeeds: { rapide: number; precis: number }; whisperModels: string[] };
@@ -73,6 +74,8 @@ export const api = {
   transcribe: (id: string, prompt: string, mode: "rapide" | "precis", force = false) => call<Job>(`/api/editor/projects/${id}/transcribe`, json("POST", { prompt, mode, force })),
   importSrt: (id: string, srt: string) => call<Transcript>(`/api/editor/projects/${id}/transcript`, json("PUT", { srt })),
   editWord: (id: string, wordId: string, patch: { text?: string; start?: number; end?: number }) => call<Transcript>(`/api/editor/projects/${id}/transcript`, json("PATCH", { wordId, ...patch })),
+  voiceLoudness: (id: string) => call<{ voiceLufs: number }>(`/api/editor/projects/${id}/voice-loudness`, json("POST")),
+  musicLoudness: (id: string, media: MediaRef) => call<{ lufs: number; truePeakDb: number; durationSec: number | null }>(`/api/editor/projects/${id}/music-loudness`, json("POST", { media })),
   denoise: (id: string) => call<Job>(`/api/editor/projects/${id}/denoise`, json("POST")),
   grade: (id: string) => call<Job>(`/api/editor/projects/${id}/grade`, json("POST")),
   render: (id: string, mode: "apercu" | "final") => call<Job>(`/api/editor/projects/${id}/render`, json("POST", { mode })),

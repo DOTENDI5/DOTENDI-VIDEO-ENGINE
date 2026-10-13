@@ -47,6 +47,16 @@ export const ffprobeJson = async (file: string, signal?: AbortSignal): Promise<P
 };
 
 /** Analyse d'un fichier vidéo : durée, dimensions, fréquence d'images, pistes. */
+/** Durée d'un fichier audio ou vidéo (s), ou null si illisible. probeMedia exige une piste vidéo. */
+export const probeDuration = async (file: string): Promise<number | null> => {
+  try {
+    const d = Number((await ffprobeJson(file)).format?.duration);
+    return d > 0 ? d : null;
+  } catch {
+    return null;
+  }
+};
+
 export const probeMedia = async (file: string): Promise<MediaInfo> => {
   const j = await ffprobeJson(file);
   const v = j.streams?.find((s) => s.codec_type === "video");

@@ -218,7 +218,11 @@ export const TranscriptPanel: React.FC<{
         </p>
       ) : null}
       <div className="flex flex-wrap items-center gap-2">
-        <Button variant="primary" loading={busy} disabled={busy || !state.project.info.hasAudio} onClick={() => onTranscribe(prompt, mode, sameAsLast)}>
+        <Button variant="primary" loading={busy} disabled={busy || !state.project.info.hasAudio} onClick={() => {
+            // Une nouvelle transcription remplace les mots corrigés à la main : on demande d'abord.
+            if (transcript?.edited && !window.confirm("Vos corrections de mots seront remplacées par la nouvelle transcription. Continuer ?")) return;
+            onTranscribe(prompt, mode, sameAsLast);
+          }}>
           {!transcript ? "Transcrire avec Whisper" : sameAsLast ? "Retranscrire (forcer le recalcul)" : "Retranscrire avec ces réglages"}
         </Button>
         <label className="cursor-pointer rounded-md border border-sky-400/30 bg-sky-500/10 px-3 py-1.5 text-sm text-sky-100 hover:bg-sky-500/20 focus-within:ring-2 focus-within:ring-brand">
@@ -631,6 +635,27 @@ export const AudioPanel: React.FC<P & { state: ProjectState; currentEdit: number
   const [msg, setMsg] = useState<string | null>(null);
   const [folderMsg, setFolderMsg] = useState<string | null>(null);
   const musics = state.assets.filter((a) => a.kind === "musique");
+  const libraryMusicCount = (catalog ?? []).filter((a) => a.type === "music").length;
+  // Mesures de la musique choisie (faites une fois, gardées dans le projet) et volume proposé.
+  const musicKey = m.media ? `${m.media.kind}:${m.media.path}` : null;
+  const measured = musicKey ? (state.project.musicLoudness?.[musicKey] ?? null) : null;
+  const [advice, setAdvice] = useState<{ key: string; volume: number; explanation: string } | null>(null);
+  const [measuring, setMeasuring] = useState(false);
+  const suggestVolume = async () => {
+    if (!m.media || !musicKey) return;
+    setMeasuring(true);
+    setMsg(null);
+    try {
+      const [voice, music] = await Promise.all([api.voiceLoudness(state.project.id), api.musicLoudness(state.project.id, m.media)]);
+      const r = recommendMusicVolume(voice.voiceLufs, music.lufs, m.ducking, m.duckLevel);
+      setAdvice({ key: musicKey, volume: r.volume, explanation: r.explanation });
+      onAssetsChanged();
+    } catch (e) {
+      setMsg((e as Error).message);
+    } finally {
+      setMeasuring(false);
+    }
+  };
   const base = `/api/editor/projects/${state.project.id}/file/`;
   const urlOf = (ref: { kind: string; path: string }) => (ref.kind === "builtin" ? `/${ref.path}` : `${base}${ref.path.split("/").map(encodeURIComponent).join("/")}`);
 
@@ -716,6 +741,35 @@ export const AudioPanel: React.FC<P & { state: ProjectState; currentEdit: number
               <input type="file" accept=".mp3,.wav,.m4a,.aac,.ogg,.flac" className="hidden" onChange={(e) => e.target.files?.[0] && void upload("musique", e.target.files[0])} />
             </label>
             {m.media ? <AudioPreview src={urlOf(m.media)} /> : null}
+            {!m.media && !musics.length && !libraryMusicCount ? (
+              <p className="text-xs text-zinc-400">Aucune musique disponible : le projet n'en contient pas et la bibliothèque (public/assets/music) est vide. Importez un fichier dont vous avez les droits ; rien n'est téléchargé automatiquement.</p>
+            ) : null}
+            {m.media ? (
+              <span className="grid gap-2">
+                {measured ? (
+                  <span className="text-xs text-zinc-400">
+                    Durée {measured.durationSec !== null ? fmtTime(measured.durationSec) : "inconnue"} · sonie {measured.lufs.toFixed(1)} LUFS · crête {measured.truePeakDb.toFixed(1)} dBTP
+                  </span>
+                ) : null}
+                <span className="flex flex-wrap gap-2">
+                  <Button variant="secondary" loading={measuring} onClick={() => void suggestVolume()}>
+                    Suggérer un volume mesuré
+                  </Button>
+                  <Button variant="danger" onClick={() => { setM({ media: null, enabled: false }); setAdvice(null); }}>
+                    Retirer du montage
+                  </Button>
+                </span>
+                {advice && advice.key === musicKey ? (
+                  <span className="grid gap-1 rounded-md border border-white/10 p-2 text-xs text-zinc-300">
+                    <span>{advice.explanation}</span>
+                    <Button variant="primary" className="w-fit" onClick={() => setM({ volume: advice.volume })}>
+                      Appliquer le volume {advice.volume}
+                    </Button>
+                  </span>
+                ) : null}
+                <span className="text-[11px] text-zinc-500">« Retirer du montage » garde le fichier : il reste dans la liste.</span>
+              </span>
+            ) : null}
           </span>
         </Row>
         <Row label="Volume">
