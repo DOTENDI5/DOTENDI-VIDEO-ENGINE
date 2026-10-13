@@ -45,3 +45,19 @@ de l'éditeur en 1366×800 (ordinateur) et 390×844 (téléphone), sur le projet
   aperçu réel chargé depuis les mêmes fichiers que le rendu Remotion, application aux sous-titres et aux titres
   de scènes ; interligne des sous-titres réglable.
 - **E — Vérifications** : tests unitaires, typecheck, lint, captures ordinateur/téléphone, export MP4 réel.
+
+## Réalisé (14/10/2026, branche `interface-pro`)
+
+| Problème | Statut | Vérification |
+|---|---|---|
+| 1. Titre, langue, fond | Corrigé : « DOTENDI — Montage vidéo automatique », `lang="fr"` | onglet du navigateur |
+| 2. Zoom bloqué sur téléphone | Corrigé : `maximumScale` retiré | code |
+| 3. Parcours invisible | Barre de 4 étapes (coupes, sous-titres, habillage, export) avec état réel ; sous-onglets sur une ligne défilante, dans l'ordre de l'étape | tests `workflow.test.ts` + captures 1366 px et 375 px |
+| 4. Export caché | « Aperçu » et « Exporter le MP4 » toujours visibles dans l'en-tête, progression pendant le rendu | capture |
+| 5. Focus clavier | Anneau jaune sur tous les champs (`styles/global.css`) | feuille de style servie |
+| 6. Outils de l'accueil | Résumés en une ligne, détails repliés, ouverts d'office si un outil manque ; modèle de visage ajouté | capture |
+| 7. Police d'interface | Polices système (Segoe UI / Roboto), aucun téléchargement | feuille de style servie |
+| 8. Polices des vidéos | Onglet « Polices » : 19 familles réelles, aperçu chargé depuis le même fichier que le rendu, licence, usages ; sous-titres, mots-clés, titres et texte des scènes ; interligne des sous-titres | tests `font-library.test.ts`, 19 polices chargées sans erreur dans le navigateur |
+| Débordement sur téléphone (trouvé pendant les tests) | Corrigé : le lecteur Remotion élargissait la colonne (383 px pour 335) | mesure en 375 px : 0 élément hors écran |
+
+Restent (P3) : variables `--geist-*` du modèle, page `/` (démo du modèle Remotion).

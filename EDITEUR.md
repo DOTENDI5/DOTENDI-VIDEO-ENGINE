@@ -272,6 +272,16 @@ Détail complet, tableaux générés depuis le code : [docs/DESIGN_SYSTEM.md](do
   ExtraCondensed / Expanded. `Playfair.ttf` est identique au fichier officiel de Google Fonts ; sa licence
   (SIL OFL 1.1) est jointe : `Playfair-OFL.txt`.
 
+### Interface (version 1.4)
+- **Barre d'étapes** en haut des réglages : 1 Profil et coupes · 2 Sous-titres · 3 Habillage · 4 Export,
+  avec l'état réel de chaque étape (✓ quand c'est fait). L'étape Habillage regroupe Zooms & effets,
+  Scènes, B-roll, Polices, Audio, Étalonnage, Thème et Assistant.
+- **Aperçu** et **Exporter le MP4** toujours accessibles dans l'en-tête du projet.
+- **Polices** (étape Habillage) : les polices réellement présentes, avec aperçu réel, graisses, licence et
+  usages conseillés ; boutons pour les sous-titres, les mots-clés, les titres et le texte des scènes ;
+  taille, interligne, espacement et couleur des sous-titres réglés en direct.
+- Téléphone : mise en page sans débordement ; zoom autorisé. Détail de l'audit : [docs/AUDIT-UX.md](docs/AUDIT-UX.md).
+
 ### Espace disque
 Le disque C: est presque plein. Un rendu demande au moins 2 Go libres ; une copie débruitée a
 la taille de la vidéo source.
