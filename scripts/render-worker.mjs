@@ -1,10 +1,11 @@
-/* global process, URL */
+/* global process, URL, setTimeout */
 // Processus de rendu Remotion, lancé par le serveur de l'éditeur (child_process.fork).
 // Il reçoit une commande par IPC, envoie sa progression par IPC et peut être annulé proprement.
 // Séparé du serveur Next.js : un rendu long ou un plantage de Chrome ne bloque pas l'interface.
 import { createHash } from "node:crypto";
-import { createReadStream, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { createReadStream, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import http from "node:http";
+import os from "node:os";
 import path from "node:path";
 import { bundle } from "@remotion/bundler";
 import { makeCancelSignal, renderMedia, selectComposition } from "@remotion/renderer";
@@ -116,7 +117,52 @@ const getBundle = async (root, cacheDir) => {
   return dir;
 };
 
+// ---------- Dossiers temporaires de Remotion ----------
+// Chaque rendu crée un dossier remotion-v<version>-assets<aléatoire> dans le dossier temporaire. Remotion le supprime à la fin, mais
+// sous Windows un fichier encore ouvert (Chrome, FFmpeg) fait échouer cette suppression SANS erreur :
+// 86 dossiers (3,1 Go) s'étaient accumulés en deux jours. On supprime donc nous-mêmes les dossiers
+// créés PENDANT ce rendu (jamais ceux d'un autre programme Remotion déjà présents avant), avec des
+// essais répétés ; ceux qui résistent sont notés et retentés au rendu suivant.
+const TEMP_DIR_RE = /^remotion-v[0-9.]+-assets/;
+const tempDirs = () => {
+  try {
+    return readdirSync(os.tmpdir()).filter((n) => TEMP_DIR_RE.test(n));
+  } catch {
+    return [];
+  }
+};
+const ledgerFile = (cacheDir) => path.join(cacheDir, "dossiers-temporaires-restants.json");
+const readLedger = (cacheDir) => {
+  try {
+    const v = JSON.parse(readFileSync(ledgerFile(cacheDir), "utf8"));
+    return Array.isArray(v) ? v.filter((n) => typeof n === "string" && TEMP_DIR_RE.test(n)) : [];
+  } catch {
+    return [];
+  }
+};
+const removeTempDirs = async (names) => {
+  const left = [];
+  let removed = 0;
+  for (const name of names) {
+    const dir = path.join(os.tmpdir(), name);
+    for (let i = 0; i < 6 && existsSync(dir); i++) {
+      try {
+        rmSync(dir, { recursive: true, force: true, maxRetries: 2, retryDelay: 200 });
+      } catch {
+        // fichier encore verrouillé : nouvel essai après une courte pause
+      }
+      if (existsSync(dir)) await new Promise((r) => setTimeout(r, 500));
+    }
+    if (existsSync(dir)) left.push(name);
+    else removed++;
+  }
+  return { removed, left };
+};
+
 const run = async (p) => {
+  // Restes d'un rendu précédent (créés par CE logiciel, notés dans le journal des dossiers).
+  const leftovers = await removeTempDirs(readLedger(p.cacheDir));
+  const before = new Set(tempDirs());
   const server = await startMediaServer({ p: p.projectDir, b: p.publicDir });
   const port = server.address().port;
   try {
@@ -167,6 +213,16 @@ const run = async (p) => {
     return { output: p.output, frames: composition.durationInFrames, elapsedMs: Date.now() - started };
   } finally {
     server.close();
+    const created = tempDirs().filter((n) => !before.has(n));
+    const r = await removeTempDirs(created);
+    const pending = [...leftovers.left, ...r.left];
+    try {
+      mkdirSync(p.cacheDir, { recursive: true });
+      writeFileSync(ledgerFile(p.cacheDir), JSON.stringify(pending));
+    } catch {
+      // journal non écrit : les restes seront seulement signalés
+    }
+    send({ type: "log", message: `dossiers temporaires Remotion supprimés : ${r.removed + leftovers.removed}${pending.length ? `, ${pending.length} encore verrouillé(s), retentés au prochain rendu` : ""}` });
   }
 };
 

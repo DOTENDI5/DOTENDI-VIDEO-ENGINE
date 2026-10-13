@@ -101,7 +101,8 @@ export const renderPlan = async (r: RenderRequest): Promise<{ output: string; el
         // Le bundle compte pour 10 % de la barre, le rendu pour 90 %.
         const p = msg.stage === "bundle" ? (msg.progress ?? 0) * 0.1 : 0.1 + (msg.progress ?? 0) * 0.9;
         r.onProgress(p, msg.message ?? "");
-      } else if (msg.type === "done") finish(() => resolve(msg.result ?? null));
+      } else if (msg.type === "log") void r.onLog(`[rendu] ${msg.message ?? ""}`);
+      else if (msg.type === "done") finish(() => resolve(msg.result ?? null));
       else if (msg.type === "cancelled") finish(() => resolve(null));
       else if (msg.type === "error") {
         void r.onLog(`[rendu] ${msg.stack ?? msg.message}`);
