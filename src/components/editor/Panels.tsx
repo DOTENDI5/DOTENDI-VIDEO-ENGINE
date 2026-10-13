@@ -428,8 +428,13 @@ const ZOOM_OPTIONS = (Object.keys(ZOOM_PRESETS) as ZoomKind[]).map((k) => ({ id:
 const EFFECT_OPTIONS = (Object.keys(EFFECT_LABELS) as EffectKind[]).map((k) => ({ id: k, label: EFFECT_LABELS[k].label }));
 
 type FaceMarking = { marking: boolean; setMarking: (v: boolean) => void; size: number; setSize: (v: number) => void; currentSrc: number | null };
+type FaceAuto = { run: { frames: number; found: number } | null; durationSec: number; secondsPerSecond: number; detecting: boolean; onDetect: () => void };
+const FACE_MODE_OPTIONS = [
+  { id: "auto" as const, label: "Automatique (détection du visage)" },
+  { id: "manuel" as const, label: "Manuel (repères cliqués)" },
+];
 
-export const MotionPanel: React.FC<P & { currentEdit: number; plan: EditPlan | null; catalog: AssetEntry[] | null; face: FaceMarking }> = ({ s, set, currentEdit, plan, catalog, face }) => {
+export const MotionPanel: React.FC<P & { currentEdit: number; plan: EditPlan | null; catalog: AssetEntry[] | null; face: FaceMarking; auto: FaceAuto }> = ({ s, set, currentEdit, plan, catalog, face, auto }) => {
   const z = s.zoom;
   const e = s.effects;
   const setZ = (patch: Partial<typeof z>) => set((cur) => ({ ...cur, zoom: { ...cur.zoom, ...patch } }));
@@ -444,6 +449,36 @@ export const MotionPanel: React.FC<P & { currentEdit: number; plan: EditPlan | n
     <>
       <Section title="Cadrage sur le visage" hint="Le zoom vise le visage : échelle et position sont animées ensemble, le front et le menton restent dans le cadre, jamais de bande noire.">
         <Toggle label="Cadrer les zooms sur le visage" checked={z.followFace} onChange={(v) => setZ({ followFace: v })} />
+        <Row label="Position du visage">
+          <Select
+            value={z.faceMode}
+            options={FACE_MODE_OPTIONS}
+            onChange={(faceMode) => {
+              if (faceMode === "auto") face.setMarking(false); // le marquage n'existe qu'en mode Manuel
+              setZ({ faceMode });
+            }}
+          />
+        </Row>
+        {z.faceMode === "auto" ? (
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <Button variant="primary" loading={auto.detecting} disabled={auto.detecting} onClick={auto.onDetect}>
+                {auto.run ? "Relancer la détection" : "Détecter le visage"}
+              </Button>
+              <span className="text-xs text-zinc-400">Analyse locale, environ {Math.max(1, Math.round(auto.durationSec * auto.secondsPerSecond))} s sur ce PC.</span>
+            </div>
+            {auto.run ? (
+              auto.run.found > 0 ? (
+                <p className="text-xs text-zinc-300">
+                  Visage trouvé sur {Math.round((auto.run.found / Math.max(1, auto.run.frames)) * 100)} % des images ({auto.run.found}/{auto.run.frames}).
+                </p>
+              ) : (
+                <p className="text-xs text-amber-200">Aucun visage trouvé : les zooms visent le point d&apos;ancrage.</p>
+              )
+            ) : null}
+          </div>
+        ) : null}
+        {z.faceMode === "manuel" ? (<>
         <div className="flex flex-wrap items-center gap-2">
           <Button variant={face.marking ? "primary" : "secondary"} onClick={() => face.setMarking(!face.marking)}>
             {face.marking ? "Terminer le marquage" : "Marquer le visage sur l'aperçu"}
@@ -464,6 +499,7 @@ export const MotionPanel: React.FC<P & { currentEdit: number; plan: EditPlan | n
           </ul>
         ) : null}
         {z.faceKeyframes.length ? <Button variant="ghost" className="w-fit" onClick={() => setZ({ faceKeyframes: [] })}>Effacer tous les repères</Button> : null}
+        </>) : null}
         <Row label="Fluidité" hint="Durée des mouvements (1 = normal, 2 = très doux)">
           <Slider value={z.smoothness} min={0.6} max={2.5} step={0.05} unit="×" onChange={(v) => setZ({ smoothness: v })} />
         </Row>

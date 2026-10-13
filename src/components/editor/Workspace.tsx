@@ -10,6 +10,7 @@ import { ColorPanel } from "./ColorPanel";
 import type { EditPlan } from "../../editor/types";
 import { AutoEdit } from "../../remotion/AutoEdit/AutoEdit";
 import { type Job, api, fmtBytes, fmtTime } from "./api";
+import { FaceStrip } from "./FaceStrip";
 import { AudioPanel, BrollPanel, CaptionPanel, ExportPanel, MotionPanel, PresetPanel, SilencePanel, ThemePanel, TranscriptPanel } from "./Panels";
 import { Badge, Button, ProgressBar } from "./ui";
 import { AssistantPanel } from "./AssistantPanel";
@@ -40,6 +41,7 @@ const JOB_LABEL: Record<Job["kind"], string> = {
   "rendu-final": "Export final",
   etalonnage: "Étalonnage (LUT)",
   debruitage: "Réduction de bruit",
+  visage: "Détection du visage",
 };
 const STATUS: Record<Job["status"], { label: string; tone: "ok" | "warn" | "err" | "info" }> = {
   "en-attente": { label: "En attente", tone: "info" },
@@ -92,6 +94,8 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
         transcript: state.transcript,
         sfxLibrary: state.sfxLibrary,
         assetFonts,
+        // Utilisé seulement en mode Automatique (buildEditPlan choisit la source du visage).
+        faceInput: state.project.faceRun ? state.face : null,
       });
       return { plan, error: null };
     } catch (e) {
@@ -259,6 +263,7 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
               </div>
             ) : null}
           </div>
+          {plan && settings.zoom.faceMode === "auto" && state.project.faceRun && state.face ? <FaceStrip plan={plan} input={state.face} /> : null}
           <p className="text-xs text-zinc-500">
             Aperçu interactif : lecture dans le navigateur, peut saccader aux coupes. Le rendu final est calculé image par image. Position : {fmtTime(currentEdit)}
             {currentWord ? ` · mot « ${currentWord.text} »` : ""}
@@ -411,7 +416,7 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
               <CaptionPanel s={settings} set={setSettings} fontOptions={fontOptions} />
             </>
           ) : null}
-          {tab === "mouvement" ? <MotionPanel s={settings} set={setSettings} currentEdit={currentEdit} plan={plan} catalog={catalog} face={{ marking: markingFace, setMarking: setMarkingFace, size: faceSize, setSize: setFaceSize, currentSrc }} /> : null}
+          {tab === "mouvement" ? <MotionPanel s={settings} set={setSettings} currentEdit={currentEdit} plan={plan} catalog={catalog} face={{ marking: markingFace, setMarking: setMarkingFace, size: faceSize, setSize: setFaceSize, currentSrc }} auto={{ run: state.project.faceRun ?? null, durationSec: state.project.info.durationSec, secondsPerSecond: state.faceSecondsPerSecond, detecting: running("visage"), onDetect: () => void runJob(() => api.detectFace(id)) }} /> : null}
           {tab === "audio" ? <AudioPanel s={settings} set={setSettings} state={state} denoise={{ missing: !!denoising?.missing, preparing: running("debruitage"), onPrepare: () => void runJob(() => api.denoise(id)) }} currentEdit={currentEdit} onAssetsChanged={() => void reload()} plan={plan} catalog={catalog} /> : null}
           {tab === "broll" ? <BrollPanel s={settings} set={setSettings} state={state} currentEdit={currentEdit} currentWordId={currentWord?.id ?? null} onAssetsChanged={() => void reload()} /> : null}
           {tab === "etalonnage" ? (

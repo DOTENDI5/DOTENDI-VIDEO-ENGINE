@@ -1,6 +1,8 @@
 import { strict as assert } from "node:assert";
 import { describe, it } from "node:test";
 import { type Box, decodeYunet, fitInput, nms, pickMainFace, toSample } from "../../src/editor/face-detect-decode.ts";
+import { stripSegments } from "../../src/editor/face-strip.ts";
+import { buildTimeline } from "../../src/editor/timeline.ts";
 
 const DYN = { fixedW: null, fixedH: null };
 const YUNET = { fixedW: 640, fixedH: 640 };
@@ -102,7 +104,7 @@ const planWith = (mode: "auto" | "manuel", faceInput: FaceTrackInput | null) => 
   s.zoom.faceKeyframes = [{ t: 0, x: 0.2, y: 0.4, h: 0.25 }];
   return buildEditPlan({ settings: s, source: { kind: "project", path: "s.mp4" }, info, silences: [], transcript: null, sfxLibrary: [], faceInput });
 };
-const NOT_RUN = "Détection du visage non lancée : les zooms visent le point d'ancrage. Lancez *Détecter le visage* dans l'onglet Zooms.";
+const NOT_RUN = "Détection du visage non lancée : les zooms visent le point d'ancrage. Lancez « Détecter le visage » dans l'onglet Zooms & effets.";
 const NONE_FOUND = "Aucun visage trouvé par la détection : les zooms visent le point d'ancrage.";
 
 describe("mode du cadrage sur le visage", () => {
@@ -167,5 +169,30 @@ describe("profils : réglages propres au projet (revue de branche, constat 3)", 
     base.zoom.faceKeyframes = [{ t: 2, x: 0.6, y: 0.4, h: 0.2 }];
     const preset = { ...BUILTIN_PRESETS[0], patch: { ...BUILTIN_PRESETS[0].patch, zoom: { ...BUILTIN_PRESETS[0].patch.zoom, faceKeyframes: [{ t: 9, x: 0.1, y: 0.1, h: 0.1 }] } } };
     assert.deepEqual(applyPreset(base, preset).zoom.faceKeyframes, [{ t: 2, x: 0.6, y: 0.4, h: 0.2 }]);
+  });
+});
+
+describe("bande de présence du visage (temps du montage)", () => {
+  const at = (t: number) => ({ t, x: 0.5, y: 0.4, h: 0.2, confidence: 0.9 });
+  const lost = (t: number) => ({ t, lost: true as const });
+  const planOf = (kept: { start: number; end: number }[]) => {
+    const timeline = buildTimeline(kept, 30);
+    return { timeline, fps: 30, durationInFrames: timeline.totalFrames };
+  };
+  it("fusionne les échantillons voisins de même état", () => {
+    const segs = stripSegments(planOf([{ start: 0, end: 2 }]), { source: "auto", detector: "x", samples: [at(0), at(0.2), at(0.4), lost(0.6), lost(0.8), at(1)] });
+    assert.deepEqual(
+      segs.map((g) => [g.found, Number(g.start.toFixed(3)), Number(g.end.toFixed(3))]),
+      [[true, 0, 0.6], [false, 0.6, 1], [true, 1, 1.2]],
+    );
+  });
+  it("ignore les passages coupés et place le reste dans le temps du montage", () => {
+    // Source 0..1 gardée, 1..3 coupée, 3..4 gardée : l'échantillon à 3 s tombe à 1 s du montage.
+    const segs = stripSegments(planOf([{ start: 0, end: 1 }, { start: 3, end: 4 }]), { source: "auto", detector: "x", samples: [at(0.8), at(2), lost(3)] });
+    assert.deepEqual(segs.map((g) => [g.found, Number(g.start.toFixed(3))]), [[true, 0.8], [false, 1]]);
+  });
+  it("une détection peu sûre est affichée perdue, comme le suivi l'ignore", () => {
+    const [g] = stripSegments(planOf([{ start: 0, end: 1 }]), { source: "auto", detector: "x", samples: [{ ...at(0), confidence: 0.3 }] });
+    assert.equal(g.found, false);
   });
 });

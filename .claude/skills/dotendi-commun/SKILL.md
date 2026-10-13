@@ -19,7 +19,7 @@ Référence complète : `docs/AGENT_ARCHITECTURE.md` (carte de propriété, dép
 | Agent | Modifie |
 |---|---|
 | coordinateur | contrats partagés (`src/editor/{types,presets,validate}.ts`), `src/server/{pipeline,projects,jobs,tools,paths,http,proc}.ts`, `src/app/api/**`, `package.json`, docs, `.claude/**` |
-| remotion | `src/remotion/AutoEdit/**`, `src/editor/{plan,timeline,camera,zoom,captions,effects,typography,face,face-detect-decode,asset-fonts,grading-plan,lut,math}.ts`, `src/server/{render,grading}.ts`, `scripts/render-worker.mjs` |
+| remotion | `src/remotion/AutoEdit/**`, `src/editor/{plan,timeline,camera,zoom,captions,effects,typography,face,face-detect-decode,face-strip,asset-fonts,grading-plan,lut,math}.ts`, `src/server/{render,grading,face-detect}.ts`, `scripts/render-worker.mjs` |
 | diagnostic-video | nouveaux tests `tests/editor/*.test.ts`, `scripts/diag/**` — aucun fichier source |
 | audio-ffmpeg | `src/editor/{silence,audio,sfx,denoise}.ts`, `src/server/{media,denoise,library}.ts`, `src/library/**` |
 | whisper | `src/server/whisper.ts`, `src/editor/{transcript,transcription-mode}.ts` |

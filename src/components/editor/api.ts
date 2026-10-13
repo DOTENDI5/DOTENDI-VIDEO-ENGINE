@@ -1,6 +1,7 @@
 "use client";
 import type { TranscriptionRequest } from "../../editor/transcription-mode";
 import type { EditPreset } from "../../editor/presets";
+import type { FaceTrackInput } from "../../editor/face";
 import type { Interval, MediaRef, ProjectSettings, SfxAsset, Transcript } from "../../editor/types";
 
 // Types renvoyés par le serveur (copies légères : l'interface n'importe pas le code serveur).
@@ -8,7 +9,7 @@ export type JobStatus = "en-attente" | "en-cours" | "termine" | "annule" | "erre
 export type Job = {
   id: string;
   projectId: string;
-  kind: "silences" | "transcription" | "rendu-apercu" | "rendu-final" | "etalonnage" | "debruitage";
+  kind: "silences" | "transcription" | "rendu-apercu" | "rendu-final" | "etalonnage" | "debruitage" | "visage";
   status: JobStatus;
   progress: number;
   message: string;
@@ -32,6 +33,7 @@ export type ProjectFile = {
   silenceRun: { thresholdDb: number; at: string } | null;
   transcriptAt: string | null;
   transcriptRequest?: TranscriptionRequest | null;
+  faceRun?: { at: string; detector: string; frames: number; found: number } | null;
   renders: RenderRecord[];
   voiceLufs?: number | null;
   graded?: { key: string; file: string }[];
@@ -39,7 +41,7 @@ export type ProjectFile = {
   musicLoudness?: Record<string, { lufs: number; truePeakDb: number; durationSec: number | null }>;
 };
 export type Asset = { kind: "musique" | "sfx" | "broll" | "logo"; path: string; name: string };
-export type ProjectState = { project: ProjectFile; silences: Interval[] | null; transcript: Transcript | null; assets: Asset[]; sfxLibrary: SfxAsset[]; jobs: Job[]; whisperSecondsPerSecond: number; whisperSpeeds: { rapide: number; precis: number }; whisperModels: string[] };
+export type ProjectState = { project: ProjectFile; silences: Interval[] | null; transcript: Transcript | null; assets: Asset[]; sfxLibrary: SfxAsset[]; jobs: Job[]; whisperSecondsPerSecond: number; whisperSpeeds: { rapide: number; precis: number }; whisperModels: string[]; face: FaceTrackInput | null; faceSecondsPerSecond: number };
 export type ToolStatus = { ok: boolean; path: string | null; version: string | null; message: string };
 export type ToolsReport = { ffmpeg: ToolStatus; ffprobe: ToolStatus; whisper: ToolStatus; whisperModel: ToolStatus; encoders: { libx264: boolean; aac: boolean }; hardware: string[] };
 export type ProjectSummary = { id: string; name: string; updatedAt: string; durationSec: number };
@@ -77,6 +79,7 @@ export const api = {
   voiceLoudness: (id: string) => call<{ voiceLufs: number }>(`/api/editor/projects/${id}/voice-loudness`, json("POST")),
   musicLoudness: (id: string, media: MediaRef) => call<{ lufs: number; truePeakDb: number; durationSec: number | null }>(`/api/editor/projects/${id}/music-loudness`, json("POST", { media })),
   denoise: (id: string) => call<Job>(`/api/editor/projects/${id}/denoise`, json("POST")),
+  detectFace: (id: string) => call<Job>(`/api/editor/projects/${id}/face`, json("POST")),
   grade: (id: string) => call<Job>(`/api/editor/projects/${id}/grade`, json("POST")),
   render: (id: string, mode: "apercu" | "final") => call<Job>(`/api/editor/projects/${id}/render`, json("POST", { mode })),
   job: (jobId: string) => call<Job>(`/api/editor/jobs/${jobId}`),

@@ -85,7 +85,7 @@ export const buildEditPlan = ({ settings: s, source, info, silences, transcript,
         ? "Cadrage sur le visage activé mais aucune position de visage connue : les zooms visent le point d'ancrage réglé à la main. Marquez le visage dans l'onglet Zooms."
         : faceSource
           ? "Aucun visage trouvé par la détection : les zooms visent le point d'ancrage."
-          : "Détection du visage non lancée : les zooms visent le point d'ancrage. Lancez *Détecter le visage* dans l'onglet Zooms.",
+          : "Détection du visage non lancée : les zooms visent le point d'ancrage. Lancez « Détecter le visage » dans l'onglet Zooms & effets.",
     );
   }
   const baseScales = alternateBaseScales(timeline, s.zoom);
