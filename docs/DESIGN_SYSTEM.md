@@ -145,8 +145,10 @@ Autre remarque : « Lime Yellow » (palette 6) et « Muted Yellow Beige » (pale
   (Mint Eclipse, Lime Crush), un logo réel. Défauts trouvés et corrigés : grille radiale qui se
   chevauchait en 16:9 et 1:1 (passée en ellipse, avec repli en modules si la place manque), grille en
   colonnes qui débordait sur les sous-titres en 1:1, mot central qui débordait du cercle.
-- Non vérifié : un export MP4 complet utilisant un dégradé. Le test de bout en bout a été adapté
-  pour cela (scène sur le dégradé Mint Eclipse, présente dans le plan exporté), mais le rendu a été
-  refusé faute de place : 1,2 Go libres sur C:, 2 Go minimum. Les images fixes viennent du même moteur
-  de rendu, pas d'un fichier exporté ; le bouton « Prévisualiser » n'a pas été cliqué dans le
+- Export MP4 réel avec un dégradé : vérifié par le test de bout en bout (scène sur Mint Eclipse,
+  fichier contrôlé, durée et sonie identiques à l'export sans scène, image extraite du MP4 conforme).
+  Un premier essai avait échoué (« No frame found ») pendant qu'une transcription Whisper tournait
+  en parallèle dans l'éditeur ; machine au repos, l'erreur ne s'est pas reproduite (cause non
+  établie, concurrence probable).
+- Non vérifié : le bouton « Prévisualiser » n'a pas été cliqué dans le
   navigateur (aucune proposition ouverte sur le projet de test sans le modifier).
