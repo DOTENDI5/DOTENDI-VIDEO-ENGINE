@@ -1,0 +1,279 @@
+// Scènes graphiques : presets, palettes, lisibilité et placement dans le montage.
+// Module pur et déterministe : mêmes réglages → mêmes scènes, dans l'aperçu comme à l'export.
+import { normalizeWord } from "./math.ts";
+import { mapInterval } from "./timeline.ts";
+import type { CaptionPage, GraphicScene, GraphicsSettings, Interval, PlannedScene, ScenePalette, ScenePresetId, SceneStyle, Timeline, Word } from "./types.ts";
+
+type PresetDef = Omit<SceneStyle, "palette" | "preset"> & { label: string; description: string; palette: ScenePalette };
+
+/**
+ * Six familles de composition. Polices : uniquement celles présentes dans public/assets/fonts
+ * (Playfair Display, Cinzel, Anton, Archivo, Archivo Condensed), avec une police système en secours.
+ */
+export const SCENE_PRESETS: Record<ScenePresetId, PresetDef> = {
+  editorialBlanc: {
+    label: "Éditorial blanc",
+    description: "Blanc cassé, texte sombre, accent discret, beaucoup d'espace.",
+    palette: { background: "#F6F3EC", text: "#16181D", accent: "#A8823A", secondary: "#6B6F78" },
+    titleFont: "Playfair Display",
+    bodyFont: "Archivo",
+    titleWeight: 400,
+    bodyWeight: 400,
+    uppercaseTitle: false,
+    align: "gauche",
+    ornament: "lignes",
+  },
+  premiumSombre: {
+    label: "Premium sombre",
+    description: "Bleu nuit, texte blanc, accents dorés, arcs fins dans les angles.",
+    palette: { background: "#0E1A2B", text: "#F5F3EE", accent: "#E2B53E", secondary: "#8FA3BF" },
+    titleFont: "Cinzel",
+    bodyFont: "Archivo",
+    titleWeight: 600,
+    bodyWeight: 300,
+    uppercaseTitle: false,
+    align: "centre",
+    ornament: "arcs",
+  },
+  information: {
+    label: "Information / éducation",
+    description: "Fond clair, chiffres et mots-clés lisibles, formes géométriques simples.",
+    palette: { background: "#EAF1F8", text: "#102033", accent: "#2563C9", secondary: "#E39B2D" },
+    titleFont: "Archivo",
+    bodyFont: "Archivo",
+    titleWeight: 800,
+    bodyWeight: 500,
+    uppercaseTitle: false,
+    align: "gauche",
+    ornament: "blocs",
+  },
+  typoDynamique: {
+    label: "Typographie dynamique",
+    description: "Un mot ou une phrase courte domine l'écran, hiérarchie forte.",
+    palette: { background: "#111214", text: "#F4F4F2", accent: "#F2C230", secondary: "#8A8D93" },
+    titleFont: "Anton",
+    bodyFont: "Archivo Condensed",
+    titleWeight: 400,
+    bodyWeight: 500,
+    uppercaseTitle: true,
+    align: "centre",
+    ornament: "aucun",
+  },
+  chronologie: {
+    label: "Chronologie / parcours",
+    description: "Dates et étapes reliées par une ligne, pour les récits et les parcours.",
+    palette: { background: "#F3F0E8", text: "#1C2430", accent: "#2E7D6B", secondary: "#8C96A3" },
+    titleFont: "Archivo",
+    bodyFont: "Archivo",
+    titleWeight: 700,
+    bodyWeight: 400,
+    uppercaseTitle: false,
+    align: "gauche",
+    ornament: "frise",
+  },
+  carteIllustree: {
+    label: "Carte illustrée",
+    description: "Vraie image ou vrai logo quand il existe, titre et information secondaire.",
+    palette: { background: "#FFFFFF", text: "#1A1C20", accent: "#1F3A5F", secondary: "#6B6F78" },
+    titleFont: "Playfair Display",
+    bodyFont: "Archivo",
+    titleWeight: 400,
+    bodyWeight: 400,
+    uppercaseTitle: false,
+    align: "centre",
+    ornament: "cadre",
+  },
+};
+
+export const SCENE_PRESET_IDS = Object.keys(SCENE_PRESETS) as ScenePresetId[];
+
+/** Palettes cohérentes proposées (aucune n'est imposée ; chaque couleur reste modifiable). */
+export const SCENE_PALETTES: { id: string; label: string; palette: ScenePalette }[] = [
+  { id: "creme-encre", label: "Crème et encre", palette: SCENE_PRESETS.editorialBlanc.palette },
+  { id: "nuit-or", label: "Bleu nuit et or", palette: SCENE_PRESETS.premiumSombre.palette },
+  { id: "ciel-cobalt", label: "Ciel et cobalt", palette: SCENE_PRESETS.information.palette },
+  { id: "graphite-citron", label: "Graphite et citron", palette: SCENE_PRESETS.typoDynamique.palette },
+  { id: "sable-foret", label: "Sable et forêt", palette: SCENE_PRESETS.chronologie.palette },
+  { id: "blanc-marine", label: "Blanc et marine", palette: SCENE_PRESETS.carteIllustree.palette },
+  { id: "ardoise-corail", label: "Ardoise et corail", palette: { background: "#23272F", text: "#F3F1EC", accent: "#E8735A", secondary: "#9AA3B0" } },
+  { id: "olive-lin", label: "Olive et lin", palette: { background: "#ECE6D8", text: "#2B2A22", accent: "#5E6B2E", secondary: "#8A8270" } },
+];
+
+/** Police système de secours quand la police du preset n'est pas installée. */
+export const fallbackStack = (family: string) => (/Playfair|Cinzel/.test(family) ? `"${family}", Georgia, "Times New Roman", serif` : `"${family}", "Segoe UI", Arial, sans-serif`);
+
+// ---------- Lisibilité (contraste WCAG 2.x) ----------
+const channel = (v: number) => {
+  const c = v / 255;
+  return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+};
+/** Luminance relative d'une couleur #RGB ou #RRGGBB ; null si la couleur n'est pas lisible. */
+export const luminance = (hex: string): number | null => {
+  const m = hex.trim().match(/^#([0-9a-f]{3}|[0-9a-f]{6})([0-9a-f]{2})?$/i);
+  if (!m) return null;
+  const h = m[1].length === 3 ? m[1].replace(/./g, (c) => c + c) : m[1];
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+};
+export const contrastRatio = (a: string, b: string): number | null => {
+  const la = luminance(a);
+  const lb = luminance(b);
+  if (la === null || lb === null) return null;
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+};
+
+/** Problèmes de lisibilité d'une palette (texte : 4,5:1 ; accent, élément graphique : 3:1). */
+export const paletteProblems = (p: ScenePalette): string[] => {
+  const out: string[] = [];
+  const text = contrastRatio(p.text, p.background);
+  if (text !== null && text < 4.5) out.push(`texte peu lisible sur le fond (contraste ${text.toFixed(1)}:1, minimum 4,5:1)`);
+  const accent = contrastRatio(p.accent, p.background);
+  if (accent !== null && accent < 3) out.push(`accent peu visible sur le fond (contraste ${accent.toFixed(1)}:1, minimum 3:1)`);
+  return out;
+};
+
+/** Apparence finale : preset de la scène (ou du projet), palette du projet, retouches de la scène. */
+export const sceneStyle = (g: Pick<GraphicsSettings, "preset" | "palette">, scene: Pick<GraphicScene, "preset" | "palette">): SceneStyle => {
+  const preset = scene.preset ?? g.preset;
+  const def = SCENE_PRESETS[preset];
+  const { label: _l, description: _d, palette: presetPalette, ...rest } = def;
+  void _l;
+  void _d;
+  return { ...rest, preset, palette: { ...(g.palette ?? presetPalette), ...(scene.palette ?? {}) } };
+};
+
+// ---------- Placement dans le montage ----------
+/** La scène apparaît un peu avant le premier mot et reste un peu après le dernier. */
+export const SCENE_LEAD_SEC = 0.12;
+export const SCENE_HOLD_SEC = 0.3;
+export const SCENE_MIN_SEC = 1.2;
+export const SCENE_MAX_SEC = 8;
+/** Plus court que ceci après résolution d'un chevauchement : la scène est retirée. */
+const SCENE_DROP_SEC = 0.6;
+
+/**
+ * Place les scènes acceptées dans le montage d'après leurs mots (chronologie source).
+ * Une scène dont un mot a été coupé est retirée et signalée ; deux scènes ne se chevauchent
+ * jamais (la plus tardive commence à la fin de la précédente).
+ */
+export const planScenes = (g: GraphicsSettings, words: Word[], tl: Timeline, totalSec: number): { scenes: PlannedScene[]; warnings: string[] } => {
+  const warnings: string[] = [];
+  if (!g.enabled) return { scenes: [], warnings };
+  const byId = new Map(words.map((w) => [w.id, w]));
+  const placed: PlannedScene[] = [];
+  for (const s of g.scenes) {
+    if (s.keepFace) continue;
+    const a = byId.get(s.fromWordId);
+    const b = byId.get(s.toWordId);
+    const ia = a ? mapInterval(tl, a.start, a.end) : null;
+    const ib = b ? mapInterval(tl, b.start, b.end) : null;
+    const label = s.title || s.subtitle || s.layout;
+    if (!ia || !ib) {
+      warnings.push(`Scène « ${label} » retirée : ses mots ont été coupés ou ne sont plus dans la transcription.`);
+      continue;
+    }
+    const start = Math.max(0, Math.min(ia.start, ib.start) - SCENE_LEAD_SEC);
+    let end = Math.max(ia.end, ib.end) + SCENE_HOLD_SEC;
+    end = Math.min(totalSec, Math.max(end, start + SCENE_MIN_SEC), start + SCENE_MAX_SEC);
+    if (end - start < SCENE_DROP_SEC) {
+      warnings.push(`Scène « ${label} » retirée : trop courte à la fin du montage.`);
+      continue;
+    }
+    const style = sceneStyle(g, s);
+    for (const p of paletteProblems(style.palette)) warnings.push(`Scène « ${label} » : ${p}.`);
+    placed.push({ id: s.id, layout: s.layout, title: s.title, subtitle: s.subtitle, items: s.items, media: s.media, start, duration: end - start, fullScreen: s.layout !== "nom", captionsBand: null, style, enter: s.enter, exit: s.exit });
+  }
+  placed.sort((x, y) => x.start - y.start || x.id.localeCompare(y.id));
+  const out: PlannedScene[] = [];
+  for (const p of placed) {
+    const prev = out.at(-1);
+    const prevEnd = prev ? prev.start + prev.duration : 0;
+    if (prev && p.start < prevEnd) {
+      const end = p.start + p.duration;
+      if (end - prevEnd < SCENE_DROP_SEC) {
+        warnings.push(`Scène « ${p.title || p.layout} » retirée : elle recouvre presque entièrement la scène précédente.`);
+        continue;
+      }
+      out.push({ ...p, start: prevEnd, duration: end - prevEnd });
+    } else out.push(p);
+  }
+  return { scenes: out, warnings };
+};
+
+/**
+ * Intervalles où les sous-titres font doublon avec une scène plein écran : la scène affiche
+ * déjà au moins 70 % des mots prononcés pendant qu'elle est visible.
+ */
+export const duplicateCaptionIntervals = (scenes: PlannedScene[], pages: CaptionPage[]): Interval[] => {
+  const out: Interval[] = [];
+  for (const s of scenes) {
+    if (!s.fullScreen) continue;
+    const shown = new Set([s.title, s.subtitle, ...s.items].join(" ").split(/\s+/).map(normalizeWord).filter(Boolean));
+    const spoken = pages
+      .flatMap((p) => p.words)
+      .filter((w) => (w.start + w.end) / 2 >= s.start && (w.start + w.end) / 2 < s.start + s.duration)
+      .map((w) => normalizeWord(w.text))
+      .filter(Boolean);
+    if (spoken.length && spoken.filter((w) => shown.has(w)).length / spoken.length >= 0.7) out.push({ start: s.start, end: s.start + s.duration });
+  }
+  return out;
+};
+
+/** Retire des sous-titres les mots situés dans ces intervalles (les pages vides disparaissent). */
+export const hideCaptionsIn = (pages: CaptionPage[], hidden: Interval[]): CaptionPage[] => {
+  if (!hidden.length) return pages;
+  const inside = (t: number) => hidden.some((h) => t >= h.start && t < h.end);
+  return pages
+    .map((p) => {
+      const words = p.words.filter((w) => !inside((w.start + w.end) / 2));
+      return words.length === p.words.length ? p : words.length ? { ...p, words, start: words[0].start, end: words.at(-1)!.end } : null;
+    })
+    .filter((p): p is CaptionPage => p !== null);
+};
+
+/** Familles de polices utilisées par les scènes (à charger avant le rendu). */
+export const sceneFontFamilies = (scenes: PlannedScene[]) => [...new Set(scenes.flatMap((s) => [s.style.titleFont, s.style.bodyFont]))];
+
+// ---------- Animation (temps en secondes depuis le début de la scène) ----------
+/** Durées d'entrée et de sortie, bornées par la durée réelle de la scène (lisibles, jamais envahissantes). */
+export const sceneTimings = (durationSec: number, enter: PlannedScene["enter"], exit: PlannedScene["exit"]) => ({
+  inSec: Math.min(enter === "revelation" ? 0.5 : 0.4, durationSec * 0.25),
+  outSec: Math.min(exit === "rapide" ? 0.15 : 0.3, durationSec * 0.15),
+  /** Décalage du texte secondaire et des éléments suivants (apparition progressive). */
+  staggerSec: Math.min(0.12, durationSec * 0.05),
+});
+
+const easeOut = (x: number) => 1 - (1 - Math.min(1, Math.max(0, x))) ** 3;
+
+/**
+ * État de la scène à l'instant t : opacité d'ensemble (fondu d'entrée et de sortie) et
+ * progression d'apparition de l'élément n° `index` (0 = titre). Aucun mouvement permanent :
+ * une fois entré, tout reste immobile jusqu'à la sortie.
+ */
+export const sceneEnvelope = (t: number, durationSec: number, enter: PlannedScene["enter"], exit: PlannedScene["exit"], index = 0) => {
+  const { inSec, outSec, staggerSec } = sceneTimings(durationSec, enter, exit);
+  const opacity = Math.min(easeOut(t / Math.max(1e-3, inSec)), easeOut((durationSec - t) / Math.max(1e-3, outSec)));
+  const reveal = easeOut((t - index * staggerSec) / Math.max(1e-3, inSec));
+  return { opacity: Math.max(0, Math.min(1, opacity)), reveal };
+};
+
+/** Couleur lisible pour un texte secondaire : la couleur voulue si son contraste suffit (4,5:1), sinon celle du texte. */
+export const readableOn = (wanted: string, background: string, fallback: string) => ((contrastRatio(wanted, background) ?? 0) >= 4.5 ? wanted : fallback);
+
+/**
+ * Effets dessinés POUR la vidéo de la personne (cadres, flèches, textes, Lottie…) : sans objet
+ * pendant une scène plein écran, qui remplace cette image. Les effets globaux restent
+ * (barre de progression, fondus, flash).
+ */
+export const SCENE_KEEPS_EFFECTS = new Set(["barreProgression", "fondu", "flash", "shake", "flou"]);
+export const effectsOutsideScenes = <E extends { kind: string; start: number; duration: number }>(effects: E[], scenes: PlannedScene[]) => {
+  const full = scenes.filter((s) => s.fullScreen);
+  const hidden: E[] = [];
+  const kept = effects.filter((e) => {
+    if (SCENE_KEEPS_EFFECTS.has(e.kind)) return true;
+    const clash = full.some((s) => e.start < s.start + s.duration && s.start < e.start + e.duration);
+    if (clash) hidden.push(e);
+    return !clash;
+  });
+  return { kept, hidden };
+};

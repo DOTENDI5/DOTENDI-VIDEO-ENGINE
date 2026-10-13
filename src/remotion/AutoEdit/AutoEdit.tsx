@@ -8,6 +8,7 @@ import { Captions } from "./Captions.tsx";
 import { EffectsLayer } from "./Effects.tsx";
 import { LottieOverlay } from "./LottieOverlay.tsx";
 import { AssetFonts } from "./AssetFonts.tsx";
+import { ScenesLayer } from "./Scenes.tsx";
 import { type MediaBase, mediaUrl } from "./media.ts";
 
 export type AutoEditProps = { plan: EditPlan; media: MediaBase };
@@ -113,6 +114,8 @@ export const AutoEdit: React.FC<AutoEditProps> = ({ plan, media }) => {
           <BrollLayer clip={c} media={media} />
         </Sequence>
       ))}
+      {/* Scènes graphiques : au-dessus de la vidéo et des B-rolls, sous les effets et les sous-titres. */}
+      <ScenesLayer scenes={plan.scenes ?? []} media={media} captionsY={plan.captions.settings.positionY} />
       <EffectsLayer effects={plan.effects} theme={plan.theme} fades={plan.fades} />
       {plan.effects
         .filter((e) => e.kind === "lottie" && e.media)

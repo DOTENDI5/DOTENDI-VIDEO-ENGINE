@@ -1,7 +1,8 @@
 import { clamp } from "./math.ts";
 import { FORMATS, defaultSettings, mergeSettings } from "./presets.ts";
 import { ZOOM_PRESETS } from "./zoom.ts";
-import type { CaptionStyleId, MediaRef, ProjectSettings } from "./types.ts";
+import { SCENE_PRESETS, SCENE_PRESET_IDS } from "./scenes.ts";
+import type { CaptionStyleId, MediaRef, ProjectSettings, ScenePalette } from "./types.ts";
 
 const CAPTION_STYLES: CaptionStyleId[] = ["simple", "motParMot", "karaoke", "motsCles", "bandeau", "anime", "createur"];
 const COLOR = /^(#[0-9a-fA-F]{3,8}|rgba?\([\d\s.,%]+\))$/;
@@ -170,6 +171,39 @@ export const sanitizeSettings = (raw: unknown): ProjectSettings => {
   t.logo.sizePx = num(t.logo.sizePx, d.theme.logo.sizePx, 10, 400);
   t.logo.opacity = num(t.logo.opacity, d.theme.logo.opacity, 0, 1);
   t.logo.text = typeof t.logo.text === "string" ? t.logo.text.slice(0, 40) : "";
+
+  const g = s.graphics;
+  g.enabled = Boolean(g.enabled);
+  g.preset = oneOf(g.preset, SCENE_PRESET_IDS, d.graphics.preset);
+  g.dedupeCaptions = g.dedupeCaptions !== false;
+  const palette = (p: unknown, fallback: ScenePalette): ScenePalette => {
+    const x = (p ?? {}) as Partial<ScenePalette>;
+    return { background: color(x.background, fallback.background), text: color(x.text, fallback.text), accent: color(x.accent, fallback.accent), secondary: color(x.secondary, fallback.secondary) };
+  };
+  g.palette = g.palette && typeof g.palette === "object" ? palette(g.palette, SCENE_PRESETS[g.preset].palette) : null;
+  const text = (v: unknown, max: number) => (typeof v === "string" ? v.slice(0, max) : "");
+  g.rejected = Array.isArray(g.rejected) ? g.rejected.filter((x): x is string => typeof x === "string").slice(0, 500) : [];
+  g.scenes = Array.isArray(g.scenes)
+    ? g.scenes
+        .filter((x) => x && typeof x.id === "string" && typeof x.fromWordId === "string" && typeof x.toWordId === "string")
+        .slice(0, 200)
+        .map((x) => ({
+          id: x.id,
+          proposalId: typeof x.proposalId === "string" ? x.proposalId : null,
+          layout: oneOf(x.layout, ["titre", "motCle", "phrase", "chiffre", "etapes", "carte", "nom"] as const, "phrase"),
+          preset: x.preset === null ? null : oneOf(x.preset, SCENE_PRESET_IDS, g.preset),
+          title: text(x.title, 120),
+          subtitle: text(x.subtitle, 160),
+          items: Array.isArray(x.items) ? x.items.map((i) => text(i, 60)).filter(Boolean).slice(0, 6) : [],
+          media: isSafeMediaRef(x.media) ? x.media : null,
+          fromWordId: x.fromWordId,
+          toWordId: x.toWordId,
+          keepFace: Boolean(x.keepFace),
+          palette: x.palette && typeof x.palette === "object" ? Object.fromEntries(Object.entries(x.palette).filter(([k, v]) => ["background", "text", "accent", "secondary"].includes(k) && typeof v === "string" && COLOR.test(v))) : null,
+          enter: oneOf(x.enter, ["fondu", "montee", "revelation"] as const, "fondu"),
+          exit: oneOf(x.exit, ["fondu", "rapide"] as const, "fondu"),
+        }))
+    : [];
 
   const e = s.export;
   e.crf = Math.round(num(e.crf, d.export.crf, 14, 35));

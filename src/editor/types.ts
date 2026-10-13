@@ -398,6 +398,88 @@ export type Theme = {
   };
 };
 
+// ---------- Scènes graphiques ----------
+/** Familles de composition (l'apparence) ; le contenu est décrit par SceneLayout. */
+export type ScenePresetId = "editorialBlanc" | "premiumSombre" | "information" | "typoDynamique" | "chronologie" | "carteIllustree";
+/**
+ * Ce que montre la scène. « nom » est un bandeau sur la vidéo (le visage reste visible) ;
+ * toutes les autres remplacent l'image de la personne, plein écran, pendant leur intervalle.
+ */
+export type SceneLayout = "titre" | "motCle" | "phrase" | "chiffre" | "etapes" | "carte" | "nom";
+export type ScenePalette = { background: string; text: string; accent: string; secondary: string };
+export type SceneEnter = "fondu" | "montee" | "revelation";
+export type SceneExit = "fondu" | "rapide";
+
+export type GraphicScene = {
+  id: string;
+  /** Proposition d'origine (null = scène créée à la main) : une proposition acceptée n'est plus reproposée. */
+  proposalId: string | null;
+  layout: SceneLayout;
+  /** null = style du projet. */
+  preset: ScenePresetId | null;
+  title: string;
+  subtitle: string;
+  /** Étapes ou dates (mise en page « etapes »). */
+  items: string[];
+  /** Image ou logo LOCAL réellement présent ; null = composition typographique. */
+  media: MediaRef | null;
+  /** Premier et dernier mot de la transcription couverts (chronologie SOURCE) : la scène suit les coupes. */
+  fromWordId: string;
+  toWordId: string;
+  /** Garder le visage : la scène est conservée dans la liste mais pas affichée. */
+  keepFace: boolean;
+  /** Couleurs propres à cette scène (sinon palette du projet). */
+  palette: Partial<ScenePalette> | null;
+  enter: SceneEnter;
+  exit: SceneExit;
+};
+
+export type GraphicsSettings = {
+  enabled: boolean;
+  /** Style par défaut des scènes du projet. */
+  preset: ScenePresetId;
+  /** Palette commune à toutes les scènes ; null = palette du preset. */
+  palette: ScenePalette | null;
+  /** Scènes acceptées ou créées (propres au projet, jamais effacées par un recalcul). */
+  scenes: GraphicScene[];
+  /** Propositions refusées (identifiants stables). */
+  rejected: string[];
+  /** Masquer les sous-titres pendant une scène qui affiche déjà ce qui est dit. */
+  dedupeCaptions: boolean;
+};
+
+/** Apparence calculée d'une scène (preset + palette + polices). */
+export type SceneStyle = {
+  preset: ScenePresetId;
+  palette: ScenePalette;
+  titleFont: string;
+  bodyFont: string;
+  titleWeight: number;
+  bodyWeight: number;
+  uppercaseTitle: boolean;
+  align: "centre" | "gauche";
+  ornament: "lignes" | "arcs" | "blocs" | "frise" | "cadre" | "aucun";
+};
+
+/** Scène placée dans le montage (secondes du MONTAGE). */
+export type PlannedScene = {
+  id: string;
+  layout: SceneLayout;
+  title: string;
+  subtitle: string;
+  items: string[];
+  media: MediaRef | null;
+  start: number;
+  duration: number;
+  /** Plein écran (remplace la vidéo) ou bandeau (le visage reste visible). */
+  fullScreen: boolean;
+  /** Bande occupée par les sous-titres visibles pendant la scène (fractions de la hauteur) ; null = aucun. */
+  captionsBand: { top: number; bottom: number } | null;
+  style: SceneStyle;
+  enter: SceneEnter;
+  exit: SceneExit;
+};
+
 // ---------- Formats ----------
 export type FormatId = "vertical" | "horizontal" | "carre" | "source";
 
@@ -426,6 +508,8 @@ export type ProjectSettings = {
   music: MusicSettings;
   audio: AudioSettings;
   brolls: BrollClip[];
+  /** Scènes graphiques et pauses éditoriales (remplacent temporairement l'image de la personne). */
+  graphics: GraphicsSettings;
   /** Étalonnage de la vidéo principale. */
   color: ColorGrade;
   theme: Theme;
@@ -464,6 +548,8 @@ export type EditPlan = {
   musicDips: Interval[];
   /** Transitions aux coupes retenues (instant de la coupe dans le montage). */
   cutTransitions: { time: number; kind: Exclude<CutTransition, "aucune"> }[];
+  /** Scènes graphiques retenues, triées et sans chevauchement. */
+  scenes: PlannedScene[];
   theme: Theme;
   warnings: string[];
 };

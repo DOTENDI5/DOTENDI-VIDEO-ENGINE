@@ -16,7 +16,8 @@ const { startJob, getJob, cancelJob } = await import("../../src/server/jobs.ts")
 const { createProject, loadProject, newProjectFile, saveProject, writeTranscript, readTranscript, readFace } = await import("../../src/server/projects.ts");
 const { probeMedia } = await import("../../src/server/media.ts");
 const { runSilenceDetection, runTranscription, runRender, planForProject, runFaceDetection } = await import("../../src/server/pipeline.ts");
-const { parseWhisperJson } = await import("../../src/editor/transcript.ts");
+const { parseWhisperJson, sanitizeWords } = await import("../../src/editor/transcript.ts");
+const { proposeScenes } = await import("../../src/editor/scene-proposals.ts");
 const { checkTools } = await import("../../src/server/tools.ts");
 const { SILENCE_MODES } = await import("../../src/editor/silence.ts");
 
@@ -107,6 +108,22 @@ step(`plan : ${plan.timeline.segments.length} segments, ${(plan.durationInFrames
 for (const w of plan.warnings) step(`  avertissement : ${w}`);
 assert.ok(plan.durationInFrames < Math.round(info.durationSec * plan.fps), "les silences doivent raccourcir la vidéo");
 assert.equal(plan.face?.source, "auto", "en mode Automatique, le plan suit le visage détecté");
+
+// 4 bis. Scènes graphiques : propositions réelles acceptées, plus une scène de chaque style principal.
+const proposals = proposeScenes(sanitizeWords(transcript.words), plan.timeline, []);
+step(`scènes proposées : ${proposals.map((p) => `${p.visual} « ${p.scene?.title ?? p.sentence} » ${p.edit.start.toFixed(2)}-${p.edit.end.toFixed(2)}`).join(" | ") || "aucune"}`);
+const withScenes = await loadProject(created.id);
+// Aucune règle déclenchée sur cette transcription (phrases longues, nom mal transcrit) : on crée à la
+// main, comme un utilisateur, une carte sur des mots réels de la 2e phrase pour valider l'export.
+const ws = sanitizeWords(transcript.words);
+const manual = { id: "e2e-carte", proposalId: null, layout: "carte" as const, preset: null, title: "DOTENDI", subtitle: "Communication digitale", items: [], media: null, fromWordId: ws[ws.length - 12].id, toWordId: ws[ws.length - 6].id, keepFace: false, palette: null, enter: "montee" as const, exit: "fondu" as const };
+withScenes.settings.graphics = { ...withScenes.settings.graphics, enabled: true, preset: "premiumSombre", scenes: [...proposals.flatMap((p) => (p.scene ? [p.scene] : [])), ...(proposals.some((p) => p.scene) ? [] : [manual])] };
+await saveProject(withScenes);
+const scenePlan = await planForProject(withScenes);
+step(`scènes placées : ${scenePlan.scenes.map((s) => `${s.layout}/${s.style.preset} ${s.start.toFixed(2)}+${s.duration.toFixed(2)}`).join(" | ")}`);
+assert.ok(scenePlan.scenes.length > 0, "au moins une scène placée");
+assert.equal(scenePlan.durationInFrames, plan.durationInFrames, "les scènes ne changent pas la durée du montage");
+assert.deepEqual(scenePlan.voiceIntervals, plan.voiceIntervals, "la voix n'est pas modifiée par les scènes");
 
 // 5. Rendu final + vérification
 const rj = await waitJob(startJob(created.id, "rendu-final", true, (ctx) => runRender(created.id, "final", ctx)).id);

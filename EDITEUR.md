@@ -213,6 +213,53 @@ graisses et sont chargées dans l'aperçu comme dans l'export. Le dossier est vi
   le processeur). Résultat : visage trouvé sur 125 images sur 125. Test de bout en bout
   (vidéo de 30,6 s) : 153 images sur 153 en 13,4 s, soit ≈ 26 s par minute de vidéo.
 
+### Scènes graphiques et pauses éditoriales (onglet Scènes)
+Le montage peut alterner entre trois modes :
+- **Visage** : la vidéo de la personne (par défaut), éventuellement avec un **bandeau de nom** ;
+- **Scène graphique** : une composition plein écran remplace l'image de la personne (carte avec
+  titre et logo, chiffre, étapes ou dates…) ;
+- **Pause éditoriale** : une phrase courte ou un mot-clé, sobre, quand aucune illustration n'existe.
+
+Pendant une scène, la vidéo continue dessous : **la voix n'est jamais coupée** et reste synchronisée,
+la durée du montage ne change pas. Une scène est rattachée à des **mots** de la transcription : elle
+suit les coupes de silence, et si ses mots sont coupés elle est retirée avec un avertissement.
+
+**Propositions** — calculées à partir de la transcription existante (aucune nouvelle transcription,
+aucun service en ligne). Ce sont des **règles simples**, pas une compréhension du sens :
+« je m'appelle + Nom » → bandeau ; « lycée / école / entreprise… + Nom » → carte ; chiffres, dates,
+suites d'étapes (« d'abord… ensuite… enfin ») ; question au spectateur, contraste (« pas seulement »,
+« transforme »), conclusion (« voilà », « en résumé ») → pause éditoriale ; phrase émotionnelle → on
+garde le visage. Chaque proposition affiche sa phrase, son intervalle (source et montage), sa règle et
+sa confiance. Rien n'est ajouté sans **Accepter** ; **Rejeter** la retire ; **Garder le visage**
+enregistre le choix sans afficher la scène. Pas une scène par phrase : 1,5 s minimum entre deux
+scènes, 45 % du montage au plus, rien de plein écran pendant la première seconde.
+
+**Images** — une image n'est proposée que si un fichier **local** porte le nom prononcé en entier
+(ex. `lycee-x-logo.png` pour « lycée X ») ; sinon la carte est typographique. Aucun logo ni aucune
+photo n'est inventé. Les images disponibles aujourd'hui sont celles de la bibliothèque (logos
+DR STUDIO, Google, WhatsApp) et les logos importés dans le projet.
+
+**Six styles** (familles de composition, pas des images) : Éditorial blanc, Premium sombre,
+Information / éducation, Typographie dynamique, Chronologie / parcours, Carte illustrée. Polices
+utilisées : Playfair Display, Cinzel, Anton, Archivo, Archivo Condensed (présentes dans
+`public\assets\fonts`), chargées pour l'aperçu comme pour l'export.
+
+**Palette** — une palette commune à toutes les scènes du projet (8 palettes proposées, ou 4 couleurs
+au choix : fond, texte, accent, secondaire), modifiable scène par scène. Le contraste est vérifié
+(texte ≥ 4,5:1, accent ≥ 3:1) ; un texte secondaire trop pâle prend automatiquement la couleur du texte.
+
+**Modifier une scène** — mise en page, style, textes, étapes, image locale, entrée (fondu, montée
+légère, révélation), sortie (fondu, rapide), couleurs propres, « Remplacer par une pause éditoriale »,
+« Appliquer ce style aux scènes compatibles », « Supprimer ». Les scènes acceptées sont enregistrées
+dans le projet : un nouveau calcul des propositions ne les efface pas, et un profil de montage ne les
+touche pas. Une bande jaune sous l'aperçu montre les scènes dans le montage (clic = y aller).
+
+**Cohabitation** — sous-titres masqués pendant une scène qui affiche déjà ≥ 70 % des mots prononcés
+(réglable) ; sinon la composition se place au-dessus de la bande des sous-titres. Les effets dessinés
+pour la vidéo (cadres, flèches, textes animés, Lottie) sont masqués pendant une scène plein écran,
+avec un avertissement ; barre de progression et fondus restent. Une scène s'affiche au-dessus d'un
+B-roll plein écran qui la chevauche (avertissement).
+
 ### Espace disque
 Le disque C: est presque plein. Un rendu demande au moins 2 Go libres ; une copie débruitée a
 la taille de la vidéo source.

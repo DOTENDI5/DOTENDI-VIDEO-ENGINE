@@ -175,6 +175,7 @@ export const defaultSettings = (): ProjectSettings => ({
   // saturation après la compression des plateformes) ; le limiteur ne s'applique que si nécessaire.
   audio: { voiceVolume: 1, cutFadeFrames: 1, normalize: false, targetLufs: -14, truePeakDb: -1.5, clipGuard: true, denoise: "off" },
   brolls: [],
+  graphics: { enabled: false, preset: "editorialBlanc", palette: null, scenes: [], rejected: [], dedupeCaptions: true },
   color: { enabled: false, lut: null, intensity: 1 },
   theme: DOTENDI_THEME,
   export: { fileName: "montage", outputDir: null, crf: 20, x264Preset: "medium", audioBitrate: "192k", previewScale: 0.5 },
@@ -257,7 +258,7 @@ export const BUILTIN_PRESETS: EditPreset[] = [
 export const applyPreset = (base: ProjectSettings, preset: EditPreset): ProjectSettings => {
   const merged = mergeSettings(base, preset.patch);
   // Le mode du cadrage et les repères de visage sont propres au projet : un profil ne les change jamais.
-  return { ...merged, zoom: { ...merged.zoom, faceMode: base.zoom.faceMode, faceKeyframes: base.zoom.faceKeyframes }, presetId: preset.id };
+  return { ...merged, zoom: { ...merged.zoom, faceMode: base.zoom.faceMode, faceKeyframes: base.zoom.faceKeyframes }, graphics: { ...merged.graphics, scenes: base.graphics.scenes, rejected: base.graphics.rejected }, presetId: preset.id };
 };
 
 /** Réglages à mémoriser dans un profil : sans ce qui est propre au projet (mode du cadrage). */
@@ -266,5 +267,9 @@ export const stripProjectOnlySettings = (settings: ProjectSettings): SettingsPat
   const { faceMode: _f, faceKeyframes: _k, ...zoom } = settings.zoom;
   void _f;
   void _k;
-  return { ...settings, zoom };
+  // Les scènes acceptées et les refus sont liés aux mots de CETTE transcription.
+  const { scenes: _s, rejected: _r, ...graphics } = settings.graphics;
+  void _s;
+  void _r;
+  return { ...settings, zoom, graphics };
 };

@@ -9,6 +9,7 @@ import type { EditPlan, Interval, MediaInfo, MediaRef, ProjectSettings, SfxAsset
 import { alternateBaseScales, buildZoomEvents, pickCutTransitions, resolveZoomContinuity } from "./zoom.ts";
 import { DEFAULT_FACE_OPTIONS, type FaceTrackInput, buildFaceTrack } from "./face.ts";
 import { type AssetFont, usedAssetFonts } from "./asset-fonts.ts";
+import { duplicateCaptionIntervals, effectsOutsideScenes, hideCaptionsIn, planScenes, sceneFontFamilies } from "./scenes.ts";
 
 export type PlanInputs = {
   settings: ProjectSettings;
@@ -97,6 +98,30 @@ export const buildEditPlan = ({ settings: s, source, info, silences, transcript,
   const brolls = resolveBrolls(s.brolls, words, timeline, totalSec);
   warnings.push(...brolls.warnings);
 
+  // Scènes graphiques : plein écran par-dessus la vidéo, qui continue dessous (voix intacte).
+  const scenes = planScenes(s.graphics, words, timeline, totalSec);
+  warnings.push(...scenes.warnings);
+  for (const b of brolls.clips) {
+    if (b.mode === "pleinEcran" && scenes.scenes.some((sc) => sc.fullScreen && b.start < sc.start + sc.duration && sc.start < b.start + b.duration)) {
+      warnings.push(`B-roll « ${b.media.path} » recouvert par une scène graphique : la scène est affichée au-dessus.`);
+    }
+  }
+  // Pas deux fois la même information : sous-titres masqués quand la scène affiche déjà ce qui est dit.
+  const shownPages = s.graphics.dedupeCaptions ? hideCaptionsIn(pages, duplicateCaptionIntervals(scenes.scenes, pages)) : pages;
+  // Bande des sous-titres encore visibles pendant chaque scène : la composition se place à côté, jamais dessous.
+  // Hauteur estimée : deux lignes de sous-titres, centrées sur positionY.
+  const captionHalf = (2 * s.captions.fontSizePx * 1.3) / height / 2 + 0.02;
+  const plannedScenes = scenes.scenes.map((sc) => ({
+    ...sc,
+    captionsBand:
+      s.captions.enabled && shownPages.some((p) => p.words.some((w) => w.end > sc.start && w.start < sc.start + sc.duration))
+        ? { top: Math.max(0, s.captions.positionY - captionHalf), bottom: Math.min(1, s.captions.positionY + captionHalf) }
+        : null,
+  }));
+  // Effets visant l'image de la personne (cadres, flèches, textes…) : masqués pendant les scènes plein écran.
+  const shownEffects = effectsOutsideScenes(effects, plannedScenes);
+  if (shownEffects.hidden.length) warnings.push(`${shownEffects.hidden.length} effet(s) graphique(s) masqué(s) pendant les scènes plein écran : ils visent l'image de la personne, remplacée à ce moment.`);
+
   if (s.music.enabled && !s.music.media) warnings.push("Musique activée mais aucun fichier choisi.");
   if (!info.hasAudio) warnings.push("La vidéo source n'a pas de piste audio : voix, ducking et détection de silence indisponibles.");
 
@@ -121,13 +146,14 @@ export const buildEditPlan = ({ settings: s, source, info, silences, transcript,
     timeline,
     cuts,
     baseScales,
-    captions: { settings: s.captions, pages },
+    captions: { settings: s.captions, pages: shownPages },
     zooms,
     zoom: { maxScale: s.zoom.maxScale, anchorX: s.zoom.anchorX, anchorY: s.zoom.anchorY, intensity: s.zoom.intensity, recenter: s.zoom.recenter, targetY: s.zoom.targetY },
     face,
-    fontFaces: usedAssetFonts(assetFonts, [s.captions.fontFamily, s.captions.emphasisFontFamily, s.theme.fonts.caption, s.theme.fonts.title]),
+    fontFaces: usedAssetFonts(assetFonts, [s.captions.fontFamily, s.captions.emphasisFontFamily, s.theme.fonts.caption, s.theme.fonts.title, ...sceneFontFamilies(scenes.scenes)]),
     cutTransitions,
-    effects,
+    scenes: plannedScenes,
+    effects: shownEffects.kept,
     fades: s.effects.enabled ? { inSec: s.effects.fadeInSec, outSec: s.effects.fadeOutSec } : { inSec: 0, outSec: 0 },
     brolls: brolls.clips,
     sfx: sfx.events,
