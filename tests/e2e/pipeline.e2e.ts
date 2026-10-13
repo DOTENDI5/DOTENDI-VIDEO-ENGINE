@@ -12,10 +12,10 @@ const TEST_WS = path.join(ROOT, "workspace", "tests e2e", "Dossier d'essai é à
 process.env.DOTENDI_ROOT = ROOT;
 process.env.DOTENDI_WORKSPACE = TEST_WS;
 
-const { startJob, getJob } = await import("../../src/server/jobs.ts");
-const { createProject, loadProject, newProjectFile, saveProject, writeTranscript, readTranscript } = await import("../../src/server/projects.ts");
+const { startJob, getJob, cancelJob } = await import("../../src/server/jobs.ts");
+const { createProject, loadProject, newProjectFile, saveProject, writeTranscript, readTranscript, readFace } = await import("../../src/server/projects.ts");
 const { probeMedia } = await import("../../src/server/media.ts");
-const { runSilenceDetection, runTranscription, runRender, planForProject } = await import("../../src/server/pipeline.ts");
+const { runSilenceDetection, runTranscription, runRender, planForProject, runFaceDetection } = await import("../../src/server/pipeline.ts");
 const { parseWhisperJson } = await import("../../src/editor/transcript.ts");
 const { checkTools } = await import("../../src/server/tools.ts");
 const { SILENCE_MODES } = await import("../../src/editor/silence.ts");
@@ -72,8 +72,28 @@ if (skipWhisper) {
 const transcript = (await readTranscript(created.id))!;
 step(`transcription : ${transcript.words.length} mots — « ${transcript.words.slice(0, 14).map((w) => w.text).join(" ")} … »`);
 
+// 3 bis. Détection du visage : d'abord annulée en cours de route (rien ne doit être écrit), puis complète.
+if (!tools.faceModel.ok) throw new Error(`détection du visage impossible : ${tools.faceModel.message}`);
+const cancelled = startJob(created.id, "visage", true, (ctx) => runFaceDetection(created.id, ctx));
+for (let i = 0; i < 600 && getJob(cancelled.id)!.progress === 0 && getJob(cancelled.id)!.status !== "erreur"; i++) await new Promise((r) => setTimeout(r, 50));
+cancelJob(cancelled.id);
+const fc = await waitJob(cancelled.id);
+assert.equal(fc.status, "annule", fc.error ?? "");
+assert.equal(await readFace(created.id), null, "une analyse annulée n'écrit pas face.json");
+assert.ok(!(await loadProject(created.id)).faceRun, "une analyse annulée n'enregistre pas faceRun");
+const faceStarted = Date.now();
+const fj = await waitJob(startJob(created.id, "visage", true, (ctx) => runFaceDetection(created.id, ctx)).id);
+assert.equal(fj.status, "termine", fj.error ?? "");
+const faceSec = (Date.now() - faceStarted) / 1000;
+const faceRun = (await loadProject(created.id)).faceRun!;
+const face = (await readFace(created.id))!;
+step(`visage : ${faceRun.found}/${faceRun.frames} images, ${faceSec.toFixed(1)} s de calcul (${((faceSec / info.durationSec) * 60).toFixed(0)} s par minute de vidéo)`);
+assert.ok(faceRun.found / faceRun.frames > 0.5, "visage trouvé sur plus de la moitié des images");
+for (const s of face.samples) if (!("lost" in s)) for (const v of [s.x, s.y, s.h]) assert.ok(v >= 0 && v <= 1, `coordonnée hors de [0, 1] : ${v}`);
+
 // 4. Plan
 const proj = await loadProject(created.id);
+proj.settings.zoom = { ...proj.settings.zoom, enabled: true, followFace: true, faceMode: "auto" };
 // Mode dynamique : cette vidéo a un débit rapide, le mode prudent n'y trouve aucun silence ≥ 0,7 s.
 proj.settings.silence = { ...proj.settings.silence, mode: "dynamique", ...SILENCE_MODES.dynamique };
 proj.settings.captions.keywords = ["entreprise", "digital", "communication"];
@@ -86,6 +106,7 @@ const plan = await planForProject(proj);
 step(`plan : ${plan.timeline.segments.length} segments, ${(plan.durationInFrames / plan.fps).toFixed(2)} s (source ${info.durationSec.toFixed(2)} s), ${plan.captions.pages.length} pages de sous-titres, ${plan.zooms.length} zooms, ${plan.sfx.length} SFX`);
 for (const w of plan.warnings) step(`  avertissement : ${w}`);
 assert.ok(plan.durationInFrames < Math.round(info.durationSec * plan.fps), "les silences doivent raccourcir la vidéo");
+assert.equal(plan.face?.source, "auto", "en mode Automatique, le plan suit le visage détecté");
 
 // 5. Rendu final + vérification
 const rj = await waitJob(startJob(created.id, "rendu-final", true, (ctx) => runRender(created.id, "final", ctx)).id);

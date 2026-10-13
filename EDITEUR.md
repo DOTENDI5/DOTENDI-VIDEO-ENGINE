@@ -57,7 +57,7 @@ est simplement ignorée : le logiciel n'invente jamais de son.
 ## Vérifications pour les développeurs
 
 ```
-npm test            # 189 tests unitaires (coupes, timestamps, sous-titres, zooms, SFX, audio, bruit, polices, Whisper…)
+npm test            # 200 tests unitaires (coupes, timestamps, sous-titres, zooms, visage, SFX, audio, bruit, polices, Whisper…)
 node scripts/check-agents.mjs   # configuration multi-agents (.claude/) et propriété des fichiers
 npm run typecheck   # TypeScript
 npm run lint        # ESLint
@@ -72,9 +72,12 @@ npm run test:e2e -- --sans-transcription   # même chose avec une transcription 
   `whisper.cpp\ggml-medium-q5_0.bin` (mode Rapide, créé sur ce PC avec `quantize.exe`, 539 Mo).
   Si ce fichier est supprimé, le mode Rapide utilise le modèle medium en décodage simple.
 - **Remotion** (navigateur Chrome headless déjà téléchargé) : rendu des images et encodage H.264.
+- **Détection du visage** : `models\face_detection_yunet_2023mar.onnx` (YuNet, OpenCV Model Zoo,
+  licence MIT, 227 Ko) exécuté par `onnxruntime-node`. Si le fichier manque, seul le mode
+  Automatique du visage est indisponible.
 
 Chemins modifiables par variables d'environnement : `DOTENDI_FFMPEG`, `DOTENDI_FFPROBE`,
-`DOTENDI_WHISPER_BIN`, `DOTENDI_WHISPER_MODEL`, `DOTENDI_WORKSPACE`.
+`DOTENDI_WHISPER_BIN`, `DOTENDI_WHISPER_MODEL`, `DOTENDI_FACE_MODEL`, `DOTENDI_WORKSPACE`.
 
 ## Architecture du code
 
@@ -108,8 +111,8 @@ Chemins modifiables par variables d'environnement : `DOTENDI_FFMPEG`, `DOTENDI_F
   chevauchent sont fondus (0,5 s) au lieu de sauter.
 - Le cadrage ne laisse jamais de bande noire, garde le front et le menton dans l'image et
   limite le grossissement si le visage est déjà grand.
-- **Il n'y a pas de détection automatique de visage** dans ce projet. On indique la position
-  du visage à la main : onglet *Zooms & effets* → *Cadrage sur le visage* → **Marquer le
+- La position du visage vient soit de la **détection automatique** (voir « Détection
+  automatique du visage » plus bas), soit de repères posés à la main : onglet *Zooms & effets* → *Cadrage sur le visage* → **Marquer le
   visage**, puis cliquer sur le visage dans l'aperçu (un repère à chaque moment où la personne
   bouge). Entre deux repères, la position est interpolée et lissée. Sans repère, le zoom se
   centre sur le point d'ancrage réglé.
@@ -190,6 +193,25 @@ graisses et sont chargées dans l'aperçu comme dans l'export. Le dossier est vi
 - Le débit audio n'est plus réglable (AAC 192 kb/s à l'export, adapté aux réseaux sociaux).
 - Onglet Assistant : explique ce qu'il analyse (le plan de montage, pas le sens de la vidéo),
   marqué expérimental, peut être masqué. Accepter ajoute réellement l'élément au montage.
+
+### Détection automatique du visage
+- Onglet *Zooms & effets* → *Cadrage sur le visage* → **Position du visage** :
+  - **Manuel** (par défaut, et pour tout projet ou profil plus ancien) : repères cliqués, comme avant ;
+  - **Automatique** : bouton **Détecter le visage** (puis *Relancer la détection*), avec une
+    estimation de durée mesurée sur ce PC.
+- L'analyse est faite en local : FFmpeg extrait 5 images par seconde, le modèle YuNet cherche le
+  visage dans chacune. Aucune image ne quitte le PC. Elle peut être annulée : l'ancien résultat
+  est alors conservé. C'est une tâche lourde : elle attend la fin d'une transcription ou d'un rendu.
+- Résultat : « Visage trouvé sur P % des images ». Sous l'aperçu, une bande montre, dans la vidéo
+  **montée**, où le visage est trouvé (vert) ou perdu (gris). Perdu : le zoom garde la dernière
+  position une seconde, puis revient doucement au point d'ancrage.
+- Le mode Automatique ne retombe jamais en silence sur les repères manuels : si l'analyse n'a pas
+  été lancée ou n'a rien trouvé, un avertissement le dit et les zooms visent le point d'ancrage.
+  Les repères manuels restent enregistrés et reviennent en mode Manuel.
+- Vitesse mesurée sur ce PC (i5-7200U), vidéo verticale de 24,9 s : 14,2 s de calcul seul
+  (≈ 34 s par minute de vidéo), 27,7 s lancée depuis l'éditeur ouvert (le lecteur utilise aussi
+  le processeur). Résultat : visage trouvé sur 125 images sur 125. Test de bout en bout
+  (vidéo de 30,6 s) : 153 images sur 153 en 13,4 s, soit ≈ 26 s par minute de vidéo.
 
 ### Espace disque
 Le disque C: est presque plein. Un rendu demande au moins 2 Go libres ; une copie débruitée a
