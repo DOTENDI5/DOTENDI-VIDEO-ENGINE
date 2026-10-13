@@ -37,18 +37,19 @@ export const installedWhisperModels = (): string[] => {
 };
 
 /** Chemin du modèle à utiliser pour ce mode (vérifié avant le lancement). */
-export const resolveWhisperModel = (mode: TranscriptionMode) => {
+/** `audioSec` : le mode Rapide choisit q8_0 ou q5_0 selon la durée (voir pickWhisperModel). */
+export const resolveWhisperModel = (mode: TranscriptionMode, audioSec?: number) => {
   const p = toolPaths();
   // Un modèle imposé par DOTENDI_WHISPER_MODEL reste prioritaire.
   if (process.env.DOTENDI_WHISPER_MODEL) return { name: path.basename(p.whisperModel), path: p.whisperModel };
-  const name = pickWhisperModel(mode, installedWhisperModels());
+  const name = pickWhisperModel(mode, installedWhisperModels(), audioSec);
   return name ? { name, path: path.join(path.dirname(p.whisperModel), name) } : null;
 };
 
 export const transcribeWav = async (wav: string, outBase: string, o: WhisperOptions): Promise<Transcript | null> => {
   const p = toolPaths();
   if (!existsSync(p.whisper)) throw new UserError(`whisper.cpp introuvable (${p.whisper}).`);
-  const model = resolveWhisperModel(o.mode);
+  const model = resolveWhisperModel(o.mode, o.audioSec);
   if (!model || !existsSync(model.path)) throw new UserError(`Modèle Whisper introuvable dans ${path.dirname(p.whisperModel)} (fichier ggml-*.bin attendu).`);
   const threads = o.threads ?? whisperThreads(os.cpus().length);
   const args = whisperArgs({ mode: o.mode, modelPath: model.path, wav, outBase, language: o.language, threads, prompt: o.prompt ?? "", audioSec: o.audioSec });

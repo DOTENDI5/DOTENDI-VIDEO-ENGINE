@@ -21,10 +21,26 @@ export const TRANSCRIPTION_MODES: Record<TranscriptionMode, { label: string; tra
 
 const MEDIUM = "ggml-medium.bin";
 const MEDIUM_Q5 = "ggml-medium-q5_0.bin";
+const MEDIUM_Q8 = "ggml-medium-q8_0.bin";
+/** Sous cette durée, le mode Rapide garde q5_0 (q8_0 s'est montré instable sur l'audio très court). */
+export const Q8_MIN_AUDIO_SEC = 10;
 
-/** Modèle à utiliser parmi les fichiers installés (null si aucun modèle utilisable). */
-export const pickWhisperModel = (mode: TranscriptionMode, installed: string[]): string | null => {
-  if (mode === "rapide" && installed.includes(MEDIUM_Q5)) return MEDIUM_Q5;
+/**
+ * Modèle à utiliser parmi les fichiers installés (null si aucun modèle utilisable).
+ * Mode Rapide, mesures sur ce PC (whisper.cpp d'avril 2024, 2 fils, glouton), erreurs comptées par
+ * rapport au mode Précis : medium q8_0 est 15 à 30 % plus rapide que q5_0 sur les vidéos complètes
+ * (VIDEO 10 : 57 → 47 s, VIDEO 08 : 56 → 47 s, 16 s : 44 → 30 s, 30,6 s : 136 → 120 s) avec 22
+ * erreurs au total contre 27. Mais sur un extrait de 8 s coupé en plein mot, q8_0 a bouclé (2 reprises
+ * du décodage : 63 s au lieu de 28, 6 erreurs au lieu de 3) : q5_0 reste utilisé sous 10 s et quand
+ * la durée est inconnue.
+ */
+export const pickWhisperModel = (mode: TranscriptionMode, installed: string[], audioSec?: number): string | null => {
+  if (mode === "rapide") {
+    const preferQ8 = audioSec !== undefined && audioSec >= Q8_MIN_AUDIO_SEC;
+    const order = preferQ8 ? [MEDIUM_Q8, MEDIUM_Q5] : [MEDIUM_Q5, MEDIUM_Q8];
+    const found = order.find((m) => installed.includes(m));
+    if (found) return found;
+  }
   if (installed.includes(MEDIUM)) return MEDIUM;
   // Secours : un modèle multilingue (pas « .en », qui ne connaît que l'anglais) et pas un modèle VAD.
   return installed.find((m) => /^ggml-.*\.bin$/.test(m) && !/\.en[.-]/.test(m) && !/silero|vad/i.test(m)) ?? null;
@@ -78,10 +94,11 @@ export const whisperThreads = (logicalCpus: number) => Math.max(1, Math.min(8, M
 
 /**
  * Secondes de calcul par seconde d'audio, mesurées sur ce PC le 13/10/2026 (machine au repos, 24,9 s
- * d'audio, chemin réel de l'éditeur, fenêtre -ac) : rapide 63,8 s, précis 99,6 s. Remplacées par les
+ * d'audio, chemin réel de l'éditeur, fenêtre -ac) : rapide 56,4 s (medium q8_0 ; 63,8 s avec q5_0),
+ * précis 99,6 s. Remplacées par les
  * mesures des transcriptions suivantes.
  */
-export const DEFAULT_WHISPER_SPEED: Record<TranscriptionMode, number> = { rapide: 2.6, precis: 4 };
+export const DEFAULT_WHISPER_SPEED: Record<TranscriptionMode, number> = { rapide: 2.3, precis: 4 };
 /** Nombre de mesures récentes conservées par mode. */
 export const SPEED_HISTORY = 5;
 

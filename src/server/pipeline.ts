@@ -214,9 +214,10 @@ export const runTranscription = async (id: string, ctx: JobContext, opts: { prom
   const mode: TranscriptionMode = opts.mode ?? "precis";
   const tools = await checkTools();
   if (!tools.whisper.ok) throw new UserError(tools.whisper.message);
-  const model = resolveWhisperModel(mode);
-  if (!model) throw new UserError("Aucun modèle Whisper (ggml-*.bin) trouvé dans le dossier whisper.cpp.");
   const proj = await loadProject(id);
+  // Même choix de modèle ici (clé du cache) que dans transcribeWav : il dépend de la durée.
+  const model = resolveWhisperModel(mode, proj.info.durationSec);
+  if (!model) throw new UserError("Aucun modèle Whisper (ggml-*.bin) trouvé dans le dossier whisper.cpp.");
   if (!proj.info.hasAudio) throw new UserError("Pas de piste audio : rien à transcrire.");
   // Cache : même vidéo, même modèle, même mode, même langue, même amorce → on réutilise.
   const request: TranscriptionRequest = { mode, model: model.name, language: "fr", prompt: opts.prompt ?? "", sourceFile: proj.sourceFile };

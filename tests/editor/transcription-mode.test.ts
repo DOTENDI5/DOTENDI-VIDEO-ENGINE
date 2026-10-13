@@ -97,7 +97,7 @@ describe("fenêtre d'encodage réduite (-ac), d'après les mesures du 13/10/2026
 
 describe("estimation de la durée de transcription", () => {
   it("sans mesure : valeurs mesurées au repos sur ce PC", () => {
-    assert.equal(estimateWhisperSpeed(undefined, "rapide"), 2.6);
+    assert.equal(estimateWhisperSpeed(undefined, "rapide"), 2.3);
     assert.equal(estimateWhisperSpeed([], "precis"), 4);
   });
   it("médiane : une transcription ralentie par un autre programme ne fausse pas l'estimation", () => {
@@ -109,5 +109,26 @@ describe("estimation de la durée de transcription", () => {
     let h: number[] = [];
     for (const r of [1, 2, 3, 4, 5, 6, Number.NaN, -1, 500]) h = pushWhisperSpeed(h, r);
     assert.deepEqual(h, [2, 3, 4, 5, 6]);
+  });
+});
+
+describe("Rapide : medium q8_0 sur les vidéos complètes, q5_0 sur l'audio très court (mesures du 13/10/2026)", () => {
+  const all = ["ggml-medium.bin", "ggml-medium-q5_0.bin", "ggml-medium-q8_0.bin"];
+  it("q8_0 dès 10 s d'audio (15 à 30 % plus rapide, qualité comparable sur 4 vidéos complètes)", () => {
+    assert.equal(pickWhisperModel("rapide", all, 24.8), "ggml-medium-q8_0.bin");
+    assert.equal(pickWhisperModel("rapide", all, 10), "ggml-medium-q8_0.bin");
+  });
+  it("q5_0 sous 10 s : q8_0 bouclait sur un extrait de 8 s (63 s au lieu de 28, 6 erreurs au lieu de 3)", () => {
+    assert.equal(pickWhisperModel("rapide", all, 8), "ggml-medium-q5_0.bin");
+  });
+  it("durée inconnue : q5_0, le choix éprouvé", () => {
+    assert.equal(pickWhisperModel("rapide", all), "ggml-medium-q5_0.bin");
+  });
+  it("q8_0 absent : q5_0 ; q5_0 absent mais audio court : q8_0 plutôt que le medium complet", () => {
+    assert.equal(pickWhisperModel("rapide", ["ggml-medium.bin", "ggml-medium-q5_0.bin"], 24.8), "ggml-medium-q5_0.bin");
+    assert.equal(pickWhisperModel("rapide", ["ggml-medium.bin", "ggml-medium-q8_0.bin"], 8), "ggml-medium-q8_0.bin");
+  });
+  it("Précis ne change pas : medium complet", () => {
+    assert.equal(pickWhisperModel("precis", all, 24.8), "ggml-medium.bin");
   });
 });
