@@ -155,3 +155,17 @@ describe("mode du cadrage sur le visage", () => {
     near(faceAt(p.face, 5).x, 0.7, 1e-3);
   });
 });
+
+describe("profils : réglages propres au projet (revue de branche, constat 3)", () => {
+  it("un profil enregistré ne capture pas les repères de visage", () => {
+    const s = defaultSettings();
+    s.zoom.faceKeyframes = [{ t: 1, x: 0.3, y: 0.4, h: 0.2 }];
+    assert.ok(!("faceKeyframes" in (stripProjectOnlySettings(s).zoom ?? {})));
+  });
+  it("appliquer un profil garde les repères de visage du projet", () => {
+    const base = defaultSettings();
+    base.zoom.faceKeyframes = [{ t: 2, x: 0.6, y: 0.4, h: 0.2 }];
+    const preset = { ...BUILTIN_PRESETS[0], patch: { ...BUILTIN_PRESETS[0].patch, zoom: { ...BUILTIN_PRESETS[0].patch.zoom, faceKeyframes: [{ t: 9, x: 0.1, y: 0.1, h: 0.1 }] } } };
+    assert.deepEqual(applyPreset(base, preset).zoom.faceKeyframes, [{ t: 2, x: 0.6, y: 0.4, h: 0.2 }]);
+  });
+});

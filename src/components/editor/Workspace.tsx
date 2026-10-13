@@ -236,9 +236,13 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
                   const lx = (e.clientX - r.left) / r.width;
                   const ly = ((e.clientY - r.top) / r.height) * 0.86;
                   const src = layerToSource(lx, ly);
+                  // Instant EXACT de l'image visible (la position affichée n'est rafraîchie qu'à 4 Hz
+                  // pendant la lecture : jusqu'à 250 ms de retard sinon). Revue de branche, constat 2.
+                  const liveFrame = playerRef.current?.getCurrentFrame();
+                  const t = (liveFrame !== undefined ? editToSrc(plan.timeline, liveFrame / fps) : null) ?? currentSrc;
                   setSettings((cur) => ({
                     ...cur,
-                    zoom: { ...cur.zoom, followFace: true, faceKeyframes: [...cur.zoom.faceKeyframes.filter((k) => Math.abs(k.t - currentSrc) > 0.05), { t: currentSrc, x: src.x, y: src.y, h: faceSize }].sort((a, b) => a.t - b.t) },
+                    zoom: { ...cur.zoom, followFace: true, faceKeyframes: [...cur.zoom.faceKeyframes.filter((k) => Math.abs(k.t - t) > 0.05), { t, x: src.x, y: src.y, h: faceSize }].sort((a, b) => a.t - b.t) },
                   }));
                 }}
               >

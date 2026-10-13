@@ -28,7 +28,7 @@ export type WhisperOptions = {
 export const installedWhisperModels = (): string[] => {
   const dir = path.dirname(toolPaths().whisperModel);
   try {
-    return readdirSync(/*turbopackIgnore: true*/ dir).filter((n) => /^ggml-.*.bin$/.test(n));
+    return readdirSync(/*turbopackIgnore: true*/ dir).filter((n) => /^ggml-.*\.bin$/.test(n));
   } catch {
     return [];
   }

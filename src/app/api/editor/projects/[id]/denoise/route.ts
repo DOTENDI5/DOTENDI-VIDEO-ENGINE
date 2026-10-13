@@ -11,5 +11,7 @@ export const POST = (_req: Request, { params }: { params: Promise<{ id: string }
   handle(async () => {
     const { id } = await params;
     await loadProject(id);
-    return ok(startJob(id, "debruitage", false, (ctx) => prepareDenoise(id, ctx)), 202);
+    // Tâche « lourde » : mise en file avec les rendus, jamais en même temps qu'un export qui
+    // préparerait ou lirait le même fichier débruité (revue de branche, constat 1).
+    return ok(startJob(id, "debruitage", true, (ctx) => prepareDenoise(id, ctx)), 202);
   });

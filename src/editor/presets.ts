@@ -256,13 +256,15 @@ export const BUILTIN_PRESETS: EditPreset[] = [
 
 export const applyPreset = (base: ProjectSettings, preset: EditPreset): ProjectSettings => {
   const merged = mergeSettings(base, preset.patch);
-  // Le mode du cadrage (auto / manuel) est propre au projet : un profil ne le change jamais.
-  return { ...merged, zoom: { ...merged.zoom, faceMode: base.zoom.faceMode }, presetId: preset.id };
+  // Le mode du cadrage et les repères de visage sont propres au projet : un profil ne les change jamais.
+  return { ...merged, zoom: { ...merged.zoom, faceMode: base.zoom.faceMode, faceKeyframes: base.zoom.faceKeyframes }, presetId: preset.id };
 };
 
 /** Réglages à mémoriser dans un profil : sans ce qui est propre au projet (mode du cadrage). */
 export const stripProjectOnlySettings = (settings: ProjectSettings): SettingsPatch => {
-  const { faceMode: _f, ...zoom } = settings.zoom;
+  // Mode du cadrage et repères de visage décrivent CETTE vidéo : ils ne vont pas dans un profil.
+  const { faceMode: _f, faceKeyframes: _k, ...zoom } = settings.zoom;
   void _f;
+  void _k;
   return { ...settings, zoom };
 };

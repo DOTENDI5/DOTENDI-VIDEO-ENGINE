@@ -26,7 +26,8 @@ const MEDIUM_Q5 = "ggml-medium-q5_0.bin";
 export const pickWhisperModel = (mode: TranscriptionMode, installed: string[]): string | null => {
   if (mode === "rapide" && installed.includes(MEDIUM_Q5)) return MEDIUM_Q5;
   if (installed.includes(MEDIUM)) return MEDIUM;
-  return installed.find((m) => /^ggml-.*\.bin$/.test(m)) ?? null;
+  // Secours : un modèle multilingue (pas « .en », qui ne connaît que l'anglais) et pas un modèle VAD.
+  return installed.find((m) => /^ggml-.*\.bin$/.test(m) && !/\.en[.-]/.test(m) && !/silero|vad/i.test(m)) ?? null;
 };
 
 export const whisperArgs = (o: { mode: TranscriptionMode; modelPath: string; wav: string; outBase: string; language: string; threads: number; prompt: string }): string[] => {

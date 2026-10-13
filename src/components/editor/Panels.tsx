@@ -703,7 +703,8 @@ export const AudioPanel: React.FC<P & { state: ProjectState; currentEdit: number
         <Row label="Niveau">
           <Select value={s.audio.denoise} options={(["off", "moderee", "forte"] as const).map((id) => ({ id, label: DENOISE_LABELS[id] }))} onChange={(denoise) => set((cur) => ({ ...cur, audio: { ...cur.audio, denoise } }))} />
         </Row>
-        {s.audio.denoise !== "off" ? (
+        {!state.project.info.hasAudio ? <p className="text-xs text-zinc-400">Cette vidéo n'a pas de piste audio : rien à débruiter.</p> : null}
+        {s.audio.denoise !== "off" && state.project.info.hasAudio ? (
           <>
             <p className="text-xs text-amber-200">Une réduction forte peut adoucir les consonnes (s, ch, f) et créer un son « métallique ». Écoutez le résultat ; revenez à « Désactivée » pour retrouver le son original.</p>
             <div className="flex flex-wrap items-center gap-2">

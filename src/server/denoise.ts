@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import { existsSync } from "node:fs";
 import { mkdir, readdir, rename, rm, stat } from "node:fs/promises";
 import path from "node:path";
@@ -12,7 +12,12 @@ let filtersCache: string | null = null;
 
 /** Vérifie que le FFmpeg installé contient bien les filtres utilisés (afftdn, highpass, lowpass). */
 const checkFilters = async () => {
-  filtersCache ??= (await runProcess(toolPaths().ffmpeg, ["-hide_banner", "-filters"], { keepBytes: 500_000 })).stdout;
+  if (!filtersCache) {
+    const r = await runProcess(toolPaths().ffmpeg, ["-hide_banner", "-filters"], { keepBytes: 500_000 });
+    // Un échec de FFmpeg n'est pas mis en cache : on réessaiera à la prochaine demande.
+    if (r.code !== 0 || !r.stdout) throw new UserError("FFmpeg n'a pas pu lister ses filtres : vérifiez son installation.");
+    filtersCache = r.stdout;
+  }
   const missing = ["afftdn", "highpass", "lowpass"].filter((f) => !new RegExp(`\\b${f}\\b`).test(filtersCache!));
   if (missing.length) throw new UserError(`Réduction de bruit impossible : filtre(s) FFmpeg absent(s) (${missing.join(", ")}). Installez une version complète de FFmpeg.`);
 };
@@ -33,7 +38,8 @@ export const denoiseMedia = async (o: { projectDir: string; need: DenoiseNeed; s
   await checkDiskSpace([outDir]);
   const name = `${o.need.mode}-${createHash("sha1").update(o.need.key).digest("hex").slice(0, 10)}.mp4`;
   const out = path.join(outDir, name);
-  const tmp = `${out}.tmp.mp4`;
+  // Nom temporaire unique : deux traitements ne peuvent jamais écrire le même fichier.
+  const tmp = `${out}.${randomBytes(4).toString("hex")}.tmp.mp4`;
   const filter = DENOISE_FILTERS[o.need.mode];
   const args = ["-hide_banner", "-y", "-i", input, "-map", "0:v:0", "-map", "0:a:0", "-c:v", "copy", "-af", filter, "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", tmp];
   await o.onLog(`débruitage ${o.need.mode} : ffmpeg -af "${filter}" (image copiée sans réencodage)`);
@@ -47,6 +53,7 @@ export const denoiseMedia = async (o: { projectDir: string; need: DenoiseNeed; s
     throw new Error(`FFmpeg a échoué pendant la réduction de bruit : ${r.stderr.trim().split(/\r?\n/).slice(-3).join(" | ")}`);
   }
   await rename(tmp, out);
-  for (const f of await readdir(outDir)) if (f !== name && /^(moderee|forte)-[0-9a-f]{10}\.mp4$/.test(f)) await rm(path.join(outDir, f), { force: true });
+  // Une seule version gardée ; les restes temporaires d'un serveur arrêté en cours de route aussi.
+  for (const f of await readdir(outDir)) if (f !== name && /^(moderee|forte)-[0-9a-f]{10}\.mp4(\.[0-9a-f]{8}\.tmp\.mp4|\.tmp\.mp4)?$/.test(f)) await rm(path.join(outDir, f), { force: true });
   return `denoised/${name}`;
 };

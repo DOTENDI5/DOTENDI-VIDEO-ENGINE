@@ -62,3 +62,13 @@ describe("nombre de fils whisper.cpp", () => {
     assert.equal(whisperThreads(32), 8);
   });
 });
+
+describe("choix du modèle de secours (revue de branche, constat 6)", () => {
+  it("n'utilise jamais un modèle anglais seul pour du français", () => {
+    assert.equal(pickWhisperModel("precis", ["ggml-base.en.bin"]), null);
+    assert.equal(pickWhisperModel("rapide", ["ggml-base.en.bin", "ggml-small.bin"]), "ggml-small.bin");
+  });
+  it("ignore les modèles de détection de voix (VAD)", () => {
+    assert.equal(pickWhisperModel("precis", ["ggml-silero-v5.1.2.bin"]), null);
+  });
+});

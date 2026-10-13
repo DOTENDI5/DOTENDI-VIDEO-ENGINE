@@ -27,6 +27,8 @@ export const POST = (req: Request, { params }: { params: Promise<{ id: string }>
     if (!existsSync(file)) throw new UserError(`Fichier musical introuvable : ${path.basename(media.path)}`, 404);
     const [m, durationSec] = await Promise.all([measureLoudness(file), probeDuration(file)]);
     if (!m) throw new Error("Mesure de sonie impossible (FFmpeg loudnorm).");
+    // Musique silencieuse (« -inf ») : rien de mesurable, et surtout rien à mettre en cache.
+    if (!Number.isFinite(m.integratedLufs)) throw new UserError("Cette musique semble silencieuse : sa sonie n'est pas mesurable.");
     const result = { lufs: m.integratedLufs, truePeakDb: m.truePeakDb, durationSec };
     const fresh = await loadProject(id);
     fresh.musicLoudness = { ...fresh.musicLoudness, [key]: result };
