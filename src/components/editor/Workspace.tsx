@@ -15,6 +15,7 @@ import { WorkflowBar } from "./WorkflowBar";
 import { FontLibrary } from "./FontLibrary";
 import { ScenesPanel } from "./ScenesPanel";
 import { SceneStrip } from "./SceneStrip";
+import { Timeline } from "./Timeline";
 import { AudioPanel, BrollPanel, CaptionPanel, ExportPanel, MotionPanel, PresetPanel, SilencePanel, ThemePanel, TranscriptPanel } from "./Panels";
 import { Badge, Button, ProgressBar } from "./ui";
 import { AssistantPanel } from "./AssistantPanel";
@@ -312,6 +313,7 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
             </p>
           ) : null}
           {plan && plan.scenes.length ? <SceneStrip plan={plan} onSeek={(sec) => playerRef.current?.seekTo(Math.round(sec * fps))} /> : null}
+          {plan ? <Timeline plan={plan} currentSec={currentEdit} onSeek={(sec) => playerRef.current?.seekTo(Math.min(plan.durationInFrames - 1, Math.round(sec * fps)))} /> : null}
           <p className="text-xs text-zinc-500">
             Aperçu interactif : lecture dans le navigateur, peut saccader aux coupes. Le rendu final est calculé image par image. Position : {fmtTime(currentEdit)}
             {currentWord ? ` · mot « ${currentWord.text} »` : ""}
