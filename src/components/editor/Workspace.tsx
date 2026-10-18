@@ -70,7 +70,7 @@ const Elapsed: React.FC<{ job: Job }> = ({ job }) => {
 };
 
 export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, onClose }) => {
-  const { state, settings, setSettings, reload, error, setError, saving, runJob } = useProject(id);
+  const { state, settings, setSettings, reload, error, setError, saving, runJob, undoSettings, redoSettings, canUndo, canRedo } = useProject(id);
   const [tab, setTab] = useState<TabId>("montage");
   const [frame, setFrame] = useState(0);
   const [log, setLog] = useState<string[] | null>(null);
@@ -212,6 +212,12 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
           </div>
         </div>
         <div className="flex flex-wrap items-center justify-end gap-2">
+          <Button variant="ghost" onClick={undoSettings} disabled={!canUndo} title="Annuler la dernière modification des réglages (Ctrl+Z)" aria-label="Annuler">
+            ↶ Annuler
+          </Button>
+          <Button variant="ghost" onClick={redoSettings} disabled={!canRedo} title="Rétablir (Ctrl+Y ou Ctrl+Maj+Z)" aria-label="Rétablir">
+            ↷ Rétablir
+          </Button>
           <span className="text-xs text-zinc-500" aria-live="polite">{saving === "pending" ? "Enregistrement…" : saving === "saved" ? "Réglages enregistrés" : saving === "error" ? "⚠ Non enregistré" : ""}</span>
           {/* Export toujours accessible (le bloc Rendu détaillé reste sous l'aperçu). */}
           {renderJob ? (
