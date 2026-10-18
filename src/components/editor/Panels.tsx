@@ -5,7 +5,8 @@ import { stableId } from "../../editor/math";
 import { BUILTIN_PRESETS, FORMATS, THEMES, type EditPreset, applyPreset } from "../../editor/presets";
 import { SFX_CATEGORIES } from "../../editor/sfx";
 import { SILENCE_MODES } from "../../editor/silence";
-import type { BrollMode, CaptionStyleId, EditPlan, EffectKind, FormatId, ProjectSettings, SfxCategory, Transcript, ZoomKind } from "../../editor/types";
+import type { BrollMode, CaptionStyleId, EditPlan, EffectKind, FormatId, Interval, ProjectSettings, SfxCategory, Transcript, ZoomKind } from "../../editor/types";
+import { coverage, passageInterval } from "../../editor/manual-cuts";
 import { ZOOM_PRESETS, makeZoom } from "../../editor/zoom";
 import { type Asset, type Job, type ProjectState, api, fmtTime, uploadFile } from "./api";
 import { musicPacks } from "../../library/packs";
@@ -165,7 +166,11 @@ export const TranscriptPanel: React.FC<{
   onChanged: () => void;
   onSeekSource: (srcSec: number) => void;
   currentSrc: number | null;
-}> = ({ state, transcript, busy, job, onCancel, onTranscribe, onChanged, onSeekSource, currentSrc }) => {
+  /** Coupes finales du montage (temps source) : mots barrés quand ils sont coupés. */
+  cuts: Interval[];
+  onCutPassage: (iv: Interval) => void;
+  onRestorePassage: (iv: Interval) => void;
+}> = ({ state, transcript, busy, job, onCancel, onTranscribe, onChanged, onSeekSource, currentSrc, cuts, onCutPassage, onRestorePassage }) => {
   const [prompt, setPrompt] = useState(state.project.transcriptRequest?.prompt ?? "DOTENDI");
   const [mode, setMode] = useState<TranscriptionMode>(state.project.transcriptRequest?.mode ?? "rapide");
   const hasFast = state.whisperModels.includes("ggml-medium-q5_0.bin");
@@ -173,9 +178,19 @@ export const TranscriptPanel: React.FC<{
   // Même vidéo, même mode, même amorce : relancer réutiliserait le résultat (aucun calcul).
   const sameAsLast = !!transcript && !!last && last.mode === mode && last.prompt.trim() === prompt.trim();
   const [selected, setSelected] = useState<string | null>(null);
+  // Fin de la sélection de passage (Maj + clic) ; null = un seul mot.
+  const [rangeEnd, setRangeEnd] = useState<string | null>(null);
   const [draft, setDraft] = useState({ text: "", start: 0, end: 0 });
   const [msg, setMsg] = useState<string | null>(null);
-  const word = transcript?.words.find((w) => w.id === selected) ?? null;
+  const words = transcript?.words ?? [];
+  const ia = words.findIndex((w) => w.id === selected);
+  const ib = rangeEnd ? words.findIndex((w) => w.id === rangeEnd) : ia;
+  const [lo, hi] = ia >= 0 && ib >= 0 ? [Math.min(ia, ib), Math.max(ia, ib)] : [-1, -1];
+  const passage = lo >= 0 ? passageInterval(words, lo, hi, state.project.info.durationSec) : null;
+  const passageCut = passage ? coverage(passage, cuts) : 0;
+  const isCut = (w: { start: number; end: number }) => coverage(w, cuts) >= 0.5;
+  // Correction du texte : seulement quand un seul mot est sélectionné.
+  const word = lo >= 0 && lo === hi ? words[lo] : null;
   useEffect(() => {
     if (word) setDraft({ text: word.text, start: word.start, end: word.end });
   }, [word]);
@@ -263,24 +278,49 @@ export const TranscriptPanel: React.FC<{
             </p>
           ))}
           <div className="max-h-72 overflow-y-auto rounded-lg border border-white/10 bg-black/30 p-3 leading-8">
-            {transcript.words.map((w) => {
+            {transcript.words.map((w, i) => {
               const playing = currentSrc !== null && currentSrc >= w.start && currentSrc < w.end;
               return (
                 <button
                   key={w.id}
                   type="button"
-                  onClick={() => {
+                  onClick={(e) => {
+                    if (e.shiftKey && selected) {
+                      setRangeEnd(w.id);
+                      return;
+                    }
                     setSelected(w.id);
-                    onSeekSource(w.start);
+                    setRangeEnd(null);
+                    if (!isCut(w)) onSeekSource(w.start);
                   }}
-                  title={`${w.start.toFixed(2)} → ${w.end.toFixed(2)} s (${w.timing === "whisper" ? "Whisper" : w.timing === "manual" ? "manuel" : "estimé"})`}
-                  className={`mr-1 rounded px-1 text-sm ${w.id === selected ? "bg-brand text-night font-semibold" : playing ? "bg-brand/30 text-white" : w.timing === "estimated" ? "text-zinc-400 underline decoration-dotted" : "text-zinc-200 hover:bg-white/10"}`}
+                  title={`${w.start.toFixed(2)} → ${w.end.toFixed(2)} s (${w.timing === "whisper" ? "Whisper" : w.timing === "manual" ? "manuel" : "estimé"})${isCut(w) ? " · coupé du montage" : ""}`}
+                  aria-pressed={i >= lo && i <= hi}
+                  className={`mr-1 rounded px-1 text-sm ${isCut(w) ? "line-through decoration-red-400/80 " : ""}${i >= lo && i <= hi ? "bg-brand text-night font-semibold" : isCut(w) ? "text-zinc-500" : playing ? "bg-brand/30 text-white" : w.timing === "estimated" ? "text-zinc-400 underline decoration-dotted" : "text-zinc-200 hover:bg-white/10"}`}
                 >
                   {w.text}
                 </button>
               );
             })}
           </div>
+          {passage ? (
+            <div className="flex flex-wrap items-center gap-2 rounded-lg border border-line bg-night-sunken p-2 text-xs text-ink-soft">
+              <span>
+                Passage : {hi - lo + 1} mot{hi > lo ? "s" : ""} · {fmtTime(passage.start)} → {fmtTime(passage.end)} ({(passage.end - passage.start).toFixed(2).replace(".", ",")} s, vidéo d&apos;origine)
+                {passageCut > 0.99 ? " · déjà coupé" : passageCut > 0.01 ? " · en partie coupé" : ""}
+              </span>
+              {passageCut < 0.99 ? (
+                <Button variant="danger" onClick={() => onCutPassage(passage)}>
+                  Supprimer ce passage
+                </Button>
+              ) : null}
+              {passageCut > 0.01 ? (
+                <Button variant="secondary" onClick={() => onRestorePassage(passage)}>
+                  Restaurer ce passage
+                </Button>
+              ) : null}
+              <span className="text-ink-muted">Maj + clic sur un autre mot pour étendre la sélection · Ctrl+Z pour annuler.</span>
+            </div>
+          ) : null}
           {word ? (
             <div className="grid gap-2 rounded-lg border border-brand/40 p-3">
               <Row label="Texte du mot" hint="Plusieurs mots possibles ; vide = supprimer">
@@ -296,13 +336,19 @@ export const TranscriptPanel: React.FC<{
                 <Button variant="primary" onClick={() => void save()}>
                   Enregistrer la correction
                 </Button>
-                <Button variant="ghost" onClick={() => setSelected(null)}>
-                  Annuler
+                <Button
+                  variant="ghost"
+                  onClick={() => {
+                    setSelected(null);
+                    setRangeEnd(null);
+                  }}
+                >
+                  Fermer
                 </Button>
               </div>
             </div>
           ) : (
-            <p className="text-xs text-zinc-500">Cliquez sur un mot pour l&apos;écouter et le corriger. Mots soulignés en pointillés : timing estimé.</p>
+            <p className="text-xs text-zinc-500">{passage ? "Sélection de plusieurs mots : correction du texte mot par mot (cliquez un seul mot)." : "Cliquez sur un mot pour l'écouter et le corriger ; Maj + clic pour sélectionner un passage à supprimer. Mots soulignés en pointillés : timing estimé ; barrés : coupés du montage."}</p>
           )}
         </>
       ) : (

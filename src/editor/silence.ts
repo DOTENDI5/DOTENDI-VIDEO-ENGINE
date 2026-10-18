@@ -1,5 +1,6 @@
+import { applyManualCuts, emptyManualCuts } from "./manual-cuts.ts";
 import { round3 } from "./math.ts";
-import type { CutPlan, Interval, SilenceMode, SilenceSettings } from "./types.ts";
+import type { CutPlan, Interval, ManualCuts, SilenceMode, SilenceSettings } from "./types.ts";
 
 /** Réglages de départ de chaque mode. "personnalise" garde les valeurs saisies. */
 export const SILENCE_MODES: Record<Exclude<SilenceMode, "personnalise">, Omit<SilenceSettings, "enabled" | "mode">> = {
@@ -78,11 +79,27 @@ const sortMerge = (intervals: Interval[]): Interval[] => {
  * - Ailleurs, on garde `paddingAfter` après la fin de parole et `paddingBefore` avant la reprise.
  * - Un segment conservé trop court est fusionné avec le suivant (on annule la coupe entre eux)
  *   plutôt que supprimé : on ne jette jamais de parole pour respecter une durée minimale.
+ * - Les coupes manuelles s'appliquent ENSUITE (même si la suppression automatique est désactivée) :
+ *   aucune règle automatique ne peut annuler une action de l'utilisateur.
  */
-export const computeCutPlan = (silences: Interval[], sourceDuration: number, s: SilenceSettings): CutPlan => {
+export const computeCutPlan = (silences: Interval[], sourceDuration: number, s: SilenceSettings, manual: ManualCuts = emptyManualCuts(), frameSec = 1 / 30): CutPlan => {
   const full: CutPlan = { kept: [{ start: 0, end: sourceDuration }], removed: [], sourceDuration };
-  if (!s.enabled || sourceDuration <= 0) return full;
+  if (sourceDuration <= 0) return full;
+  const auto = s.enabled ? autoCuts(silences, sourceDuration, s) : [];
+  const removed = applyManualCuts(auto, manual, sourceDuration, frameSec);
+  const kept = complement(removed, sourceDuration);
+  // Aucune coupe : durée exacte, non arrondie (comportement d'avant les coupes manuelles).
+  // Tout serait coupé (fichier sans parole détectée, ou tout supprimé à la main) : pas de vidéo vide.
+  if (removed.length === 0 || kept.length === 0) return full;
+  return {
+    kept: kept.map((k) => ({ start: round3(k.start), end: round3(k.end) })),
+    removed: removed.map((r) => ({ start: round3(r.start), end: round3(r.end) })),
+    sourceDuration,
+  };
+};
 
+/** Coupes automatiques seules (silences + marges + fusion des segments trop courts). */
+const autoCuts = (silences: Interval[], sourceDuration: number, s: SilenceSettings): Interval[] => {
   let removed: Interval[] = [];
   for (const sil of sortMerge(silences)) {
     const start = Math.max(0, sil.start);
@@ -115,14 +132,6 @@ export const computeCutPlan = (silences: Interval[], sourceDuration: number, s: 
     }
   }
 
-  const kept = complement(removed, sourceDuration);
-  if (kept.length === 0) {
-    // Tout serait coupé (fichier sans parole détectée) : on ne produit pas une vidéo vide.
-    return full;
-  }
-  return {
-    kept: kept.map((k) => ({ start: round3(k.start), end: round3(k.end) })),
-    removed: removed.map((r) => ({ start: round3(r.start), end: round3(r.end) })),
-    sourceDuration,
-  };
+  // Tout serait coupé (fichier sans parole détectée) : aucune coupe automatique.
+  return complement(removed, sourceDuration).length ? removed : [];
 };

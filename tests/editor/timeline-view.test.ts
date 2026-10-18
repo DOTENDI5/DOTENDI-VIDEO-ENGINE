@@ -59,6 +59,14 @@ describe("vue timeline du plan", () => {
     assert.ok(!v.tracks.some((t) => t.id === "sousTitres"));
   });
 
+  it("chaque coupe donne le passage retiré en temps source (pour le restaurer)", () => {
+    for (const c of view.cuts) {
+      assert.ok(c.src.end > c.src.start);
+      assert.ok(Math.abs(c.src.end - c.src.start - c.removedSec) < 1e-9);
+      assert.ok(plan.cuts.removed.some((r) => r.start <= c.src.start + 1e-6 && r.end >= c.src.end - 1e-6));
+    }
+  });
+
   it("sans détection de silence : un seul segment et aucune coupe", () => {
     const v = buildTimelineView(buildEditPlan({ ...base, settings: defaultSettings(), silences: null }));
     assert.equal(v.tracks[0].items.length, 1);

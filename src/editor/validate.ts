@@ -3,6 +3,7 @@ import { FORMATS, defaultSettings, mergeSettings } from "./presets.ts";
 import { ZOOM_PRESETS } from "./zoom.ts";
 import { CAPTION_PALETTES, GRADIENTS, GRID_IDS } from "./design-system.ts";
 import { SCENE_PRESETS, SCENE_PRESET_IDS } from "./scenes.ts";
+import { normalizeManualCuts } from "./manual-cuts.ts";
 import type { CaptionStyleId, MediaRef, ProjectSettings, ScenePalette } from "./types.ts";
 
 const CAPTION_STYLES: CaptionStyleId[] = ["simple", "motParMot", "karaoke", "motsCles", "bandeau", "anime", "createur"];
@@ -31,6 +32,9 @@ export const sanitizeSettings = (raw: unknown): ProjectSettings => {
   const s = mergeSettings(d, raw);
   s.format = oneOf(s.format, Object.keys(FORMATS) as (keyof typeof FORMATS)[], d.format);
   s.fps = num(s.fps, d.fps, 12, 60);
+
+  // Coupes manuelles : absentes des anciens projets → listes vides ; sinon bornées, triées, disjointes.
+  s.manualCuts = normalizeManualCuts((raw as { manualCuts?: unknown } | null)?.manualCuts);
 
   const si = s.silence;
   si.enabled = Boolean(si.enabled);

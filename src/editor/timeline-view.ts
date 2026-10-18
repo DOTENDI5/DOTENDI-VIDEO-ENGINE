@@ -25,6 +25,8 @@ export type TimelineCut = {
   at: number;
   /** Durée de source retirée à cet endroit. */
   removedSec: number;
+  /** Passage retiré, en temps source (pour le restaurer). */
+  src: { start: number; end: number };
 };
 
 export type TimelineView = {
@@ -50,7 +52,7 @@ export const buildTimelineView = (plan: EditPlan): TimelineView => {
     const end = s.editEndFrame / fps;
     return { id: `seg-${s.index}`, start, end, label: `${s.index + 1}`, detail: `Segment ${s.index + 1} · source ${sec(s.srcStart)} → ${sec(s.srcEnd)}` };
   });
-  const cuts: TimelineCut[] = segs.slice(1).map((s, i) => ({ at: s.editStartFrame / fps, removedSec: Math.max(0, s.srcStart - segs[i].srcEnd) }));
+  const cuts: TimelineCut[] = segs.slice(1).map((s, i) => ({ at: s.editStartFrame / fps, removedSec: Math.max(0, s.srcStart - segs[i].srcEnd), src: { start: segs[i].srcEnd, end: s.srcStart } }));
 
   const tracks: TimelineTrack[] = [
     { id: "video", label: "Vidéo", items: video },

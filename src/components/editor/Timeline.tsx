@@ -24,7 +24,7 @@ const ROW_H = 22;
  * Un clic place la lecture ; un clic sur un élément le sélectionne et affiche son détail. Elle ne modifie
  * pas le montage (les réglages se font dans les panneaux) : rien n'est simulé.
  */
-export const Timeline: React.FC<{ plan: EditPlan; currentSec: number; onSeek: (editSec: number) => void }> = ({ plan, currentSec, onSeek }) => {
+export const Timeline: React.FC<{ plan: EditPlan; currentSec: number; onSeek: (editSec: number) => void; onRestoreCut?: (src: { start: number; end: number }) => void }> = ({ plan, currentSec, onSeek, onRestoreCut }) => {
   const view = useMemo(() => buildTimelineView(plan), [plan]);
   const [zoom, setZoom] = useState<number>(1);
   const [selected, setSelected] = useState<string | null>(null);
@@ -52,6 +52,7 @@ export const Timeline: React.FC<{ plan: EditPlan; currentSec: number; onSeek: (e
   const { ticks } = rulerTicks(view.total, (width * zoom) / view.total);
   const all = view.tracks.flatMap((t) => t.items.map((it) => ({ track: t.id, it })));
   const sel = all.find((x) => x.it.id === selected) ?? null;
+  const selCut = view.cuts.find((c) => `cut-${c.at}` === selected) ?? null;
   const zi = TIMELINE_ZOOMS.indexOf(zoom as (typeof TIMELINE_ZOOMS)[number]);
 
   const seekAt = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -129,9 +130,22 @@ export const Timeline: React.FC<{ plan: EditPlan; currentSec: number; onSeek: (e
               </div>
             ))}
 
-            {/* Coupes : trait jaune sur toute la hauteur. */}
+            {/* Coupes : trait jaune sur toute la hauteur, cliquable (zone de 8 px) pour la sélectionner. */}
             {view.cuts.map((c) => (
-              <div key={c.at} className="pointer-events-none absolute bottom-0 top-[18px] w-0.5 -translate-x-1/2 bg-brand/80" style={{ left: pct(c.at) }} title={`Coupe : ${c.removedSec.toFixed(2)} s retirées`} />
+              <button
+                key={c.at}
+                type="button"
+                aria-label={`Coupe à ${fmtTime(c.at)} : ${c.removedSec.toFixed(2)} s retirées`}
+                title={`Coupe : ${c.removedSec.toFixed(2)} s retirées (source ${fmtTime(c.src.start)} → ${fmtTime(c.src.end)})`}
+                onClick={() => {
+                  setSelected(`cut-${c.at}`);
+                  onSeek(c.at);
+                }}
+                className="group absolute bottom-0 top-[18px] w-2 -translate-x-1/2"
+                style={{ left: pct(c.at) }}
+              >
+                <span className={`mx-auto block h-full w-0.5 ${selected === `cut-${c.at}` ? "bg-white" : "bg-brand/80 group-hover:bg-brand"}`} />
+              </button>
             ))}
             {/* Tête de lecture. */}
             <div className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white shadow-[0_0_4px_rgba(0,0,0,.8)]" style={{ left: pct(Math.min(currentSec, view.total)) }} />
@@ -139,11 +153,22 @@ export const Timeline: React.FC<{ plan: EditPlan; currentSec: number; onSeek: (e
         </div>
       </div>
 
+      {selCut ? (
+        <p className="flex flex-wrap items-center gap-2 text-[11px] text-ink-muted" aria-live="polite">
+          Coupe à {fmtTime(selCut.at)} : {selCut.removedSec.toFixed(2).replace(".", ",")} s retirées (source {fmtTime(selCut.src.start)} → {fmtTime(selCut.src.end)}).
+          {onRestoreCut ? (
+            <button type="button" className="rounded border border-brand/60 px-2 py-0.5 text-brand hover:bg-brand/10" onClick={() => onRestoreCut(selCut.src)}>
+              Restaurer cette coupe
+            </button>
+          ) : null}
+        </p>
+      ) : (
       <p className="min-h-4 text-[11px] text-ink-muted" aria-live="polite">
         {sel
           ? `${sel.it.detail} · montage ${fmtTime(sel.it.start)}${sel.it.point ? "" : ` → ${fmtTime(sel.it.end)} (${(sel.it.end - sel.it.start).toFixed(1).replace(".", ",")} s)`}`
-          : "Cliquez sur la règle ou une piste pour y placer la lecture, sur un élément pour le sélectionner. Traits jaunes : coupes."}
+          : "Cliquez sur la règle ou une piste pour y placer la lecture, sur un élément pour le sélectionner. Traits jaunes : coupes (cliquez pour la restaurer)."}
       </p>
+      )}
     </section>
   );
 };

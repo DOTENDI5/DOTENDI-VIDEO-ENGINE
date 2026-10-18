@@ -16,6 +16,7 @@ import { FontLibrary } from "./FontLibrary";
 import { ScenesPanel } from "./ScenesPanel";
 import { SceneStrip } from "./SceneStrip";
 import { Timeline } from "./Timeline";
+import { cutPassage, restorePassage } from "../../editor/manual-cuts";
 import { AudioPanel, BrollPanel, CaptionPanel, ExportPanel, MotionPanel, PresetPanel, SilencePanel, ThemePanel, TranscriptPanel } from "./Panels";
 import { Badge, Button, ProgressBar } from "./ui";
 import { AssistantPanel } from "./AssistantPanel";
@@ -313,7 +314,7 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
             </p>
           ) : null}
           {plan && plan.scenes.length ? <SceneStrip plan={plan} onSeek={(sec) => playerRef.current?.seekTo(Math.round(sec * fps))} /> : null}
-          {plan ? <Timeline plan={plan} currentSec={currentEdit} onSeek={(sec) => playerRef.current?.seekTo(Math.min(plan.durationInFrames - 1, Math.round(sec * fps)))} /> : null}
+          {plan ? <Timeline plan={plan} currentSec={currentEdit} onSeek={(sec) => playerRef.current?.seekTo(Math.min(plan.durationInFrames - 1, Math.round(sec * fps)))} onRestoreCut={(iv) => setSettings((cur) => ({ ...cur, manualCuts: restorePassage(cur.manualCuts, iv) }))} /> : null}
           <p className="text-xs text-zinc-500">
             Aperçu interactif : lecture dans le navigateur, peut saccader aux coupes. Le rendu final est calculé image par image. Position : {fmtTime(currentEdit)}
             {currentWord ? ` · mot « ${currentWord.text} »` : ""}
@@ -471,7 +472,11 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
                 transcript={state.transcript}
                 busy={running("transcription")}
                 job={jobs.find((j) => j.kind === "transcription")}
-                onCancel={(jid) => void api.cancel(jid).then(reload).catch((e: Error) => setError(e.message))} onTranscribe={(prompt, mode, force) => void runJob(() => api.transcribe(id, prompt, mode, force))} onChanged={() => void reload()} onSeekSource={seekSource} currentSrc={currentSrc} />
+                onCancel={(jid) => void api.cancel(jid).then(reload).catch((e: Error) => setError(e.message))} onTranscribe={(prompt, mode, force) => void runJob(() => api.transcribe(id, prompt, mode, force))} onChanged={() => void reload()} onSeekSource={seekSource} currentSrc={currentSrc}
+                cuts={plan?.cuts.removed ?? []}
+                onCutPassage={(iv) => setSettings((cur) => ({ ...cur, manualCuts: cutPassage(cur.manualCuts, iv) }))}
+                onRestorePassage={(iv) => setSettings((cur) => ({ ...cur, manualCuts: restorePassage(cur.manualCuts, iv) }))}
+              />
               <CaptionPanel s={settings} set={setSettings} fontOptions={fontOptions} />
             </>
           ) : null}

@@ -39,7 +39,7 @@ export const buildEditPlan = ({ settings: s, source, info, silences, transcript,
   if (s.silence.enabled && silences === null) {
     warnings.push("Suppression des silences activée mais détection pas encore lancée : aucune coupe appliquée.");
   }
-  const cuts = computeCutPlan(silences ?? [], info.durationSec, { ...s.silence, enabled: s.silence.enabled && silences !== null });
+  const cuts = computeCutPlan(silences ?? [], info.durationSec, { ...s.silence, enabled: s.silence.enabled && silences !== null }, s.manualCuts, 1 / fps);
   const timeline = buildTimeline(cuts.kept, fps);
   const totalSec = timeline.totalFrames / fps;
 

@@ -23,10 +23,11 @@ export const POST = (req: Request) =>
     const name = body.name?.trim();
     if (!name) throw new UserError("Donnez un nom au preset.");
     const settings = sanitizeSettings(body.settings);
-    // Un preset ne mémorise ni les médias propres au projet, ni le dossier d'export, ni le mode du cadrage.
-    const { brolls: _b, export: _e, ...rest } = settings;
+    // Un preset ne mémorise ni les médias propres au projet, ni le dossier d'export, ni le mode du cadrage, ni les coupes manuelles.
+    const { brolls: _b, export: _e, manualCuts: _m, ...rest } = settings;
     void _b;
     void _e;
+    void _m;
     const patch = { ...rest, zoom: stripProjectOnlySettings(settings).zoom, music: { ...rest.music, media: null }, theme: { ...rest.theme, logo: { ...rest.theme.logo, media: null } } };
     // Accents retirés AVANT de remplacer les autres caractères : « été » → « ete » (et non « e-te- »).
     const slug = name

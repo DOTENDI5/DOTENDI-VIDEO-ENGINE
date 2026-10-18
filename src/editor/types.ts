@@ -530,7 +530,16 @@ export type ProjectSettings = {
   color: ColorGrade;
   theme: Theme;
   export: ExportSettings;
+  /** Coupes manuelles (secondes de la vidéo d'origine), appliquées après les coupes automatiques. */
+  manualCuts: ManualCuts;
 };
+
+/**
+ * Coupes décidées à la main, en temps SOURCE : elles restent attachées aux mêmes paroles quand les
+ * réglages automatiques changent. « restored » annule une coupe (automatique ou manuelle) sur l'intervalle.
+ * Listes triées, sans chevauchement, et disjointes entre elles (la dernière action gagne).
+ */
+export type ManualCuts = { removed: Interval[]; restored: Interval[] };
 
 // ---------- Plan de montage ----------
 export type EditPlan = {
