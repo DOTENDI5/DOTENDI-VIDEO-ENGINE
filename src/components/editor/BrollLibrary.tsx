@@ -1,6 +1,6 @@
 "use client";
 import React, { useMemo, useState } from "react";
-import { BROLL_CATEGORIES, BROLL_TEMPLATES, type BrollCategoryId, type BrollTemplate, sceneFromTemplate, searchTemplates, sentenceAt, suggestTemplates } from "../../editor/broll-library";
+import { BROLL_CATEGORIES, BROLL_TEMPLATES, type BrollCategoryId, type BrollTemplate, sceneFromTemplate, searchTemplates, sentenceAt, suggestTemplates, templateUnfitReason } from "../../editor/broll-library";
 import { THEMATIC_PALETTES } from "../../editor/design-system";
 import { srcToEdit } from "../../editor/timeline";
 import type { EditPlan, GraphicScene, Word } from "../../editor/types";
@@ -39,13 +39,15 @@ export const BrollLibrary: React.FC<{
   const [category, setCategory] = useState<BrollCategoryId | null>(null);
   const sentence = useMemo(() => (words.length && currentSrc !== null ? sentenceAt(words, currentSrc) : null), [words, currentSrc]);
   const text = sentence?.map((w) => w.text).join(" ") ?? "";
-  const suggestions = useMemo(() => (text ? suggestTemplates(text).slice(0, 3) : []), [text]);
+  // Seuls les modèles qui conviennent réellement au passage sont conseillés.
+  const suggestions = useMemo(() => (text && sentence ? suggestTemplates(text).filter((s) => !templateUnfitReason(BROLL_TEMPLATES.find((t) => t.id === s.id)!, sentence)).slice(0, 3) : []), [text, sentence]);
   const results = searchTemplates(query, category);
   const editStart = sentence && plan ? srcToEdit(plan.timeline, sentence[0].start) : null;
   const cat = BROLL_CATEGORIES.find((c) => c.id === category);
 
   const card = (t: BrollTemplate, reason?: string) => {
     const scene = sentence ? sceneFromTemplate(t, sentence) : null;
+    const unfit = sentence ? templateUnfitReason(t, sentence) : null;
     const isPreview = !!scene && preview?.id === scene.id;
     const done = !!scene && inserted.has(scene.id);
     return (
@@ -54,6 +56,7 @@ export const BrollLibrary: React.FC<{
         <div className="min-w-0 flex-1 space-y-1">
           <p className="text-sm font-semibold text-ink">{t.name}</p>
           <p className="text-xs text-ink-muted">{reason ?? t.intent}</p>
+          {unfit ? <p className="text-xs text-amber-300">Ne convient pas à ce passage : {unfit}</p> : null}
           <div className="flex flex-wrap gap-1.5">
             <Button variant="ghost" disabled={!scene || editStart === null} onClick={() => onPreview(isPreview ? null : scene, editStart ?? undefined)}>
               {isPreview ? "Fermer l'aperçu" : "Aperçu"}
@@ -84,6 +87,7 @@ export const BrollLibrary: React.FC<{
         </p>
       ) : null}
 
+      {sentence && !suggestions.length ? <p className="text-xs text-ink-muted">Aucun modèle ne convient à ce passage tel quel (trop long ou sans contenu adapté) : déplacez la tête de lecture sur une phrase plus courte.</p> : null}
       {suggestions.length ? (
         <div className="space-y-1.5">
           <p className="text-xs font-semibold uppercase tracking-wide text-brand">Conseillés pour cette phrase</p>

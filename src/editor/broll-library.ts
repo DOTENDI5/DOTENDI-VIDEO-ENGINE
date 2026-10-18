@@ -67,22 +67,36 @@ const blockAt = (blocks: Word[][], srcSec: number): Word[] | null => {
   return best ?? blocks[0] ?? null;
 };
 
+/** Passage d'au moins MIN_PASSAGE_WORDS mots : « Attention, » seul ne fait pas une scène. */
+export const MIN_PASSAGE_WORDS = 3;
+
 /**
  * Phrase de la transcription qui contient l'instant source t (ou la plus proche qui précède).
  * Transcription peu ponctuée (fréquent avec whisper) : une « phrase » peut couvrir toute la vidéo. Au-delà
  * de MAX_SCENE_WORDS, on redécoupe sur des limites faibles (pause ≥ 0,3 s, virgule, majuscule qui ouvre
- * une proposition), puis on borne à MAX_SCENE_WORDS mots autour de la tête de lecture.
+ * une proposition — sauf après un sigle : « DR Studio » reste entier), on rattache les morceaux de moins
+ * de MIN_PASSAGE_WORDS mots au suivant, puis on borne à MAX_SCENE_WORDS mots autour de la tête de lecture.
  */
 export const sentenceAt = (words: Word[], srcSec: number): Word[] | null => {
   const sentence = blockAt(splitSentences(words).map((s) => s.words), srcSec);
   if (!sentence || sentence.length <= MAX_SCENE_WORDS) return sentence;
-  const chunks: Word[][] = [[]];
+  const raw: Word[][] = [[]];
   sentence.forEach((w, i) => {
     const prev = sentence[i - 1];
-    const weak = prev && (w.start - prev.end >= 0.3 || /[,;:]$/.test(prev.text) || /^\p{Lu}\p{Ll}/u.test(w.text));
-    if (weak && chunks.at(-1)!.length) chunks.push([]);
-    chunks.at(-1)!.push(w);
+    const acronym = !!prev && /^\p{Lu}{2,}$/u.test(prev.text);
+    const weak = prev && (w.start - prev.end >= 0.3 || /[,;:]$/.test(prev.text) || (!acronym && /^\p{Lu}\p{Ll}/u.test(w.text)));
+    if (weak && raw.at(-1)!.length) raw.push([]);
+    raw.at(-1)!.push(w);
   });
+  // Morceaux trop courts rattachés au suivant (ou au précédent pour le dernier), sans dépasser MAX_SCENE_WORDS.
+  const chunks: Word[][] = [];
+  for (const c of raw) {
+    const last = chunks.at(-1);
+    if (last && last.length < MIN_PASSAGE_WORDS && last.length + c.length <= MAX_SCENE_WORDS) last.push(...c);
+    else chunks.push([...c]);
+  }
+  const tail = chunks.at(-1)!;
+  if (chunks.length > 1 && tail.length < MIN_PASSAGE_WORDS && chunks.at(-2)!.length + tail.length <= MAX_SCENE_WORDS) chunks.splice(-2, 2, [...chunks.at(-2)!, ...tail]);
   const chunk = blockAt(chunks, srcSec)!;
   if (chunk.length <= MAX_SCENE_WORDS) return chunk;
   const i = Math.max(0, chunk.findIndex((w) => srcSec < w.end));
@@ -110,47 +124,79 @@ export const suggestTemplates = (text: string): { id: string; reason: string }[]
   return out;
 };
 
-/** Contenu tiré de la phrase pour un modèle : on n'invente rien, on reprend les mots prononcés. */
-const contentFor = (t: BrollTemplate, text: string): Pick<GraphicScene, "title" | "subtitle" | "items"> => {
-  const short = (n: number) => shortPhrase(text, n) ?? text.split(/\s+/).slice(0, n).join(" ");
+/** Nombre maximal de mots affichés par mise en page : au-delà, le modèle ne s'applique pas (jamais de phrase tronquée). */
+export const MAX_TITLE_WORDS: Partial<Record<SceneLayout, number>> = { motCle: 5, titre: 6, phrase: 10 };
+const MAX_QUESTION_WORDS = 12;
+
+type Content = Pick<GraphicScene, "title" | "subtitle" | "items">;
+
+/**
+ * Contenu tiré de la phrase pour un modèle : on n'invente rien et on ne tronque jamais (couper « ne décident
+ * pas » en « ne décident » inverse le sens). Si la phrase ne contient pas ce que le modèle montre, ou si elle
+ * est trop longue pour la mise en page, on renvoie la raison au lieu d'une scène approximative.
+ */
+const contentFor = (t: BrollTemplate, text: string): Content | { reason: string } => {
+  const tooLong = (n: number) => ({ reason: `Phrase trop longue pour ce modèle (plus de ${n} mots) : choisissez un passage plus court.` });
   switch (t.layout) {
     case "chiffre": {
       const num = text.match(C.number);
-      const value = num && /\d/.test(num[0]) ? num[0].trim() : "";
-      return { title: value || short(3), subtitle: shortPhrase(value ? text.replace(num![0], " ").replace(/\s+/g, " ") : text, 8) ?? "", items: [] };
+      if (!num || !/\d/.test(num[0])) return { reason: "Aucun chiffre prononcé dans ce passage." };
+      return { title: num[0].trim(), subtitle: shortPhrase(text.replace(num[0], " ").replace(/\s+/g, " "), 8) ?? "", items: [] };
     }
     case "etapes": {
-      const years = [...new Set(text.match(new RegExp(C.year.source, "g")) ?? [])];
-      if (t.id === "chronologie" && years.length) return { title: "", subtitle: short(8), items: years.slice(0, 4) };
-      const parts = text.split(/,|;|\bpuis\b|\bensuite\b|\bet enfin\b|\benfin\b/i).map((p) => shortPhrase(p, 5)).filter((p): p is string => !!p);
-      return { title: "", subtitle: "", items: parts.slice(0, 4) };
+      if (t.id === "chronologie") {
+        const years = [...new Set(text.match(new RegExp(C.year.source, "g")) ?? [])];
+        if (years.length < 2) return { reason: "Il faut au moins deux dates prononcées pour une chronologie." };
+        return { title: "", subtitle: shortPhrase(text.replace(new RegExp(C.year.source, "g"), "").replace(/\s+/g, " "), 8) ?? "", items: years.slice(0, 4) };
+      }
+      const parts = text.split(/,|;|\bpuis\b|\bensuite\b|\bet enfin\b|\benfin\b/i).filter((p) => p.trim());
+      const items = parts.map((p) => shortPhrase(p, 5));
+      if (parts.length < 2) return { reason: "Il faut au moins deux étapes dans le passage (séparées par une virgule, « puis », « ensuite »…)." };
+      if (items.some((x) => !x)) return { reason: "Une des étapes dépasse 5 mots : elle serait tronquée." };
+      return { title: "", subtitle: "", items: (items as string[]).slice(0, 4) };
     }
     case "nom": {
       const m = text.match(C.intro);
-      return { title: m?.[1] ?? short(3), subtitle: "", items: [] };
+      return m ? { title: m[1], subtitle: "", items: [] } : { reason: "Aucune présentation (« je m'appelle… ») dans ce passage." };
     }
     case "carte": {
       const m = text.match(C.place);
-      return { title: m ? `${m[1][0].toUpperCase()}${m[1].slice(1)} ${m[2]}` : short(4), subtitle: "", items: [] };
+      return m ? { title: `${m[1][0].toUpperCase()}${m[1].slice(1)} ${m[2]}`, subtitle: "", items: [] } : { reason: "Aucun lieu ni établissement nommé dans ce passage." };
     }
-    case "motCle":
-      return { title: short(5), subtitle: "", items: [] };
-    case "titre":
-      return { title: short(5), subtitle: "", items: [] };
-    default:
-      return { title: short(t.id === "question" ? 10 : 8), subtitle: "", items: [] };
+    default: {
+      const max = t.id === "question" ? MAX_QUESTION_WORDS : (MAX_TITLE_WORDS[t.layout] ?? 10);
+      const title = shortPhrase(text, max);
+      if (!title) return tooLong(max);
+      if (t.id === "question") {
+        if (!/\?["»”]?$/.test(title)) return { reason: "Ce passage n'est pas une question." };
+        // Typographie française : espace avant le point d'interrogation.
+        return { title: title.replace(/\s*\?(["»”]?)$/, " ?$1"), subtitle: "", items: [] };
+      }
+      return { title, subtitle: "", items: [] };
+    }
   }
 };
 
-/** Scène prête à prévisualiser ou insérer, rattachée aux mots de la phrase. */
-export const sceneFromTemplate = (t: BrollTemplate, words: Word[]): GraphicScene => {
+/** Le modèle peut-il illustrer ce passage ? null si oui, sinon la raison (affichée dans la bibliothèque). */
+export const templateUnfitReason = (t: BrollTemplate, words: Word[]): string | null => {
+  const c = contentFor(t, textOf(words));
+  return "reason" in c ? c.reason : null;
+};
+
+/**
+ * Scène prête à prévisualiser ou insérer, rattachée aux mots de la phrase ; null si le modèle ne convient pas.
+ * Fond uni : la palette thématique du modèle n'est pas remplacée par le dégradé du projet.
+ */
+export const sceneFromTemplate = (t: BrollTemplate, words: Word[]): GraphicScene | null => {
+  const c = contentFor(t, textOf(words));
+  if ("reason" in c) return null;
   const palette = THEMATIC_PALETTES.find((p) => p.id === t.paletteId)?.palette ?? null;
   return {
     id: stableId("lib", t.id, words[0].id, words.at(-1)!.id),
     proposalId: null,
     layout: t.layout,
     preset: t.preset,
-    ...contentFor(t, textOf(words)),
+    ...c,
     media: null,
     fromWordId: words[0].id,
     toWordId: words.at(-1)!.id,
@@ -158,5 +204,6 @@ export const sceneFromTemplate = (t: BrollTemplate, words: Word[]): GraphicScene
     palette,
     enter: t.enter,
     exit: t.exit,
+    gradient: "uni",
   };
 };
