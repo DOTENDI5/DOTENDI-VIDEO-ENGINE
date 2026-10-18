@@ -1,6 +1,8 @@
 import React from "react";
-import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, useCurrentFrame, useRemotionEnvironment, useVideoConfig } from "remotion";
+import { Video } from "@remotion/media";
 import { cutFadeGain, fadeGain, musicVolumeAt } from "../../editor/audio.ts";
+import { browserDecodableSource } from "../../editor/render-video.ts";
 import { clamp } from "../../editor/math.ts";
 import type { BrollClip, EditPlan } from "../../editor/types.ts";
 import { frameTransformAt } from "../../editor/camera.ts";
@@ -22,6 +24,9 @@ const MainVideo: React.FC<AutoEditProps> = ({ plan, media }) => {
   const f = frameTransformAt(plan, frame, width, height);
   const src = mediaUrl(media, plan.source.media);
   const objectPosition = `${f.objectX * 100}% ${f.objectY * 100}%`;
+  // Rendu final seulement : Chrome décode la source (<Video>) au lieu du compositeur (BMP de 6 Mo par image).
+  // L'aperçu garde <OffthreadVideo> (lecteur HTML5), dont la synchronisation a été réglée et mesurée.
+  const decodeInBrowser = useRemotionEnvironment().isRendering && browserDecodableSource(plan.source.info);
 
   return (
     <AbsoluteFill
@@ -31,16 +36,18 @@ const MainVideo: React.FC<AutoEditProps> = ({ plan, media }) => {
         filter: f.blurPx > 0.3 ? `blur(${f.blurPx}px)` : undefined,
       }}
     >
-      {segs.map((s, i) => (
-        <Sequence key={s.index} from={s.editStartFrame} durationInFrames={s.editEndFrame - s.editStartFrame} layout="none">
-          <OffthreadVideo
-            src={src}
-            trimBefore={s.srcStartFrame}
-            volume={(f) => plan.audio.voiceVolume * cutFadeGain(f, s.editEndFrame - s.editStartFrame, plan.audio.cutFadeFrames, i === 0, i === segs.length - 1)}
-            style={{ position: "absolute", width: "100%", height: "100%", objectFit: "cover", objectPosition }}
-          />
-        </Sequence>
-      ))}
+      {segs.map((s, i) => {
+        const volume = (f: number) => plan.audio.voiceVolume * cutFadeGain(f, s.editEndFrame - s.editStartFrame, plan.audio.cutFadeFrames, i === 0, i === segs.length - 1);
+        return (
+          <Sequence key={s.index} from={s.editStartFrame} durationInFrames={s.editEndFrame - s.editStartFrame} layout="none">
+            {decodeInBrowser ? (
+              <Video src={src} trimBefore={s.srcStartFrame} volume={volume} objectFit="cover" style={{ position: "absolute", width: "100%", height: "100%", objectPosition }} />
+            ) : (
+              <OffthreadVideo src={src} trimBefore={s.srcStartFrame} volume={volume} style={{ position: "absolute", width: "100%", height: "100%", objectFit: "cover", objectPosition }} />
+            )}
+          </Sequence>
+        );
+      })}
     </AbsoluteFill>
   );
 };
