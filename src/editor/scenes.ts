@@ -240,7 +240,52 @@ export const hideCaptionsIn = (pages: CaptionPage[], hidden: Interval[]): Captio
 };
 
 /** Familles de polices utilisées par les scènes (à charger avant le rendu). */
-export const sceneFontFamilies = (scenes: PlannedScene[]) => [...new Set(scenes.flatMap((s) => [s.style.titleFont, s.style.bodyFont]))];
+// ---------- Taille des titres ----------
+/**
+ * Largeur moyenne d'un caractère (en em) du mot le plus large d'un échantillon français, MESURÉE le 18/10/2026
+ * dans Chrome (canvas measureText, fichiers de public/assets/fonts et polices Windows), graisse de titre la plus
+ * forte utilisée. [minuscules, majuscules].
+ */
+const CHAR_WIDTH_EM: Record<string, [number, number]> = {
+  Anton: [0.49, 0.489],
+  Archivo: [0.651, 0.797],
+  "Archivo Condensed": [0.458, 0.582],
+  "Archivo ExtraCondensed": [0.396, 0.507],
+  "Archivo Expanded": [0.726, 0.94],
+  "Playfair Display": [0.564, 0.729],
+  Cinzel: [0.7, 0.752],
+  Isometra: [0.799, 1.017],
+  "Eagle Lake": [0.685, 0.865],
+  Caveat: [0.413, 0.551],
+  "Shadows Into Light": [0.454, 0.55],
+  "Segoe UI": [0.595, 0.725],
+  "Arial Black": [0.651, 0.793],
+  Impact: [0.502, 0.519],
+  Georgia: [0.625, 0.796],
+  Verdana: [0.67, 0.783],
+  "Trebuchet MS": [0.552, 0.638],
+};
+/** Police non mesurée : on prend la plus large mesurée (Isometra), pour ne jamais déborder. */
+const UNKNOWN_WIDTH_EM: [number, number] = [0.8, 1.02];
+
+export const charWidthEm = (family: string, uppercase: boolean) => (CHAR_WIDTH_EM[family] ?? UNKNOWN_WIDTH_EM)[uppercase ? 1 : 0];
+
+/** Les espaces à l'intérieur d'un nombre (« 1 250 000 € ») deviennent insécables : un nombre ne se coupe pas. */
+export const keepNumbersTogether = (title: string) => title.replace(/(\d)[ \u202f](?=\d|€|%)/g, "$1\u00a0");
+
+/**
+ * Taille d'un titre : la taille voulue, réduite si besoin pour que le mot le plus long tienne sur une ligne
+ * dans la largeur disponible (marge de 6 % pour l'interlettrage et l'arrondi). Ne grossit jamais un titre.
+ */
+export const fitTitleSize = (title: string, preferredPx: number, availableWidthPx: number, family: string, uppercase: boolean) => {
+  const tokens = keepNumbersTogether(title).split(/[ \t\r\n]+/).filter(Boolean);
+  if (!tokens.length) return preferredPx;
+  const longest = Math.max(...tokens.map((w) => [...w].length));
+  const fit = (Math.max(0, availableWidthPx) * 0.94) / (longest * charWidthEm(family, uppercase));
+  return Math.min(preferredPx, fit);
+};
+
+export const sceneFontFamilies =(scenes: PlannedScene[]) => [...new Set(scenes.flatMap((s) => [s.style.titleFont, s.style.bodyFont]))];
 
 // ---------- Animation (temps en secondes depuis le début de la scène) ----------
 /** Durées d'entrée et de sortie, bornées par la durée réelle de la scène (lisibles, jamais envahissantes). */

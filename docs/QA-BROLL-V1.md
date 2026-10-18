@@ -36,8 +36,11 @@ Non testé : formats 16:9 et 1:1 (aucun cas utile sans contenu adapté ; la zone
 ## 4. Défauts confirmés NON corrigés (accord requis)
 - **Débordement des mots longs** : `titleSize` (`src/remotion/AutoEdit/Scenes.tsx`) dimensionne le titre au nombre de
   caractères, sans tenir compte du mot le plus long ni de la police (Isometra, large, choisie pour VIDEO 23).
-  Correction proposée : borner la taille pour que le mot le plus long tienne dans la zone. Touche le composant de
-  rendu de **toutes** les scènes (existantes et export) → non fait sans accord.
+  **Corrigé le 18/10 après accord** : `fitTitleSize` (src/editor/scenes.ts) borne la taille pour que le mot le plus
+  long tienne dans la largeur disponible, d'après la largeur moyenne des caractères MESURÉE dans Chrome pour les
+  17 polices proposées (Isometra : 0,80 em en minuscules, 1,02 em en capitales ; police inconnue → la plus large).
+  Les nombres ne se coupent plus (espaces insécables). Vérifié : apres-corrections/03-mot-impact-taille-ajustee.png
+  (« SAVOIR-FAIRE » sur une ligne, dans les marges). Effet : les titres à mots longs sont plus petits (prudent).
 - **Dégradé rose « ocean-rose » réglé sur VIDEO 23** : réglage du projet (origine non établie), appliqué aux titres,
   chiffres et mots-clés des scènes non issues de la bibliothèque. Non modifié.
 

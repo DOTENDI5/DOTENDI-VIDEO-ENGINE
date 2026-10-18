@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Img, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
 import { safeAreaFor } from "../../editor/design-system.ts";
-import { fallbackStack, readableOn, sceneEnvelope } from "../../editor/scenes.ts";
+import { fallbackStack, fitTitleSize, keepNumbersTogether, readableOn, sceneEnvelope } from "../../editor/scenes.ts";
 import type { PlannedScene, SceneStyle } from "../../editor/types.ts";
 import { type MediaBase, mediaUrl } from "./media.ts";
 
@@ -76,13 +76,17 @@ const Rule: React.FC<Ctx & { reveal: number }> = ({ style, k, reveal }) => (
   <div style={{ width: 84 * k * reveal, height: 5 * k, background: style.palette.accent, marginTop: 30 * k, marginLeft: style.align === "centre" ? "auto" : 0, marginRight: style.align === "centre" ? "auto" : 0 }} />
 );
 
-/** Taille du titre selon sa longueur : un mot domine, une phrase reste lisible. */
-const titleSize = (scene: PlannedScene, k: number) => {
+/** Taille voulue du titre selon sa longueur : un mot domine, une phrase reste lisible. */
+const preferredTitleSize = (scene: PlannedScene, k: number) => {
   const n = scene.title.length;
   if (scene.layout === "motCle" || scene.style.preset === "typoDynamique") return (n <= 12 ? 170 : n <= 24 ? 120 : 90) * k;
   if (scene.layout === "chiffre") return (n <= 6 ? 230 : 150) * k;
   return (n <= 14 ? 104 : n <= 32 ? 84 : 68) * k;
 };
+
+/** Taille finale : réduite si le mot le plus long ne tient pas dans la largeur disponible (police mesurée). */
+const titleSize = (scene: PlannedScene, k: number, availableWidth: number) =>
+  fitTitleSize(scene.title, preferredTitleSize(scene, k), availableWidth, scene.style.titleFont, scene.style.uppercaseTitle);
 
 type Zone = { left: number; top: number; width: number; height: number };
 
@@ -178,7 +182,7 @@ const FullScene: React.FC<Ctx & { media: MediaBase }> = (c) => {
         <div style={{ position: "relative", height: zone.height }}>
           <div style={{ position: "absolute", left: 0, right: 0, top: "50%", height: 3 * k, background: style.palette.accent, transform: `scaleX(${env(0)})` }} />
           <div style={{ position: "absolute", left: 0, right: 0, bottom: `calc(50% + ${28 * k}px)`, textAlign: "center", ...enterStyle(scene, env(0), k) }}>
-            <span style={font(true, titleSize(scene, k), { lineHeight: 1.02, textTransform: style.uppercaseTitle ? "uppercase" : "none" })}>{scene.title}</span>
+            <span style={font(true, titleSize(scene, k, zone.width), { lineHeight: 1.02, textTransform: style.uppercaseTitle ? "uppercase" : "none" })}>{keepNumbersTogether(scene.title)}</span>
           </div>
           {scene.subtitle ? <div style={{ position: "absolute", left: 0, right: 0, top: `calc(50% + ${30 * k}px)`, textAlign: "center", ...font(false, 36 * k, { color: soft, opacity: env(1) }) }}>{scene.subtitle}</div> : null}
         </div>
@@ -244,16 +248,19 @@ const FullScene: React.FC<Ctx & { media: MediaBase }> = (c) => {
       break;
     }
     case "colonnes": {
+      // Largeur de chaque colonne (grille 1fr / 1,15fr en paysage, une seule colonne sinon).
+      const gap = landscape ? width * 0.05 : 0;
+      const colWidth = (i: 0 | 1) => (landscape ? ((zone.width - gap) * (i === 0 ? 1 : 1.15)) / 2.15 : zone.width);
       const first = image ? (
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center", opacity: env(0) }}>
           <Img src={mediaUrl(media, image)} style={{ maxWidth: "100%", maxHeight: zone.height * 0.8, objectFit: "contain" }} />
         </div>
       ) : (
-        <div style={{ ...font(true, titleSize(scene, k), { lineHeight: 1.05 }), ...enterStyle(scene, env(0), k) }}>{scene.title}</div>
+        <div style={{ ...font(true, titleSize(scene, k, colWidth(0)), { lineHeight: 1.05 }), ...enterStyle(scene, env(0), k) }}>{keepNumbersTogether(scene.title)}</div>
       );
       const second = image ? (
         <div>
-          <div style={{ ...font(true, titleSize(scene, k) * 0.85, { lineHeight: 1.08 }), ...enterStyle(scene, env(1), k) }}>{scene.title}</div>
+          <div style={{ ...font(true, titleSize(scene, k, colWidth(1)) * 0.85, { lineHeight: 1.08 }), ...enterStyle(scene, env(1), k) }}>{keepNumbersTogether(scene.title)}</div>
           <div style={{ width: 84 * k * env(1), height: 5 * k, background: style.palette.accent, marginTop: 28 * k }} />
           {scene.subtitle ? <div style={font(false, 34 * k, { color: soft, marginTop: 24 * k, opacity: env(2) })}>{scene.subtitle}</div> : null}
         </div>
@@ -283,8 +290,8 @@ const FullScene: React.FC<Ctx & { media: MediaBase }> = (c) => {
               <Img src={mediaUrl(media, image)} style={{ maxWidth: zone.width, maxHeight: zone.height * 0.4, objectFit: "contain" }} />
             </div>
           ) : null}
-          <div style={{ ...font(true, titleSize({ ...scene, title: heading }, k), { lineHeight: 1.08, letterSpacing: style.uppercaseTitle ? "0.01em" : "-0.01em", textTransform: style.uppercaseTitle ? "uppercase" : "none", textAlign: centre ? "center" : "left", textWrap: "balance", color: isNumber ? style.palette.accent : style.palette.text }), ...enterStyle(scene, env(image ? 1 : 0), k) }}>
-            {heading}
+          <div style={{ ...font(true, titleSize({ ...scene, title: heading }, k, zone.width), { lineHeight: 1.08, letterSpacing: style.uppercaseTitle ? "0.01em" : "-0.01em", textTransform: style.uppercaseTitle ? "uppercase" : "none", textAlign: centre ? "center" : "left", textWrap: "balance", color: isNumber ? style.palette.accent : style.palette.text }), ...enterStyle(scene, env(image ? 1 : 0), k) }}>
+            {keepNumbersTogether(heading)}
           </div>
           {style.ornament !== "aucun" && !isNumber ? <Rule {...c} reveal={env(1)} /> : null}
           {scene.subtitle ? <div style={font(false, 38 * k, { color: soft, lineHeight: 1.3, marginTop: 26 * k, textAlign: centre ? "center" : "left", opacity: env(2), transform: `translateY(${(1 - env(2)) * 14 * k}px)` })}>{scene.subtitle}</div> : null}
