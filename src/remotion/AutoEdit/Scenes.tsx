@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Img, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
 import { safeAreaFor } from "../../editor/design-system.ts";
-import { fallbackStack, fitTitleSize, keepNumbersTogether, readableOn, sceneEnvelope } from "../../editor/scenes.ts";
+import { fallbackStack, fitTitleSize, itemReveal, keepNumbersTogether, readableOn, sceneEnvelope } from "../../editor/scenes.ts";
 import type { PlannedScene, SceneStyle } from "../../editor/types.ts";
 import { type MediaBase, mediaUrl } from "./media.ts";
 
@@ -118,6 +118,8 @@ const radialGeometry = (zone: Zone, k: number) => {
 const FullScene: React.FC<Ctx & { media: MediaBase }> = (c) => {
   const { scene, style, k, width, height, t, media } = c;
   const env = (i: number) => sceneEnvelope(t, scene.duration, scene.enter, scene.exit, i).reveal;
+  // Éléments d'une liste : au moment où ils sont prononcés (énumération synchronisée) ou échelonnés.
+  const itemEnv = (i: number) => itemReveal(t, i, scene);
   const zone = compositionZone(scene, width, height, k);
   // Deux colonnes possibles dès le carré ; empilées en vertical.
   const landscape = width >= height * 0.95;
@@ -148,17 +150,20 @@ const FullScene: React.FC<Ctx & { media: MediaBase }> = (c) => {
       if (scene.layout === "etapes") {
         const lh = snap(64 * k);
         const list = items.length ? items : [scene.title];
+        // Une seule taille pour toute la liste (d'après l'élément le plus long) : les étapes restent alignées.
+        const longest = list.reduce((a, b) => (b.length > a.length ? b : a), "");
+        const itemSize = fitTitleSize(longest, (longest.length <= 12 ? 60 : 46) * k, zone.width - snap(48 * k), style.titleFont, false, true);
         const head = scene.subtitle ? snap(48 * k) + unit * 2 : 0;
         body = (
           <div style={{ position: "relative", paddingLeft: snap(48 * k) }}>
             {scene.subtitle ? <div style={font(false, 34 * k, { color: soft, lineHeight: `${snap(48 * k)}px`, marginBottom: unit * 2, opacity: env(0) })}>{scene.subtitle}</div> : null}
             <div style={{ position: "absolute", left: 10 * k, top: head + lh / 2, width: 3 * k, height: Math.max(0, (list.length - 1) * (lh + unit * 2) * env(0)), background: style.palette.secondary }} />
             {list.map((it, i) => {
-              const r = env(i + 1);
+              const r = itemEnv(i);
               return (
                 <div key={i} style={{ position: "relative", height: lh, marginBottom: unit * 2, opacity: r, transform: `translateX(${(1 - r) * 20 * k}px)`, display: "flex", alignItems: "center" }}>
                   <div style={{ position: "absolute", left: -snap(48 * k) + 0.5 * k, width: 22 * k, height: 22 * k, borderRadius: "50%", background: i === list.length - 1 ? style.palette.accent : style.palette.background, border: `${3 * k}px solid ${style.palette.accent}` }} />
-                  <div style={font(true, (it.length <= 12 ? 60 : 46) * k, { lineHeight: `${lh}px`, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" })}>{it}</div>
+                  <div style={font(true, itemSize, { lineHeight: `${lh}px`, whiteSpace: "nowrap" })}>{it}</div>
                 </div>
               );
             })}
@@ -197,7 +202,7 @@ const FullScene: React.FC<Ctx & { media: MediaBase }> = (c) => {
           {scene.title && items.length ? <div style={{ ...font(true, 64 * k, { lineHeight: 1.1, marginBottom: 40 * k }), ...enterStyle(scene, env(0), k) }}>{scene.title}</div> : null}
           <div style={{ display: "grid", gridTemplateColumns: `repeat(${cols}, 1fr)`, gap: 28 * k }}>
             {list.map((it, i) => {
-              const r = env(i + 1);
+              const r = itemEnv(i);
               return (
                 <div key={i} style={{ borderTop: `${6 * k}px solid ${i === list.length - 1 ? style.palette.accent : style.palette.secondary}`, background: `${style.palette.text}0F`, padding: `${24 * k}px ${26 * k}px`, opacity: r, transform: `translateY(${(1 - r) * 18 * k}px)` }}>
                   <div style={font(false, 30 * k, { color: style.palette.accent, fontWeight: 700, marginBottom: 10 * k })}>{String(i + 1).padStart(2, "0")}</div>
@@ -224,7 +229,7 @@ const FullScene: React.FC<Ctx & { media: MediaBase }> = (c) => {
           <svg width={zone.width} height={zone.height} style={{ position: "absolute", inset: 0 }}>
             {list.map((_, i) => {
               const a = -Math.PI / 2 + (2 * Math.PI * i) / list.length;
-              const r = env(i + 1);
+              const r = itemEnv(i);
               const from = { x: cx + Math.cos(a) * (core / 2), y: cy + Math.sin(a) * (core / 2) };
               const to = { x: cx + Math.cos(a) * rx * 0.72, y: cy + Math.sin(a) * ry * 0.72 };
               return <line key={i} x1={from.x} y1={from.y} x2={from.x + (to.x - from.x) * r} y2={from.y + (to.y - from.y) * r} stroke={style.palette.secondary} strokeWidth={2 * k} />;
@@ -238,7 +243,7 @@ const FullScene: React.FC<Ctx & { media: MediaBase }> = (c) => {
             const a = -Math.PI / 2 + (2 * Math.PI * i) / list.length;
             const w = labelW;
             return (
-              <div key={i} style={{ position: "absolute", left: cx + Math.cos(a) * rx - w / 2, top: cy + Math.sin(a) * ry - 22 * k, width: w, textAlign: "center", opacity: env(i + 1), ...font(false, (it.length <= 12 ? 36 : 28) * k, { fontWeight: 600, lineHeight: 1.15 }) }}>
+              <div key={i} style={{ position: "absolute", left: cx + Math.cos(a) * rx - w / 2, top: cy + Math.sin(a) * ry - 22 * k, width: w, textAlign: "center", opacity: itemEnv(i), ...font(false, (it.length <= 12 ? 36 : 28) * k, { fontWeight: 600, lineHeight: 1.15 }) }}>
                 {it}
               </div>
             );
@@ -267,7 +272,7 @@ const FullScene: React.FC<Ctx & { media: MediaBase }> = (c) => {
       ) : (
         <div style={{ borderLeft: `${3 * k}px solid ${style.palette.accent}`, paddingLeft: 32 * k }}>
           {(items.length ? items : [scene.subtitle]).filter(Boolean).map((it, i) => (
-            <div key={i} style={font(false, 36 * k, { color: soft, marginBottom: 18 * k, opacity: env(i + 1) })}>{it}</div>
+            <div key={i} style={font(false, 36 * k, { color: soft, marginBottom: 18 * k, opacity: itemEnv(i) })}>{it}</div>
           ))}
         </div>
       );

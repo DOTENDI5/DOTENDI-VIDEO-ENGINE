@@ -440,6 +440,8 @@ export type GraphicScene = {
   gradient?: string | null;
   /** Grille de composition : null = choisie automatiquement. */
   grid?: import("./design-system.ts").GridId | null;
+  /** Mot (temps source) auquel chaque élément de « items » apparaît : énumération synchronisée sur la parole. */
+  itemWordIds?: string[] | null;
 };
 
 export type GraphicsSettings = {
@@ -494,6 +496,8 @@ export type PlannedScene = {
   /** Fond calculé : uni, ou dégradé avec la couleur de texte lisible sur tous ses arrêts. */
   background: { kind: "uni" } | { kind: "degrade"; id: string; css: string; minContrast: number };
   grid: import("./design-system.ts").GridId;
+  /** Instant d'apparition de chaque élément, en secondes depuis le début de la scène ; null = apparition échelonnée. */
+  itemTimes?: number[] | null;
 };
 
 // ---------- Formats ----------

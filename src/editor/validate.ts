@@ -216,7 +216,10 @@ export const sanitizeSettings = (raw: unknown): ProjectSettings => {
           exit: oneOf(x.exit, ["fondu", "rapide"] as const, "fondu"),
           gradient: x.gradient === "uni" || (typeof x.gradient === "string" && gradientIds.includes(x.gradient)) ? x.gradient : null,
           grid: typeof x.grid === "string" && (GRID_IDS as string[]).includes(x.grid) ? x.grid : null,
+          itemWordIds: Array.isArray(x.itemWordIds) && x.itemWordIds.length <= 6 && x.itemWordIds.every((i) => typeof i === "string") ? x.itemWordIds : null,
         }))
+        // Un instant par élément, sinon on revient à l'apparition échelonnée.
+        .map((x) => (x.itemWordIds && x.itemWordIds.length !== x.items.length ? { ...x, itemWordIds: null } : x))
     : [];
 
   const e = s.export;

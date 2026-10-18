@@ -27,3 +27,12 @@ describe("taille des titres de scène : le mot le plus long tient dans la zone",
     assert.ok(fitTitleSize("mot", 100, 0, "Archivo", false) >= 0);
   });
 });
+
+describe("taille des éléments de liste (une ligne imposée)", () => {
+  it("tout le texte doit tenir sur la ligne, pas seulement le mot le plus long", () => {
+    const words = fitTitleSize("Votre savoir-faire", 60, 500, "Isometra", false);
+    const line = fitTitleSize("Votre savoir-faire", 60, 500, "Isometra", false, true);
+    assert.ok(line < words);
+    assert.ok(18 * charWidthEm("Isometra", false) * line <= 500 + 1e-6);
+  });
+});

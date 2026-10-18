@@ -91,3 +91,16 @@ Tests réellement exécutés : `npm test` 368/368 (dont 6 nouveaux tests de non-
    9:16 empilé.
 Aucune ne demande de dépendance ni de second moteur ; les 3, 4 et 5 demandent un nouveau type de mise en page
 (données de scène) et la 1 un champ optionnel : à valider avant développement.
+
+## 8. Suite (18/10) — Énumération synchronisée livrée
+- Modèle « Énumération synchronisée » (Explications & processus) : propositions courtes (≤ 5 mots) qui se suivent et
+  commencent par le même mot ou par un déterminant → liste ; verbe commun en sous-titre (« Montrez… ») ; chaque
+  élément apparaît au premier mot qui le distingue (champ optionnel `itemWordIds` des scènes → `itemTimes` du plan,
+  suit les coupes ; mot coupé → apparition échelonnée + avertissement). Conseillé en premier dans la bibliothèque.
+- Vérifié sur VIDEO 23 : `workspace/qa/enumeration-2026-10-18/01-a-27s-deux-elements.png` (2 éléments à 27,0 s) et
+  `02-a-30s-cinq-elements.png` (5 éléments à 30,5 s), taille unique pour la liste, dans les marges.
+- Au passage : les éléments de liste n'étaient pas réduits mais coupés par « … » (`textOverflow: ellipsis`) → taille
+  ajustée sur une ligne (`fitTitleSize(…, singleLine)`).
+- Constat : réglages de VIDEO 23 modifiés à 08:46 UTC par l'application d'un profil intégré (silences « personnalisé »,
+  minimum 0,9 s → 0 coupe). Aucun script de cette session ne l'a fait ; non annulé.
+- Esthétique restante : la liste occupe le haut de l'écran 9:16 (bas vide) — à revoir avec la grille.

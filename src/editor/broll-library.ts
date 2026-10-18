@@ -2,7 +2,7 @@
 // suggestion d'après le sens de la phrase. Chaque modèle produit une GraphicScene ordinaire (même
 // rendu, mêmes réglages, rattachée aux mots : elle suit les coupes). Module pur, testé.
 // Suggestion = règles sur le texte (chiffres, dates, lieux, étapes…), pas une compréhension du sens.
-import { THEMATIC_PALETTES } from "./design-system.ts";
+import { type GridId, THEMATIC_PALETTES } from "./design-system.ts";
 import { stableId } from "./math.ts";
 import { SENTENCE_CUES as C, shortPhrase, splitSentences } from "./scene-proposals.ts";
 import type { GraphicScene, SceneEnter, SceneExit, SceneLayout, ScenePresetId, Word } from "./types.ts";
@@ -32,6 +32,8 @@ export type BrollTemplate = {
   paletteId: string;
   enter: SceneEnter;
   exit: SceneExit;
+  /** Grille imposée (sinon choisie automatiquement). */
+  grid?: GridId;
 };
 
 export const BROLL_TEMPLATES: BrollTemplate[] = [
@@ -40,6 +42,7 @@ export const BROLL_TEMPLATES: BrollTemplate[] = [
   { id: "mot-impact", category: "kinetic", name: "Mot-clé percutant", description: "Quelques mots en typographie dynamique, sortie rapide.", intent: "Une affirmation forte, une promesse.", tags: ["mot-clé", "impact", "affirmation", "typographie"], layout: "motCle", preset: "typoDynamique", paletteId: "dr-identite", enter: "revelation", exit: "rapide" },
   { id: "phrase-editoriale", category: "kinetic", name: "Phrase éditoriale", description: "La phrase courte, posée sur fond crème, beaucoup d'espace.", intent: "Une idée à retenir, une définition.", tags: ["phrase", "citation", "définition", "éditorial"], layout: "phrase", preset: "editorialBlanc", paletteId: "dr-editorial", enter: "fondu", exit: "fondu" },
   { id: "etapes", category: "processus", name: "Étapes numérotées", description: "Jusqu'à quatre étapes qui apparaissent l'une après l'autre.", intent: "Une méthode, une suite d'actions.", tags: ["étapes", "méthode", "processus", "liste", "comment"], layout: "etapes", preset: "information", paletteId: "dr-technologie", enter: "montee", exit: "fondu" },
+  { id: "enumeration", category: "processus", name: "Énumération synchronisée", description: "Les éléments d'une liste apparaissent un à un, au moment où ils sont prononcés.", intent: "Une liste dite à voix haute : produits, services, arguments.", tags: ["liste", "énumération", "produits", "services", "arguments", "synchronisé"], layout: "etapes", preset: "information", paletteId: "dr-identite", enter: "fondu", exit: "fondu", grid: "baseline" },
   { id: "chronologie", category: "processus", name: "Chronologie", description: "Dates alignées sur un axe.", intent: "Un parcours, une histoire datée.", tags: ["dates", "années", "histoire", "parcours"], layout: "etapes", preset: "chronologie", paletteId: "dr-documentaire", enter: "montee", exit: "fondu" },
   { id: "lieu", category: "cartes", name: "Lieu et contexte", description: "Le nom du lieu ou de l'établissement, avec son image locale si elle existe.", intent: "Situer : une ville, une école, une entreprise.", tags: ["lieu", "ville", "école", "entreprise", "carte"], layout: "carte", preset: "carteIllustree", paletteId: "dr-documentaire", enter: "fondu", exit: "fondu" },
   { id: "bandeau-nom", category: "cartes", name: "Bandeau nom", description: "Nom en bandeau, le visage reste visible.", intent: "Présenter la personne qui parle.", tags: ["nom", "présentation", "bandeau", "intervenant"], layout: "nom", preset: "premiumSombre", paletteId: "dr-identite", enter: "revelation", exit: "fondu" },
@@ -106,6 +109,58 @@ export const sentenceAt = (words: Word[], srcSec: number): Word[] | null => {
 
 const textOf = (words: Word[]) => words.map((w) => w.text).join(" ");
 
+// ---------- Énumération synchronisée ----------
+/** Propositions de la transcription : limites sur ponctuation, pause ≥ 0,3 s ou majuscule qui ouvre une proposition (pas après un sigle). */
+export const clauses = (words: Word[]): Word[][] => {
+  const out: Word[][] = [];
+  words.forEach((w, i) => {
+    const prev = words[i - 1];
+    const acronym = !!prev && /^\p{Lu}{2,}$/u.test(prev.text);
+    // Une proposition peut s'ouvrir sur une majuscule ou un sigle (« DR Studio ») ; jamais au milieu d'un sigle.
+    const cut = !prev || w.start - prev.end >= 0.3 || /[,;:.!?]$/.test(prev.text) || (!acronym && /^\p{Lu}/u.test(w.text));
+    if (cut) out.push([]);
+    out.at(-1)!.push(w);
+  });
+  return out;
+};
+
+const DETERMINERS = new Set(["le", "la", "les", "l'", "un", "une", "des", "du", "votre", "vos", "ton", "ta", "tes", "notre", "nos", "son", "sa", "ses", "leur", "leurs", "mon", "ma", "mes"]);
+const lead = (c: Word[]) => c[0].text.toLocaleLowerCase("fr-FR").replace(/[.,;:!?«»"]/g, "");
+export const MAX_ENUM_ITEMS = 6;
+const MAX_ITEM_WORDS = 5;
+
+/**
+ * Énumération prononcée autour de l'instant t : au moins deux propositions courtes (≤ 5 mots) qui se suivent
+ * et commencent par le même mot (« montrez votre équipe, montrez vos produits… ») ou toutes par un
+ * déterminant (« votre équipe, vos produits, vos locaux »). Règle sur le texte, pas une compréhension du sens.
+ */
+export const enumerationAt = (words: Word[], srcSec: number): Word[][] | null => {
+  const cs = clauses(words);
+  const at = cs.findIndex((c, i) => srcSec >= c[0].start - 1e-6 && srcSec < (cs[i + 1]?.[0].start ?? Infinity));
+  if (at < 0) return null;
+  const fits = (c: Word[]) => c.length <= MAX_ITEM_WORDS && c.length >= 1;
+  const sameKind = (a: Word[], b: Word[]) => lead(a) === lead(b) || (DETERMINERS.has(lead(a)) && DETERMINERS.has(lead(b)));
+  if (!fits(cs[at])) return null;
+  let from = at;
+  let to = at;
+  while (from > 0 && fits(cs[from - 1]) && sameKind(cs[from - 1], cs[at])) from--;
+  while (to < cs.length - 1 && fits(cs[to + 1]) && sameKind(cs[to + 1], cs[at])) to++;
+  const group = cs.slice(from, to + 1).slice(0, MAX_ENUM_ITEMS);
+  return group.length >= 2 ? group : null;
+};
+
+/** Contenu d'une énumération : verbe commun en sous-titre (« Montrez »), éléments sans ce mot répété. */
+const enumerationContent = (group: Word[][]): Content & { itemWordIds: string[] } => {
+  const common = group.every((c) => lead(c) === lead(group[0])) && !DETERMINERS.has(lead(group[0])) && group.every((c) => c.length >= 2);
+  const items = group.map((c) => {
+    const ws = common ? c.slice(1) : c;
+    const t = textOf(ws).replace(/[\s,;:.]+$/, "");
+    return t.charAt(0).toLocaleUpperCase("fr-FR") + t.slice(1);
+  });
+  const subtitle = common ? `${group[0][0].text.replace(/[.,;:]+$/, "").replace(/^./, (x) => x.toLocaleUpperCase("fr-FR"))}…` : "";
+  return { title: "", subtitle, items, itemWordIds: group.map((c) => (common ? c[1] : c[0]).id) };
+};
+
 /** Modèles conseillés pour une phrase, du plus pertinent au moins pertinent, avec la règle appliquée. */
 export const suggestTemplates = (text: string): { id: string; reason: string }[] => {
   const out: { id: string; reason: string }[] = [];
@@ -135,7 +190,11 @@ type Content = Pick<GraphicScene, "title" | "subtitle" | "items">;
  * pas » en « ne décident » inverse le sens). Si la phrase ne contient pas ce que le modèle montre, ou si elle
  * est trop longue pour la mise en page, on renvoie la raison au lieu d'une scène approximative.
  */
-const contentFor = (t: BrollTemplate, text: string): Content | { reason: string } => {
+const contentFor = (t: BrollTemplate, text: string, words: Word[] = []): (Content & { itemWordIds?: string[] }) | { reason: string } => {
+  if (t.id === "enumeration") {
+    const group = words.length ? enumerationAt(words, words[0].start) : null;
+    return group ? enumerationContent(group) : { reason: "Aucune énumération prononcée ici (au moins deux éléments courts qui se suivent)." };
+  }
   const tooLong = (n: number) => ({ reason: `Phrase trop longue pour ce modèle (plus de ${n} mots) : choisissez un passage plus court.` });
   switch (t.layout) {
     case "chiffre": {
@@ -179,7 +238,7 @@ const contentFor = (t: BrollTemplate, text: string): Content | { reason: string 
 
 /** Le modèle peut-il illustrer ce passage ? null si oui, sinon la raison (affichée dans la bibliothèque). */
 export const templateUnfitReason = (t: BrollTemplate, words: Word[]): string | null => {
-  const c = contentFor(t, textOf(words));
+  const c = contentFor(t, textOf(words), words);
   return "reason" in c ? c.reason : null;
 };
 
@@ -188,7 +247,7 @@ export const templateUnfitReason = (t: BrollTemplate, words: Word[]): string | n
  * Fond uni : la palette thématique du modèle n'est pas remplacée par le dégradé du projet.
  */
 export const sceneFromTemplate = (t: BrollTemplate, words: Word[]): GraphicScene | null => {
-  const c = contentFor(t, textOf(words));
+  const c = contentFor(t, textOf(words), words);
   if ("reason" in c) return null;
   const palette = THEMATIC_PALETTES.find((p) => p.id === t.paletteId)?.palette ?? null;
   return {
@@ -205,5 +264,10 @@ export const sceneFromTemplate = (t: BrollTemplate, words: Word[]): GraphicScene
     enter: t.enter,
     exit: t.exit,
     gradient: "uni",
+    ...(t.grid ? { grid: t.grid } : {}),
   };
 };
+
+/** Mots que le modèle illustre autour de l'instant t : l'énumération entière pour ce modèle, sinon le passage. */
+export const passageFor = (t: BrollTemplate, words: Word[], srcSec: number): Word[] | null =>
+  (t.id === "enumeration" ? enumerationAt(words, srcSec)?.flat() : null) ?? sentenceAt(words, srcSec);

@@ -189,7 +189,19 @@ export const planScenes = (g: GraphicsSettings, words: Word[], tl: Timeline, tot
       for (const p of paletteProblems(style.palette)) warnings.push(`Scène « ${label} » : ${p}.`);
     }
     const grid = !fullScreen ? "hierarchique" : (s.grid ?? pickGrid({ layout: s.layout, items: s.items.length, hasTitle: !!s.title, hasMedia: !!s.media, durationSec: end - start, landscape: frame.width > frame.height * 1.2, preset: style.preset, enter: s.enter }));
-    placed.push({ id: s.id, layout: s.layout, title: s.title, subtitle: s.subtitle, items: s.items, media: s.media, start, duration: end - start, fullScreen, captionsBand: null, style, enter: s.enter, exit: s.exit, background, grid });
+    // Énumération synchronisée : chaque élément apparaît quand son mot est prononcé (dans le montage).
+    let itemTimes: number[] | null = null;
+    if (s.itemWordIds && s.itemWordIds.length === s.items.length && s.items.length) {
+      const times = s.itemWordIds.map((id) => {
+        const w = byId.get(id);
+        const iv = w ? mapInterval(tl, w.start, w.end) : null;
+        return iv ? Math.max(0, iv.start - start) : null;
+      });
+      // Un mot coupé ou absent : apparition échelonnée pour toute la liste (pas de trou dans la liste).
+      if (times.every((x): x is number => x !== null)) itemTimes = times;
+      else warnings.push(`Scène « ${label} » : un élément de l'énumération a été coupé ; apparition échelonnée.`);
+    }
+    placed.push({ id: s.id, layout: s.layout, title: s.title, subtitle: s.subtitle, items: s.items, media: s.media, start, duration: end - start, fullScreen, captionsBand: null, style, enter: s.enter, exit: s.exit, background, grid, itemTimes });
   }
   placed.sort((x, y) => x.start - y.start || x.id.localeCompare(y.id));
   const out: PlannedScene[] = [];
@@ -277,8 +289,9 @@ export const keepNumbersTogether = (title: string) => title.replace(/(\d)[ \u202
  * Taille d'un titre : la taille voulue, réduite si besoin pour que le mot le plus long tienne sur une ligne
  * dans la largeur disponible (marge de 6 % pour l'interlettrage et l'arrondi). Ne grossit jamais un titre.
  */
-export const fitTitleSize = (title: string, preferredPx: number, availableWidthPx: number, family: string, uppercase: boolean) => {
-  const tokens = keepNumbersTogether(title).split(/[ \t\r\n]+/).filter(Boolean);
+export const fitTitleSize = (title: string, preferredPx: number, availableWidthPx: number, family: string, uppercase: boolean, singleLine = false) => {
+  // Une ligne imposée (liste d'étapes) : c'est le texte entier qui doit tenir, pas seulement son mot le plus long.
+  const tokens = singleLine ? [title.trim()].filter(Boolean) : keepNumbersTogether(title).split(/[ \t\r\n]+/).filter(Boolean);
   if (!tokens.length) return preferredPx;
   const longest = Math.max(...tokens.map((w) => [...w].length));
   const fit = (Math.max(0, availableWidthPx) * 0.94) / (longest * charWidthEm(family, uppercase));
@@ -309,6 +322,18 @@ export const sceneEnvelope = (t: number, durationSec: number, enter: PlannedScen
   const reveal = easeOut((t - index * staggerSec) / Math.max(1e-3, inSec));
   return { opacity: Math.max(0, Math.min(1, opacity)), reveal };
 };
+
+/**
+ * Progression d'apparition de l'élément n° i d'une liste : à son instant prononcé si la scène en a un
+ * (énumération synchronisée), sinon échelonnée comme avant (index + 1). Une fois apparu, il reste affiché.
+ */
+export const itemReveal = (t: number, i: number, scene: Pick<PlannedScene, "duration" | "enter" | "exit" | "itemTimes">) => {
+  const at = scene.itemTimes?.[i];
+  if (at === undefined) return sceneEnvelope(t, scene.duration, scene.enter, scene.exit, i + 1).reveal;
+  return easeOut((t - at) / ITEM_REVEAL_SEC);
+};
+/** Durée d'apparition d'un élément synchronisé sur la parole. */
+export const ITEM_REVEAL_SEC = 0.3;
 
 /** Couleur lisible pour un texte secondaire : la couleur voulue si son contraste suffit (4,5:1), sinon celle du texte. */
 export const readableOn = (wanted: string, background: string, fallback: string) => ((contrastRatio(wanted, background) ?? 0) >= 4.5 ? wanted : fallback);
