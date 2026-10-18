@@ -1,7 +1,7 @@
 // Scènes graphiques : presets, palettes, lisibilité et placement dans le montage.
 // Module pur et déterministe : mêmes réglages → mêmes scènes, dans l'aperçu comme à l'export.
 import { contrastRatio } from "./color.ts";
-import { GRADIENTS, GRAPHIC_PALETTES, gradientCss, pickGrid, textOnGradient } from "./design-system.ts";
+import { GRADIENTS, GRAPHIC_PALETTES, THEMATIC_PALETTES, gradientCss, pickGrid, textOnGradient } from "./design-system.ts";
 
 /** Mises en page qui reçoivent le dégradé du projet ; les autres restent sobres (fond uni). */
 export const GRADIENT_LAYOUTS = new Set(["titre", "chiffre", "motCle"]);
@@ -102,6 +102,8 @@ export const SCENE_PALETTES: { id: string; label: string; palette: ScenePalette 
   { id: "blanc-marine", label: "Blanc et marine", palette: SCENE_PRESETS.carteIllustree.palette },
   { id: "ardoise-corail", label: "Ardoise et corail", palette: { background: "#23272F", text: "#F3F1EC", accent: "#E8735A", secondary: "#9AA3B0" } },
   { id: "olive-lin", label: "Olive et lin", palette: { background: "#ECE6D8", text: "#2B2A22", accent: "#5E6B2E", secondary: "#8A8270" } },
+  // Palettes thématiques DR STUDIO (identité bleu nuit / jaune).
+  ...THEMATIC_PALETTES.map((p) => ({ id: p.id, label: p.name, palette: p.palette })),
   // Palettes graphiques du système de design (rôles calculés par contraste).
   ...GRAPHIC_PALETTES.map((p) => ({ id: p.id, label: p.name, palette: p.palette })),
 ];

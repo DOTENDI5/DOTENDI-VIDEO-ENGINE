@@ -152,6 +152,22 @@ export const GRAPHIC_PALETTES: GraphicPalette[] = [
   gp("graphique-08", "Graphique 08 — Forest, Yippie Yellow, Orange Popsicle", [{ name: "Pitch Black Forest", hex: "#012F25" }, { name: "Yippie Ya Yellow", hex: "#FAF2A0" }, { name: "Orange Popsicle", hex: "#FC7D14" }]),
 ];
 
+/**
+ * Palettes thématiques DR STUDIO : rôles posés à la main autour de l'identité bleu nuit / jaune, puis
+ * vérifiés par les tests (texte ≥ 7:1, accent ≥ 4,5:1, secondaire décoratif ≥ 2:1 sur le fond ; aucune teinte rose).
+ */
+export type ThematicPalette = { id: string; name: string; theme: string; usage: string; palette: ScenePalette };
+export const THEMATIC_PALETTES: ThematicPalette[] = [
+  { id: "dr-identite", name: "DR STUDIO — Marine et jaune", theme: "Identité", usage: "Signature de marque, intros, appels à l'action", palette: { background: "#0A1F44", text: "#FFFFFF", accent: "#FFD23F", secondary: "#9AA3B2" } },
+  { id: "dr-editorial", name: "Éditorial — Crème, marine, or", theme: "Éditorial", usage: "Citations, chapitres, articles", palette: { background: "#F6F3EC", text: "#0A1F44", accent: "#8A6100", secondary: "#C9A227" } },
+  { id: "dr-corporate", name: "Corporate — Blanc, marine, cobalt", theme: "Corporate", usage: "Présentations d'entreprise, organigrammes", palette: { background: "#FFFFFF", text: "#0A1F44", accent: "#1D4ED8", secondary: "#C9A227" } },
+  { id: "dr-luxe", name: "Luxe — Encre, ivoire, or", theme: "Luxe", usage: "Marques premium, lancements", palette: { background: "#0B0F17", text: "#F5EFE0", accent: "#D4AF37", secondary: "#6B7A99" } },
+  { id: "dr-documentaire", name: "Documentaire — Ardoise, lin, ocre", theme: "Documentaire", usage: "Contexte, dates, lieux, témoignages", palette: { background: "#1E2328", text: "#EDE6D6", accent: "#E0B04B", secondary: "#7D8A80" } },
+  { id: "dr-finance", name: "Finance — Marine, vert, jaune", theme: "Finance", usage: "Chiffres, hausses, comparaisons", palette: { background: "#0A1F44", text: "#FFFFFF", accent: "#4ADE80", secondary: "#FFD23F" } },
+  { id: "dr-technologie", name: "Technologie — Nuit, cyan, jaune", theme: "Technologie", usage: "Logiciels, interfaces, processus", palette: { background: "#061229", text: "#E6F1FF", accent: "#38BDF8", secondary: "#FFD23F" } },
+  { id: "dr-narration", name: "Narration — Nuit, sable, ambre", theme: "Narration", usage: "Histoires, transitions, moments forts", palette: { background: "#10172A", text: "#F8F4EA", accent: "#F59E0B", secondary: "#64748B" } },
+];
+
 // ---------- Dégradés (fonds de scène) ----------
 export type GradientPreset = { id: string; name: string; stops: string[]; kind: "lineaire" | "radial"; angleDeg: number };
 export const GRADIENTS: GradientPreset[] = [

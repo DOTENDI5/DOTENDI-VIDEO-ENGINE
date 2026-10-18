@@ -6,6 +6,7 @@ import {
   CAPTION_PALETTES,
   GRADIENTS,
   GRAPHIC_PALETTES,
+  THEMATIC_PALETTES,
   GRID_IDS,
   REQUESTED_FONTS,
   applyCaptionPalette,
@@ -192,5 +193,35 @@ describe("système de design : dans le plan de montage", () => {
     assert.deepEqual(denoiseNeed(b, main, true), denoiseNeed(a, main, true));
     // La demande de transcription ne dépend que de la vidéo, du modèle, du mode, de la langue et de l'amorce
     // (TranscriptionRequest, src/editor/transcription-mode.ts) : aucun réglage visuel n'en fait partie.
+  });
+});
+
+describe("palettes thématiques DR STUDIO", () => {
+  const hue = (hex: string) => {
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+    const max = Math.max(r, g, b);
+    const d = max - Math.min(r, g, b);
+    if (d < 0.08) return null; // gris : pas de teinte
+    const h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    return (h * 60 + 360) % 360;
+  };
+  it("couvre les sept thèmes demandés plus l'identité", () => {
+    assert.deepEqual(THEMATIC_PALETTES.map((p) => p.theme), ["Identité", "Éditorial", "Corporate", "Luxe", "Documentaire", "Finance", "Technologie", "Narration"]);
+  });
+  it("lisibilité : texte ≥ 7:1, accent ≥ 4,5:1, secondaire décoratif ≥ 2:1", () => {
+    for (const { id, palette: p } of THEMATIC_PALETTES) {
+      assert.ok(contrastRatio(p.text, p.background)! >= 7, `${id} texte`);
+      assert.ok(contrastRatio(p.accent, p.background)! >= 4.5, `${id} accent`);
+      assert.ok(contrastRatio(p.secondary, p.background)! >= 2, `${id} secondaire`);
+    }
+  });
+  it("aucune teinte rose ou magenta", () => {
+    for (const { id, palette } of THEMATIC_PALETTES) for (const c of Object.values(palette)) {
+      const h = hue(c);
+      assert.ok(h === null || h < 290 || h > 350, `${id} ${c} (${h})`);
+    }
+  });
+  it("proposées dans les palettes de scènes", () => {
+    for (const p of THEMATIC_PALETTES) assert.ok(SCENE_PALETTES.some((s) => s.id === p.id));
   });
 });

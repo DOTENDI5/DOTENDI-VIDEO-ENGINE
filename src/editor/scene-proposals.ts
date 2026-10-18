@@ -242,3 +242,6 @@ export const proposeScenes = (words: Word[], tl: Timeline, media: MediaCandidate
       };
     });
 };
+
+/** Indices de sens partagés avec la bibliothèque B-roll (mêmes règles, une seule définition). */
+export const SENTENCE_CUES = { intro: INTRO, place: PLACE, year: YEAR, number: NUMBER, step: STEP, conclusion: CONCLUSION, definition: DEFINITION, strong: STRONG, emotion: EMOTION };

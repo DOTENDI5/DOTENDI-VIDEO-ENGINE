@@ -1,0 +1,162 @@
+// Bibliothèque B-roll graphique : modèles de scènes classés par catégorie, recherche, filtres et
+// suggestion d'après le sens de la phrase. Chaque modèle produit une GraphicScene ordinaire (même
+// rendu, mêmes réglages, rattachée aux mots : elle suit les coupes). Module pur, testé.
+// Suggestion = règles sur le texte (chiffres, dates, lieux, étapes…), pas une compréhension du sens.
+import { THEMATIC_PALETTES } from "./design-system.ts";
+import { stableId } from "./math.ts";
+import { SENTENCE_CUES as C, shortPhrase, splitSentences } from "./scene-proposals.ts";
+import type { GraphicScene, SceneEnter, SceneExit, SceneLayout, ScenePresetId, Word } from "./types.ts";
+
+export type BrollCategoryId = "data" | "kinetic" | "processus" | "produit" | "cartes" | "ui" | "transitions";
+
+export const BROLL_CATEGORIES: { id: BrollCategoryId; label: string; available: boolean; note?: string }[] = [
+  { id: "data", label: "Data & chiffres", available: true },
+  { id: "kinetic", label: "Kinetic Typography", available: true },
+  { id: "processus", label: "Explications & processus", available: true },
+  { id: "produit", label: "Produit & 3D", available: false, note: "Pas encore disponible : demande une mise en page produit (image détourée) ; la 3D temps réel est écartée (pas de GPU)." },
+  { id: "cartes", label: "Cartes & contextes", available: true },
+  { id: "ui", label: "UI & technologie", available: false, note: "Pas encore disponible : demande une mise en page « fenêtre d'interface » à créer." },
+  { id: "transitions", label: "Transitions éditoriales", available: true },
+];
+
+export type BrollTemplate = {
+  id: string;
+  category: BrollCategoryId;
+  name: string;
+  description: string;
+  /** Intention visuelle : quand l'utiliser. */
+  intent: string;
+  tags: string[];
+  layout: SceneLayout;
+  preset: ScenePresetId;
+  paletteId: string;
+  enter: SceneEnter;
+  exit: SceneExit;
+};
+
+export const BROLL_TEMPLATES: BrollTemplate[] = [
+  { id: "chiffre-cle", category: "data", name: "Chiffre clé", description: "Le chiffre en très grand, la phrase courte dessous.", intent: "Un résultat, un prix, un pourcentage prononcé.", tags: ["chiffre", "statistique", "pourcentage", "prix", "résultat"], layout: "chiffre", preset: "information", paletteId: "dr-finance", enter: "montee", exit: "fondu" },
+  { id: "chiffre-premium", category: "data", name: "Chiffre premium", description: "Chiffre révélé sur fond encre, accent or.", intent: "Un chiffre de prestige (années d'expérience, clients).", tags: ["chiffre", "luxe", "expérience", "clients"], layout: "chiffre", preset: "premiumSombre", paletteId: "dr-luxe", enter: "revelation", exit: "fondu" },
+  { id: "mot-impact", category: "kinetic", name: "Mot-clé percutant", description: "Quelques mots en typographie dynamique, sortie rapide.", intent: "Une affirmation forte, une promesse.", tags: ["mot-clé", "impact", "affirmation", "typographie"], layout: "motCle", preset: "typoDynamique", paletteId: "dr-identite", enter: "revelation", exit: "rapide" },
+  { id: "phrase-editoriale", category: "kinetic", name: "Phrase éditoriale", description: "La phrase courte, posée sur fond crème, beaucoup d'espace.", intent: "Une idée à retenir, une définition.", tags: ["phrase", "citation", "définition", "éditorial"], layout: "phrase", preset: "editorialBlanc", paletteId: "dr-editorial", enter: "fondu", exit: "fondu" },
+  { id: "etapes", category: "processus", name: "Étapes numérotées", description: "Jusqu'à quatre étapes qui apparaissent l'une après l'autre.", intent: "Une méthode, une suite d'actions.", tags: ["étapes", "méthode", "processus", "liste", "comment"], layout: "etapes", preset: "information", paletteId: "dr-technologie", enter: "montee", exit: "fondu" },
+  { id: "chronologie", category: "processus", name: "Chronologie", description: "Dates alignées sur un axe.", intent: "Un parcours, une histoire datée.", tags: ["dates", "années", "histoire", "parcours"], layout: "etapes", preset: "chronologie", paletteId: "dr-documentaire", enter: "montee", exit: "fondu" },
+  { id: "lieu", category: "cartes", name: "Lieu et contexte", description: "Le nom du lieu ou de l'établissement, avec son image locale si elle existe.", intent: "Situer : une ville, une école, une entreprise.", tags: ["lieu", "ville", "école", "entreprise", "carte"], layout: "carte", preset: "carteIllustree", paletteId: "dr-documentaire", enter: "fondu", exit: "fondu" },
+  { id: "bandeau-nom", category: "cartes", name: "Bandeau nom", description: "Nom en bandeau, le visage reste visible.", intent: "Présenter la personne qui parle.", tags: ["nom", "présentation", "bandeau", "intervenant"], layout: "nom", preset: "premiumSombre", paletteId: "dr-identite", enter: "revelation", exit: "fondu" },
+  { id: "titre-chapitre", category: "transitions", name: "Titre de chapitre", description: "Titre plein écran qui ouvre une nouvelle partie.", intent: "Changer de sujet, annoncer une partie.", tags: ["titre", "chapitre", "transition", "partie"], layout: "titre", preset: "editorialBlanc", paletteId: "dr-narration", enter: "fondu", exit: "fondu" },
+  { id: "question", category: "transitions", name: "Question au spectateur", description: "La question seule, en grand.", intent: "Relancer l'attention avant une réponse.", tags: ["question", "relance", "transition"], layout: "phrase", preset: "typoDynamique", paletteId: "dr-narration", enter: "revelation", exit: "fondu" },
+];
+
+const fold = (s: string) => s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+
+/** Recherche (sans accents, sur nom, description, intention et mots-clés) et filtre par catégorie. */
+export const searchTemplates = (query: string, category: BrollCategoryId | null = null): BrollTemplate[] => {
+  const terms = fold(query).split(/\s+/).filter(Boolean);
+  return BROLL_TEMPLATES.filter((t) => (!category || t.category === category) && terms.every((q) => fold([t.name, t.description, t.intent, ...t.tags].join(" ")).includes(q)));
+};
+
+export const MAX_SCENE_WORDS = 14;
+
+/** Bloc qui contient l'instant t (ou le plus proche qui précède). */
+const blockAt = (blocks: Word[][], srcSec: number): Word[] | null => {
+  let best: Word[] | null = null;
+  for (const b of blocks) {
+    if (b[0].start <= srcSec + 1e-6) best = b;
+    if (srcSec < b.at(-1)!.end) break;
+  }
+  return best ?? blocks[0] ?? null;
+};
+
+/**
+ * Phrase de la transcription qui contient l'instant source t (ou la plus proche qui précède).
+ * Transcription peu ponctuée (fréquent avec whisper) : une « phrase » peut couvrir toute la vidéo. Au-delà
+ * de MAX_SCENE_WORDS, on redécoupe sur des limites faibles (pause ≥ 0,3 s, virgule, majuscule qui ouvre
+ * une proposition), puis on borne à MAX_SCENE_WORDS mots autour de la tête de lecture.
+ */
+export const sentenceAt = (words: Word[], srcSec: number): Word[] | null => {
+  const sentence = blockAt(splitSentences(words).map((s) => s.words), srcSec);
+  if (!sentence || sentence.length <= MAX_SCENE_WORDS) return sentence;
+  const chunks: Word[][] = [[]];
+  sentence.forEach((w, i) => {
+    const prev = sentence[i - 1];
+    const weak = prev && (w.start - prev.end >= 0.3 || /[,;:]$/.test(prev.text) || /^\p{Lu}\p{Ll}/u.test(w.text));
+    if (weak && chunks.at(-1)!.length) chunks.push([]);
+    chunks.at(-1)!.push(w);
+  });
+  const chunk = blockAt(chunks, srcSec)!;
+  if (chunk.length <= MAX_SCENE_WORDS) return chunk;
+  const i = Math.max(0, chunk.findIndex((w) => srcSec < w.end));
+  const from = Math.min(Math.max(0, i - 4), chunk.length - MAX_SCENE_WORDS);
+  return chunk.slice(from, from + MAX_SCENE_WORDS);
+};
+
+const textOf = (words: Word[]) => words.map((w) => w.text).join(" ");
+
+/** Modèles conseillés pour une phrase, du plus pertinent au moins pertinent, avec la règle appliquée. */
+export const suggestTemplates = (text: string): { id: string; reason: string }[] => {
+  const out: { id: string; reason: string }[] = [];
+  const add = (id: string, reason: string) => out.some((o) => o.id === id) || out.push({ id, reason });
+  if (C.intro.test(text)) add("bandeau-nom", "Présentation d'une personne.");
+  if (C.place.test(text)) add("lieu", "Lieu ou établissement nommé.");
+  if ((text.match(new RegExp(C.year.source, "g")) ?? []).length >= 2) add("chronologie", "Plusieurs dates.");
+  const num = text.match(C.number);
+  if (num && /\d/.test(num[0])) add("chiffre-cle", `Chiffre prononcé (« ${num[0].trim()} »).`);
+  if (C.step.test(text) || /\b(étapes?|méthode|comment)\b/i.test(text)) add("etapes", "Méthode ou suite d'actions.");
+  if (/\?["»”]?\s*$/.test(text)) add("question", "Question posée au spectateur.");
+  if (C.definition.test(text) || C.conclusion.test(text)) add("phrase-editoriale", "Définition ou conclusion à retenir.");
+  if (C.strong.test(text)) add("mot-impact", "Affirmation forte.");
+  // Repli : une phrase éditoriale sobre plutôt qu'un effet gratuit.
+  add("phrase-editoriale", "Aucun indice précis : mise en avant sobre de la phrase.");
+  return out;
+};
+
+/** Contenu tiré de la phrase pour un modèle : on n'invente rien, on reprend les mots prononcés. */
+const contentFor = (t: BrollTemplate, text: string): Pick<GraphicScene, "title" | "subtitle" | "items"> => {
+  const short = (n: number) => shortPhrase(text, n) ?? text.split(/\s+/).slice(0, n).join(" ");
+  switch (t.layout) {
+    case "chiffre": {
+      const num = text.match(C.number);
+      const value = num && /\d/.test(num[0]) ? num[0].trim() : "";
+      return { title: value || short(3), subtitle: shortPhrase(value ? text.replace(num![0], " ").replace(/\s+/g, " ") : text, 8) ?? "", items: [] };
+    }
+    case "etapes": {
+      const years = [...new Set(text.match(new RegExp(C.year.source, "g")) ?? [])];
+      if (t.id === "chronologie" && years.length) return { title: "", subtitle: short(8), items: years.slice(0, 4) };
+      const parts = text.split(/,|;|\bpuis\b|\bensuite\b|\bet enfin\b|\benfin\b/i).map((p) => shortPhrase(p, 5)).filter((p): p is string => !!p);
+      return { title: "", subtitle: "", items: parts.slice(0, 4) };
+    }
+    case "nom": {
+      const m = text.match(C.intro);
+      return { title: m?.[1] ?? short(3), subtitle: "", items: [] };
+    }
+    case "carte": {
+      const m = text.match(C.place);
+      return { title: m ? `${m[1][0].toUpperCase()}${m[1].slice(1)} ${m[2]}` : short(4), subtitle: "", items: [] };
+    }
+    case "motCle":
+      return { title: short(5), subtitle: "", items: [] };
+    case "titre":
+      return { title: short(5), subtitle: "", items: [] };
+    default:
+      return { title: short(t.id === "question" ? 10 : 8), subtitle: "", items: [] };
+  }
+};
+
+/** Scène prête à prévisualiser ou insérer, rattachée aux mots de la phrase. */
+export const sceneFromTemplate = (t: BrollTemplate, words: Word[]): GraphicScene => {
+  const palette = THEMATIC_PALETTES.find((p) => p.id === t.paletteId)?.palette ?? null;
+  return {
+    id: stableId("lib", t.id, words[0].id, words.at(-1)!.id),
+    proposalId: null,
+    layout: t.layout,
+    preset: t.preset,
+    ...contentFor(t, textOf(words)),
+    media: null,
+    fromWordId: words[0].id,
+    toWordId: words.at(-1)!.id,
+    keepFace: false,
+    palette,
+    enter: t.enter,
+    exit: t.exit,
+  };
+};

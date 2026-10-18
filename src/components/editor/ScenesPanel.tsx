@@ -9,6 +9,7 @@ import { type ProjectState, fmtTime } from "./api";
 import { Badge, Button, ColorInput, Row, Section, Select, TextInput, Toggle } from "./ui";
 import { GRADIENTS, GRIDS, GRID_IDS, type GridId } from "../../editor/design-system";
 import { GradientPicker, PaletteChips } from "./DesignSwatches";
+import { BrollLibrary } from "./BrollLibrary";
 
 type Upd = (fn: (s: ProjectSettings) => ProjectSettings) => void;
 
@@ -35,7 +36,7 @@ const COLOR_FIELDS: { key: keyof ScenePalette; label: string }[] = [
 ];
 
 /** Scènes graphiques : propositions à valider, scènes retenues modifiables, style du projet. */
-export const ScenesPanel: React.FC<{ s: ProjectSettings; set: Upd; state: ProjectState; plan: EditPlan | null; catalog: AssetEntry[] | null; onSeek: (editSec: number) => void; preview: GraphicScene | null; onPreview: (scene: GraphicScene | null, editSec?: number) => void }> = ({ s, set, state, plan, catalog, onSeek, preview, onPreview }) => {
+export const ScenesPanel: React.FC<{ s: ProjectSettings; set: Upd; state: ProjectState; plan: EditPlan | null; catalog: AssetEntry[] | null; onSeek: (editSec: number) => void; preview: GraphicScene | null; onPreview: (scene: GraphicScene | null, editSec?: number) => void; currentSrc: number | null }> = ({ s, set, state, plan, catalog, onSeek, preview, onPreview, currentSrc }) => {
   const g = s.graphics;
   const setG = (patch: Partial<typeof g> | ((cur: typeof g) => Partial<typeof g>)) => set((cur) => ({ ...cur, graphics: { ...cur.graphics, ...(typeof patch === "function" ? patch(cur.graphics) : patch) } }));
   const setScene = (id: string, patch: Partial<GraphicScene>) => setG((cur) => ({ scenes: cur.scenes.map((x) => (x.id === id ? { ...x, ...patch } : x)) }));
@@ -100,6 +101,16 @@ export const ScenesPanel: React.FC<{ s: ProjectSettings; set: Upd; state: Projec
         </Button>
         <Toggle label="Pas de doublon avec les sous-titres" hint="Sous-titres masqués pendant une scène qui affiche déjà ce qui est dit" checked={g.dedupeCaptions} onChange={(dedupeCaptions) => setG({ dedupeCaptions })} />
       </Section>
+
+      <BrollLibrary
+        words={words}
+        currentSrc={currentSrc}
+        plan={plan}
+        preview={preview}
+        onPreview={onPreview}
+        inserted={new Set(g.scenes.map((x) => x.id))}
+        onInsert={(scene) => setG((cur) => ({ enabled: true, scenes: [...cur.scenes.filter((x) => x.id !== scene.id), scene] }))}
+      />
 
       <Section title={`Propositions (${open.length})`} hint="Chaque proposition indique la phrase, son intervalle et la règle qui l'a déclenchée. « Garder le visage » enregistre le choix sans afficher de scène.">
         {!state.transcript ? <p className="text-xs text-zinc-400">Transcrivez d&apos;abord la vidéo (onglet Transcription) : les propositions sont calculées à partir des mots et de leurs horodatages.</p> : null}
