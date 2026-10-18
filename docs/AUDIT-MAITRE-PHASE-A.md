@@ -17,7 +17,7 @@ enregistrement automatique (600 ms), export MP4, annuler / rétablir des réglag
 **À vérifier ou absentes** :
 - Pas de timeline visuelle éditable (seulement les bandes Visage et Scènes).
 - Annuler / rétablir : réglages seulement, pas les corrections de transcription ; historique perdu au rechargement.
-- Pas de contrôle qualité automatique de l'export (durée, synchro, niveaux audio).
+- ~~Pas de contrôle qualité de l'export~~ : CORRECTION 18/10 — il existe (`verifyExport` + loudness dans `pipeline.ts`, badge « Fichier vérifié »).
 - Décalage audio constant de −42 à −57 ms par rapport à la source (A et B), préexistant, mesuré à 8 kHz : à confirmer.
 - Essai 2 (18 coupes) de la branche perf : à faire avant toute fusion.
 
