@@ -7,7 +7,7 @@ export type TranscriptionMode = "rapide" | "precis";
 export const TRANSCRIPTION_MODES: Record<TranscriptionMode, { label: string; tradeoff: string; beamSize: number; bestOf: number }> = {
   rapide: {
     label: "Rapide",
-    tradeoff: "Décodage glouton et modèle medium compressé (q5_0) s'il est installé. Nettement plus rapide ; quelques mots rares ou noms propres peuvent être moins bien reconnus. Vérifiez la transcription.",
+    tradeoff: "Décodage glouton et modèle medium compressé (q8_0 au-delà de 10 s d'audio, q5_0 en dessous, selon ceux installés). Nettement plus rapide ; quelques mots rares ou noms propres peuvent être moins bien reconnus. Vérifiez la transcription.",
     beamSize: 1,
     bestOf: 1,
   },

@@ -6,7 +6,7 @@ import { buildEditPlan } from "../editor/plan.ts";
 import { BUILTIN_SFX } from "../editor/sfx.ts";
 import type { EditPlan, MediaRef, SfxAsset, SfxCategory } from "../editor/types.ts";
 import type { JobContext } from "./jobs.ts";
-import { detectSilences, extractSpeechWav, limitPeaks, measureLoudness, normalizeLoudness, probeMedia, verifyExport } from "./media.ts";
+import { detectSilences, encodeAudioAac, extractSpeechWav, limitPeaks, measureLoudness, normalizeLoudness, probeMedia, verifyExport } from "./media.ts";
 import { EXPORTS_DIR, PUBLIC_DIR, UserError, WORKSPACE, safeFileName } from "./paths.ts";
 import { readCatalog } from "../library/catalog-build.ts";
 import { ROLE_TO_CATEGORY } from "../library/classify.ts";
@@ -309,7 +309,8 @@ export const runRender = async (id: string, mode: "apercu" | "final", ctx: JobCo
   const output = uniqueOutput(outDir, name);
   // Le rendu brut va d'abord dans le dossier de travail ; le fichier final reçoit la version traitée.
   await mkdir(p.work, { recursive: true });
-  const raw = path.join(p.work, `rendu-brut-${Date.now()}.mp4`);
+  // Rendu brut en .mov à audio PCM : l'AAC est encodé ensuite par FFmpeg (voir encodeAudioAac, retard de 43 ms évité).
+  const raw = path.join(p.work, `rendu-brut-${Date.now()}.mov`);
   await ctx.log(`rendu ${mode} → ${output} (${plan.width}×${plan.height}, ${plan.durationInFrames} images)`);
 
   const attempt = () =>
@@ -319,6 +320,7 @@ export const runRender = async (id: string, mode: "apercu" | "final", ctx: JobCo
       output: raw,
       mode,
       exportSettings: proj.settings.export,
+      audioCodec: "pcm-16",
       signal: ctx.signal,
       onProgress: (x, m) => ctx.progress(x * 0.9, m),
       onLog: ctx.log,
@@ -363,7 +365,7 @@ export const runRender = async (id: string, mode: "apercu" | "final", ctx: JobCo
       if (!limited) return null;
       await ctx.log(`crête ${rawLoudness.truePeakDb} dBTP > ${a.truePeakDb} dBTP : limiteur appliqué`);
     } else {
-      await copyFile(raw, output);
+      if (!(await encodeAudioAac(raw, output, mode === "final" ? proj.settings.export.audioBitrate : "128k", ctx.signal))) return null;
     }
   } finally {
     // Fichier temporaire créé par ce rendu : supprimé aussi en cas d'échec ou d'annulation.

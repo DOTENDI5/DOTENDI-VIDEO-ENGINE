@@ -100,3 +100,15 @@ describe("zoom de la timeline", () => {
     assert.equal(stepZoom(4, -1), 2);
   });
 });
+
+describe("vue timeline : coupes de début et de fin (audit du 20/10)", () => {
+  // Silence final jusqu'à la fin de la source : le panneau annonçait 1 coupe de plus que la timeline.
+  const plan = buildEditPlan({ ...base, settings: defaultSettings(), silences: [{ start: 2, end: 5 }, { start: 8.5, end: 10 }] });
+  const view = buildTimelineView(plan);
+  it("autant de coupes dans la timeline que de passages retirés, la coupe finale placée à la fin du montage", () => {
+    assert.equal(view.cuts.length, plan.cuts.removed.length);
+    const tail = view.cuts[view.cuts.length - 1];
+    assert.ok(Math.abs(tail.at - view.total) < 1e-9);
+    assert.ok(Math.abs(tail.src.end - plan.cuts.sourceDuration) < 1e-9);
+  });
+});

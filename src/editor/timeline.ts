@@ -51,6 +51,18 @@ export const srcToEdit = (tl: Timeline, t: number): number | null => {
   return Math.min(frame, s.editEndFrame) / tl.fps;
 };
 
+/**
+ * Premier instant CONSERVÉ de l'intervalle source [t, until] → instant du montage ; null si tout l'intervalle est coupé.
+ * Les horodatages de Whisper sont approximatifs : le début d'un mot ou d'une phrase peut tomber dans la marge d'un
+ * silence coupé alors que le mot est bien gardé. srcToEdit(début) déclarait alors toute la phrase « coupée ».
+ */
+export const srcToEditForward = (tl: Timeline, t: number, until: number): number | null => {
+  const direct = srcToEdit(tl, t);
+  if (direct !== null) return direct;
+  const next = tl.segments.find((s) => s.srcStart > t);
+  return next && next.srcStart < until ? next.editStartFrame / tl.fps : null;
+};
+
 /** Instant du montage → instant de la source. */
 export const editToSrc = (tl: Timeline, t: number): number | null => {
   // Arrondi à 1e-6 image : (8979 / 30) * 30 vaut 8978,9999…, ce qui faisait tomber un instant

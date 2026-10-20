@@ -50,12 +50,12 @@ test("bande-son : déterministe, 120 BPM (grosse caisse sur chaque temps), crêt
   assert.equal(wav.length, 44 + 64000);
 });
 
-test("tmix : groupes de sous-images moyennés puis une image gardée sur s ; bornes refusées", () => {
+test("tmix : groupes de sous-images moyennés, une image gardée sur s, audio en AAC FFmpeg ; bornes refusées", () => {
   const args = tmixArgs("in.mp4", "out.mp4", 3, 30);
   const vf = args[args.indexOf("-vf") + 1];
   assert.match(vf, /^tmix=frames=3,/);
   assert.ok(vf.includes("eq(mod(n\\,3)\\,2)"), vf);
-  assert.ok(args.includes("-c:a") && args[args.indexOf("-c:a") + 1] === "copy");
+  assert.equal(args[args.indexOf("-c:a") + 1], "aac", "audio réencodé par FFmpeg (préambule AAC signalé)");
   assert.throws(() => tmixArgs("a", "b", 1, 30));
   assert.throws(() => tmixArgs("a", "b", 2.5, 30));
 });

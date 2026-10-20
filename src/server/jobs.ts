@@ -35,7 +35,7 @@ type Registry = { entries: Map<string, Entry>; heavyRunning: boolean };
 const g = globalThis as typeof globalThis & { __dotendiJobs?: Registry };
 const reg: Registry = (g.__dotendiJobs ??= { entries: new Map(), heavyRunning: false });
 
-/** Une seule tâche lourde (transcription, rendu) à la fois : 16 Go de RAM, GPU intégré. */
+/** Une seule tâche lourde (transcription, rendu) à la fois : 8 Go de RAM (mesuré : 7,9 Go), GPU intégré. */
 const pump = () => {
   if (reg.heavyRunning) return;
   const next = [...reg.entries.values()].filter((e) => e.heavy && e.job.status === "en-attente").sort((a, b) => a.job.createdAt - b.job.createdAt)[0];

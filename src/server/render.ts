@@ -15,6 +15,8 @@ export type RenderRequest = {
   output: string;
   mode: "apercu" | "final";
   exportSettings: ExportSettings;
+  /** "pcm-16" : rendu brut .mov à audio non compressé (AAC encodé ensuite par FFmpeg, sans retard). */
+  audioCodec?: "aac" | "pcm-16";
   signal: AbortSignal;
   onProgress: (p: number, message: string) => void;
   onLog: (m: string) => Promise<void>;
@@ -75,8 +77,9 @@ export const renderPlan = async (r: RenderRequest): Promise<{ output: string; el
     crf: preview ? 28 : r.exportSettings.crf,
     x264Preset: preview ? "veryfast" : r.exportSettings.x264Preset,
     audioBitrate: preview ? "128k" : r.exportSettings.audioBitrate,
+    ...(r.audioCodec ? { audioCodec: r.audioCodec } : {}),
     scale: preview ? r.exportSettings.previewScale : 1,
-    // Moitié des cœurs : laisse de la marge au système (16 Go de RAM, GPU intégré).
+    // Moitié des cœurs : laisse de la marge au système (8 Go de RAM, GPU intégré ; mémoire libre mesurée à 0,37 Go au plus bas pendant un export à 2 onglets le 20/10).
     concurrency: Math.max(1, Math.floor(os.cpus().length / 2)),
   };
 

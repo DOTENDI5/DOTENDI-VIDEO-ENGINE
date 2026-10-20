@@ -2,7 +2,7 @@
 import { Player, type PlayerRef } from "@remotion/player";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { buildEditPlan } from "../../editor/plan";
-import { editToSrc, srcToEdit } from "../../editor/timeline";
+import { editToSrc, srcToEditForward } from "../../editor/timeline";
 import { applyGrading } from "../../editor/grading-plan";
 import { applyDenoise } from "../../editor/denoise";
 import { coverMapping, faceAt } from "../../editor/face";
@@ -171,9 +171,10 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
   const currentEdit = frame / fps;
   const currentSrc = plan ? editToSrc(plan.timeline, currentEdit) : null;
   const currentWord = currentSrc !== null ? (state.transcript?.words.find((w) => currentSrc >= w.start && currentSrc < w.end) ?? null) : null;
-  const seekSource = (src: number) => {
+  // until : fin du mot cliqué ; son début approximatif peut tomber dans la marge d'un silence coupé.
+  const seekSource = (src: number, until = src) => {
     if (!plan) return;
-    const e = srcToEdit(plan.timeline, src);
+    const e = srcToEditForward(plan.timeline, src, until);
     if (e === null) {
       setError("Ce passage a été coupé (silence) : il n'apparaît pas dans le montage.");
       return;

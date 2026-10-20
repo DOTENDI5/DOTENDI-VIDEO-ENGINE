@@ -164,7 +164,7 @@ export const TranscriptPanel: React.FC<{
   onCancel: (id: string) => void;
   onTranscribe: (prompt: string, mode: TranscriptionMode, force: boolean) => void;
   onChanged: () => void;
-  onSeekSource: (srcSec: number) => void;
+  onSeekSource: (srcSec: number, untilSec?: number) => void;
   currentSrc: number | null;
   /** Coupes finales du montage (temps source) : mots barrés quand ils sont coupés. */
   cuts: Interval[];
@@ -291,7 +291,7 @@ export const TranscriptPanel: React.FC<{
                     }
                     setSelected(w.id);
                     setRangeEnd(null);
-                    if (!isCut(w)) onSeekSource(w.start);
+                    if (!isCut(w)) onSeekSource(w.start, w.end);
                   }}
                   title={`${w.start.toFixed(2)} → ${w.end.toFixed(2)} s (${w.timing === "whisper" ? "Whisper" : w.timing === "manual" ? "manuel" : "estimé"})${isCut(w) ? " · coupé du montage" : ""}`}
                   aria-pressed={i >= lo && i <= hi}

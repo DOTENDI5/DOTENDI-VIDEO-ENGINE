@@ -2,7 +2,7 @@
 import React, { useMemo, useState } from "react";
 import { BROLL_CATEGORIES, BROLL_TEMPLATES, type BrollCategoryId, type BrollTemplate, enumerationAt, passageFor, sceneFromTemplate, searchTemplates, sentenceAt, suggestTemplates, templateUnfitReason } from "../../editor/broll-library";
 import { THEMATIC_PALETTES } from "../../editor/design-system";
-import { srcToEdit } from "../../editor/timeline";
+import { srcToEditForward } from "../../editor/timeline";
 import type { EditPlan, GraphicScene, Word } from "../../editor/types";
 import { fmtTime } from "./api";
 import { Button, Section, TextInput } from "./ui";
@@ -49,7 +49,7 @@ export const BrollLibrary: React.FC<{
     return [...enumSuggestion, ...fromText].slice(0, 3);
   }, [text, sentence, enumeration]);
   const results = searchTemplates(query, category);
-  const editStart = sentence && plan ? srcToEdit(plan.timeline, sentence[0].start) : null;
+  const editStart = sentence && plan ? srcToEditForward(plan.timeline, sentence[0].start, sentence[sentence.length - 1].end) : null;
   const cat = BROLL_CATEGORIES.find((c) => c.id === category);
 
   const card = (t: BrollTemplate, reason?: string) => {
@@ -57,7 +57,7 @@ export const BrollLibrary: React.FC<{
     const passage = currentSrc !== null && words.length ? passageFor(t, words, currentSrc) : null;
     const scene = passage ? sceneFromTemplate(t, passage) : null;
     const unfit = passage ? templateUnfitReason(t, passage) : null;
-    const passageStart = passage && plan ? srcToEdit(plan.timeline, passage[0].start) : null;
+    const passageStart = passage && plan ? srcToEditForward(plan.timeline, passage[0].start, passage[passage.length - 1].end) : null;
     const isPreview = !!scene && preview?.id === scene.id;
     const done = !!scene && inserted.has(scene.id);
     return (

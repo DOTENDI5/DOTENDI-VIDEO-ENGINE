@@ -52,7 +52,13 @@ export const buildTimelineView = (plan: EditPlan): TimelineView => {
     const end = s.editEndFrame / fps;
     return { id: `seg-${s.index}`, start, end, label: `${s.index + 1}`, detail: `Segment ${s.index + 1} · source ${sec(s.srcStart)} → ${sec(s.srcEnd)}` };
   });
-  const cuts: TimelineCut[] = segs.slice(1).map((s, i) => ({ at: s.editStartFrame / fps, removedSec: Math.max(0, s.srcStart - segs[i].srcEnd), src: { start: segs[i].srcEnd, end: s.srcStart } }));
+  const between: TimelineCut[] = segs.slice(1).map((s, i) => ({ at: s.editStartFrame / fps, removedSec: Math.max(0, s.srcStart - segs[i].srcEnd), src: { start: segs[i].srcEnd, end: s.srcStart } }));
+  // Coupes au tout début et à la toute fin de la source (silence initial ou final) : visibles et restaurables
+  // comme les autres ; sinon la timeline annonçait une coupe de moins que le panneau des silences.
+  const first = segs[0];
+  const last = segs[segs.length - 1];
+  const edge = (start: number, end: number, at: number): TimelineCut[] => (end - start > 0.001 ? [{ at, removedSec: end - start, src: { start, end } }] : []);
+  const cuts: TimelineCut[] = first ? [...edge(0, first.srcStart, 0), ...between, ...edge(last.srcEnd, plan.cuts.sourceDuration, total)] : [];
 
   const tracks: TimelineTrack[] = [
     { id: "video", label: "Vidéo", items: video },

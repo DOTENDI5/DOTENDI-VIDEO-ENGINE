@@ -80,3 +80,18 @@ describe("énumération synchronisée : scène", () => {
     assert.equal(bad.itemWordIds, null);
   });
 });
+
+describe("énumération synchronisée : verbes à la première personne (audit du 20/10)", () => {
+  // Passage réel du projet d'audit (transcription whisper) : pas de mot répété, mais un pronom sujet à chaque élément.
+  const ws = words("Ma méthode est simple. J'analyse, j'identifie les failles, je construis une stratégie et je mesure les résultats.");
+  const at = (txt: string) => ws.find((w) => w.text === txt)!.start + 0.01;
+  it("« et » suivi d'un pronom sujet ouvre une proposition ; les quatre actions forment l'énumération", () => {
+    for (const w of ["J'analyse,", "failles,", "stratégie", "résultats."]) assert.equal(enumerationAt(ws, at(w))!.length, 4, w);
+    const scene = sceneFromTemplate(enumTpl, passageFor(enumTpl, ws, at("failles,"))!);
+    assert.deepEqual(scene!.items, ["J'analyse", "J'identifie les failles", "Je construis une stratégie", "Je mesure les résultats"]);
+  });
+  it("« et » suivi d'un nom ne coupe pas (« des photos et des vidéos » reste un seul élément)", () => {
+    const cs = clauses(words("Je publie des photos et des vidéos"));
+    assert.equal(cs.length, 1);
+  });
+});

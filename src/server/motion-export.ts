@@ -7,6 +7,7 @@ import { defaultSettings } from "../editor/presets.ts";
 import { tmixArgs } from "../motion/fx/tmix.ts";
 import type { JobContext } from "./jobs.ts";
 import { EXPORTS_DIR, UserError, WORKSPACE } from "./paths.ts";
+import { encodeAudioAac } from "./media.ts";
 import { runProcess } from "./proc.ts";
 import { renderPlan } from "./render.ts";
 import { toolPaths } from "./tools.ts";
@@ -47,8 +48,8 @@ export const runMotionExport = async (id: MotionExportId, ctx: JobContext) => {
   await mkdir(emptyProject, { recursive: true });
   const output = path.join(outDir, `${spec.file}-${stamp()}.mp4`);
   const blur = spec.subframes > 1;
-  // Avec flou : rendu brut en sous-images (dossier de travail), puis tmix vers le fichier final.
-  const rendered = blur ? path.join(MOTION_DIR, "travail", `${spec.file}-sous-images-${stamp()}.mp4`) : output;
+  // Rendu brut .mov (audio PCM) dans le dossier de travail, puis FFmpeg : tmix si flou, AAC dans tous les cas.
+  const rendered = path.join(MOTION_DIR, "travail", `${spec.file}-brut-${stamp()}.mov`);
   await mkdir(path.dirname(rendered), { recursive: true });
   await ctx.log(`export ${id} (${spec.composition}${blur ? `, ${spec.subframes} sous-images par image` : ""}) → ${output}`);
   const result = await renderPlan({
@@ -58,16 +59,21 @@ export const runMotionExport = async (id: MotionExportId, ctx: JobContext) => {
     output: rendered,
     mode: "final",
     exportSettings: settings,
+    audioCodec: "pcm-16",
     signal: ctx.signal,
     onProgress: (p, m) => ctx.progress(blur ? p * 0.85 : p, m),
     onLog: ctx.log,
   });
   if (!result) return null;
-  if (!blur) return { output: result.output, elapsedMs: result.elapsedMs };
+  if (!blur) {
+    const ok = await encodeAudioAac(rendered, output, settings.audioBitrate, ctx.signal);
+    await rm(rendered, { force: true });
+    return ok ? { output, elapsedMs: result.elapsedMs } : null;
+  }
 
   ctx.progress(0.86, "Flou de mouvement (FFmpeg tmix)…");
   const started = Date.now();
-  const r = await runProcess(toolPaths().ffmpeg, tmixArgs(rendered, output, spec.subframes, spec.fps, settings.crf, settings.x264Preset), { signal: ctx.signal });
+  const r = await runProcess(toolPaths().ffmpeg, tmixArgs(rendered, output, spec.subframes, spec.fps, settings.crf, settings.x264Preset, settings.audioBitrate), { signal: ctx.signal });
   if (r.cancelled) return null;
   if (r.code !== 0) throw new Error(`Flou de mouvement impossible (FFmpeg, code ${r.code}) : ${r.stderr.slice(-400)}`);
   await rm(rendered, { force: true }); // fichier intermédiaire créé par cet export

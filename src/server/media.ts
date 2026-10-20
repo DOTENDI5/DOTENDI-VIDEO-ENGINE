@@ -174,6 +174,17 @@ export const limitPeaks = async (input: string, output: string, truePeakDb: numb
   return true;
 };
 
+/**
+ * Encode l'audio PCM d'un rendu brut (.mov) en AAC dans un MP4, vidéo copiée sans réencodage. FFmpeg inscrit le
+ * préambule de son encodeur dans le MP4 : le son reste calé sur l'image (mesuré : 0 ms au lieu de +43 ms).
+ */
+export const encodeAudioAac = async (input: string, output: string, bitrate: string, signal?: AbortSignal) => {
+  const r = await runProcess(toolPaths().ffmpeg, ["-hide_banner", "-loglevel", "error", "-y", "-i", input, "-map", "0", "-c:v", "copy", "-ar", "48000", "-c:a", "aac", "-b:a", bitrate, "-movflags", "+faststart", output], { signal });
+  if (r.cancelled) return false;
+  if (r.code !== 0) throw new Error(`Encodage audio impossible : ${r.stderr.trim()}`);
+  return true;
+};
+
 export type ExportCheck = {
   ok: boolean;
   problems: string[];

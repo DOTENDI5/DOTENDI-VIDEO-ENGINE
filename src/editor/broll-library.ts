@@ -111,13 +111,26 @@ const textOf = (words: Word[]) => words.map((w) => w.text).join(" ");
 
 // ---------- Énumération synchronisée ----------
 /** Propositions de la transcription : limites sur ponctuation, pause ≥ 0,3 s ou majuscule qui ouvre une proposition (pas après un sigle). */
+const SUBJECTS = new Set(["je", "tu", "il", "elle", "on", "nous", "vous", "ils", "elles"]);
+/** Pronom sujet, élidé ou non (« je », « j'analyse », « nous »). */
+const isSubject = (text: string) => {
+  const t = text.toLocaleLowerCase("fr-FR").replace(/[’]/g, "'");
+  return SUBJECTS.has(t.replace(/[.,;:!?]/g, "")) || /^j'\p{L}/u.test(t);
+};
+/** Conjonction de coordination en tête de proposition, ignorée pour comparer et afficher les éléments. */
+const CONJ = /^(et|puis)$/i;
+const body = (c: Word[]) => (c.length > 1 && CONJ.test(c[0].text) ? c.slice(1) : c);
+
 export const clauses = (words: Word[]): Word[][] => {
   const out: Word[][] = [];
   words.forEach((w, i) => {
     const prev = words[i - 1];
     const acronym = !!prev && /^\p{Lu}{2,}$/u.test(prev.text);
     // Une proposition peut s'ouvrir sur une majuscule ou un sigle (« DR Studio ») ; jamais au milieu d'un sigle.
-    const cut = !prev || w.start - prev.end >= 0.3 || /[,;:.!?]$/.test(prev.text) || (!acronym && /^\p{Lu}/u.test(w.text));
+    // « …une stratégie et je mesure… » : « et » / « puis » suivi d'un pronom sujet ouvre une nouvelle proposition.
+    const next = words[i + 1];
+    const coordinated = !!next && /^(et|puis)$/i.test(w.text) && isSubject(next.text);
+    const cut = !prev || w.start - prev.end >= 0.3 || /[,;:.!?]$/.test(prev.text) || (!acronym && /^\p{Lu}/u.test(w.text)) || coordinated;
     if (cut) out.push([]);
     out.at(-1)!.push(w);
   });
@@ -125,7 +138,7 @@ export const clauses = (words: Word[]): Word[][] => {
 };
 
 const DETERMINERS = new Set(["le", "la", "les", "l'", "un", "une", "des", "du", "votre", "vos", "ton", "ta", "tes", "notre", "nos", "son", "sa", "ses", "leur", "leurs", "mon", "ma", "mes"]);
-const lead = (c: Word[]) => c[0].text.toLocaleLowerCase("fr-FR").replace(/[.,;:!?«»"]/g, "");
+const lead = (c: Word[]) => body(c)[0].text.toLocaleLowerCase("fr-FR").replace(/[.,;:!?«»"]/g, "");
 export const MAX_ENUM_ITEMS = 6;
 const MAX_ITEM_WORDS = 5;
 
@@ -139,7 +152,9 @@ export const enumerationAt = (words: Word[], srcSec: number): Word[][] | null =>
   const at = cs.findIndex((c, i) => srcSec >= c[0].start - 1e-6 && srcSec < (cs[i + 1]?.[0].start ?? Infinity));
   if (at < 0) return null;
   const fits = (c: Word[]) => c.length <= MAX_ITEM_WORDS && c.length >= 1;
-  const sameKind = (a: Word[], b: Word[]) => lead(a) === lead(b) || (DETERMINERS.has(lead(a)) && DETERMINERS.has(lead(b)));
+  // Même premier mot, tous un déterminant, ou tous un pronom sujet (« J'analyse, j'identifie…, je construis… »).
+  const sameKind = (a: Word[], b: Word[]) =>
+    lead(a) === lead(b) || (DETERMINERS.has(lead(a)) && DETERMINERS.has(lead(b))) || (isSubject(body(a)[0].text) && isSubject(body(b)[0].text));
   if (!fits(cs[at])) return null;
   let from = at;
   let to = at;
@@ -153,12 +168,12 @@ export const enumerationAt = (words: Word[], srcSec: number): Word[][] | null =>
 const enumerationContent = (group: Word[][]): Content & { itemWordIds: string[] } => {
   const common = group.every((c) => lead(c) === lead(group[0])) && !DETERMINERS.has(lead(group[0])) && group.every((c) => c.length >= 2);
   const items = group.map((c) => {
-    const ws = common ? c.slice(1) : c;
+    const ws = common ? body(c).slice(1) : body(c);
     const t = textOf(ws).replace(/[\s,;:.]+$/, "");
     return t.charAt(0).toLocaleUpperCase("fr-FR") + t.slice(1);
   });
   const subtitle = common ? `${group[0][0].text.replace(/[.,;:]+$/, "").replace(/^./, (x) => x.toLocaleUpperCase("fr-FR"))}…` : "";
-  return { title: "", subtitle, items, itemWordIds: group.map((c) => (common ? c[1] : c[0]).id) };
+  return { title: "", subtitle, items, itemWordIds: group.map((c) => (common ? body(c)[1] : body(c)[0]).id) };
 };
 
 /** Modèles conseillés pour une phrase, du plus pertinent au moins pertinent, avec la règle appliquée. */

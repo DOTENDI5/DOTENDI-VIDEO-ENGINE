@@ -183,8 +183,10 @@ const run = async (p) => {
       composition,
       inputProps,
       codec: "h264",
-      audioCodec: "aac",
-      audioBitrate: p.audioBitrate,
+      // "pcm-16" (fichier .mov) : audio non compressé, encodé ensuite en AAC par le serveur. L'AAC de Remotion (ADTS)
+      // ne signale pas le préambule de l'encodeur : le son du MP4 arrivait 43 ms en retard sur l'image.
+      audioCodec: p.audioCodec ?? "aac",
+      audioBitrate: p.audioCodec === "pcm-16" ? null : p.audioBitrate,
       crf: p.crf,
       x264Preset: p.x264Preset,
       pixelFormat: "yuv420p",

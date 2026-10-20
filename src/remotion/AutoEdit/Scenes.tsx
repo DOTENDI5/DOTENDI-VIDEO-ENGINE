@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Img, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
 import { safeAreaFor } from "../../editor/design-system.ts";
-import { fallbackStack, fitTitleSize, itemReveal, clampItemScale, keepNumbersTogether, listItemPreferredSize, readableOn, sceneEnvelope } from "../../editor/scenes.ts";
+import { charWidthEm, fallbackStack, fitTitleSize, itemReveal, clampItemScale, keepNumbersTogether, listItemPreferredSize, readableOn, sceneEnvelope } from "../../editor/scenes.ts";
 import type { PlannedScene, SceneStyle } from "../../editor/types.ts";
 import { type MediaBase, mediaUrl } from "./media.ts";
 
@@ -115,6 +115,76 @@ const radialGeometry = (zone: Zone, k: number) => {
   return { core, labelW, rx, ry, fits };
 };
 
+/**
+ * Énumération synchronisée sur la parole (scène « Énumération ») : chaque élément sort d'un masque au mot prononcé,
+ * l'élément en cours reste au premier plan et les précédents reculent, un rail se remplit jusqu'à lui, un grand
+ * numéro en contour donne la profondeur. Les autres listes gardent la mise en page « étapes » historique.
+ */
+const SpokenList: React.FC<Ctx & { zone: Zone; landscape: boolean; soft: string }> = ({ scene, style, k, t, zone, landscape, soft }) => {
+  const items = scene.items;
+  const reveal = (i: number) => itemReveal(t, i, scene);
+  const env = sceneEnvelope(t, scene.duration, scene.enter, scene.exit, 0).reveal;
+  const numCol = 96 * k;
+  const avail = zone.width - numCol - 24 * k;
+  const em = charWidthEm(style.titleFont, false);
+  // Taille : le mot le plus long tient sur une ligne, chaque élément sur deux lignes au plus.
+  let S = fitTitleSize(items.join(" "), (landscape ? 76 : 96) * k, avail, style.titleFont, false);
+  S = Math.min(S, ...items.map((it) => (avail * 2 * 0.94) / Math.max(1, it.length * em)));
+  const layout = (size: number) => {
+    const lineH = size * 1.1;
+    const rows = items.map((it) => Math.min(2, Math.max(1, Math.ceil((it.length * em * size) / (avail * 0.94)))) * lineH + size * 0.2);
+    const gap = size * 0.34;
+    const head = scene.subtitle ? 30 * k + gap * 1.5 : 0;
+    return { lineH, rows, gap, total: head + rows.reduce((x, y) => x + y, 0) + gap * (items.length - 1) };
+  };
+  let L = layout(S);
+  // La liste entière doit tenir en hauteur dans la zone (sinon réduction proportionnelle).
+  if (L.total > zone.height * 0.94) {
+    S *= (zone.height * 0.94) / L.total;
+    L = layout(S);
+  }
+  const centers: number[] = [];
+  L.rows.reduce((y, h) => (centers.push(y + h / 2), y + h + L.gap), 0);
+  let active = -1;
+  items.forEach((_, i) => {
+    if (reveal(i) > 0) active = i;
+  });
+  // Rail jaune : du centre du premier élément jusqu'au centre de l'élément en cours, au rythme de son apparition.
+  const fill = active <= 0 ? 0 : centers[active - 1] - centers[0] + (centers[active] - centers[active - 1]) * reveal(active);
+  const ghost = Math.min(zone.width * 0.62, zone.height * 0.5, 620 * k);
+  const dot = 17 * k;
+  return (
+    <div style={{ position: "relative", opacity: env, transform: `translateY(${(1 - env) * -36 * k}px)` }}>
+      {active >= 0 ? (
+        <div key={active} style={{ position: "absolute", right: -24 * k, top: "50%", transform: `translateY(calc(-50% + ${(1 - reveal(active)) * 60 * k}px))`, fontFamily: fallbackStack(style.titleFont), fontWeight: 800, fontSize: ghost, lineHeight: 1, color: "transparent", WebkitTextStroke: `${2 * k}px ${style.palette.accent}`, opacity: 0.2 * reveal(active), pointerEvents: "none" }}>
+          {String(active + 1).padStart(2, "0")}
+        </div>
+      ) : null}
+      {scene.subtitle ? <div style={{ fontFamily: fallbackStack(style.bodyFont), fontWeight: 700, fontSize: 30 * k, lineHeight: `${30 * k}px`, letterSpacing: "0.14em", textTransform: "uppercase", color: style.palette.accent, marginBottom: L.gap * 1.5, marginLeft: numCol }}>{scene.subtitle}</div> : null}
+      <div style={{ position: "relative" }}>
+        <div style={{ position: "absolute", left: 10 * k, top: centers[0], width: 3 * k, height: (centers[centers.length - 1] - centers[0]) * env, background: soft, opacity: 0.3 }} />
+        <div style={{ position: "absolute", left: 10 * k, top: centers[0], width: 3 * k, height: fill, background: style.palette.accent }} />
+        {items.map((it, i) => {
+          const r = reveal(i);
+          const past = i < items.length - 1 ? reveal(i + 1) : 0;
+          return (
+            <div key={i} style={{ position: "relative", height: L.rows[i], marginBottom: i < items.length - 1 ? L.gap : 0, display: "flex", alignItems: "center" }}>
+              <div style={{ position: "absolute", left: 3 * k, top: L.rows[i] / 2 - dot / 2, width: dot, height: dot, borderRadius: "50%", background: i <= active ? style.palette.accent : style.palette.background, border: `${3 * k}px solid ${i <= active ? style.palette.accent : soft}`, transform: `scale(${0.6 + 0.4 * r})` }} />
+              <div style={{ marginLeft: 44 * k, width: numCol - 44 * k, flex: "none", fontFamily: fallbackStack(style.bodyFont), fontWeight: 700, fontSize: Math.max(22 * k, S * 0.3), letterSpacing: "0.08em", color: style.palette.accent, opacity: r }}>{String(i + 1).padStart(2, "0")}</div>
+              {/* Masque : le texte monte de sous sa ligne au moment où il est prononcé. */}
+              <div style={{ overflow: "hidden", height: L.rows[i], display: "flex", alignItems: "center", flex: 1, minWidth: 0 }}>
+                <div style={{ fontFamily: fallbackStack(style.titleFont), fontWeight: style.titleWeight, fontSize: S, lineHeight: `${L.lineH}px`, textWrap: "balance", color: style.palette.text, transform: `translateY(${(1 - r) * L.rows[i]}px) scale(${1 - 0.12 * past})`, transformOrigin: "0 50%", opacity: 1 - 0.45 * past }}>
+                  {it}
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
 const FullScene: React.FC<Ctx & { media: MediaBase }> = (c) => {
   const { scene, style, k, width, height, t, media } = c;
   const env = (i: number) => sceneEnvelope(t, scene.duration, scene.enter, scene.exit, i).reveal;
@@ -147,7 +217,9 @@ const FullScene: React.FC<Ctx & { media: MediaBase }> = (c) => {
       // Rythme vertical : interlignes et espacements multiples d'une unité de ligne de base.
       const unit = Math.round(12 * k);
       const snap = (v: number) => Math.ceil(v / unit) * unit;
-      if (scene.layout === "etapes") {
+      if (scene.layout === "etapes" && scene.itemTimes?.length && scene.items.length) {
+        body = <SpokenList {...c} zone={zone} landscape={landscape} soft={soft} />;
+      } else if (scene.layout === "etapes") {
         // Hauteur de ligne proportionnelle à l'agrandissement facultatif des éléments (absent : inchangée).
         const lh = snap(64 * k * clampItemScale(scene.itemScale));
         const list = items.length ? items : [scene.title];
