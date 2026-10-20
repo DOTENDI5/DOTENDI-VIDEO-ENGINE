@@ -6,7 +6,7 @@ import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { motionFontFaces } from "../../motion/library.ts";
 import {
   STING_DEFAULT_TEXTS, STING_PALETTE as P, type StingTexts, easeIn, easeInOut, easeOut, expoOut, kf, linear, lockupScale,
-  pageBlur, pageOffset, phrasePosition, shotAt, typedChars, wrapWithPhrase,
+  FLASH_MAX, pageBlur, pageOffset, phrasePosition, shotAt, typedChars, wrapWithPhrase,
 } from "../../motion/presets/sting-produit.ts";
 import { AssetFonts } from "../AutoEdit/AssetFonts.tsx";
 import type { MediaBase } from "../AutoEdit/media.ts";
@@ -16,6 +16,7 @@ export type StingProduitProps = { texts?: Partial<StingTexts>; media?: MediaBase
 const NO_SERVER: MediaBase = { project: "", builtin: "" };
 const FONT = "Archivo, Arial, sans-serif";
 const abs: React.CSSProperties = { position: "absolute" };
+const FLASH = "#E4F4FE";
 
 // ---------------------------------------------------------------- briques
 
@@ -251,7 +252,8 @@ const ShotPrompt: React.FC<{ f: number; t: StingTexts }> = ({ f, t }) => {
           ) : null}
         </AbsoluteFill>
       </Smear>
-      <AbsoluteFill style={{ background: "#E6F4FE", opacity: kf(f, [[53, 0], [57, 0.9]], easeIn) }} />
+      {/* Teinte de sortie plafonnée : la scène reste lisible jusqu'à la coupe (0,9 donnait une image presque vide à f158). */}
+      <AbsoluteFill style={{ background: FLASH, opacity: kf(f, [[53, 0], [57, FLASH_MAX.sortie]], easeIn) }} />
     </AbsoluteFill>
   );
 };
@@ -300,7 +302,8 @@ const ShotReponse: React.FC<{ f: number; t: StingTexts }> = ({ f, t }) => {
         <AnswerPage t={t} offset={off} />
       </Smear>
       <Cursor x={cx} y={a.y + off} rot={22} />
-      <AbsoluteFill style={{ background: "#E2F4FE", opacity: kf(f, [[0, 0.85], [6, 0]], easeOut) }} />
+      {/* Flash au raccord, léger : la page floue se lit dès f159 (avant : aplat bleu qui effaçait tout). */}
+      <AbsoluteFill style={{ background: FLASH, opacity: kf(f, [[0, FLASH_MAX.entree], [4, 0]], easeOut) }} />
     </AbsoluteFill>
   );
 };

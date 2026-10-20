@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import {
-  PAGE_SCROLL, STING_DEFAULT_TEXTS, STING_FRAMES, STING_PALETTE, STING_SHOTS, easeOut, expoOut, kf, lockupScale, pageOffset,
-  phrasePosition, shotAt, typedChars, wrapWithPhrase,
+  FLASH_MAX, PAGE_SCROLL, STING_DEFAULT_TEXTS, STING_FRAMES, STING_PALETTE, STING_SHOTS, easeOut, expoOut, kf, lockupScale, pageOffset,
+  pageBlur, phrasePosition, shotAt, typedChars, wrapWithPhrase,
 } from "../../src/motion/presets/sting-produit.ts";
 
 test("sting : les plans couvrent f0–f359 sans trou ni chevauchement, coupes sèches exactes", () => {
@@ -85,4 +85,10 @@ test("sting : palette sans violet, magenta ni orange ; aucun hasard ni marque ti
   const src = readFileSync(new URL("../../src/remotion/MotionSting/StingProduit.tsx", import.meta.url), "utf8") + readFileSync(new URL("../../src/motion/presets/sting-produit.ts", import.meta.url), "utf8");
   assert.ok(!src.includes("Math.random("));
   assert.doesNotMatch(src, /whop|frame by frame|taxtello|claude/i);
+});
+
+test("sting : la coupe f158 → f159 ne produit pas d'image vide (voile plafonné, flou du raccord modéré)", () => {
+  assert.ok(FLASH_MAX.sortie <= 0.5 && FLASH_MAX.entree <= 0.5, "voile trop opaque autour de la coupe");
+  assert.ok(pageBlur(0) <= 12, "page trop floue à la coupe : texte illisible");
+  assert.equal(pageBlur(8), 0);
 });

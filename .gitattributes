@@ -1,0 +1,3 @@
+# Prompts archivés mot pour mot : leurs empreintes SHA-256 sont vérifiées par les tests.
+# Aucune conversion de fin de ligne (core.autocrlf), sinon un clone neuf sous Windows changerait les octets.
+docs/motion-library/sources/document-prompt-motion/** -text

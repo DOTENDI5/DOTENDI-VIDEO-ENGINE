@@ -160,7 +160,7 @@ const removeTempDirs = async (names) => {
 };
 
 /** Compositions que le worker accepte d'exporter (identifiant reçu par IPC, jamais libre). */
-const EXPORTABLE = new Set(["AutoEdit", "MotionPreset", "StingProduit"]);
+const EXPORTABLE = new Set(["AutoEdit", "MotionPreset", "StingProduit", "ShowreelBoucleSousImages"]);
 
 const run = async (p) => {
   // Restes d'un rendu précédent (créés par CE logiciel, notés dans le journal des dossiers).

@@ -46,11 +46,13 @@ const dep = (need: string, available: boolean) => ({ need, available });
 const SHOWREEL_DEPS = [
   dep("Typographie cinétique", true),
   dep("Titre final", true),
-  dep("Morphing de formes et de texte d'un plan à l'autre", false),
-  dep("Passage 2D → 3D", false),
-  dep("Bande-son générée en code (Web Audio), synchronisée à 120 BPM", false),
-  dep("Flou de mouvement par sous-images (ffmpeg tmix)", false),
-  dep("Boucle : dernière image identique à la première", false),
+  // Capacités démontrées par le prototype « Showreel en boucle » (src/motion/fx, tests/editor/showreel-boucle.test.ts).
+  dep("Morphing de formes et de texte d'un plan à l'autre", true),
+  dep("Passage 2D → 3D (CSS 3D, sans WebGL)", true),
+  dep("Bande-son générée en code (synthèse PCM ; Web Audio n'est pas capturé au rendu), synchronisée à 120 BPM", true),
+  dep("Flou de mouvement par sous-images (ffmpeg tmix)", true),
+  dep("Boucle : dernière image identique à la première", true),
+  dep("60 i/s (le prototype est en 30 i/s)", false),
 ];
 const THROUGH_LINE_DEPS = [
   dep("Titres, mots-clés, carte de fin", true),
@@ -58,7 +60,7 @@ const THROUGH_LINE_DEPS = [
   dep("Interface réelle reconstruite en calques vectoriels", false),
   dep("Curseur qui pilote clics et glisser-déposer", false),
   dep("Caméra « screen studio » (zoom de 1,0 à 1,04 par scène)", false),
-  dep("Bande-son générée en code, synchronisée à 120 BPM", false),
+  dep("Bande-son générée en code, synchronisée à 120 BPM", true),
 ];
 const SHOWREEL = {
   category: "showreel" as const,
@@ -71,7 +73,7 @@ const SHOWREEL = {
   formats: ["16:9 (1920×1080), 60 i/s"],
   variables: ["concept (une ligne)", "police", "palette (3 couleurs)", "titre final"],
   dependencies: SHOWREEL_DEPS,
-  support: "reference-seule" as const,
+  support: "partiel" as const,
   presetId: null,
 };
 

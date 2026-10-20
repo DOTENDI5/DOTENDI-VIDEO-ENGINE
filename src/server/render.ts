@@ -7,7 +7,10 @@ import type { EditPlan, ExportSettings } from "../editor/types.ts";
 import { PUBLIC_DIR, ROOT, WORKSPACE } from "./paths.ts";
 
 export type RenderRequest = {
-  plan: EditPlan;
+  /** Plan de montage (AutoEdit) ; null pour une composition de la Motion Library, qui n'en a pas besoin. */
+  plan: EditPlan | null;
+  /** Composition à exporter ; absente = AutoEdit (le worker refuse tout identifiant hors de sa liste). */
+  compositionId?: "StingProduit" | "ShowreelBoucleSousImages";
   projectDir: string;
   output: string;
   mode: "apercu" | "final";
@@ -63,6 +66,7 @@ export const renderPlan = async (r: RenderRequest): Promise<{ output: string; el
   const preview = r.mode === "apercu";
   const payload = {
     plan: r.plan,
+    ...(r.compositionId ? { compositionId: r.compositionId } : {}),
     root: ROOT,
     cacheDir: path.join(WORKSPACE, "cache"),
     projectDir: r.projectDir,

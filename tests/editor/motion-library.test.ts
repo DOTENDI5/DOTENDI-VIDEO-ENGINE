@@ -47,10 +47,13 @@ describe("Motion Library : références (prompts originaux archivés)", () => {
     }
     for (const r of MOTION_REFERENCES.filter((x) => !x.sameBodyAs && x.id !== one.id)) assert.notEqual(body(r.source.path), body(one.source.path), r.id);
   });
-  it("prise en charge honnête : 3D/WebGL expérimental, aucune référence exécutable telle quelle", () => {
+  it("prise en charge honnête : WebGL expérimental, showreel partiel, aucune référence exécutable telle quelle", () => {
     assert.deepEqual(MOTION_REFERENCES.filter((r) => r.support === "experimental").map((r) => r.number), [2, 9]);
+    // Showreel (1, 4, 7) : partiel, grâce au prototype « Showreel en boucle » ; il manque seulement le 60 i/s.
+    assert.deepEqual(MOTION_REFERENCES.filter((r) => r.support === "partiel").map((r) => r.number), [1, 4, 7]);
     assert.ok(MOTION_REFERENCES.every((r) => r.presetId === null && r.support !== "executable"));
-    for (const r of MOTION_REFERENCES) for (const d of r.dependencies) if (/3D|WebGL|morphing|API externe/i.test(d.need)) assert.equal(d.available, false, `${r.id} : ${d.need}`);
+    // WebGL et API externes : jamais disponibles. Morphing et 3D CSS : disponibles (prouvés par showreel-boucle.test.ts).
+    for (const r of MOTION_REFERENCES) for (const d of r.dependencies) if (/WebGL|API externe/i.test(d.need) && !/sans WebGL/i.test(d.need)) assert.equal(d.available, false, `${r.id} : ${d.need}`);
   });
   it("presets : maison (sans référence) ou rattachés à une référence existante", () => {
     for (const p of MOTION_PRESETS) assert.ok(p.referenceId === null || referenceById(p.referenceId), p.id);

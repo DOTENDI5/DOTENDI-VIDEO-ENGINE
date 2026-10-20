@@ -141,8 +141,11 @@ export const PAGE_SCROLL: readonly (readonly [number, number])[] = [
   [0, 420], [1, 315], [2, 210], [3, 170], [4, 140], [5, 116], [6, 96], [7, 81], [10, 46], [13, 26], [16, 14], [21, 0], [27, -6],
 ];
 export const pageOffset = (local: number) => kf(local, PAGE_SCROLL);
-/** Flou de la page (px) : 24 au raccord, lisible dès l'image 6. */
-export const pageBlur = (local: number) => kf(local, [[0, 24], [2, 9], [6, 1.5], [9, 0]], linear);
+/** Flou de la page (px) : 10 au raccord (24 effaçait le texte), lisible dès l'image 5. */
+export const pageBlur = (local: number) => kf(local, [[0, 10], [2, 5], [5, 1.2], [8, 0]], linear);
+
+/** Opacité maximale du voile clair autour de la coupe f158 → f159 : jamais assez pour effacer l'image. */
+export const FLASH_MAX = { sortie: 0.45, entree: 0.35 } as const;
 
 /**
  * Découpe le corps de la page en lignes de `maxChars` caractères au plus, sans jamais couper la phrase clé

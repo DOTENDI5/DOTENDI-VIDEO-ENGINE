@@ -25,7 +25,7 @@ export type JobContext = {
   log: (message: string) => Promise<void>;
 };
 
-type Entry = { job: Job; controller: AbortController; run: (ctx: JobContext) => Promise<unknown>; heavy: boolean };
+type Entry = { job: Job; controller: AbortController; run: (ctx: JobContext) => Promise<unknown>; heavy: boolean; logTo?: (message: string) => Promise<void> };
 
 /**
  * Registre partagé via globalThis : Next.js peut charger ce module plusieurs fois (une copie par
@@ -54,7 +54,7 @@ const execute = async (e: Entry) => {
       job.progress = Math.max(0, Math.min(1, p));
       if (message) job.message = message;
     },
-    log: (m) => log(job.projectId, `[${job.kind}] ${m}`),
+    log: (m) => (e.logTo ? e.logTo(`[${job.kind}] ${m}`) : log(job.projectId, `[${job.kind}] ${m}`)),
   };
   await ctx.log("début");
   try {
@@ -82,11 +82,12 @@ const execute = async (e: Entry) => {
   }
 };
 
-export const startJob = (projectId: string, kind: JobKind, heavy: boolean, run: (ctx: JobContext) => Promise<unknown>): Job => {
+/** logTo : journal propre à la tâche, pour celles qui ne dépendent d'aucun projet (export Motion Library). */
+export const startJob = (projectId: string, kind: JobKind, heavy: boolean, run: (ctx: JobContext) => Promise<unknown>, logTo?: (message: string) => Promise<void>): Job => {
   const busy = [...reg.entries.values()].find((e) => e.job.projectId === projectId && e.job.kind === kind && (e.job.status === "en-cours" || e.job.status === "en-attente"));
   if (busy) throw new UserError("Cette opération est déjà en cours pour ce projet.", 409);
   const job: Job = { id: randomBytes(6).toString("hex"), projectId, kind, status: "en-attente", progress: 0, message: "En attente…", error: null, createdAt: Date.now(), startedAt: null, endedAt: null, result: null };
-  const entry: Entry = { job, controller: new AbortController(), run, heavy };
+  const entry: Entry = { job, controller: new AbortController(), run, heavy, logTo };
   reg.entries.set(job.id, entry);
   if (heavy) {
     if (reg.heavyRunning) job.message = "En attente : une autre tâche lourde est en cours.";

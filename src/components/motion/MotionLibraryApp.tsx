@@ -1,6 +1,6 @@
 "use client";
 import { Player } from "@remotion/player";
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { MOTION_PRESETS, planFromParams, presetById } from "../../motion/library";
 import { MOTION_REFERENCES, type MotionReference } from "../../motion/references";
 import { MOTION_FONTS, MOTION_FORMATS, type MotionFont, type MotionParams } from "../../motion/schema";
@@ -8,6 +8,8 @@ import { FORMATS } from "../../editor/presets";
 import type { FormatId } from "../../editor/types";
 import { MotionPreset } from "../../remotion/MotionPreset/MotionPreset";
 import { StingProduit } from "../../remotion/MotionSting/StingProduit";
+import { ShowreelBoucle } from "../../remotion/MotionShowreel/ShowreelBoucle";
+import { SR_FPS, SR_FRAMES, SR_H, SR_W } from "../../motion/presets/showreel-boucle";
 import { STING_FPS, STING_FRAMES, STING_SIZE } from "../../motion/presets/sting-produit";
 import { Badge, Button, ColorInput, Row, Section, Select, Slider, TextInput } from "../editor/ui";
 
@@ -111,7 +113,53 @@ const PresetEditor: React.FC<{ presetId: string }> = ({ presetId }) => {
   );
 };
 
-/** Prototype en validation (référence 3 adaptée en 2D) : aperçu seul, textes par défaut, non généralisé. */
+type ExportJob = { id: string; status: "en-attente" | "en-cours" | "termine" | "annule" | "erreur"; progress: number; message: string; error: string | null; result: { output: string; elapsedMs: number } | null };
+
+/** Bouton « Exporter » : rendu MP4 par le worker de l'application, suivi de la tâche jusqu'au fichier final. */
+const ExportButton: React.FC<{ compositionId: "StingProduit" | "ShowreelBoucle" }> = ({ compositionId }) => {
+  const [job, setJob] = useState<ExportJob | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const running = job?.status === "en-attente" || job?.status === "en-cours";
+  useEffect(() => {
+    if (!job || !running) return;
+    const timer = setTimeout(async () => {
+      try {
+        const res = await fetch(`/api/editor/jobs/${job.id}`);
+        const body = await res.json();
+        if (body.ok) setJob(body.data);
+        else setError(body.error ?? "Suivi de l'export impossible.");
+      } catch {
+        setError("Suivi de l'export impossible (serveur injoignable).");
+      }
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, [job, running]);
+  const start = async () => {
+    setError(null);
+    try {
+      const res = await fetch("/api/motion/export", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ compositionId }) });
+      const body = await res.json();
+      if (body.ok) setJob(body.data);
+      else setError(body.error ?? "Export refusé.");
+    } catch {
+      setError("Export impossible (serveur injoignable).");
+    }
+  };
+  return (
+    <div className="space-y-1.5" aria-live="polite">
+      <Button variant="primary" className="w-fit" onClick={start} loading={running} disabled={running}>
+        {running ? `Export… ${Math.round((job?.progress ?? 0) * 100)} %` : "Exporter en MP4"}
+      </Button>
+      {running ? <p className="text-xs text-ink-muted">{job?.message}</p> : null}
+      {job?.status === "termine" && job.result ? <p className="text-xs text-emerald-300">Exporté en {(job.result.elapsedMs / 1000).toFixed(0)} s : <span className="break-all">{job.result.output}</span></p> : null}
+      {job?.status === "erreur" ? <p className="text-xs text-red-300">⚠ {job.error}</p> : null}
+      {job?.status === "annule" ? <p className="text-xs text-ink-muted">Export annulé.</p> : null}
+      {error ? <p className="text-xs text-red-300">⚠ {error}</p> : null}
+    </div>
+  );
+};
+
+/** Prototype en validation (référence 3 adaptée en 2D) : aperçu et export, textes par défaut, non généralisé. */
 const StingPrototype: React.FC = () => (
   <div className="grid gap-5 lg:grid-cols-[minmax(260px,420px)_minmax(0,1fr)]">
     <div className="overflow-hidden rounded-xl border border-line bg-black">
@@ -122,6 +170,23 @@ const StingPrototype: React.FC = () => (
         <span className="font-semibold text-ink">Sting produit 12 s — prototype.</span> Inspiré de la référence 3 et adapté en 2D : en-tête qui sort de la brume, curseur, icône et carrés en orbite, boîte de saisie en verre, page réponse, carte, deux cartes à titre de verre, disque logo, carte de fin.
       </p>
       <p className="text-xs text-ink-muted">Composition « StingProduit » (1080×1080, 30 i/s, 360 images). Pas de musique (aucune piste à licence vérifiée). Non généralisé : textes par défaut uniquement, en attente de validation.</p>
+      <ExportButton compositionId="StingProduit" />
+    </div>
+  </div>
+);
+
+/** Prototype « Showreel en boucle » (référence 1) : morphing, 2D → 3D, bande-son synthétisée, flou tmix à l'export, boucle. */
+const ShowreelPrototype: React.FC = () => (
+  <div className="grid gap-5 lg:grid-cols-[minmax(300px,560px)_minmax(0,1fr)]">
+    <div className="overflow-hidden rounded-xl border border-line bg-black">
+      <Player component={ShowreelBoucle} inputProps={{}} durationInFrames={SR_FRAMES} fps={SR_FPS} compositionWidth={SR_W} compositionHeight={SR_H} style={{ width: "100%", aspectRatio: "16 / 9" }} controls loop clickToPlay acknowledgeRemotionLicense />
+    </div>
+    <div className="space-y-2 text-sm text-ink-soft">
+      <p>
+        <span className="font-semibold text-ink">Showreel en boucle 15 s — prototype.</span> Inspiré de la référence 1 : chaque plan naît du précédent (forme → trait → mot → écran bleu → carte de données → 3D → formes → titre → cercle du début).
+      </p>
+      <p className="text-xs text-ink-muted">120 BPM, bande-son synthétisée en code (aucune piste externe). L'export rend 3 sous-images par image puis applique le flou de mouvement FFmpeg (tmix). Dernière image identique à la première. 30 i/s (la référence demande 60).</p>
+      <ExportButton compositionId="ShowreelBoucle" />
     </div>
   </div>
 );
@@ -199,6 +264,7 @@ export const MotionLibraryApp: React.FC = () => {
 
       <h2 className="pt-2 text-lg font-bold text-ink">Prototype en validation</h2>
       <StingPrototype />
+      <ShowreelPrototype />
 
       <h2 className="pt-2 text-lg font-bold text-ink">Presets exécutables</h2>
       {MOTION_PRESETS.filter((p) => !MOTION_REFERENCES.some((r) => r.presetId === p.id)).map((p) => (

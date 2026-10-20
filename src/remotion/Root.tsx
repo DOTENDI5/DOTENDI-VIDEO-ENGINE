@@ -4,6 +4,8 @@ import { demoAutoEditProps } from "./AutoEdit/demo";
 import { BibliothequeTest, defaultBibliothequeProps } from "./Bibliotheque/BibliothequeTest";
 import { MotionPreset } from "./MotionPreset/MotionPreset";
 import { StingProduit } from "./MotionSting/StingProduit";
+import { ShowreelBoucle } from "./MotionShowreel/ShowreelBoucle";
+import { SR_FPS, SR_FRAMES, SR_H, SR_SUBFRAMES, SR_W } from "../motion/presets/showreel-boucle";
 import { STING_DEFAULT_TEXTS, STING_FPS, STING_FRAMES, STING_SIZE } from "../motion/presets/sting-produit";
 import { planRecette, recetteDefaults } from "../motion/presets/recette-etapes";
 import { BarChart } from "./BarChart/BarChart";
@@ -54,6 +56,9 @@ export const RemotionRoot: React.FC = () => {
       />
       {/* Prototype Motion Library « Sting produit » (référence 3 adaptée en 2D) : composition isolée, non généralisée. */}
       <Composition id="StingProduit" component={StingProduit} durationInFrames={STING_FRAMES} fps={STING_FPS} width={STING_SIZE} height={STING_SIZE} defaultProps={{ texts: STING_DEFAULT_TEXTS }} />
+      {/* Prototype « Showreel en boucle » (référence 1) : 30 i/s pour l'aperçu ; version en sous-images (90 i/s) pour le flou de mouvement par tmix à l'export. */}
+      <Composition id="ShowreelBoucle" component={ShowreelBoucle} durationInFrames={SR_FRAMES} fps={SR_FPS} width={SR_W} height={SR_H} defaultProps={{}} />
+      <Composition id="ShowreelBoucleSousImages" component={ShowreelBoucle} durationInFrames={SR_FRAMES * SR_SUBFRAMES} fps={SR_FPS * SR_SUBFRAMES} width={SR_W} height={SR_H} defaultProps={{}} />
       {/* Test de la bibliothèque : animation Lottie + comparatif de polices. */}
       <Composition id="BibliothequeTest" component={BibliothequeTest} durationInFrames={90} fps={30} width={1080} height={1920} defaultProps={defaultBibliothequeProps} />
       <Composition
