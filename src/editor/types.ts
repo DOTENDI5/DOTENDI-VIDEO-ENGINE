@@ -498,6 +498,8 @@ export type PlannedScene = {
   grid: import("./design-system.ts").GridId;
   /** Instant d'apparition de chaque élément, en secondes depuis le début de la scène ; null = apparition échelonnée. */
   itemTimes?: number[] | null;
+  /** Agrandissement des éléments d'une liste (presets plein écran de la Motion Library) ; absent = 1, rendu inchangé. */
+  itemScale?: number;
 };
 
 // ---------- Formats ----------

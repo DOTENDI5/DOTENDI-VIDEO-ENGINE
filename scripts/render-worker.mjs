@@ -159,6 +159,9 @@ const removeTempDirs = async (names) => {
   return { removed, left };
 };
 
+/** Compositions que le worker accepte d'exporter (identifiant reçu par IPC, jamais libre). */
+const EXPORTABLE = new Set(["AutoEdit", "MotionPreset", "StingProduit"]);
+
 const run = async (p) => {
   // Restes d'un rendu précédent (créés par CE logiciel, notés dans le journal des dossiers).
   const leftovers = await removeTempDirs(readLedger(p.cacheDir));
@@ -168,8 +171,11 @@ const run = async (p) => {
   try {
     const serveUrl = await getBundle(p.root, p.cacheDir);
     if (cancelled) throw new Error("Rendu annulé.");
-    const inputProps = { plan: p.plan, media: { project: `http://127.0.0.1:${port}/p/`, builtin: `http://127.0.0.1:${port}/b/` } };
-    const composition = await selectComposition({ serveUrl, id: "AutoEdit", inputProps, logLevel: "warn" });
+    // Composition rendue : AutoEdit par défaut (montage) ; sinon une composition de la Motion Library, liste fermée.
+    const compositionId = p.compositionId ?? "AutoEdit";
+    if (!EXPORTABLE.has(compositionId)) throw new Error(`Composition non exportable : ${compositionId}.`);
+    const inputProps = { plan: p.plan, ...(p.texts ? { texts: p.texts } : {}), media: { project: `http://127.0.0.1:${port}/p/`, builtin: `http://127.0.0.1:${port}/b/` } };
+    const composition = await selectComposition({ serveUrl, id: compositionId, inputProps, logLevel: "warn" });
     send({ type: "progress", stage: "render", progress: 0, message: "Rendu des images…" });
     const started = Date.now();
     await renderMedia({

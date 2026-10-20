@@ -1,0 +1,250 @@
+{
+  "source": "C:\\Users\\PC\\Documents\\PROMPT MOTION.docx",
+  "sha256Docx": "f76f97dbf4b4ca5d0a1c61786c000e29e3ee1e098517df63eac0c1188eb21287",
+  "extraction": "texte brut de word/document.xml : un paragraphe = une ligne ; tabulations et sauts de ligne conservés ; mise en forme (gras, couleurs) non conservée",
+  "nombre": 22,
+  "prompts": [
+    {
+      "ordre": 1,
+      "fichier": "prompt-01.txt",
+      "titreDansLeDocument": "prompt numero 1 syle creatif animation mili metre ultra synchronniser",
+      "lignes": [
+        1,
+        20
+      ],
+      "caracteres": 2032,
+      "sha256": "a065ab2e9a93d09645043ac4d9dc6c9240cc4a088e3b729976f6754fc9f04390"
+    },
+    {
+      "ordre": 2,
+      "fichier": "prompt-02.txt",
+      "titreDansLeDocument": "prompt 2 animation 3D continue",
+      "lignes": [
+        21,
+        46
+      ],
+      "caracteres": 2882,
+      "sha256": "c5a1af1c82de53c55408eade05f1690fa4b7ccdd09fabdb26ce62629430f8794"
+    },
+    {
+      "ordre": 3,
+      "fichier": "prompt-03.txt",
+      "titreDansLeDocument": "prompt 3 direction creative ecran animer",
+      "lignes": [
+        47,
+        80
+      ],
+      "caracteres": 10454,
+      "sha256": "3b7122112e3741a89bc907ebbfec61bfabbf4106785c44c67d35288e8f0247e7"
+    },
+    {
+      "ordre": 4,
+      "fichier": "prompt-04.txt",
+      "titreDansLeDocument": "prompt 03  direction creative application avec des fonctionalite ou stysteme informatique plus pour les entreprise dans la telecom et les reseaux",
+      "lignes": [
+        81,
+        100
+      ],
+      "caracteres": 2107,
+      "sha256": "1f890077cf951acfb21c0c0a85fac78604155e2184f637874fe843fe0eb71406"
+    },
+    {
+      "ordre": 5,
+      "fichier": "prompt-05.txt",
+      "titreDansLeDocument": "prompt high tech realiste aussi pour les entreprise avec banque et micro finance ou encore technology",
+      "lignes": [
+        101,
+        130
+      ],
+      "caracteres": 3556,
+      "sha256": "ede0b02579a70d412a8dda74a7a37aa69dfeb159680a9afda6299a24dab76308"
+    },
+    {
+      "ordre": 6,
+      "fichier": "prompt-06.txt",
+      "titreDansLeDocument": "prompt 05",
+      "lignes": [
+        131,
+        161
+      ],
+      "caracteres": 3523,
+      "sha256": "fc46593eccffa08ee28daabf99ba91c0bde35fd685b77330a11b6fc455252fc4"
+    },
+    {
+      "ordre": 7,
+      "fichier": "prompt-07.txt",
+      "titreDansLeDocument": "prompt 07",
+      "lignes": [
+        162,
+        181
+      ],
+      "caracteres": 1972,
+      "sha256": "86a5fc4e743e5acce822d77988ffb819a28cc3f1fd46869d3326d5145ef51dc8"
+    },
+    {
+      "ordre": 8,
+      "fichier": "prompt-08.txt",
+      "titreDansLeDocument": "prompt 08 presentation d'un produit",
+      "lignes": [
+        182,
+        211
+      ],
+      "caracteres": 3460,
+      "sha256": "e8c96bf8b09ec4c175b21ce9a239432de34250342526ccb779b858b72401b981"
+    },
+    {
+      "ordre": 9,
+      "fichier": "prompt-09.txt",
+      "titreDansLeDocument": "prompt 09 scroll infinie",
+      "lignes": [
+        212,
+        237
+      ],
+      "caracteres": 6658,
+      "sha256": "1071a3085e0248502763530f20fe5c41e91c2dd01e49190e374b2d8c10ebc3a0"
+    },
+    {
+      "ordre": 10,
+      "fichier": "prompt-10.txt",
+      "titreDansLeDocument": "prompt 09 presentation de voiture",
+      "lignes": [
+        238,
+        267
+      ],
+      "caracteres": 3500,
+      "sha256": "768faea17d2d4b92b442377975f20d6a74b33a0fc048706e462174974f1597f5"
+    },
+    {
+      "ordre": 11,
+      "fichier": "prompt-11.txt",
+      "titreDansLeDocument": "prompt 10 prsentation d'une promotion sur un service",
+      "lignes": [
+        268,
+        297
+      ],
+      "caracteres": 3454,
+      "sha256": "87d964a53f61bdd5c597a09147522f9a3df60748f6af096960605dc6e750362f"
+    },
+    {
+      "ordre": 12,
+      "fichier": "prompt-12.txt",
+      "titreDansLeDocument": "prompt 11 prsentation de service",
+      "lignes": [
+        298,
+        328
+      ],
+      "caracteres": 3520,
+      "sha256": "0f3bab825b18250980e4791b282664e2930490d46d9fb703db99ca6626ed0862"
+    },
+    {
+      "ordre": 13,
+      "fichier": "prompt-13.txt",
+      "titreDansLeDocument": "prompt 11 desing epurer stlye telephone",
+      "lignes": [
+        329,
+        360
+      ],
+      "caracteres": 5257,
+      "sha256": "8170cdcd2322722eb0eef96819b490acf9d846da822bc9d27e3095262aa8cfbd"
+    },
+    {
+      "ordre": 14,
+      "fichier": "prompt-14.txt",
+      "titreDansLeDocument": "prompt 12 adapter aux restaurant",
+      "lignes": [
+        361,
+        390
+      ],
+      "caracteres": 3453,
+      "sha256": "17c7e4756203775d4e8436c7c40d621460d8835a7038b6aede8cf937518d7233"
+    },
+    {
+      "ordre": 15,
+      "fichier": "prompt-15.txt",
+      "titreDansLeDocument": "prompt 13 plus adapter aux evenement",
+      "lignes": [
+        391,
+        420
+      ],
+      "caracteres": 3441,
+      "sha256": "e3ee6429471dce060817bc398895961f0de68f0875d4b2935db6009a53d83a84"
+    },
+    {
+      "ordre": 16,
+      "fichier": "prompt-16.txt",
+      "titreDansLeDocument": "prompt 14 plus adapter aux animation logo",
+      "lignes": [
+        421,
+        440
+      ],
+      "caracteres": 2004,
+      "sha256": "f3f399219b5ae7cce4366a041a813f6a8d91d0f417b8c64d2f6ef2db972a73f4"
+    },
+    {
+      "ordre": 17,
+      "fichier": "prompt-17.txt",
+      "titreDansLeDocument": "prompt 15 localisation entreprise avec plusieur point de vente",
+      "lignes": [
+        441,
+        460
+      ],
+      "caracteres": 2025,
+      "sha256": "2d53dc5751ec6f5924f3dde4a318d8bc8bcd98bb671e17d135f0a2c13fe8a40c"
+    },
+    {
+      "ordre": 18,
+      "fichier": "prompt-18.txt",
+      "titreDansLeDocument": "prompt 16 publicite",
+      "lignes": [
+        461,
+        490
+      ],
+      "caracteres": 3576,
+      "sha256": "9cc8352d3f33554ada4d4ce9f0ddc5ac50838965c2eb375bd6cc3965c70c5721"
+    },
+    {
+      "ordre": 19,
+      "fichier": "prompt-19.txt",
+      "titreDansLeDocument": "prompt 17 annonce puclitaire",
+      "lignes": [
+        491,
+        521
+      ],
+      "caracteres": 3506,
+      "sha256": "9d83df923a99b7c2289b7cb3f3eebb8e75f4cad3f7b2ea63eb18c3b9893cb2b9"
+    },
+    {
+      "ordre": 20,
+      "fichier": "prompt-20.txt",
+      "titreDansLeDocument": "prompt 18 annonce publicitaire",
+      "lignes": [
+        522,
+        551
+      ],
+      "caracteres": 3516,
+      "sha256": "0dbc3e71b844f616528598089183e9e2b10e1237aa56ccc5cf14b76d25039eea"
+    },
+    {
+      "ordre": 21,
+      "fichier": "prompt-21.txt",
+      "titreDansLeDocument": "prompt 19 presentation resultat entrepreneur",
+      "lignes": [
+        552,
+        571
+      ],
+      "caracteres": 2002,
+      "sha256": "e7e474255027216790dcb082ce25af6b99470842e6b39e25a0f26bb2878b1b94"
+    },
+    {
+      "ordre": 22,
+      "fichier": "prompt-22.txt",
+      "titreDansLeDocument": "prompt 20 animation logo 3D",
+      "lignes": [
+        572,
+        591
+      ],
+      "caracteres": 1990,
+      "sha256": "84077cff8a83e0a9e342ba1b9aeafd2efe041f377060598ffb2435f9513cf59c"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import { strict as assert } from "node:assert";
 import { describe, it } from "node:test";
-import { charWidthEm, fitTitleSize } from "../../src/editor/scenes.ts";
+import { charWidthEm, clampItemScale, fitTitleSize, listItemPreferredSize } from "../../src/editor/scenes.ts";
 
 describe("taille des titres de scène : le mot le plus long tient dans la zone", () => {
   it("défaut constaté le 18/10 : « entreprises » en Isometra à 150 px dans une zone de 860 px → réduit", () => {
@@ -34,5 +34,18 @@ describe("taille des éléments de liste (une ligne imposée)", () => {
     const line = fitTitleSize("Votre savoir-faire", 60, 500, "Isometra", false, true);
     assert.ok(line < words);
     assert.ok(18 * charWidthEm("Isometra", false) * line <= 500 + 1e-6);
+  });
+});
+
+describe("agrandissement facultatif des listes (Motion Library)", () => {
+  it("sans échelle : taille historique exacte (scènes existantes inchangées)", () => {
+    assert.equal(listItemPreferredSize("court", 1), 60);
+    assert.equal(listItemPreferredSize("un élément plus long", 1), 46);
+    assert.equal(clampItemScale(undefined), 1);
+  });
+  it("échelle bornée entre 1 et 2", () => {
+    assert.equal(listItemPreferredSize("court", 1, 1.5), 90);
+    assert.equal(clampItemScale(5), 2);
+    assert.equal(clampItemScale(0.2), 1);
   });
 });

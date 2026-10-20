@@ -298,7 +298,11 @@ export const fitTitleSize = (title: string, preferredPx: number, availableWidthP
   return Math.min(preferredPx, fit);
 };
 
-export const sceneFontFamilies =(scenes: PlannedScene[]) => [...new Set(scenes.flatMap((s) => [s.style.titleFont, s.style.bodyFont]))];
+/** Taille voulue des éléments d'une liste en ligne (avant ajustement à la largeur) ; échelle 1 = valeurs historiques. */
+export const clampItemScale = (scale?: number) => Math.min(2, Math.max(1, scale ?? 1));
+export const listItemPreferredSize = (longest: string, k: number, scale?: number) => (longest.length <= 12 ? 60 : 46) * k * clampItemScale(scale);
+
+export const sceneFontFamilies = (scenes: PlannedScene[]) => [...new Set(scenes.flatMap((s) => [s.style.titleFont, s.style.bodyFont]))];
 
 // ---------- Animation (temps en secondes depuis le début de la scène) ----------
 /** Durées d'entrée et de sortie, bornées par la durée réelle de la scène (lisibles, jamais envahissantes). */

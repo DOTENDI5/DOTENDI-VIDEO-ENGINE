@@ -58,6 +58,9 @@ export const Home: React.FC<{ onOpen: (id: string) => void }> = ({ onOpen }) => 
         <p className="mt-2 max-w-2xl text-sm text-zinc-400">
           Importez une vidéo face caméra : l&apos;outil coupe les silences, transcrit en français, ajoute sous-titres, zooms, effets et sons, puis exporte un MP4 prêt pour Reels, TikTok et Shorts. Tout reste sur ce PC.
         </p>
+        <a href="/motion" className="mt-2 inline-block text-sm text-brand underline hover:text-brand-soft">
+          Motion Library : références et presets d&apos;animation →
+        </a>
       </header>
 
       <div className="grid gap-6 md:grid-cols-[1.4fr_1fr]">

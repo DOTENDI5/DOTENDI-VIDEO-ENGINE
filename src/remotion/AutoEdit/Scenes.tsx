@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Img, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
 import { safeAreaFor } from "../../editor/design-system.ts";
-import { fallbackStack, fitTitleSize, itemReveal, keepNumbersTogether, readableOn, sceneEnvelope } from "../../editor/scenes.ts";
+import { fallbackStack, fitTitleSize, itemReveal, clampItemScale, keepNumbersTogether, listItemPreferredSize, readableOn, sceneEnvelope } from "../../editor/scenes.ts";
 import type { PlannedScene, SceneStyle } from "../../editor/types.ts";
 import { type MediaBase, mediaUrl } from "./media.ts";
 
@@ -148,11 +148,12 @@ const FullScene: React.FC<Ctx & { media: MediaBase }> = (c) => {
       const unit = Math.round(12 * k);
       const snap = (v: number) => Math.ceil(v / unit) * unit;
       if (scene.layout === "etapes") {
-        const lh = snap(64 * k);
+        // Hauteur de ligne proportionnelle à l'agrandissement facultatif des éléments (absent : inchangée).
+        const lh = snap(64 * k * clampItemScale(scene.itemScale));
         const list = items.length ? items : [scene.title];
         // Une seule taille pour toute la liste (d'après l'élément le plus long) : les étapes restent alignées.
         const longest = list.reduce((a, b) => (b.length > a.length ? b : a), "");
-        const itemSize = fitTitleSize(longest, (longest.length <= 12 ? 60 : 46) * k, zone.width - snap(48 * k), style.titleFont, false, true);
+        const itemSize = fitTitleSize(longest, listItemPreferredSize(longest, k, scene.itemScale), zone.width - snap(48 * k), style.titleFont, false, true);
         const head = scene.subtitle ? snap(48 * k) + unit * 2 : 0;
         body = (
           <div style={{ position: "relative", paddingLeft: snap(48 * k) }}>
