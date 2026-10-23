@@ -96,3 +96,14 @@ export const SAFE_ZONES = {
 /** Ramène la position verticale demandée dans la zone sûre. */
 export const clampCaptionY = (positionY: number, zone: { top: number; bottom: number }, blockFraction: number) =>
   Math.min(1 - zone.bottom - blockFraction / 2, Math.max(zone.top + blockFraction / 2, positionY));
+
+/**
+ * Découpage d'une page pour le style « éditorial » : mots avant le mot clé (petite ligne), mot clé (très grand),
+ * mots après (italique qui chevauche). Mot clé = premier mot mis en évidence ; sans mot mis en évidence, pas de mot
+ * clé (ligne sobre) : on n'invente pas d'importance.
+ */
+export const editorialParts = (words: CaptionWord[]): { before: CaptionWord[]; key: CaptionWord | null; after: CaptionWord[] } => {
+  const i = words.findIndex((w) => w.emphasis);
+  if (i < 0) return { before: words, key: null, after: [] };
+  return { before: words.slice(0, i), key: words[i], after: words.slice(i + 1) };
+};

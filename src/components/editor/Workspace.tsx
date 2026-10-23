@@ -179,7 +179,9 @@ export const Workspace: React.FC<{ id: string; onClose: () => void }> = ({ id, o
       setError("Ce passage a été coupé (silence) : il n'apparaît pas dans le montage.");
       return;
     }
-    playerRef.current?.seekTo(Math.round(e * fps));
+    // Image suivante (et non la plus proche) : sinon la lecture se pose une image AVANT le mot cliqué (fin du mot
+    // précédent) et la bibliothèque B-roll cible la phrase d'avant (constaté le 20/10 sur « J'analyse »).
+    playerRef.current?.seekTo(Math.ceil(e * fps - 1e-6));
   };
   // Conversion clic (calque sans zoom) → coordonnées de la vidéo source (recadrage « cover »).
   const srcAspect = state.project.info.width / Math.max(1, state.project.info.height);

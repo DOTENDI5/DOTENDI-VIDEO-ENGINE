@@ -10,7 +10,7 @@ import { alternateBaseScales, buildZoomEvents, pickCutTransitions, resolveZoomCo
 import { DEFAULT_FACE_OPTIONS, type FaceTrackInput, buildFaceTrack } from "./face.ts";
 import { type AssetFont, usedAssetFonts } from "./asset-fonts.ts";
 import { captionColorProblems } from "./design-system.ts";
-import { duplicateCaptionIntervals, effectsOutsideScenes, hideCaptionsIn, planScenes, sceneFontFamilies } from "./scenes.ts";
+import { duplicateCaptionIntervals, effectsOutsideScenes, hideCaptionsIn, planScenes, sceneFontFamilies, signatureIntervals } from "./scenes.ts";
 
 export type PlanInputs = {
   settings: ProjectSettings;
@@ -109,7 +109,9 @@ export const buildEditPlan = ({ settings: s, source, info, silences, transcript,
     }
   }
   // Pas deux fois la même information : sous-titres masqués quand la scène affiche déjà ce qui est dit.
-  const shownPages = s.graphics.dedupeCaptions ? hideCaptionsIn(pages, duplicateCaptionIntervals(scenes.scenes, pages)) : pages;
+  // Scènes signature : sous-titres toujours effacés (leur texte est déjà mis en scène) ; ailleurs, seulement les doublons.
+  const hidden = [...signatureIntervals(scenes.scenes), ...(s.graphics.dedupeCaptions ? duplicateCaptionIntervals(scenes.scenes, pages) : [])];
+  const shownPages = hidden.length ? hideCaptionsIn(pages, hidden) : pages;
   // Bande des sous-titres encore visibles pendant chaque scène : la composition se place à côté, jamais dessous.
   // Hauteur estimée : deux lignes de sous-titres, centrées sur positionY.
   const captionHalf = (2 * s.captions.fontSizePx * 1.3) / height / 2 + 0.02;

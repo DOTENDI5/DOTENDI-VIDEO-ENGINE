@@ -3,6 +3,7 @@ import { AbsoluteFill, Img, Sequence, useCurrentFrame, useVideoConfig } from "re
 import { safeAreaFor } from "../../editor/design-system.ts";
 import { charWidthEm, fallbackStack, fitTitleSize, itemReveal, clampItemScale, keepNumbersTogether, listItemPreferredSize, readableOn, sceneEnvelope } from "../../editor/scenes.ts";
 import type { PlannedScene, SceneStyle } from "../../editor/types.ts";
+import { SIGNATURE_LAYOUTS } from "./SignatureScenes.tsx";
 import { type MediaBase, mediaUrl } from "./media.ts";
 
 type Ctx = { k: number; width: number; height: number; style: SceneStyle; scene: PlannedScene; t: number };
@@ -410,6 +411,9 @@ const SceneView: React.FC<{ scene: PlannedScene; media: MediaBase; captionsY: nu
   const k = Math.min(width, height) / 1080;
   const { opacity } = sceneEnvelope(t, scene.duration, scene.enter, scene.exit);
   const c: Ctx = { k, width, height, style: scene.style, scene, t };
+  // Scènes signature (mur de cartes 3D, page de profil, manifeste, chrono) : composition dédiée.
+  const Signature = SIGNATURE_LAYOUTS[scene.layout as keyof typeof SIGNATURE_LAYOUTS];
+  if (Signature) return <AbsoluteFill style={{ opacity, pointerEvents: "none" }}><Signature scene={scene} style={scene.style} t={t} width={width} height={height} k={k} /></AbsoluteFill>;
   return <AbsoluteFill style={{ opacity, pointerEvents: "none" }}>{scene.fullScreen ? <FullScene {...c} media={media} /> : <NameBand {...c} captionsY={captionsY} />}</AbsoluteFill>;
 };
 

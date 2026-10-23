@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { AbsoluteFill, continueRender, delayRender, useCurrentFrame, useVideoConfig } from "remotion";
 import { fontIsAvailable, textLayers } from "../../editor/typography.ts";
 import { waitForAssetFonts } from "./AssetFonts.tsx";
+import { EditorialCaption } from "./EditorialCaption.tsx";
 import { SAFE_ZONES, clampCaptionY, splitLines } from "../../editor/captions.ts";
 import { clamp, ease } from "../../editor/math.ts";
 import type { CaptionPage, CaptionSettings, CaptionWord, Theme } from "../../editor/types.ts";
@@ -58,6 +59,8 @@ export const Captions: React.FC<{ pages: CaptionPage[]; s: CaptionSettings; them
   const blockFraction = (lines.length * fontSize * 1.25) / height;
   const cy = clampCaptionY(s.positionY, zone, blockFraction) * height;
   const sidePad = Math.max(zone.left, zone.right) * width;
+
+  if (s.style === "editorial") return <AbsoluteFill style={{ pointerEvents: "none" }}><EditorialCaption page={page} s={s} t={t} width={width} cy={cy} sidePad={sidePad} /></AbsoluteFill>;
 
   const pageIn = clamp((t - page.start) / 0.12);
   const pageOut = clamp((page.end - t) / 0.12);

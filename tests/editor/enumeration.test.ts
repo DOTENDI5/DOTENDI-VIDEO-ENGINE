@@ -95,3 +95,28 @@ describe("énumération synchronisée : verbes à la première personne (audit d
     assert.equal(cs.length, 1);
   });
 });
+
+describe("énumération synchronisée : scène repoussée par la précédente (22/10)", () => {
+  it("les éléments restent calés sur leurs mots quand le début de la scène est repoussé", () => {
+    const ws = words("Il cherche son activité il cherche son lieu Mais ta page contient des photos une photo et le numéro fin fin fin");
+    const id = (t: string, from = 0) => ws.find((w, i) => i >= from && w.text === t)!.id;
+    const g = {
+      ...defaultSettings().graphics,
+      enabled: true,
+      scenes: [
+        { id: "a", proposalId: null, layout: "etapes" as const, preset: null, title: "", subtitle: "", items: [], media: null, fromWordId: id("Il"), toWordId: id("lieu"), keepFace: false, palette: null, enter: "fondu" as const, exit: "rapide" as const },
+        // Commence au mot « Mais », qui suit de près la fin de la scène précédente (+ son maintien) : elle est repoussée.
+        { id: "b", proposalId: null, layout: "etapes" as const, preset: null, title: "", subtitle: "", items: ["photos", "numéro"], media: null, fromWordId: id("Mais"), toWordId: id("numéro"), keepFace: false, palette: null, enter: "fondu" as const, exit: "rapide" as const, itemWordIds: [id("photos"), id("numéro")] },
+      ],
+    };
+    const total = ws.at(-1)!.end + 1;
+    const plan = planScenes(g, ws, buildTimeline([{ start: 0, end: total }], 30), total);
+    const b = plan.scenes.find((s) => s.id === "b")!;
+    const a = plan.scenes.find((s) => s.id === "a")!;
+    assert.ok(Math.abs(b.start - (a.start + a.duration)) < 1e-9, "scène b repoussée à la fin de a");
+    for (const [i, word] of ["photos", "numéro"].entries()) {
+      const w = ws.find((x) => x.id === id(word))!;
+      assert.ok(Math.abs(b.start + b.itemTimes![i] - w.start) < 1e-6, `« ${word} » apparaît sur son mot`);
+    }
+  });
+});

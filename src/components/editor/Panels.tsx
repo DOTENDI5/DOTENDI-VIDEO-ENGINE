@@ -368,6 +368,7 @@ const CAPTION_STYLES: { id: CaptionStyleId; label: string }[] = [
   { id: "bandeau", label: "5. Bandeau / encadré" },
   { id: "anime", label: "6. Animation d'entrée et de sortie" },
   { id: "createur", label: "7. Créateur (épais, fort contraste)" },
+  { id: "editorial", label: "8. Éditorial (mot clé géant, italique)" },
 ];
 
 /** Réglages qui définissent un preset typographique (les modifier = preset « personnalisé »). */

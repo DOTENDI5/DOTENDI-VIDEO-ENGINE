@@ -102,7 +102,8 @@ export type CaptionStyleId =
   | "motsCles"
   | "bandeau"
   | "anime"
-  | "createur";
+  | "createur"
+  | "editorial";
 
 export type CaptionSettings = {
   enabled: boolean;
@@ -409,7 +410,7 @@ export type ScenePresetId = "editorialBlanc" | "premiumSombre" | "information" |
  * Ce que montre la scène. « nom » est un bandeau sur la vidéo (le visage reste visible) ;
  * toutes les autres remplacent l'image de la personne, plein écran, pendant leur intervalle.
  */
-export type SceneLayout = "titre" | "motCle" | "phrase" | "chiffre" | "etapes" | "carte" | "nom";
+export type SceneLayout = "titre" | "motCle" | "phrase" | "chiffre" | "etapes" | "carte" | "nom" | "murCartes" | "pageProfil" | "manifeste" | "chrono";
 export type ScenePalette = { background: string; text: string; accent: string; secondary: string };
 export type SceneEnter = "fondu" | "montee" | "revelation";
 export type SceneExit = "fondu" | "rapide";

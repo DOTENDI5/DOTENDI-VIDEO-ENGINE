@@ -6,7 +6,7 @@ import { SCENE_PRESETS, SCENE_PRESET_IDS } from "./scenes.ts";
 import { normalizeManualCuts } from "./manual-cuts.ts";
 import type { CaptionStyleId, MediaRef, ProjectSettings, ScenePalette } from "./types.ts";
 
-const CAPTION_STYLES: CaptionStyleId[] = ["simple", "motParMot", "karaoke", "motsCles", "bandeau", "anime", "createur"];
+const CAPTION_STYLES: CaptionStyleId[] = ["simple", "motParMot", "karaoke", "motsCles", "bandeau", "anime", "createur", "editorial"];
 const COLOR = /^(#[0-9a-fA-F]{3,8}|rgba?\([\d\s.,%]+\))$/;
 
 const num = (v: unknown, fallback: number, min: number, max: number) => {
@@ -202,7 +202,7 @@ export const sanitizeSettings = (raw: unknown): ProjectSettings => {
         .map((x) => ({
           id: x.id,
           proposalId: typeof x.proposalId === "string" ? x.proposalId : null,
-          layout: oneOf(x.layout, ["titre", "motCle", "phrase", "chiffre", "etapes", "carte", "nom"] as const, "phrase"),
+          layout: oneOf(x.layout, ["titre", "motCle", "phrase", "chiffre", "etapes", "carte", "nom", "murCartes", "pageProfil", "manifeste", "chrono"] as const, "phrase"),
           preset: x.preset === null ? null : oneOf(x.preset, SCENE_PRESET_IDS, g.preset),
           title: text(x.title, 120),
           subtitle: text(x.subtitle, 160),

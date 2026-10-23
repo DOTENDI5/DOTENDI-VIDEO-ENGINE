@@ -5,6 +5,9 @@ import { GRADIENTS, GRAPHIC_PALETTES, THEMATIC_PALETTES, gradientCss, pickGrid, 
 
 /** Mises en page qui reçoivent le dégradé du projet ; les autres restent sobres (fond uni). */
 export const GRADIENT_LAYOUTS = new Set(["titre", "chiffre", "motCle"]);
+/** Scènes signature (composition dédiée, texte déjà mis en scène) : les sous-titres s'y effacent toujours. */
+export const SIGNATURE_LAYOUTS = new Set(["murCartes", "pageProfil", "manifeste", "chrono"]);
+export const signatureIntervals = (scenes: PlannedScene[]): Interval[] => scenes.filter((s) => SIGNATURE_LAYOUTS.has(s.layout)).map((s) => ({ start: s.start, end: s.start + s.duration }));
 import { normalizeWord } from "./math.ts";
 import { mapInterval } from "./timeline.ts";
 import type { CaptionPage, GraphicScene, GraphicsSettings, Interval, PlannedScene, ScenePalette, ScenePresetId, SceneStyle, Timeline, Word } from "./types.ts";
@@ -214,7 +217,10 @@ export const planScenes = (g: GraphicsSettings, words: Word[], tl: Timeline, tot
         warnings.push(`Scène « ${p.title || p.layout} » retirée : elle recouvre presque entièrement la scène précédente.`);
         continue;
       }
-      out.push({ ...p, start: prevEnd, duration: end - prevEnd });
+      // Les éléments synchronisés restent calés sur leurs mots : leurs instants sont relatifs au DÉBUT de la scène,
+      // qui vient d'être repoussé (sinon chaque élément apparaissait en retard d'autant, constaté le 22/10).
+      const shift = prevEnd - p.start;
+      out.push({ ...p, start: prevEnd, duration: end - prevEnd, itemTimes: p.itemTimes ? p.itemTimes.map((x) => Math.max(0, x - shift)) : null });
     } else out.push(p);
   }
   return { scenes: out, warnings };

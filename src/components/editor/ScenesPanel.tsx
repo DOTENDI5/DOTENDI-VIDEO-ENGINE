@@ -26,6 +26,10 @@ const LAYOUTS: { id: SceneLayout; label: string }[] = [
   { id: "chiffre", label: "Chiffre" },
   { id: "etapes", label: "Étapes / dates" },
   { id: "nom", label: "Bandeau de nom (visage visible)" },
+  { id: "murCartes", label: "Mur de cartes 3D (énumération, signature)" },
+  { id: "pageProfil", label: "Page de profil (éléments cités)" },
+  { id: "manifeste", label: "Manifeste : négation → affirmation" },
+  { id: "chrono", label: "Chrono (nombre + anneau)" },
 ];
 const PRESET_OPTIONS = SCENE_PRESET_IDS.map((id) => ({ id, label: SCENE_PRESETS[id].label }));
 const COLOR_FIELDS: { key: keyof ScenePalette; label: string }[] = [

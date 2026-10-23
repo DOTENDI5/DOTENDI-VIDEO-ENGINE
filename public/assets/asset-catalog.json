@@ -1,7 +1,7 @@
 {
  "version": 1,
  "analyzerVersion": 3,
- "generatedAt": "2026-10-13T12:01:04.786Z",
+ "generatedAt": "2026-10-22T21:53:48.780Z",
  "root": "public/assets",
  "assets": [
   {
@@ -10030,6 +10030,444 @@
    "notes": null
   },
   {
+   "id": "font-9c28e98ac0",
+   "type": "font",
+   "name": "CormorantGaramond-600.ttf",
+   "path": "assets/fonts/dr-studio/CormorantGaramond/CormorantGaramond-600.ttf",
+   "origin": "bibliotheque",
+   "category": "FONTS",
+   "subcategory": null,
+   "format": "ttf",
+   "sizeBytes": 290392,
+   "durationSec": null,
+   "width": null,
+   "height": null,
+   "fps": null,
+   "sampleRate": null,
+   "channels": null,
+   "hash": "9c28e98ac0d6bb82ea0895f41064f2a5ed614c26",
+   "mtimeMs": 1792706005405.1458,
+   "tags": [
+    {
+     "value": "cormorant garamond",
+     "source": "mesure"
+    },
+    {
+     "value": "cormorantgaramond",
+     "source": "nom-de-fichier"
+    }
+   ],
+   "keywords": [],
+   "mood": [],
+   "intensity": null,
+   "energy": null,
+   "emotion": [],
+   "useCases": [],
+   "verifiedSubjects": [],
+   "momentsOfInterest": [],
+   "license": {
+    "status": "inconnue",
+    "name": null,
+    "source": null,
+    "url": null,
+    "restrictions": null
+   },
+   "roleHypotheses": [],
+   "audio": null,
+   "video": null,
+   "font": {
+    "family": "Cormorant Garamond",
+    "subfamily": "SemiBold",
+    "fullName": "Cormorant Garamond SemiBold",
+    "weight": 600,
+    "italic": false,
+    "serif": null,
+    "unitsPerEm": 1000,
+    "xHeightRatio": 0.386,
+    "capHeightRatio": 0.625,
+    "avgWidthRatio": 0.54,
+    "missingFrenchChars": [],
+    "glyphCount": 1308
+   },
+   "lottie": null,
+   "lut": null,
+   "verified": false,
+   "validation": {
+    "status": "incomplet",
+    "missing": [
+     "licence non documentée",
+     "tags (aucun tag saisi, seulement des hypothèses)"
+    ],
+    "errors": []
+   },
+   "duplicateOf": [],
+   "notes": null
+  },
+  {
+   "id": "font-4d386c48ee",
+   "type": "font",
+   "name": "CormorantGaramond-700.ttf",
+   "path": "assets/fonts/dr-studio/CormorantGaramond/CormorantGaramond-700.ttf",
+   "origin": "bibliotheque",
+   "category": "FONTS",
+   "subcategory": null,
+   "format": "ttf",
+   "sizeBytes": 289992,
+   "durationSec": null,
+   "width": null,
+   "height": null,
+   "fps": null,
+   "sampleRate": null,
+   "channels": null,
+   "hash": "4d386c48eeebb71486184d8f1c01498d974fb43d",
+   "mtimeMs": 1792706006713.882,
+   "tags": [
+    {
+     "value": "cormorant garamond",
+     "source": "mesure"
+    },
+    {
+     "value": "cormorantgaramond",
+     "source": "nom-de-fichier"
+    }
+   ],
+   "keywords": [],
+   "mood": [],
+   "intensity": null,
+   "energy": null,
+   "emotion": [],
+   "useCases": [],
+   "verifiedSubjects": [],
+   "momentsOfInterest": [],
+   "license": {
+    "status": "inconnue",
+    "name": null,
+    "source": null,
+    "url": null,
+    "restrictions": null
+   },
+   "roleHypotheses": [],
+   "audio": null,
+   "video": null,
+   "font": {
+    "family": "Cormorant Garamond",
+    "subfamily": "Bold",
+    "fullName": "Cormorant Garamond Bold",
+    "weight": 700,
+    "italic": false,
+    "serif": null,
+    "unitsPerEm": 1000,
+    "xHeightRatio": 0.386,
+    "capHeightRatio": 0.625,
+    "avgWidthRatio": 0.543,
+    "missingFrenchChars": [],
+    "glyphCount": 1308
+   },
+   "lottie": null,
+   "lut": null,
+   "verified": false,
+   "validation": {
+    "status": "incomplet",
+    "missing": [
+     "licence non documentée",
+     "tags (aucun tag saisi, seulement des hypothèses)"
+    ],
+    "errors": []
+   },
+   "duplicateOf": [],
+   "notes": null
+  },
+  {
+   "id": "font-52ea38a7d8",
+   "type": "font",
+   "name": "CormorantGaramond-Italic-latin-variable.woff2",
+   "path": "assets/fonts/dr-studio/CormorantGaramond/CormorantGaramond-Italic-latin-variable.woff2",
+   "origin": "bibliotheque",
+   "category": "FONTS",
+   "subcategory": null,
+   "format": "woff2",
+   "sizeBytes": 39260,
+   "durationSec": null,
+   "width": null,
+   "height": null,
+   "fps": null,
+   "sampleRate": null,
+   "channels": null,
+   "hash": "52ea38a7d8d6b615e3e7b9bd55e62b76c988a2b0",
+   "mtimeMs": 1792705708178.2732,
+   "tags": [
+    {
+     "value": "cormorantgaramond",
+     "source": "nom-de-fichier"
+    },
+    {
+     "value": "italic",
+     "source": "nom-de-fichier"
+    },
+    {
+     "value": "latin",
+     "source": "nom-de-fichier"
+    },
+    {
+     "value": "variable",
+     "source": "nom-de-fichier"
+    }
+   ],
+   "keywords": [],
+   "mood": [],
+   "intensity": null,
+   "energy": null,
+   "emotion": [],
+   "useCases": [],
+   "verifiedSubjects": [],
+   "momentsOfInterest": [],
+   "license": {
+    "status": "inconnue",
+    "name": null,
+    "source": null,
+    "url": null,
+    "restrictions": null
+   },
+   "roleHypotheses": [],
+   "audio": null,
+   "video": null,
+   "font": null,
+   "lottie": null,
+   "lut": null,
+   "verified": false,
+   "validation": {
+    "status": "incomplet",
+    "missing": [
+     "licence non documentée",
+     "tags (aucun tag saisi, seulement des hypothèses)"
+    ],
+    "errors": []
+   },
+   "duplicateOf": [],
+   "notes": null
+  },
+  {
+   "id": "font-264173d45c",
+   "type": "font",
+   "name": "CormorantGaramond-Italic500.ttf",
+   "path": "assets/fonts/dr-studio/CormorantGaramond/CormorantGaramond-Italic500.ttf",
+   "origin": "bibliotheque",
+   "category": "FONTS",
+   "subcategory": null,
+   "format": "ttf",
+   "sizeBytes": 293244,
+   "durationSec": null,
+   "width": null,
+   "height": null,
+   "fps": null,
+   "sampleRate": null,
+   "channels": null,
+   "hash": "264173d45c2d194231d9cdedfe16b675a3343730",
+   "mtimeMs": 1792706002718.9067,
+   "tags": [
+    {
+     "value": "cormorant garamond",
+     "source": "mesure"
+    },
+    {
+     "value": "cormorantgaramond",
+     "source": "nom-de-fichier"
+    },
+    {
+     "value": "italic500",
+     "source": "nom-de-fichier"
+    }
+   ],
+   "keywords": [],
+   "mood": [],
+   "intensity": null,
+   "energy": null,
+   "emotion": [],
+   "useCases": [],
+   "verifiedSubjects": [],
+   "momentsOfInterest": [],
+   "license": {
+    "status": "inconnue",
+    "name": null,
+    "source": null,
+    "url": null,
+    "restrictions": null
+   },
+   "roleHypotheses": [],
+   "audio": null,
+   "video": null,
+   "font": {
+    "family": "Cormorant Garamond",
+    "subfamily": "Medium Italic",
+    "fullName": "Cormorant Garamond Medium Italic",
+    "weight": 500,
+    "italic": true,
+    "serif": null,
+    "unitsPerEm": 1000,
+    "xHeightRatio": 0.386,
+    "capHeightRatio": 0.625,
+    "avgWidthRatio": 0.49,
+    "missingFrenchChars": [],
+    "glyphCount": 1292
+   },
+   "lottie": null,
+   "lut": null,
+   "verified": false,
+   "validation": {
+    "status": "incomplet",
+    "missing": [
+     "licence non documentée",
+     "tags (aucun tag saisi, seulement des hypothèses)"
+    ],
+    "errors": []
+   },
+   "duplicateOf": [],
+   "notes": null
+  },
+  {
+   "id": "font-14c569b927",
+   "type": "font",
+   "name": "CormorantGaramond-Italic600.ttf",
+   "path": "assets/fonts/dr-studio/CormorantGaramond/CormorantGaramond-Italic600.ttf",
+   "origin": "bibliotheque",
+   "category": "FONTS",
+   "subcategory": null,
+   "format": "ttf",
+   "sizeBytes": 293312,
+   "durationSec": null,
+   "width": null,
+   "height": null,
+   "fps": null,
+   "sampleRate": null,
+   "channels": null,
+   "hash": "14c569b927c18056b5e6d7f6b14b787c579c86bb",
+   "mtimeMs": 1792706004041.5208,
+   "tags": [
+    {
+     "value": "cormorant garamond",
+     "source": "mesure"
+    },
+    {
+     "value": "cormorantgaramond",
+     "source": "nom-de-fichier"
+    },
+    {
+     "value": "italic600",
+     "source": "nom-de-fichier"
+    }
+   ],
+   "keywords": [],
+   "mood": [],
+   "intensity": null,
+   "energy": null,
+   "emotion": [],
+   "useCases": [],
+   "verifiedSubjects": [],
+   "momentsOfInterest": [],
+   "license": {
+    "status": "inconnue",
+    "name": null,
+    "source": null,
+    "url": null,
+    "restrictions": null
+   },
+   "roleHypotheses": [],
+   "audio": null,
+   "video": null,
+   "font": {
+    "family": "Cormorant Garamond",
+    "subfamily": "SemiBold Italic",
+    "fullName": "Cormorant Garamond SemiBold Italic",
+    "weight": 600,
+    "italic": true,
+    "serif": null,
+    "unitsPerEm": 1000,
+    "xHeightRatio": 0.386,
+    "capHeightRatio": 0.625,
+    "avgWidthRatio": 0.493,
+    "missingFrenchChars": [],
+    "glyphCount": 1292
+   },
+   "lottie": null,
+   "lut": null,
+   "verified": false,
+   "validation": {
+    "status": "incomplet",
+    "missing": [
+     "licence non documentée",
+     "tags (aucun tag saisi, seulement des hypothèses)"
+    ],
+    "errors": []
+   },
+   "duplicateOf": [],
+   "notes": null
+  },
+  {
+   "id": "font-74db058fe0",
+   "type": "font",
+   "name": "CormorantGaramond-latin-variable.woff2",
+   "path": "assets/fonts/dr-studio/CormorantGaramond/CormorantGaramond-latin-variable.woff2",
+   "origin": "bibliotheque",
+   "category": "FONTS",
+   "subcategory": null,
+   "format": "woff2",
+   "sizeBytes": 37640,
+   "durationSec": null,
+   "width": null,
+   "height": null,
+   "fps": null,
+   "sampleRate": null,
+   "channels": null,
+   "hash": "74db058fe06da79b5dbf5b33d12041ddd45de510",
+   "mtimeMs": 1792705706813.4697,
+   "tags": [
+    {
+     "value": "cormorantgaramond",
+     "source": "nom-de-fichier"
+    },
+    {
+     "value": "latin",
+     "source": "nom-de-fichier"
+    },
+    {
+     "value": "variable",
+     "source": "nom-de-fichier"
+    }
+   ],
+   "keywords": [],
+   "mood": [],
+   "intensity": null,
+   "energy": null,
+   "emotion": [],
+   "useCases": [],
+   "verifiedSubjects": [],
+   "momentsOfInterest": [],
+   "license": {
+    "status": "inconnue",
+    "name": null,
+    "source": null,
+    "url": null,
+    "restrictions": null
+   },
+   "roleHypotheses": [],
+   "audio": null,
+   "video": null,
+   "font": null,
+   "lottie": null,
+   "lut": null,
+   "verified": false,
+   "validation": {
+    "status": "incomplet",
+    "missing": [
+     "licence non documentée",
+     "tags (aucun tag saisi, seulement des hypothèses)"
+    ],
+    "errors": []
+   },
+   "duplicateOf": [],
+   "notes": null
+  },
+  {
    "id": "font-e31db34914",
    "type": "font",
    "name": "EagleLake-Regular.ttf",
@@ -14771,14 +15209,14 @@
   }
  ],
  "report": {
-  "generatedAt": "2026-10-13T12:01:04.786Z",
+  "generatedAt": "2026-10-22T21:53:48.780Z",
   "counts": {
    "sfx": 29,
    "music": 8,
    "lottie": 1,
    "broll": 5,
    "image": 8,
-   "font": 130,
+   "font": 136,
    "lut": 3
   },
   "missingFiles": [],
@@ -14797,6 +15235,10 @@
    },
    {
     "path": "assets/fonts/dr-studio/Cinzel/OFL.txt",
+    "reason": "Format .txt non pris en charge pour font (acceptés : .ttf, .otf, .woff, .woff2)."
+   },
+   {
+    "path": "assets/fonts/dr-studio/CormorantGaramond/OFL.txt",
     "reason": "Format .txt non pris en charge pour font (acceptés : .ttf, .otf, .woff, .woff2)."
    },
    {
@@ -15529,6 +15971,48 @@
    {
     "path": "assets/fonts/dr-studio/Cinzel/Cinzel-SemiBold.ttf",
     "missing": [
+     "tags (aucun tag saisi, seulement des hypothèses)"
+    ]
+   },
+   {
+    "path": "assets/fonts/dr-studio/CormorantGaramond/CormorantGaramond-600.ttf",
+    "missing": [
+     "licence non documentée",
+     "tags (aucun tag saisi, seulement des hypothèses)"
+    ]
+   },
+   {
+    "path": "assets/fonts/dr-studio/CormorantGaramond/CormorantGaramond-700.ttf",
+    "missing": [
+     "licence non documentée",
+     "tags (aucun tag saisi, seulement des hypothèses)"
+    ]
+   },
+   {
+    "path": "assets/fonts/dr-studio/CormorantGaramond/CormorantGaramond-Italic-latin-variable.woff2",
+    "missing": [
+     "licence non documentée",
+     "tags (aucun tag saisi, seulement des hypothèses)"
+    ]
+   },
+   {
+    "path": "assets/fonts/dr-studio/CormorantGaramond/CormorantGaramond-Italic500.ttf",
+    "missing": [
+     "licence non documentée",
+     "tags (aucun tag saisi, seulement des hypothèses)"
+    ]
+   },
+   {
+    "path": "assets/fonts/dr-studio/CormorantGaramond/CormorantGaramond-Italic600.ttf",
+    "missing": [
+     "licence non documentée",
+     "tags (aucun tag saisi, seulement des hypothèses)"
+    ]
+   },
+   {
+    "path": "assets/fonts/dr-studio/CormorantGaramond/CormorantGaramond-latin-variable.woff2",
+    "missing": [
+     "licence non documentée",
      "tags (aucun tag saisi, seulement des hypothèses)"
     ]
    },
