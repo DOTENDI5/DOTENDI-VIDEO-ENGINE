@@ -1,0 +1,82 @@
+{
+  "$doc": "Modèle VIERGE. Copier le dossier _MODELE vers studio/clients/<slug>/, puis remplir. Champs expliqués dans LISEZMOI.md. Aucun média ici.",
+  "version": 1,
+  "statut": "modele",
+  "client": {
+    "nom": "",
+    "slug": "",
+    "secteur": "",
+    "langue": "fr",
+    "contact": ""
+  },
+  "objectif": {
+    "message": "",
+    "publicCible": "",
+    "actionAttendue": "",
+    "ton": "",
+    "dureeCibleSec": null
+  },
+  "identite": {
+    "palette": { "fond": "", "texte": "", "accent": "", "secondaire": "" },
+    "polices": { "titre": "", "texte": "", "accent": "" },
+    "logo": "",
+    "referencesArtistiques": []
+  },
+  "sousTitres": {
+    "style": "",
+    "motsParPage": null,
+    "majuscules": null,
+    "tailleMinPx": null,
+    "couleurMotCle": "",
+    "motsCles": [],
+    "lumiere": "",
+    "positionY": null
+  },
+  "camera": {
+    "intensiteZoom": "",
+    "accroche": "",
+    "alternanceSurCoupes": null,
+    "transitions": []
+  },
+  "emojis": {
+    "actives": false,
+    "maxParMinute": 0,
+    "correspondances": {},
+    "interdits": []
+  },
+  "motion": {
+    "promptsAutorises": [],
+    "intensite": "",
+    "notesDeStyle": ""
+  },
+  "son": {
+    "musique": {
+      "obligatoire": true,
+      "ambiance": "",
+      "volume": null,
+      "ducking": true,
+      "fonduEntreeSec": null,
+      "fonduSortieSec": null
+    },
+    "sfx": {
+      "actives": null,
+      "categoriesAutorisees": [],
+      "maxParMinute": null,
+      "volume": null
+    },
+    "lufsCible": -14
+  },
+  "export": {
+    "plateformes": [],
+    "format": "",
+    "resolution": "",
+    "fps": null,
+    "dureeMaxSec": null
+  },
+  "interdits": [],
+  "validation": {
+    "criteres": [],
+    "approuvePar": "",
+    "dateApprobation": ""
+  }
+}

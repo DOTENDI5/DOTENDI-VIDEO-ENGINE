@@ -60,3 +60,21 @@ build
 /public/assets/videos/b-roll/dr-studio
 /public/assets/fonts/dr-studio/
 /public/assets/images/dr-studio/
+
+# Système de production DR STUDIO (studio/) : documents, modèles et profils versionnés ; paquets générés et médias
+# jamais versionnés. Rushes et exports des productions : workspace/productions/ (déjà exclu par /workspace/).
+/studio/paquets/*
+!/studio/paquets/.gitkeep
+/studio/clients/*/medias/
+/studio/**/*.mp4
+/studio/**/*.mov
+/studio/**/*.m4v
+/studio/**/*.mkv
+/studio/**/*.avi
+/studio/**/*.webm
+/studio/**/*.wav
+/studio/**/*.mp3
+/studio/**/*.m4a
+/studio/**/*.aac
+/studio/**/*.flac
+/studio/**/*.ogg
