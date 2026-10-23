@@ -14,6 +14,7 @@ export const COMMON_FILES = [
   "studio/PROCEDURE-STANDARD.md",
   "studio/NOUVELLE-MISSION.md",
   "studio/prompts-motion/CATALOGUE.md",
+  "studio/instructions/SELECTION-INTELLIGENTE-PROMPT-MOTION.md",
   "studio/modeles/BRIEF.md",
   "studio/modeles/JOURNAL-DECISIONS.md",
   "studio/modeles/RAPPORT-QC.md",

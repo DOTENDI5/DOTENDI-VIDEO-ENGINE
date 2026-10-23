@@ -59,6 +59,28 @@ aucun prompt source — ne pas les rattacher à un ID).
 
 Corps identiques vérifiés le 23/10 par empreinte du texte sans le titre : 01 = 04 = 07 = 16 = 17 = 22.
 
+## Familles réelles (calculées sur le texte : `node --no-warnings scripts/studio-prompts-familles.ts`)
+Les 22 prompts ne donnent que **6 directions visuelles** distinctes :
+| Famille | Prompts | Différences réelles entre membres |
+|---|---|---|
+| A. Showreel à morphing (15 s) | 01 = 04 = 07 = 16 = 17 = 22 ; variante 21 | 21 : centré sur la présentation de soi à un recruteur, police libre |
+| B. Galerie 3D, caméra de cinéma | 02 | — |
+| C. Sting produit keynote (12 s, carré) | 03 | — |
+| D. Film à objet conducteur sur interface réelle | 05, 06, 08, 10, 11, 12, 14, 15, 18, 19, 20 | sujet (AgentHud, site, quickdesign, @fal, autopromotion, Winkz, Quetzal, portfolio, newsletter, Dub), durée (10 à 30 s), carte de fin ; 06 : musique composée ; 10 : API fal ; 18 : tendances ; 20 : l'interface est le héros |
+| E. Survol 3D d'une landing page | 09 | — |
+| F. Film keynote 2D en plan continu | 13 | — |
+
+Conséquence : choisir « pm-17 » plutôt que « pm-01 », ou « pm-14 » plutôt que « pm-15 », n'a aucun effet si le texte
+est le même — la sélection se fait par famille, puis par ligne propre si elle compte. Méthode complète :
+`studio/instructions/SELECTION-INTELLIGENTE-PROMPT-MOTION.md`.
+
+## Limites du catalogue actuel
+- Aucun prompt ne décrit : récit ou témoignage, comparaison chiffrée, processus métier hors interface, carte de lieux,
+  format vertical 9:16 (tous sont 16:9, 1:1 ou 1440×1152).
+- Tous décrivent des **films autonomes de 10 à 30 s** ; un insert de montage n'en reprend qu'une technique ou un plan.
+- Familles D, E, F : rien d'implémenté ; elles exigent des captures, photos ou du WebGL.
+- Plusieurs titres du document ne correspondent pas au texte (voir tableau ci-dessus) : ne jamais sélectionner sur le titre.
+
 ## Utiliser un prompt pour un insert de montage (face caméra)
 Un prompt est une **direction créative**, pas un fichier exécutable. Procédure détaillée : skill `dr-motion-inserts`.
 1. Partir d'une phrase précise du discours (mots exacts, horodatages de la transcription) : un insert illustre UNE idée.

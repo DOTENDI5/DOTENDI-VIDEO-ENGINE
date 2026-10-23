@@ -48,8 +48,14 @@ l'application de bureau : ouvrir une session sur le dossier `C:\Users\PC\DOTENDI
 puis réglages dérivés du profil. Contrôle du plan sans rendu : commande de l'étape 4 de la procédure.
 
 ## 7. Créer les inserts Prompt Motion pertinents
-Étape 5 + skill `dr-motion-inserts` : une idée du discours → un prompt autorisé du catalogue → une scène calée sur les
-mots. Images fixes avant tout export.
+D'abord la **sélection** (dès la transcription relue) : appliquer
+`studio/instructions/SELECTION-INTELLIGENTE-PROMPT-MOTION.md`, avec
+```bash
+node --no-warnings scripts/studio-segments.ts <id-projet>
+node --no-warnings scripts/studio-prompts-familles.ts
+```
+✓ → `<P>/selection-inserts.md` (8 livrables). Puis étape 5 + skill `dr-motion-inserts` : adaptation et exécution des
+inserts du plan, images fixes avant tout export.
 
 ## 8. Vérifier sous-titres, zooms, musique et SFX
 Dans l'aperçu (lecture normale puis image par image) : skills `dr-sous-titres`, `dr-montage-zooms`, `dr-son-musique`.

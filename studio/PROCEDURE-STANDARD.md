@@ -43,6 +43,10 @@ Commandes : bash (Git Bash) depuis `C:\Users\PC\DOTENDI`. Celles marquées ✓ o
 
 ## 4. Décisions de montage — skills `dr-direction-artistique`, `dr-montage-zooms`, `dr-sous-titres`
 - **Entrées** : profil, brief, transcription, rush.
+- **Première action, dès la transcription relue** : appliquer l'instruction
+  `studio/instructions/SELECTION-INTELLIGENTE-PROMPT-MOTION.md` (segments horodatés, passages à animer ou non, prompt
+  justifié par son texte, plan chronologique des inserts) → `<P>/selection-inserts.md`. Les réglages et coupes qui
+  suivent tiennent compte des inserts prévus.
 - **Actions** : traduire le profil en réglages (tableau du skill `dr-direction-artistique`) ; choisir les coupes
   (mode silences), l'accroche, les zooms, le style de sous-titres, les mots-clés. Contrôler le plan **sans rendu** ✓ :
   ```bash
@@ -54,9 +58,11 @@ Commandes : bash (Git Bash) depuis `C:\Users\PC\DOTENDI`. Celles marquées ✓ o
   `dr-montage-zooms`) ; des réglages copiés d'une production d'un autre client.
 
 ## 5. Éléments visuels (inserts Prompt Motion) — skill `dr-motion-inserts`
-- **Entrées** : phrases à illustrer (mots exacts), `studio/prompts-motion/CATALOGUE.md`, `motion.promptsAutorises`.
-- **Actions** : pour chaque insert : idée illustrée → prompt choisi → scène du logiciel → bornes en mots → images
-  fixes de contrôle (aperçu du lecteur, image par image).
+- **Entrées** : `<P>/selection-inserts.md` (plan d'inserts de l'étape 4), `studio/prompts-motion/CATALOGUE.md`,
+  `motion.promptsAutorises`.
+- **Actions** : pour chaque insert du plan : adaptation (`<P>/inserts/INS-NN-prompt-adapte.md`, archive intacte) →
+  scène du logiciel → bornes en mots → images fixes de contrôle (aperçu du lecteur, image par image). Sélection,
+  adaptation et exécution restent distinctes (instruction de sélection, § 6).
 - **Sorties** : liste des inserts dans le journal (mot de début, mot de fin, scène, prompt, ce qui est adapté/abandonné).
 - **Critères** : chaque insert illustre une idée précise ; texte lisible ≥ 1 s ; couleurs et polices du profil.
 - **Erreurs** : présenter un prompt « documenté » comme exécutable ; vidéo stock générique à la place d'un insert.

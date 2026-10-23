@@ -8,6 +8,7 @@ Système de production vidéo de DR STUDIO, construit sur le logiciel local **DO
 |---|---|
 | Nouvelle production | `studio/NOUVELLE-MISSION.md` (étapes 1 à 10, commandes exactes) |
 | Production en cours | `workspace/productions/<production>/journal-decisions.md` (dernière entrée) puis `PROCEDURE-STANDARD.md` à l'étape indiquée |
+| Transcription relue : décider quels passages animer et avec quel prompt | `studio/instructions/SELECTION-INTELLIGENTE-PROMPT-MOTION.md` (étape 4 de la procédure, avant tout insert) |
 | Nouveau client | `studio/clients/_MODELE/LISEZMOI.md` |
 | Conversation hors Claude Code | `NOUVELLE-MISSION.md` § « Autre conversation » : générer un paquet portable |
 | Modifier le logiciel lui-même (bug, fonction) | `CLAUDE.md`, `docs/AGENT_ARCHITECTURE.md`, skills `dotendi-*` — **pas** ce système |
@@ -32,7 +33,8 @@ studio/
   DR_STUDIO_VIDEO_SYSTEM.md      ce fichier
   PROCEDURE-STANDARD.md          les 9 étapes d'une production, entrées / sorties / critères / erreurs
   NOUVELLE-MISSION.md            démarrage pas à pas + autre conversation (paquet portable)
-  prompts-motion/CATALOGUE.md    22 prompts, statut réel de chacun
+  prompts-motion/CATALOGUE.md    22 prompts, statut réel de chacun, 6 familles réelles
+  instructions/SELECTION-INTELLIGENTE-PROMPT-MOTION.md   transcription → passages à animer → prompt justifié → plan d'inserts
   inventaire/INVENTAIRE-RESSOURCES.md   généré : polices, musiques, SFX, LUTs, émojis, outils, licences
   clients/_MODELE/               profil.json (modèle vierge) + LISEZMOI.md
   clients/<slug>/                un dossier par client (profil.json, LISEZMOI.md facultatif)
@@ -41,6 +43,8 @@ studio/
 .claude/skills/dr-*/SKILL.md     instructions par tâche (chargées par Claude Code, voir § 4)
 scripts/studio-paquet.ts         génère un paquet portable ; valide le profil
 scripts/studio-inventaire.ts     régénère l'inventaire depuis public/assets/asset-catalog.json
+scripts/studio-segments.ts       transcription d'un projet → segments horodatés + identifiants de mots
+scripts/studio-prompts-familles.ts   familles réelles des 22 prompts (corps identiques, variantes, lignes propres)
 workspace/productions/<production>/   rushes/, musique/, exports/, controle/, brief.md, journal-decisions.md, rapport-qc.md
 ```
 

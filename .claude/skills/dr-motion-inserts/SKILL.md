@@ -8,6 +8,10 @@ description: Créer les inserts visuels (B-roll explicatif, animation, visualisa
 **Entrées** : phrases à illustrer (brief + transcription), `profil.motion` (prompts autorisés, intensité, notes),
 `studio/prompts-motion/CATALOGUE.md`. **Sorties** : scènes dans `graphics.scenes`, tableau « Inserts » du journal.
 
+**Avant ce skill** : la sélection (quels passages animer, quel prompt et pourquoi) se fait avec l'instruction
+`studio/instructions/SELECTION-INTELLIGENTE-PROMPT-MOTION.md`, qui produit `<P>/selection-inserts.md`. Ce skill
+réalise ensuite les inserts de ce plan (adaptation puis exécution).
+
 ## Procédure (pour chaque insert)
 1. **Idée** : une phrase précise du discours → une idée visuelle (énumération, chiffre, contraste avant/après, lieu,
    étapes, appel à l'action). Pas d'insert sans idée.
