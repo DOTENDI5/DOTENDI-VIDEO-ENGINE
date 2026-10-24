@@ -903,6 +903,7 @@ export const AudioPanel: React.FC<P & { state: ProjectState; currentEdit: number
         <Toggle label="Swoosh sur les zooms rapides" checked={fx.onZoom} onChange={(v) => setFx({ onZoom: v })} />
         <Toggle label="Impact sur les punchlines" checked={fx.onPunchline} onChange={(v) => setFx({ onPunchline: v })} />
         <Toggle label="Pop à chaque apparition de sous-titre" checked={fx.onCaptionPop} onChange={(v) => setFx({ onCaptionPop: v })} />
+        <Toggle label="Sons des scènes (entrée + chaque élément qui apparaît)" checked={fx.onScenes} onChange={(v) => setFx({ onScenes: v })} />
         <Row label="Écart minimal (même catégorie)">
           <Slider value={fx.minGapSec} min={0} max={5} step={0.1} unit=" s" onChange={(v) => setFx({ minGapSec: v })} />
         </Row>

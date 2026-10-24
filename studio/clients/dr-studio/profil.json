@@ -1,0 +1,82 @@
+{
+  "$doc": "Profil BROUILLON de DR STUDIO (la marque de l'utilisateur), rempli avec les seules informations qu'il a données dans les conversations (direction artistique du 22/10). Les champs vides restent à confirmer.",
+  "version": 1,
+  "statut": "brouillon",
+  "client": {
+    "nom": "DR STUDIO",
+    "slug": "dr-studio",
+    "secteur": "Communication et création de contenu pour entreprises",
+    "langue": "fr",
+    "contact": ""
+  },
+  "objectif": {
+    "message": "",
+    "publicCible": "Dirigeants et entreprises présents sur les réseaux sociaux",
+    "actionAttendue": "",
+    "ton": "",
+    "dureeCibleSec": null
+  },
+  "identite": {
+    "palette": { "fond": "#0A1F44", "texte": "#FFFFFF", "accent": "#E8C547", "secondaire": "#9AA3B2" },
+    "polices": { "titre": "Cinzel", "texte": "Cormorant Garamond", "accent": "Cinzel" },
+    "logo": "dr-studio-monogramme-or (catalogue des images)",
+    "referencesArtistiques": ["EXEMPLE et EXEMPLE 02 (vidéos de référence fournies le 22/10) : 2 à 3 mots par page, mot clé géant coloré, mot en italique qui chevauche, coupes toutes les 2 à 5 s"]
+  },
+  "sousTitres": {
+    "style": "editorial",
+    "motsParPage": 3,
+    "majuscules": false,
+    "tailleMinPx": null,
+    "couleurMotCle": "#E8C547",
+    "motsCles": [],
+    "lumiere": "douce",
+    "positionY": 0.64
+  },
+  "camera": {
+    "intensiteZoom": "moyenne",
+    "accroche": "",
+    "alternanceSurCoupes": true,
+    "transitions": []
+  },
+  "emojis": {
+    "actives": false,
+    "maxParMinute": 0,
+    "correspondances": {},
+    "interdits": []
+  },
+  "motion": {
+    "promptsAutorises": [],
+    "intensite": "",
+    "notesDeStyle": "Bleu nuit et or, Cinzel pour les titres, Cormorant Garamond pour le texte."
+  },
+  "son": {
+    "musique": {
+      "obligatoire": true,
+      "ambiance": "",
+      "volume": null,
+      "ducking": true,
+      "fonduEntreeSec": null,
+      "fonduSortieSec": null
+    },
+    "sfx": {
+      "actives": true,
+      "categoriesAutorisees": [],
+      "maxParMinute": null,
+      "volume": null
+    },
+    "lufsCible": -14
+  },
+  "export": {
+    "plateformes": [],
+    "format": "vertical",
+    "resolution": "1080x1920",
+    "fps": 30,
+    "dureeMaxSec": null
+  },
+  "interdits": [],
+  "validation": {
+    "criteres": [],
+    "approuvePar": "",
+    "dateApprobation": ""
+  }
+}

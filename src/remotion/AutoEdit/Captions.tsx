@@ -3,6 +3,7 @@ import { AbsoluteFill, continueRender, delayRender, useCurrentFrame, useVideoCon
 import { fontIsAvailable, textLayers } from "../../editor/typography.ts";
 import { waitForAssetFonts } from "./AssetFonts.tsx";
 import { EditorialCaption } from "./EditorialCaption.tsx";
+import { EmojiGlyph } from "./EmojiGlyph.tsx";
 import { SAFE_ZONES, clampCaptionY, splitLines } from "../../editor/captions.ts";
 import { clamp, ease } from "../../editor/math.ts";
 import type { CaptionPage, CaptionSettings, CaptionWord, Theme } from "../../editor/types.ts";
@@ -147,6 +148,7 @@ export const Captions: React.FC<{ pages: CaptionPage[]; s: CaptionSettings; them
                     </span>
                   ) : null}
                   <span style={{ ...base, ...layers.fill, position: "relative" } as React.CSSProperties}>{w.text}</span>
+                  {w.emoji ? <EmojiGlyph emoji={w.emoji} size={fontSize * 0.9} t={t} start={w.start} /> : null}
                 </span>
               );
             })}

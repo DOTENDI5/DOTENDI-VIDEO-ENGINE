@@ -30,6 +30,8 @@ const LAYOUTS: { id: SceneLayout; label: string }[] = [
   { id: "pageProfil", label: "Page de profil (éléments cités)" },
   { id: "manifeste", label: "Manifeste : négation → affirmation" },
   { id: "chrono", label: "Chrono (nombre + anneau)" },
+  { id: "filConducteur", label: "Objet conducteur (prompt 8 : un objet devient chaque élément)" },
+  { id: "logoFin", label: "Carte de fin : l'objet devient le logo (prompts 8 et 20)" },
 ];
 const PRESET_OPTIONS = SCENE_PRESET_IDS.map((id) => ({ id, label: SCENE_PRESETS[id].label }));
 const COLOR_FIELDS: { key: keyof ScenePalette; label: string }[] = [

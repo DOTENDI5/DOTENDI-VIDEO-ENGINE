@@ -44,13 +44,17 @@ describe("sélection Prompt Motion : familles réelles des 22 prompts (archive d
 describe("sélection Prompt Motion : segments horodatés de la transcription", () => {
   let k = 0;
   const w = (text: string, start: number, end = start + 0.3): Word => ({ id: `w${k++}`, text, start, end });
-  it("coupe sur la ponctuation, sur une pause, sur une majuscule sans virgule ; pas après un sigle", () => {
-    const words = [w("Bonjour.", 0), w("Voici", 0.3), w("notre", 0.6), w("offre", 0.9), w("Montrez", 1.2), w("vos", 1.5), w("produits,", 1.8), w("Montrez", 2.1), w("tout", 2.4), w("DR", 3.5), w("Studio", 3.8), w("fin", 4.1)];
+  it("sans ponctuation (bloc Whisper) : coupe sur une pause et sur une majuscule sans virgule ; pas après un sigle", () => {
+    const words = [w("Voici", 0.3), w("notre", 0.6), w("offre", 0.9), w("Montrez", 1.2), w("vos", 1.5), w("produits,", 1.8), w("Montrez", 2.1), w("tout", 2.4), w("DR", 3.5), w("Studio", 3.8), w("fin", 4.1)];
     const s = segmentWords(words);
-    assert.deepEqual(s.map((x) => x.text), ["Bonjour.", "Voici notre offre", "Montrez vos produits, Montrez tout", "DR Studio fin"]);
-    assert.deepEqual(s.map((x) => x.cut), ["ponctuation", "majuscule", "pause", "fin"]);
-    assert.equal(s[2].firstWordId, words[4].id);
-    assert.equal(s[2].lastWordId, words[8].id);
-    assert.equal(s[3].start, 3.5);
+    assert.deepEqual(s.map((x) => x.text), ["Voici notre offre", "Montrez vos produits, Montrez tout", "DR Studio fin"]);
+    assert.deepEqual(s.map((x) => x.cut), ["majuscule", "pause", "fin"]);
+    assert.equal(s[1].firstWordId, words[3].id);
+    assert.equal(s[1].lastWordId, words[7].id);
+    assert.equal(s[2].start, 3.5);
+  });
+  it("texte ponctué : une majuscule en milieu de phrase est un nom propre, pas une coupe (« ta page Facebook »)", () => {
+    const words = [w("Ton", 0), w("client", 0.3), w("arrive", 0.6), w("sur", 0.9), w("ta", 1.2), w("page", 1.5), w("Facebook,", 1.8), w("mais", 2.1), w("rien.", 2.4), w("Il", 2.7), w("cherche.", 3.0)];
+    assert.deepEqual(segmentWords(words).map((x) => x.text), ["Ton client arrive sur ta page Facebook, mais rien.", "Il cherche."]);
   });
 });

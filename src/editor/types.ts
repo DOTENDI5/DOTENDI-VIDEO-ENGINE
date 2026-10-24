@@ -142,6 +142,20 @@ export type CaptionSettings = {
   gloss: number;
   /** Palette du système de design appliquée en dernier ("" = couleurs choisies à la main). */
   paletteId: string;
+  /** Expressions jamais coupées entre deux pages ou deux lignes (« DR Studio », « porte d'entrée »). */
+  keepTogether: string[];
+  /** Émojis de la bibliothèque contrôlée (src/editor/emoji.ts), placés sur des mots-clés et plafonnés. */
+  emojis: CaptionEmojiSettings;
+};
+
+export type CaptionEmojiSettings = {
+  enabled: boolean;
+  /** Plafond par minute de montage (0 = aucun). */
+  maxPerMinute: number;
+  /** Écart minimal entre deux émojis (s). */
+  minGapSec: number;
+  /** Associations ajoutées par le projet : mot (sans accents ni casse) → émoji de la bibliothèque. */
+  map: Record<string, string>;
 };
 
 export type TypoPresetId = "clean" | "bold" | "cinematic" | "futuristicGloss" | "glamGloss" | "personnalise";
@@ -152,6 +166,10 @@ export type CaptionWord = {
   end: number; // edit
   emphasis: boolean;
   estimated: boolean;
+  /** Doit rester sur la même page et la même ligne que le mot suivant (sigle + nom, nombre + unité, expression). */
+  glue?: boolean;
+  /** Émoji affiché après le mot (bibliothèque contrôlée). */
+  emoji?: string;
 };
 
 export type CaptionPage = { start: number; end: number; words: CaptionWord[] };
@@ -329,7 +347,7 @@ export type SfxEvent = {
   assetId: string;
   media: MediaRef;
   volume: number;
-  trigger: "zoom" | "sous-titre" | "effet" | "manuel";
+  trigger: "zoom" | "sous-titre" | "effet" | "scene" | "manuel";
 };
 
 export type SfxSettings = {
@@ -339,6 +357,8 @@ export type SfxSettings = {
   onZoom: boolean;
   onPunchline: boolean;
   onCaptionPop: boolean;
+  /** Sons des scènes graphiques : transition à l'entrée, « pop » à l'apparition de chaque élément. */
+  onScenes: boolean;
   minGapSec: number;
   maxPerMinute: number;
   /** Décalage global (négatif = avance le son). */
@@ -410,7 +430,7 @@ export type ScenePresetId = "editorialBlanc" | "premiumSombre" | "information" |
  * Ce que montre la scène. « nom » est un bandeau sur la vidéo (le visage reste visible) ;
  * toutes les autres remplacent l'image de la personne, plein écran, pendant leur intervalle.
  */
-export type SceneLayout = "titre" | "motCle" | "phrase" | "chiffre" | "etapes" | "carte" | "nom" | "murCartes" | "pageProfil" | "manifeste" | "chrono";
+export type SceneLayout = "titre" | "motCle" | "phrase" | "chiffre" | "etapes" | "carte" | "nom" | "murCartes" | "pageProfil" | "manifeste" | "chrono" | "filConducteur" | "logoFin";
 export type ScenePalette = { background: string; text: string; accent: string; secondary: string };
 export type SceneEnter = "fondu" | "montee" | "revelation";
 export type SceneExit = "fondu" | "rapide";

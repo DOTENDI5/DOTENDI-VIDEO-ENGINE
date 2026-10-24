@@ -31,6 +31,16 @@ export const BUILTIN_SFX: SfxAsset[] = [
 ];
 
 const MIN_GLOBAL_GAP_SEC = 0.15;
+/**
+ * Un impact déclenché par un zoom au plus toutes les 8 s : sur VIDEO 16, le même impact retombait sur chacun des
+ * 4 zooms mots-clés (mesuré le 23/10) — l'effet s'use et ne souligne plus rien.
+ */
+export const IMPACT_ON_ZOOM_MIN_GAP_SEC = 8;
+/** Éléments d'une scène qui reçoivent un « pop » (au-delà, la liste devient un tic sonore). */
+const MAX_SCENE_ITEM_SOUNDS = 6;
+
+/** Scène plein écran telle que le moteur SFX la voit (sous-ensemble de PlannedScene). */
+export type SfxScene = { start: number; duration: number; fullScreen: boolean; itemTimes?: number[] | null };
 
 type Candidate = { time: number; category: SfxCategory; volume: number; trigger: SfxEvent["trigger"]; media?: MediaRef; label?: string };
 
@@ -49,22 +59,34 @@ export const buildSfxEvents = (
   s: SfxSettings,
   totalSec: number,
   cutTransitions: number[] = [],
+  scenes: SfxScene[] = [],
 ): { events: SfxEvent[]; skipped: string[] } => {
   if (!s.enabled) return { events: [], skipped: [] };
   const cands: Candidate[] = [];
+  // Un zoom qui se produit sous une scène plein écran ne se voit pas : il ne déclenche aucun son.
+  const hidden = (t: number) => scenes.some((sc) => sc.fullScreen && t >= sc.start && t < sc.start + sc.duration);
+  const visibleZooms = zooms.filter((z) => !hidden(z.start + z.duration));
 
   // Transition visuelle à une coupe → son de transition, calé un peu avant la coupe.
   for (const t of cutTransitions) cands.push({ time: t - 0.1, category: "transition", volume: 0.5, trigger: "effet" });
 
+  if (s.onScenes) {
+    for (const sc of scenes) {
+      // Entrée de la scène : le son précède légèrement l'image (comme pour une coupe).
+      cands.push({ time: sc.start - 0.05, category: "transition", volume: 0.45, trigger: "scene" });
+      for (const it of (sc.itemTimes ?? []).slice(0, MAX_SCENE_ITEM_SOUNDS)) cands.push({ time: sc.start + it, category: "pop", volume: 0.3, trigger: "scene" });
+    }
+  }
   if (s.onZoom) {
-    for (const z of zooms) {
-      if (z.duration > 0 && z.duration <= 0.45 && z.kind !== "microRythme") {
+    for (const z of visibleZooms) {
+      // Entrées rapides (≤ 0,5 s : punchline et rapideIn passés à 0,45 s le 23/10).
+      if (z.duration > 0 && z.duration <= 0.5 && z.kind !== "microRythme") {
         cands.push({ time: z.start - 0.08, category: "swoosh", volume: 0.6, trigger: "zoom" });
       }
     }
   }
   if (s.onPunchline) {
-    for (const z of zooms) {
+    for (const z of visibleZooms) {
       if (z.kind === "punchline" || z.kind === "reaction") {
         cands.push({ time: z.start + z.duration, category: "impact", volume: 0.7, trigger: "zoom" });
       }
@@ -84,7 +106,7 @@ export const buildSfxEvents = (
   const rotation = new Map<SfxCategory, number>();
   const events: SfxEvent[] = [];
   const skipped = new Set<string>();
-  const priority = (c: Candidate) => (c.trigger === "manuel" ? 0 : c.trigger === "zoom" ? 1 : c.trigger === "effet" ? 2 : 3);
+  const priority = (c: Candidate) => (c.trigger === "manuel" ? 0 : c.trigger === "scene" ? 1 : c.trigger === "zoom" ? 2 : c.trigger === "effet" ? 3 : 4);
 
   for (const c of cands.sort((a, b) => a.time - b.time || priority(a) - priority(b))) {
     const time = Math.max(0, c.time + s.offsetSec);
@@ -100,6 +122,7 @@ export const buildSfxEvents = (
       skipped.add(c.category);
       continue;
     }
+    if (c.trigger === "zoom" && c.category === "impact" && events.some((e) => e.trigger === "zoom" && e.category === "impact" && Math.abs(e.time - time) < IMPACT_ON_ZOOM_MIN_GAP_SEC)) continue;
     if (c.trigger !== "manuel") {
       // Écart minimal dans la même catégorie (pas de répétition), plancher global anti-empilement.
       if (events.some((e) => e.category === c.category && Math.abs(e.time - time) < s.minGapSec)) continue;

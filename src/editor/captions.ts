@@ -13,6 +13,36 @@ export const isKeyword = (text: string, keywords: string[]) => {
   return keywords.some((k) => normalizeWord(k) === n);
 };
 
+/** Petits mots qui ne terminent jamais une page ni une ligne : ils restent avec le mot qui les suit. */
+const LEADING_WORDS = new Set(["de", "du", "des", "d", "la", "le", "les", "l", "un", "une", "a", "au", "aux", "et", "en", "ou", "pour", "par", "sur", "avec", "son", "sa", "ses", "ton", "ta", "tes", "votre", "vos", "notre", "nos", "mon", "ma", "mes", "leur", "leurs", "ce", "cet", "cette", "ces", "qui", "que", "plus", "tres"]);
+const NUMBER = /^\d+([.,]\d+)?%?$/;
+const ACRONYM = /^[A-ZÀ-Ü]{2,}$/;
+const CAPITALIZED = /^[A-ZÀ-Ü]/;
+
+/**
+ * Marque `glue` sur chaque mot qui doit rester avec le suivant : sigle + nom propre (« DR Studio »), nombre + unité
+ * (« 10 secondes »), petit mot + mot qu'il introduit (« de votre »), expressions du projet (`keepTogether`).
+ * Jamais à travers une fin de phrase.
+ */
+export const markGlue = (words: CaptionWord[], keepTogether: string[]) => {
+  const norm = words.map((w) => normalizeWord(w.text));
+  const exprs = keepTogether.map((e) => e.split(/\s+/).map(normalizeWord).filter(Boolean)).filter((e) => e.length > 1);
+  for (let i = 0; i < words.length - 1; i++) {
+    const w = words[i];
+    const next = words[i + 1];
+    if (/[.!?…]$/.test(w.text)) continue;
+    const bare = w.text.replace(/[,;:]$/, "");
+    if (bare !== w.text) continue; // une virgule est une coupure naturelle
+    if ((ACRONYM.test(bare) && CAPITALIZED.test(next.text)) || (NUMBER.test(bare) && /^\p{L}/u.test(next.text)) || LEADING_WORDS.has(norm[i].replace(/'$/, ""))) w.glue = true;
+  }
+  for (const e of exprs) {
+    for (let i = 0; i + e.length <= words.length; i++) {
+      if (e.every((x, j) => norm[i + j] === x)) for (let j = 0; j < e.length - 1; j++) words[i + j].glue = true;
+    }
+  }
+  return words;
+};
+
 /**
  * Convertit les mots (chronologie source) vers le montage, puis les regroupe en pages courtes.
  * Les mots entièrement coupés disparaissent ; le nombre est renvoyé pour être signalé.
@@ -31,13 +61,17 @@ export const buildCaptionPages = (
       continue;
     }
     mapped.push({
-      text: s.uppercase ? w.text.toLocaleUpperCase("fr-FR") : w.text,
+      text: w.text,
       start: iv.start,
       end: iv.end,
       emphasis: isKeyword(w.text, s.keywords),
       estimated: w.timing === "estimated",
     });
   }
+
+  // Soudures calculées sur le texte d'origine (en capitales, tout mot ressemblerait à un sigle), puis casse appliquée.
+  markGlue(mapped, s.keepTogether ?? []);
+  if (s.uppercase) for (const w of mapped) w.text = w.text.toLocaleUpperCase("fr-FR");
 
   const maxWords = s.style === "motParMot" ? 1 : Math.max(1, s.maxWordsPerPage);
   const pages: CaptionPage[] = [];
@@ -53,7 +87,22 @@ export const buildCaptionPages = (
       cur.length >= maxWords ||
       (cur.length > 0 && chars([...cur, w]) > s.maxCharsPerLine * 2) ||
       (cur.length > 0 && w.end - cur[0].start > s.maxPageDurationSec);
-    if (prev && (tooLong || w.start - prev.end > PAGE_GAP_SEC)) flush();
+    if (prev && w.start - prev.end > PAGE_GAP_SEC) flush();
+    else if (prev && tooLong) {
+      if (!prev.glue || s.style === "motParMot") flush();
+      else {
+        // Le mot précédent est soudé à celui-ci : la fin soudée de la page passe sur la page suivante.
+        let k = cur.length - 1;
+        while (k > 0 && cur[k - 1].glue) k--;
+        if (k > 0) {
+          const tail = cur.slice(k);
+          cur = cur.slice(0, k);
+          flush();
+          cur = tail;
+        }
+        // Page entièrement soudée (expression plus longue que la page) : on la laisse dépasser.
+      }
+    }
     cur.push(w);
     if (/[.!?…]$/.test(w.text)) flush();
   }
@@ -75,9 +124,12 @@ export const splitLines = (words: CaptionWord[], maxChars: number): CaptionWord[
   for (const w of words) {
     const add = (line.length ? 1 : 0) + w.text.length;
     if (line.length && len + add > maxChars) {
+      // Un mot soudé au suivant (« DR » de « DR Studio », « de ») descend avec lui sur la ligne suivante.
+      const carried: CaptionWord[] = [];
+      while (line.length > 1 && line[line.length - 1].glue) carried.unshift(line.pop()!);
       lines.push(line);
-      line = [];
-      len = 0;
+      line = carried;
+      len = carried.reduce((n, x, i) => n + (i ? 1 : 0) + x.text.length, 0);
     }
     line.push(w);
     len += (line.length > 1 ? 1 : 0) + w.text.length;

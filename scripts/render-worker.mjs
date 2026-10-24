@@ -37,6 +37,9 @@ const MIME = {
   ".mp4": "video/mp4", ".mov": "video/quicktime", ".m4v": "video/mp4", ".webm": "video/webm", ".mkv": "video/x-matroska",
   ".mp3": "audio/mpeg", ".wav": "audio/wav", ".m4a": "audio/mp4", ".aac": "audio/aac", ".ogg": "audio/ogg", ".flac": "audio/flac",
   ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".gif": "image/gif",
+  // Sans type explicite, un logo SVG part en application/octet-stream et Chrome refuse de le décoder (constaté le
+  // 24/10 sur le monogramme DR STUDIO : « The source image cannot be decoded »).
+  ".svg": "image/svg+xml",
 };
 
 /** Serveur de fichiers local (127.0.0.1 uniquement) avec requêtes partielles, pour la vidéo source et les médias. */

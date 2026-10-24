@@ -413,7 +413,7 @@ const SceneView: React.FC<{ scene: PlannedScene; media: MediaBase; captionsY: nu
   const c: Ctx = { k, width, height, style: scene.style, scene, t };
   // Scènes signature (mur de cartes 3D, page de profil, manifeste, chrono) : composition dédiée.
   const Signature = SIGNATURE_LAYOUTS[scene.layout as keyof typeof SIGNATURE_LAYOUTS];
-  if (Signature) return <AbsoluteFill style={{ opacity, pointerEvents: "none" }}><Signature scene={scene} style={scene.style} t={t} width={width} height={height} k={k} /></AbsoluteFill>;
+  if (Signature) return <AbsoluteFill style={{ opacity, pointerEvents: "none" }}><Signature scene={scene} style={scene.style} t={t} width={width} height={height} k={k} mediaSrc={scene.media ? mediaUrl(media, scene.media) : null} /></AbsoluteFill>;
   return <AbsoluteFill style={{ opacity, pointerEvents: "none" }}>{scene.fullScreen ? <FullScene {...c} media={media} /> : <NameBand {...c} captionsY={captionsY} />}</AbsoluteFill>;
 };
 

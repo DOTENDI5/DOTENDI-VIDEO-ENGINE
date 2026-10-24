@@ -109,6 +109,8 @@ export const defaultSettings = (): ProjectSettings => ({
     gloss: 0,
     paletteId: "",
     lineHeight: 1.15,
+    keepTogether: [],
+    emojis: { enabled: false, maxPerMinute: 3, minGapSec: 8, map: {} },
   },
   zoom: {
     enabled: true,
@@ -152,6 +154,7 @@ export const defaultSettings = (): ProjectSettings => ({
     onZoom: true,
     onPunchline: true,
     onCaptionPop: false,
+    onScenes: true,
     minGapSec: 0.6,
     maxPerMinute: 12,
     offsetSec: 0,

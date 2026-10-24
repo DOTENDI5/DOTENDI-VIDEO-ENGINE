@@ -153,10 +153,10 @@ describe("plan de montage complet", () => {
     ];
     const s = { ...defaultSettings().zoom, onKeywords: false, minGapSec: 2.5 };
     const zs = buildZoomEvents(pages, 10, s);
-    // Débuts de phrase : « Bonjour » (0 s), « Aujourd'hui » (2,2 s, trop proche du 1er zoom),
-    // « Enfin » (7,2 s). « Ensuite. » n'en est pas un : la page précédente n'a pas de ponctuation finale.
-    // Synchronisation : le zoom de phrase démarre SUR le premier mot de la phrase (7,2 s).
-    assert.deepEqual(zs.map((z) => [z.source, Math.round(z.start * 100) / 100]), [["auto-phrase", 0], ["auto-phrase", 7.2]]);
+    // Débuts de phrase (ponctuation, pause ≥ 0,3 s, majuscule — src/editor/sentences.ts) : « Bonjour » (0 s),
+    // « Aujourd'hui » (2,2 s, trop proche du 1er zoom), « Ensuite. » (6 s : 2,7 s de silence avant), « Enfin »
+    // (7,2 s, trop proche du zoom de 6 s). Le zoom démarre SUR le premier mot de la phrase.
+    assert.deepEqual(zs.map((z) => [z.source, Math.round(z.start * 100) / 100]), [["auto-phrase", 0], ["auto-phrase", 6]]);
     // L'écart minimal se compte depuis la FIN du zoom précédent (entrée + maintien + retour).
     assert.ok(zs.every((z, i) => i === 0 || z.start - zoomEnd(zs[i - 1]) >= 2.5));
   });

@@ -67,7 +67,8 @@ export const audioContextFor = (audioSec: number): number | null => {
 
 export const whisperArgs = (o: { mode: TranscriptionMode; modelPath: string; wav: string; outBase: string; language: string; threads: number; prompt: string; audioSec?: number }): string[] => {
   const m = TRANSCRIPTION_MODES[o.mode];
-  const args = ["-m", o.modelPath, "-f", o.wav, "-l", o.language, "-t", String(o.threads), "-bs", String(m.beamSize), "-bo", String(m.bestOf), "-ml", "1", "-sow", "-oj", "-of", o.outBase, "-pp"];
+  // « -ojf » ajoute la probabilité de chaque token au JSON : elle donne la confiance des mots (passages à vérifier).
+  const args = ["-m", o.modelPath, "-f", o.wav, "-l", o.language, "-t", String(o.threads), "-bs", String(m.beamSize), "-bo", String(m.bestOf), "-ml", "1", "-sow", "-oj", "-ojf", "-of", o.outBase, "-pp"];
   const ctx = o.audioSec === undefined ? null : audioContextFor(o.audioSec);
   if (ctx !== null) args.push("-ac", String(ctx));
   if (o.prompt.trim()) args.push("--prompt", o.prompt.trim());

@@ -1,4 +1,5 @@
 import { clamp, ease, lerp, stableId } from "./math.ts";
+import { sentenceEndAt, splitSentences } from "./sentences.ts";
 import type { CameraState, CaptionPage, EasingId, Timeline, ZoomEvent, ZoomKind, ZoomSettings } from "./types.ts";
 
 type ZoomShape = {
@@ -23,12 +24,14 @@ type ZoomShape = {
  */
 export const ZOOM_PRESETS: Record<ZoomKind, ZoomShape & { label: string }> = {
   lentIn: { label: "Zoom in lent", duration: 3, amount: 0.08, direction: "in", easing: "smooth", hold: 0.5, returnDuration: 1.2, returnEasing: "smooth" },
-  rapideIn: { label: "Zoom in rapide", duration: 0.35, amount: 0.14, direction: "in", easing: "smooth", hold: 1.2, returnDuration: 0.6, returnEasing: "smooth" },
+  // Entrées « rapides » à 0,45 s et retours à 0,8 s (23/10) : à 0,32 s l'entrée du zoom punchline montait de
+  // +2 % d'échelle par image avec 14 px de recadrage par image (mesuré sur VIDEO 16) — un à-coup sur l'accroche.
+  rapideIn: { label: "Zoom in rapide", duration: 0.45, amount: 0.14, direction: "in", easing: "smooth", hold: 1.2, returnDuration: 0.8, returnEasing: "smooth" },
   lentOut: { label: "Zoom out progressif (après un zoom avant)", duration: 2.5, amount: 0.1, direction: "out", easing: "smooth", hold: 0, returnDuration: 0, returnEasing: "linear" },
   rapideOut: { label: "Zoom out rapide (après un zoom avant)", duration: 0.45, amount: 0.15, direction: "out", easing: "smooth", hold: 0, returnDuration: 0, returnEasing: "linear" },
   revelation: { label: "Zoom de révélation (sur une coupe)", duration: 1.2, amount: 0.25, direction: "out", easing: "easeOut", hold: 0, returnDuration: 0, returnEasing: "linear" },
   reaction: { label: "Zoom de réaction", duration: 0.3, amount: 0.18, direction: "in", easing: "smooth", hold: 0.5, returnDuration: 0.5, returnEasing: "smooth" },
-  punchline: { label: "Zoom punchline", duration: 0.32, amount: 0.16, direction: "in", easing: "smooth", hold: 1, returnDuration: 0.6, returnEasing: "smooth" },
+  punchline: { label: "Zoom punchline", duration: 0.45, amount: 0.16, direction: "in", easing: "smooth", hold: 1, returnDuration: 0.8, returnEasing: "smooth" },
   alterne: { label: "Alterné rapproché / normal", duration: 0, amount: 0.12, direction: "in", easing: "linear", hold: 1.5, returnDuration: 0, returnEasing: "linear" },
   panoramique: { label: "Zoom avec déplacement", duration: 2, amount: 0.1, direction: "in", easing: "smooth", hold: 0.3, returnDuration: 0.8, returnEasing: "smooth", panX: 0.03 },
   microRythme: { label: "Micro-zoom rythmique", duration: 0.35, amount: 0.03, direction: "in", easing: "smooth", hold: 0.05, returnDuration: 0.5, returnEasing: "smooth" },
@@ -266,7 +269,10 @@ export const alternateBaseScales = (tl: Timeline, s: ZoomSettings): number[] =>
  * en respectant un écart minimal pour ne pas fatiguer le spectateur.
  * Les zooms manuels sont toujours conservés.
  */
-export const buildZoomEvents = (pages: CaptionPage[], totalSec: number, s: ZoomSettings): ZoomEvent[] => {
+/** Maintien maximal d'un zoom sur mot-clé (une très longue phrase ne reste pas serrée indéfiniment). */
+export const MAX_KEYWORD_HOLD_SEC = 6;
+
+export const buildZoomEvents = (pages: CaptionPage[], totalSec: number, s: ZoomSettings, cutTimes: number[] = []): ZoomEvent[] => {
   const anchor = { x: s.anchorX, y: s.anchorY };
   const manual = s.manual.map((z) => ({ ...z, source: "manuel" as const }));
   if (!s.enabled) return [];
@@ -274,36 +280,38 @@ export const buildZoomEvents = (pages: CaptionPage[], totalSec: number, s: ZoomS
   const busy = (from: number, to: number, gap: number) => events.some((z) => from <= zoomEnd(z) + gap && to >= z.start - gap);
   const opts = { smoothness: s.smoothness };
 
+  // Phrases du discours (ponctuation, pauses, majuscules : Whisper rend souvent un bloc sans ponctuation).
+  const sentences = splitSentences(pages.flatMap((p) => p.words));
+  /** Fin du maintien d'un zoom qui démarre à `from` : fin de SA phrase, ou coupe qui arrive avant. */
+  const holdUntil = (from: number) => {
+    const end = sentenceEndAt(sentences, from) ?? from;
+    const cut = cutTimes.find((c) => c > from + 0.05 && c < end);
+    return cut ?? end;
+  };
+
   if (s.onKeywords) {
     for (const p of pages) {
       const w = p.words.find((x) => x.emphasis);
       if (!w) continue;
-      // Synchronisation : l'entrée du zoom se TERMINE sur le mot-clé (le mouvement l'annonce),
-      // puis le cadrage serré tient jusqu'à la fin de la page de sous-titres.
+      // Synchronisation : l'entrée du zoom se TERMINE sur le mot-clé (le mouvement l'annonce), puis le cadrage
+      // serré tient jusqu'à la fin de la PHRASE (ou de la coupe qui arrive avant) : jamais de retour au milieu
+      // d'une phrase parce qu'une page de sous-titres se termine (défaut mesuré le 23/10 sur VIDEO 16).
       const probe = makeZoom(s.keywordZoom, 0, s.intensity, anchor, "auto-mot-cle", opts);
       const start = Math.max(0, w.start - probe.duration);
-      const hold = isOutKind(s.keywordZoom) ? 0 : clamp(p.end - w.start, 0.4, 2);
+      const hold = isOutKind(s.keywordZoom) ? 0 : clamp(holdUntil(w.start) - w.start, 0.4, MAX_KEYWORD_HOLD_SEC);
       const z = makeZoom(s.keywordZoom, start, s.intensity, anchor, "auto-mot-cle", { ...opts, hold });
       if (!busy(z.start, zoomEnd(z), s.minGapSec)) events.push(z);
     }
   }
   if (s.onSentences) {
-    // Début de phrase = première page, ou page qui suit une page terminée par . ! ? …
-    pages.forEach((p, i) => {
-      const prev = pages[i - 1];
-      const startsSentence = !prev || /[.!?…]$/.test(prev.words[prev.words.length - 1]?.text ?? "");
-      if (!startsSentence || !p.words.length) return;
-      // Fin de la phrase : dernière page jusqu'au prochain . ! ? (ou fin des sous-titres).
-      let j = i;
-      while (j < pages.length - 1 && !/[.!?…]$/.test(pages[j].words[pages[j].words.length - 1]?.text ?? "")) j++;
-      const sentenceEnd = pages[j].end;
-      const start = p.words[0].start;
+    for (const sent of sentences) {
+      const start = sent.start;
       const probe = makeZoom(s.sentenceZoom, start, s.intensity, anchor, "auto-phrase", opts);
       // Le retour se termine avec la phrase (jamais de zoom qui déborde sur la phrase suivante).
-      const hold = isOutKind(s.sentenceZoom) ? 0 : Math.max(0, sentenceEnd - start - probe.duration - probe.returnDuration);
+      const hold = isOutKind(s.sentenceZoom) ? 0 : Math.max(0, holdUntil(start) - start - probe.duration - probe.returnDuration);
       const z = makeZoom(s.sentenceZoom, start, s.intensity, anchor, "auto-phrase", { ...opts, hold });
       if (!busy(z.start, zoomEnd(z), s.minGapSec)) events.push(z);
-    });
+    }
   }
   if (s.rhythm && s.rhythmEverySec > 0) {
     for (let t = s.rhythmEverySec; t < totalSec - 1; t += s.rhythmEverySec) {

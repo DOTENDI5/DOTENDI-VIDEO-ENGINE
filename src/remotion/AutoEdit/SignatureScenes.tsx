@@ -3,6 +3,9 @@
 // WebGL (déterministe, réaliste sur un portable sans GPU dédié), format vertical, synchronisation sur la parole.
 // Chaque valeur est une fonction pure du temps de la scène : même image à l'aperçu et à l'export.
 import React from "react";
+import { Img } from "remotion";
+import { MAX_WALL_CARDS, wallCameraKeys, wallLayout } from "../../editor/card-wall.ts";
+import { revealTimes, throughLineAt } from "../../editor/through-line.ts";
 import { fallbackStack, sceneEnvelope } from "../../editor/scenes.ts";
 import type { PlannedScene, SceneStyle } from "../../editor/types.ts";
 
@@ -32,6 +35,11 @@ const ICONS: { re: RegExp; d: string[] }[] = [
   { re: /emplac|adresse|lieu|où|localis/i, d: ["M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z", "M12 6.5a2.5 2.5 0 1 1 0 5a2.5 2.5 0 1 1 0-5"] },
   { re: /produit|offre|catalogue/i, d: ["M5 8h14l-1.2 12H6.2z", "M9 8V6a3 3 0 0 1 6 0v2"] },
   { re: /command|achat|acheter|panier|payer/i, d: ["M2 3h3l2.5 12h11l2-8H6", "M9 19.5a1.5 1.5 0 1 1 0 .1", "M18 19.5a1.5 1.5 0 1 1 0 .1"] },
+  { re: /identit|marque|image/i, d: ["M4 5h16v14H4z", "M9 10a2 2 0 1 1 0 .1", "M6.5 15.5c.6-1.6 1.6-2.4 2.5-2.4s1.9.8 2.5 2.4", "M14 10h4", "M14 13h4"] },
+  { re: /expert|savoir|compéten|competen/i, d: ["M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"] },
+  { re: /valeur|engagement|confiance/i, d: ["M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"] },
+  { re: /environ|locaux|bureau|lieu de travail/i, d: ["M4 20V8l8-4 8 4v12", "M9 20v-5h6v5", "M8 10h2", "M14 10h2"] },
+  { re: /histoir|parcours|origine/i, d: ["M4 5c3-1 5-1 8 1v14c-3-2-5-2-8-1z", "M20 5c-3-1-5-1-8 1v14c3-2 5-2 8-1z"] },
 ];
 const Icon: React.FC<{ label: string; size: number; color: string; draw: number }> = ({ label, size, color, draw }) => {
   const d = (ICONS.find((x) => x.re.test(label)) ?? { d: ["M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18"] }).d;
@@ -50,14 +58,14 @@ const Backdrop: React.FC<{ style: SceneStyle; children: React.ReactNode }> = ({ 
 );
 
 // ---------------------------------------------------------------- 1. mur de cartes 3D (prompt 2 adapté)
-const COLS = 8;
 const ROWS = 5;
-const HERO_COLS = [-1.5, -0.5, 0.5, 1.5];
 
 export const MurCartes: React.FC<Props> = ({ scene, style, t, width, height, k }) => {
   const D = scene.duration;
   const gold = style.palette.accent;
-  const items = scene.items.slice(0, 4);
+  // 1 à 6 cartes (src/editor/card-wall.ts) ; au-delà, le plan signale les éléments non affichés.
+  const items = scene.items.slice(0, MAX_WALL_CARDS);
+  const { cols: COLS, heroCols: HERO_COLS } = wallLayout(items.length);
   const tt = items.map((_, i) => itemAt(scene, i, 0.6 + i * 1.2));
   const CW = 420 * k;
   const CH = 560 * k;
@@ -65,13 +73,16 @@ export const MurCartes: React.FC<Props> = ({ scene, style, t, width, height, k }
   const R = 1500 * k;
   const STEP = 18; // degrés entre deux colonnes : arc ≥ largeur d'une carte (pas de chevauchement)
   // Caméra (plans nommés, enchaînés sans coupe) : macro + mise au point → recul → grue → arrivée sur la dernière carte.
-  const t3 = tt[3] ?? D * 0.75;
   // La caméra se tourne vers chaque carte au moment où son mot est prononcé (ry = −angle de la carte).
   const face = (i: number) => -HERO_COLS[i] * STEP;
-  const dist = keys(t, [[0, -520 * k], [tt[0] + 0.1, -130 * k], [tt[1] + 0.2, 60 * k], [tt[2] + 0.2, 260 * k], [t3 + 0.1, 900 * k], [D, 1050 * k]]);
-  const ry = keys(t, [[0, face(0)], [tt[0] + 0.1, face(0)], [tt[1] + 0.2, face(1)], [tt[2] + 0.2, face(2)], [t3 + 0.1, face(3)], [D, face(3)]]);
-  const rx = keys(t, [[0, -2], [tt[1], 0], [tt[2] + 0.2, 10], [t3, 12], [D, 14]]);
-  const lift = keys(t, [[0, 0], [tt[2], 0], [t3, 120 * k], [D, 160 * k]]);
+  const cam = wallCameraKeys(tt, D, face);
+  const t3 = cam.last;
+  const lastHero = items.length - 1;
+  const scaled = (ks: readonly (readonly [number, number])[]) => ks.map(([a, b]) => [a, b * k] as const);
+  const dist = keys(t, scaled(cam.dist));
+  const ry = keys(t, cam.ry);
+  const rx = keys(t, cam.rx);
+  const lift = keys(t, scaled(cam.lift));
   const focus = 1 - expoOut(p(t, 0.05, 0.55)); // flou de mise au point au début
   const wave = -6 + 12 * (t / D); // vague dorée qui balaie le mur de gauche à droite
   const cards: React.ReactNode[] = [];
@@ -83,7 +94,7 @@ export const MurCartes: React.FC<Props> = ({ scene, style, t, width, height, k }
       const near = Math.exp(-((col - wave) ** 2) / 1.1);
       const on = hero >= 0 && hero < items.length ? spring(t - tt[hero]) : 0;
       const lit = c01(on);
-      const unhinge = hero === 3 ? spring((t - t3) * 0.9) : 0;
+      const unhinge = hero === lastHero ? spring((t - t3) * 0.9) : 0;
       const fade = 1 - Math.min(0.75, Math.abs(col) * 0.11 + Math.abs(row) * 0.12);
       const label = hero >= 0 ? (items[hero] ?? "") : "";
       const [lead, ...rest] = label.split(" ");
@@ -142,9 +153,12 @@ export const MurCartes: React.FC<Props> = ({ scene, style, t, width, height, k }
       </div>
       {/* Brume de profondeur : le bas et le haut du mur se perdent dans le bleu nuit. */}
       <div style={{ position: "absolute", inset: 0, background: `linear-gradient(180deg, rgba(5,15,36,0.85) 0%, rgba(5,15,36,0) 22%, rgba(5,15,36,0) 70%, rgba(5,15,36,0.9) 100%)` }} />
-      <div style={{ position: "absolute", left: 0, right: 0, top: height * 0.12, textAlign: "center", fontFamily: fallbackStack(style.bodyFont), fontStyle: "italic", fontWeight: 600, fontSize: 76 * k, color: style.palette.text, opacity: expoOut(p(t, 0.25, 0.4)) }}>
-        il cherche…
-      </div>
+      {/* En-tête = titre de la scène (il était écrit en dur, « il cherche… », jusqu'au 23/10). Vide → pas d'en-tête. */}
+      {scene.title ? (
+        <div style={{ position: "absolute", left: 0, right: 0, top: height * 0.12, textAlign: "center", fontFamily: fallbackStack(style.bodyFont), fontStyle: "italic", fontWeight: 600, fontSize: 76 * k, color: style.palette.text, opacity: expoOut(p(t, 0.25, 0.4)) }}>
+          {scene.title}
+        </div>
+      ) : null}
     </Backdrop>
   );
 };
@@ -288,7 +302,151 @@ export const Chrono: React.FC<Props> = ({ scene, style, t, width, height, k }) =
   );
 };
 
-export const SIGNATURE_LAYOUTS = { murCartes: MurCartes, pageProfil: PageProfil, manifeste: Manifeste, chrono: Chrono } as const;
+// ---------------------------------------------------------------- 5. objet conducteur (prompt 8 adapté)
+/**
+ * Un objet doré (losange) se transforme en carte pour chaque élément, au moment où il est prononcé, puis se
+ * referme et laisse son libellé sur un rail : « every scene … a transformation of it » (prompt 8). Rien n'apparaît
+ * de rien (l'objet grandit), la caméra pousse en continu, aucune lueur ni fondu enchaîné (interdits du prompt).
+ */
+export const FilConducteur: React.FC<Props> = ({ scene, style, t, width, height, k }) => {
+  const gold = style.palette.accent;
+  const items = scene.items.slice(0, 6);
+  const tt = items.map((_, i) => itemAt(scene, i, 0.5 + i * 1.1));
+  const st = throughLineAt(t, tt, scene.duration);
+  const cx = width / 2;
+  const cy = height * 0.5;
+  const obj = 92 * k;
+  const CW = Math.min(width * 0.78, 760 * k);
+  const CH = 520 * k;
+  const a = st.active >= 0 ? st.open[st.active] : 0;
+  // Interpolation objet (losange doré) → carte (rectangle bleu nuit bordé d'or).
+  const w = obj + (CW - obj) * a;
+  const h = obj + (CH - obj) * a;
+  const label = st.active >= 0 ? items[st.active] : "";
+  const [lead, ...rest] = label.split(" ");
+  const content = c01((a - 0.55) / 0.45);
+  const railY = height * 0.2;
+  const chipsShown = items.map((_, i) => st.chip[i]);
+  const shownCount = chipsShown.filter((x) => x > 0.01).length;
+  return (
+    <Backdrop style={style}>
+      <div style={{ position: "absolute", inset: 0, transform: `scale(${st.push})`, transformOrigin: "50% 50%" }}>
+        {scene.title ? (
+          <div style={{ position: "absolute", left: 0, right: 0, top: height * 0.11, textAlign: "center", fontFamily: fallbackStack(style.bodyFont), fontStyle: "italic", fontWeight: 600, fontSize: 68 * k, color: style.palette.text, opacity: expoOut(p(t, 0.1, 0.4)) }}>
+            {scene.title}
+          </div>
+        ) : null}
+        {/* Rail : chaque élément déjà présenté y reste (lecture prolongée), en deux lignes centrées. */}
+        <div style={{ position: "absolute", left: width * 0.08, right: width * 0.08, top: railY, display: "flex", flexWrap: "wrap", justifyContent: "center", gap: `${18 * k}px ${22 * k}px` }}>
+          {items.map((it, i) =>
+            chipsShown[i] > 0.01 ? (
+              <div key={i} style={{ fontFamily: fallbackStack(style.titleFont), fontWeight: 700, fontSize: 40 * k, letterSpacing: "0.06em", textTransform: "uppercase", color: gold, padding: `${10 * k}px ${20 * k}px`, border: `${2 * k}px solid rgba(232,197,71,0.55)`, borderRadius: 999, opacity: chipsShown[i], transform: `translateY(${(1 - chipsShown[i]) * 40 * k}px) scale(${0.7 + 0.3 * chipsShown[i]})` }}>
+                {it.replace(/^(l'|la |le |les |ses |son |sa )/i, "")}
+              </div>
+            ) : null,
+          )}
+        </div>
+        {/* L'objet conducteur / la carte active. */}
+        <div
+          style={{
+            position: "absolute",
+            left: cx - w / 2,
+            top: cy - h / 2 + (shownCount ? 60 * k : 0),
+            width: w,
+            height: h,
+            borderRadius: obj * 0.18 + 30 * k * a,
+            background: a < 0.5 ? gold : `linear-gradient(160deg, rgba(232,197,71,0.16) 0%, #10295a 55%, #0a1f44 100%)`,
+            border: `${(2 + 2 * a) * k}px solid ${gold}`,
+            boxShadow: `0 ${24 * k}px ${50 * k}px rgba(2,8,22,0.55)`,
+            transform: `rotate(${45 * (1 - a)}deg) scale(${st.objectIn})`,
+            overflow: "hidden",
+          }}
+        >
+          {content > 0 ? (
+            <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 18 * k, opacity: content }}>
+              <Icon label={label} size={150 * k} color={gold} draw={content} />
+              <div style={{ overflow: "hidden", textAlign: "center" }}>
+                <div style={{ fontFamily: fallbackStack(style.bodyFont), fontStyle: "italic", fontWeight: 600, fontSize: 58 * k, color: style.palette.text, transform: `translateY(${(1 - content) * 70 * k}px)` }}>{rest.length ? lead.toLocaleLowerCase("fr-FR") : ""}</div>
+                <div style={{ fontFamily: fallbackStack(style.titleFont), fontWeight: 700, fontSize: Math.min(70 * k, (CW * 0.86) / Math.max(1, (rest.length ? rest.join(" ") : lead).length * 0.78)), letterSpacing: "0.04em", color: gold, textTransform: "uppercase", transform: `translateY(${(1 - content) * 70 * k}px)` }}>
+                  {rest.length ? rest.join(" ") : lead}
+                </div>
+              </div>
+            </div>
+          ) : null}
+        </div>
+      </div>
+    </Backdrop>
+  );
+};
+
+// ---------------------------------------------------------------- 6. carte de fin : l'objet devient le logo
+/**
+ * Fin du prompt 8 (« the through-line object becomes the logo and the end card: the name and a one-line call to
+ * action ») avec le moment 2D → 3D et le titre final du prompt 20 : l'objet doré pivote en 3D et devient le
+ * monogramme (scene.media, sinon « DR » en Cinzel), le nom (scene.title) monte d'un masque, puis le slogan
+ * (scene.items) mot par mot sur ses instants prononcés.
+ */
+export const LogoFin: React.FC<Props & { mediaSrc?: string | null }> = ({ scene, style, t, width, height, k, mediaSrc }) => {
+  const gold = style.palette.accent;
+  const D = scene.duration;
+  const grow = expoOut(p(t, 0, 0.35));
+  const flip = inOut(p(t, 0.25, 0.6)); // 0 → 1 : pivot 3D de l'objet vers le logo
+  const name = expoOut(p(t, 0.55, 0.4));
+  const lines = scene.items.slice(0, 5);
+  const rt = revealTimes(lines.length, scene.itemTimes, D);
+  const size = 300 * k;
+  const cy = height * 0.36;
+  const push = 1 + 0.04 * c01(t / Math.max(0.1, D));
+  const showLogo = flip >= 0.5;
+  return (
+    <Backdrop style={style}>
+      <div style={{ position: "absolute", inset: 0, transform: `scale(${push})`, transformOrigin: "50% 40%" }}>
+        <div style={{ position: "absolute", left: width / 2 - size / 2, top: cy - size / 2, width: size, height: size, perspective: 900 * k }}>
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              transform: `scale(${grow * (0.35 + 0.65 * flip)}) rotateY(${showLogo ? (1 - flip) * 180 : flip * 180}deg) rotate(${45 * (1 - flip)}deg)`,
+              borderRadius: showLogo ? "50%" : size * 0.12,
+              background: showLogo ? "transparent" : gold,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            {showLogo ? (
+              mediaSrc ? (
+                <Img src={mediaSrc} style={{ width: "100%", height: "100%", objectFit: "contain" }} />
+              ) : (
+                <div style={{ fontFamily: fallbackStack(style.titleFont), fontWeight: 700, fontSize: size * 0.5, color: gold }}>DR</div>
+              )
+            ) : null}
+          </div>
+        </div>
+        {scene.title ? (
+          <div style={{ position: "absolute", left: 0, right: 0, top: cy + size / 2 + 40 * k, height: 110 * k, overflow: "hidden", textAlign: "center" }}>
+            <div style={{ fontFamily: fallbackStack(style.titleFont), fontWeight: 700, fontSize: 92 * k, letterSpacing: "0.14em", color: style.palette.text, transform: `translateY(${(1 - name) * 110 * k}px)` }}>{scene.title}</div>
+          </div>
+        ) : null}
+        <div style={{ position: "absolute", left: width * 0.08, right: width * 0.08, top: cy + size / 2 + 190 * k, display: "flex", flexDirection: "column", alignItems: "center", gap: 6 * k }}>
+          {lines.map((line, i) => {
+            const r = expoOut(p(t, rt[i] - 0.05, 0.35));
+            const last = i === lines.length - 1;
+            return (
+              <div key={i} style={{ overflow: "hidden", height: (last ? 84 : 76) * k }}>
+                <div style={{ fontFamily: fallbackStack(last ? style.titleFont : style.bodyFont), fontStyle: last ? "normal" : "italic", fontWeight: last ? 700 : 600, fontSize: (last ? 62 : 66) * k, letterSpacing: last ? "0.05em" : 0, textTransform: last ? "uppercase" : "none", color: last ? gold : style.palette.text, transform: `translateY(${(1 - r) * 90 * k}px)`, whiteSpace: "nowrap" }}>
+                  {line}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </Backdrop>
+  );
+};
+
+export const SIGNATURE_LAYOUTS = { murCartes: MurCartes, pageProfil: PageProfil, manifeste: Manifeste, chrono: Chrono, filConducteur: FilConducteur, logoFin: LogoFin } as const;
 
 /** Enveloppe d'opacité commune (entrée / sortie de la scène). */
 export const signatureOpacity = (scene: PlannedScene, t: number) => sceneEnvelope(t, scene.duration, scene.enter, scene.exit).opacity;

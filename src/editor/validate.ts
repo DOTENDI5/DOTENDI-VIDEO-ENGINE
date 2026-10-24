@@ -4,7 +4,10 @@ import { ZOOM_PRESETS } from "./zoom.ts";
 import { CAPTION_PALETTES, GRADIENTS, GRID_IDS } from "./design-system.ts";
 import { SCENE_PRESETS, SCENE_PRESET_IDS } from "./scenes.ts";
 import { normalizeManualCuts } from "./manual-cuts.ts";
-import type { CaptionStyleId, MediaRef, ProjectSettings, ScenePalette } from "./types.ts";
+import { isLibraryEmoji } from "./emoji.ts";
+import type { CaptionEmojiSettings, CaptionStyleId, MediaRef, ProjectSettings, ScenePalette } from "./types.ts";
+
+const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
 const CAPTION_STYLES: CaptionStyleId[] = ["simple", "motParMot", "karaoke", "motsCles", "bandeau", "anime", "createur", "editorial"];
 const COLOR = /^(#[0-9a-fA-F]{3,8}|rgba?\([\d\s.,%]+\))$/;
@@ -70,6 +73,15 @@ export const sanitizeSettings = (raw: unknown): ProjectSettings => {
   c.lineHeight = num(c.lineHeight, 1.15, 0.9, 1.8);
   c.paletteId = typeof c.paletteId === "string" && CAPTION_PALETTES.some((p) => p.id === c.paletteId) ? c.paletteId : "";
   c.keywords = Array.isArray(c.keywords) ? c.keywords.filter((k): k is string => typeof k === "string").slice(0, 200) : [];
+  c.keepTogether = Array.isArray(c.keepTogether) ? c.keepTogether.filter((k): k is string => typeof k === "string" && k.trim().includes(" ")).map((k) => k.trim().slice(0, 60)).slice(0, 50) : [];
+  const em = (isObj(c.emojis) ? c.emojis : {}) as Partial<CaptionEmojiSettings>;
+  c.emojis = {
+    enabled: em.enabled === true,
+    maxPerMinute: Math.round(num(em.maxPerMinute, d.captions.emojis.maxPerMinute, 0, 6)),
+    minGapSec: num(em.minGapSec, d.captions.emojis.minGapSec, 2, 60),
+    // Seuls les émojis de la bibliothèque contrôlée sont gardés : un caractère inconnu pourrait ne pas s'afficher.
+    map: isObj(em.map) ? Object.fromEntries(Object.entries(em.map).filter(([k, v]) => typeof v === "string" && isLibraryEmoji(v) && k.trim()).slice(0, 100)) : {},
+  };
   c.fontFamily = typeof c.fontFamily === "string" && /^[\w\s-]{1,40}$/.test(c.fontFamily) ? c.fontFamily : d.captions.fontFamily;
 
   const z = s.zoom;
@@ -117,6 +129,7 @@ export const sanitizeSettings = (raw: unknown): ProjectSettings => {
   s.sfx.minGapSec = num(s.sfx.minGapSec, d.sfx.minGapSec, 0, 10);
   s.sfx.maxPerMinute = Math.round(num(s.sfx.maxPerMinute, d.sfx.maxPerMinute, 0, 120));
   s.sfx.offsetSec = num(s.sfx.offsetSec, 0, -1, 1);
+  s.sfx.onScenes = typeof s.sfx.onScenes === "boolean" ? s.sfx.onScenes : d.sfx.onScenes;
   s.sfx.categories = { ...d.sfx.categories, ...(s.sfx.categories ?? {}) };
   s.sfx.manual = Array.isArray(s.sfx.manual)
     ? s.sfx.manual
@@ -202,7 +215,7 @@ export const sanitizeSettings = (raw: unknown): ProjectSettings => {
         .map((x) => ({
           id: x.id,
           proposalId: typeof x.proposalId === "string" ? x.proposalId : null,
-          layout: oneOf(x.layout, ["titre", "motCle", "phrase", "chiffre", "etapes", "carte", "nom", "murCartes", "pageProfil", "manifeste", "chrono"] as const, "phrase"),
+          layout: oneOf(x.layout, ["titre", "motCle", "phrase", "chiffre", "etapes", "carte", "nom", "murCartes", "pageProfil", "manifeste", "chrono", "filConducteur", "logoFin"] as const, "phrase"),
           preset: x.preset === null ? null : oneOf(x.preset, SCENE_PRESET_IDS, g.preset),
           title: text(x.title, 120),
           subtitle: text(x.subtitle, 160),

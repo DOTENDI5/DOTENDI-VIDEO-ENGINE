@@ -6,36 +6,24 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { type SentenceCut, splitSentences } from "../src/editor/sentences.ts";
+import { doubtfulPassages } from "../src/editor/transcript.ts";
 
-export type Word = { id: string; text: string; start: number; end: number };
-export type Segment = { id: string; start: number; end: number; firstWordId: string; lastWordId: string; text: string; cut: "ponctuation" | "pause" | "majuscule" | "fin"; words: number };
+export type Word = { id: string; text: string; start: number; end: number; confidence?: number | null; timing?: string };
+export type Segment = { id: string; start: number; end: number; firstWordId: string; lastWordId: string; text: string; cut: SentenceCut; words: number };
 
-const PAUSE_SEC = 0.3;
-const SENTENCE_END = /[.!?…]["»)]?$/;
-/** Mot qui commence par une majuscule (lettre accentuée comprise) ; « DR » et autres sigles ne coupent pas. */
-const capitalStart = (w: string) => /^[A-ZÀÂÄÇÉÈÊËÎÏÔÖÙÛÜŸ][a-zà-ÿ'’-]/.test(w);
-
-export const segmentWords = (words: Word[]): Segment[] => {
-  const out: Segment[] = [];
-  let cur: Word[] = [];
-  const close = (cut: Segment["cut"]) => {
-    if (!cur.length) return;
-    out.push({ id: `S${String(out.length + 1).padStart(2, "0")}`, start: cur[0].start, end: cur[cur.length - 1].end, firstWordId: cur[0].id, lastWordId: cur[cur.length - 1].id, text: cur.map((w) => w.text).join(" "), cut, words: cur.length });
-    cur = [];
-  };
-  words.forEach((w, i) => {
-    const prev = words[i - 1];
-    if (prev && cur.length) {
-      if (w.start - prev.end >= PAUSE_SEC) close("pause");
-      // Pas de coupe après une virgule ni après un sigle (« DR Studio », « SARL Ndiaye »).
-      else if (capitalStart(w.text) && !/,$/.test(prev.text) && !/^[A-Z]{2,}$/.test(prev.text)) close("majuscule");
-    }
-    cur.push(w);
-    if (SENTENCE_END.test(w.text)) close("ponctuation");
-  });
-  close("fin");
-  return out;
-};
+/** Même découpage que le moteur (src/editor/sentences.ts), numéroté S01, S02… */
+export const segmentWords = (words: Word[]): Segment[] =>
+  splitSentences(words).map((s, i) => ({
+    id: `S${String(i + 1).padStart(2, "0")}`,
+    start: s.start,
+    end: s.end,
+    firstWordId: s.words[0].id,
+    lastWordId: s.words[s.words.length - 1].id,
+    text: s.words.map((w) => w.text).join(" "),
+    cut: s.cut,
+    words: s.words.length,
+  }));
 
 const fmt = (s: number) => `${Math.floor(s / 60)}:${(s % 60).toFixed(2).padStart(5, "0")}`;
 
@@ -55,6 +43,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const segs = segmentWords(t.words);
   console.log(`Projet ${id} — ${t.words.length} mots, ${segs.length} segments. Transcription relue : ${t.edited ? "oui" : "NON (corriger avant de choisir les inserts)"}`);
   for (const w of t.warnings ?? []) console.log(`Avertissement : ${w}`);
+  const doubt = doubtfulPassages(t.words.map((w) => ({ ...w, confidence: w.confidence ?? null })));
+  const measured = t.words.some((w) => typeof w.confidence === "number");
+  if (!measured) console.log("Confiance des mots : non mesurée (transcription antérieure à « -ojf ») — relire tout le texte.");
+  else if (doubt.length) {
+    console.log(`Passages à vérifier (confiance < seuil) : ${doubt.length}`);
+    for (const d of doubt) console.log(`  - ${fmt(d.start)} « ${d.text} » (mots \`${d.firstWordId}\` → \`${d.lastWordId}\`, confiance min ${d.minConfidence})`);
+  } else console.log("Passages à vérifier : aucun sous le seuil de confiance.");
   const heur = segs.filter((s) => s.cut === "majuscule").length;
   if (heur) console.log(`${heur} coupe(s) devinée(s) sur une majuscule (pas de ponctuation) : relire les limites des segments.`);
   console.log("\n| Segment | Début | Fin | Premier mot | Dernier mot | Coupe | Texte |\n|---|---|---|---|---|---|---|");

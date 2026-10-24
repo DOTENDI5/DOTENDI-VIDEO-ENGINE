@@ -6,8 +6,32 @@ import { GRADIENTS, GRAPHIC_PALETTES, THEMATIC_PALETTES, gradientCss, pickGrid, 
 /** Mises en page qui reçoivent le dégradé du projet ; les autres restent sobres (fond uni). */
 export const GRADIENT_LAYOUTS = new Set(["titre", "chiffre", "motCle"]);
 /** Scènes signature (composition dédiée, texte déjà mis en scène) : les sous-titres s'y effacent toujours. */
-export const SIGNATURE_LAYOUTS = new Set(["murCartes", "pageProfil", "manifeste", "chrono"]);
+export const SIGNATURE_LAYOUTS = new Set(["murCartes", "pageProfil", "manifeste", "chrono", "filConducteur", "logoFin"]);
 export const signatureIntervals = (scenes: PlannedScene[]): Interval[] => scenes.filter((s) => SIGNATURE_LAYOUTS.has(s.layout)).map((s) => ({ start: s.start, end: s.start + s.duration }));
+
+/** Seuil d'ALERTE (pas une règle) : au-delà d'un tiers de la durée en scènes plein écran, la facecam s'efface. */
+export const INSERT_SHARE_ALERT = 1 / 3;
+/** En dessous de cet écart, deux scènes plein écran s'enchaînent sans vrai retour au visage. */
+export const MIN_FACECAM_BETWEEN_INSERTS_SEC = 1.5;
+/** Éléments réellement affichés par les scènes signature (au-delà, ils sont ignorés). */
+const SIGNATURE_ITEM_LIMITS: Record<string, number> = { murCartes: 6, pageProfil: 3, manifeste: 2, chrono: 1, filConducteur: 6, logoFin: 5 };
+
+/** Rythme des inserts : part de la durée, enchaînements sans facecam, éléments au-delà de la capacité d'une scène. */
+export const insertRhythmWarnings = (scenes: Pick<PlannedScene, "start" | "duration" | "fullScreen" | "layout" | "title" | "items">[], totalSec: number): string[] => {
+  const out: string[] = [];
+  const full = scenes.filter((s) => s.fullScreen).sort((a, b) => a.start - b.start);
+  const share = totalSec > 0 ? full.reduce((n, s) => n + s.duration, 0) / totalSec : 0;
+  if (share > INSERT_SHARE_ALERT) out.push(`Inserts plein écran : ${Math.round(share * 100)} % de la durée (seuil d'alerte : un tiers). Vérifiez que la facecam reste dominante.`);
+  for (let i = 1; i < full.length; i++) {
+    const gap = full[i].start - (full[i - 1].start + full[i - 1].duration);
+    if (gap < MIN_FACECAM_BETWEEN_INSERTS_SEC) out.push(`Scènes « ${full[i - 1].title || full[i - 1].layout} » et « ${full[i].title || full[i].layout} » enchaînées avec ${Math.max(0, gap).toFixed(1)} s de facecam entre elles : retour au visage insuffisant.`);
+  }
+  for (const s of scenes) {
+    const max = SIGNATURE_ITEM_LIMITS[s.layout];
+    if (max !== undefined && s.items.length > max) out.push(`Scène « ${s.layout} » : ${s.items.length} éléments, ${max} affichés au plus — les suivants ne sont pas montrés.`);
+  }
+  return out;
+};
 import { normalizeWord } from "./math.ts";
 import { mapInterval } from "./timeline.ts";
 import type { CaptionPage, GraphicScene, GraphicsSettings, Interval, PlannedScene, ScenePalette, ScenePresetId, SceneStyle, Timeline, Word } from "./types.ts";

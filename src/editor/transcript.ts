@@ -6,7 +6,40 @@ const MIN_WORD_SEC = 0.08;
 /** Au-delà de cet écart entre deux mots, on considère qu'une nouvelle phrase commence. */
 const SENTENCE_GAP_SEC = 0.7;
 
-type WhisperEntry = { offsets?: { from: number; to: number }; text?: string };
+type WhisperEntry = { offsets?: { from: number; to: number }; text?: string; tokens?: { text?: string; p?: number }[] };
+
+/**
+ * Sous ce seuil de confiance (moyenne des probabilités des tokens Whisper du mot), le mot est signalé « à vérifier ».
+ * Mesuré le 23/10/2026 sur 6 s de VIDEO 23 (medium q5_0) : mots mal reconnus 0,52 à 0,59 (« entrepuille »,
+ * « péretrophique »), mots corrects 0,75 à 1,00 sauf le tout premier (« Faire », 0,55 : faux positif accepté).
+ */
+export const DOUBTFUL_CONFIDENCE = 0.6;
+/** Confiance mise sur un mot corrigé ou confirmé à la main. */
+export const CONFIRMED_CONFIDENCE = 1;
+
+/** Confiance d'une entrée whisper.cpp (`-ojf`) : moyenne des probabilités de ses tokens de texte, ou null. */
+export const tokenConfidence = (tokens: WhisperEntry["tokens"]): number | null => {
+  const ps = (tokens ?? []).filter((t) => typeof t.p === "number" && !isSpecialToken(t.text ?? "") && /[\p{L}\p{N}]/u.test(t.text ?? "")).map((t) => t.p as number);
+  return ps.length ? Math.round((ps.reduce((a, b) => a + b, 0) / ps.length) * 100) / 100 : null;
+};
+
+export type DoubtfulPassage = { firstWordId: string; lastWordId: string; start: number; end: number; text: string; minConfidence: number };
+
+/** Passages consécutifs de mots peu sûrs (confiance mesurée sous le seuil). Rien n'est corrigé : ils sont signalés. */
+export const doubtfulPassages = (words: Pick<Word, "id" | "text" | "start" | "end" | "confidence">[], threshold = DOUBTFUL_CONFIDENCE): DoubtfulPassage[] => {
+  const out: DoubtfulPassage[] = [];
+  let cur: typeof words = [];
+  const close = () => {
+    if (cur.length) out.push({ firstWordId: cur[0].id, lastWordId: cur[cur.length - 1].id, start: cur[0].start, end: cur[cur.length - 1].end, text: cur.map((w) => w.text).join(" "), minConfidence: Math.min(...cur.map((w) => w.confidence ?? 1)) });
+    cur = [];
+  };
+  for (const w of words) {
+    if (w.confidence !== null && w.confidence !== undefined && w.confidence < threshold) cur.push(w);
+    else close();
+  }
+  close();
+  return out;
+};
 type WhisperJson = { result?: { language?: string }; params?: { model?: string }; transcription?: WhisperEntry[] };
 
 const isSpecialToken = (t: string) => /^\[_?[A-Z_]+_?\]$/.test(t.trim()) || /^\[.*\]$/.test(t.trim());
@@ -124,11 +157,12 @@ export const parseWhisperJson = (raw: unknown): Transcript => {
       prev.text += text;
       return;
     }
+    const confidence = tokenConfidence(entry.tokens);
     if (parts.length === 1) {
-      words.push({ id: stableId("w", idx, text, start), text, start, end, confidence: null, timing: "whisper" });
+      words.push({ id: stableId("w", idx, text, start), text, start, end, confidence, timing: "whisper" });
     } else {
       estimated += parts.length;
-      words.push(...estimateWords(text, start, end, `seg${idx}`));
+      words.push(...estimateWords(text, start, end, `seg${idx}`).map((w) => ({ ...w, confidence })));
     }
   });
   const clean = sanitizeWords(words);
@@ -205,9 +239,12 @@ export const editWord = (t: Transcript, wordId: string, patch: { text?: string; 
     const text = (patch.text ?? w.text).trim();
     if (!text) continue;
     const timing = patch.start !== undefined || patch.end !== undefined ? "manual" : w.timing;
+    // Texte corrigé ou confirmé tel quel par l'utilisateur : il n'est plus « à vérifier ». L'identifiant et les
+    // horodatages du mot sont conservés (un mot redécoupé reçoit des identifiants dérivés du sien).
+    const confidence = patch.text !== undefined ? CONFIRMED_CONFIDENCE : w.confidence;
     const parts = text.split(/\s+/);
-    if (parts.length === 1) words.push({ ...w, text, start, end, timing });
-    else words.push(...estimateWords(text, start, end, w.id));
+    if (parts.length === 1) words.push({ ...w, text, start, end, timing, confidence });
+    else words.push(...estimateWords(text, start, end, w.id).map((x) => ({ ...x, confidence })));
   }
   const clean = sanitizeWords(words);
   return { ...t, words: clean, segments: buildSegments(clean), edited: true };

@@ -21,5 +21,5 @@ test("scènes signature : intervalles où les sous-titres s'effacent", () => {
   const sc = (layout: PlannedScene["layout"], start: number, duration: number) => ({ layout, start, duration }) as PlannedScene;
   const out = signatureIntervals([sc("murCartes", 3, 5), sc("titre", 9, 2), sc("chrono", 20, 1.5)]);
   assert.deepEqual(out, [{ start: 3, end: 8 }, { start: 20, end: 21.5 }]);
-  assert.deepEqual([...SIGNATURE_LAYOUTS].sort(), ["chrono", "manifeste", "murCartes", "pageProfil"]);
+  assert.deepEqual([...SIGNATURE_LAYOUTS].sort(), ["chrono", "filConducteur", "logoFin", "manifeste", "murCartes", "pageProfil"]);
 });
