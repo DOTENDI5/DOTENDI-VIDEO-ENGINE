@@ -102,6 +102,14 @@ export const buildInventory = ({ root, now = new Date() }: { root: string; now?:
   };
   table("Musiques", "music", [{ head: "Durée", val: (a) => sec(a.durationSec) }]);
   table("Effets sonores (SFX)", "sfx", [{ head: "Durée", val: (a) => sec(a.durationSec) }, { head: "Rôle probable", val: role }]);
+  // Rôles retenus par le moteur (catalogue des rôles sonores), avec les exclusions et leur raison.
+  const rolesPath = path.join(root, "public", "assets", "sfx-roles.json");
+  if (existsSync(rolesPath)) {
+    const r = JSON.parse(readFileSync(rolesPath, "utf8")) as { entries: { name: string; roles: string[]; gainDb: number; hitSec: number; maxSec: number | null; note: string }[]; excluded: { path: string; reason: string }[] };
+    L.push(`## Rôles sonores retenus par le moteur (${r.entries.length} sons, ${r.excluded.length} exclus)`, "", "Source : `public/assets/sfx-roles.json` (`node --no-warnings scripts/build-sfx-roles.ts`). Classement d'après le nom et les mesures : **sons non écoutés**.", "", "| Fichier | Rôle | Gain (dB) | Transitoire (s) | Durée jouée | Usage |", "|---|---|---|---|---|---|");
+    for (const e of r.entries) L.push(`| ${cell(e.name)} | ${e.roles.join(", ")} | ${e.gainDb} | ${e.hitSec} | ${e.maxSec ? `${e.maxSec} s` : "entier"} | ${cell(e.note)} |`);
+    L.push("", "Exclus :", ...r.excluded.map((x) => `- \`${path.basename(x.path)}\` : ${x.reason}`), "");
+  }
   table("B-rolls vidéo", "broll", [{ head: "Durée", val: (a) => sec(a.durationSec) }, { head: "Image", val: (a) => (a.width ? `${a.width}×${a.height} ${a.fps ?? "?"} i/s` : "—") }]);
   table("Images et logos", "image", [{ head: "Format", val: (a) => a.format ?? "—" }]);
   table("LUTs", "lut", [{ head: "Format", val: (a) => a.format ?? "—" }]);

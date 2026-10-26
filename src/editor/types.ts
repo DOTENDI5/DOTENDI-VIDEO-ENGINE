@@ -338,7 +338,20 @@ export type SfxCategory =
   | "revelation"
   | "validation";
 
-export type SfxAsset = { id: string; category: SfxCategory; label: string; media: MediaRef; durationSec: number | null };
+export type SfxAsset = {
+  id: string;
+  category: SfxCategory;
+  label: string;
+  media: MediaRef;
+  durationSec: number | null;
+  /** Gain qui ramène la crête du fichier à −3 dBFS (catalogue des rôles sonores) ; absent = 0 dB. */
+  gainDb?: number;
+  /** Position du transitoire principal dans le fichier (s) : il est placé SUR l'événement visuel. */
+  hitSec?: number;
+  /** Durée utile jouée (s) et fondu de sortie (s) : pas de coupure sèche des fichiers longs. */
+  maxSec?: number;
+  fadeOutSec?: number;
+};
 
 export type SfxEvent = {
   id: string;
@@ -348,6 +361,10 @@ export type SfxEvent = {
   media: MediaRef;
   volume: number;
   trigger: "zoom" | "sous-titre" | "effet" | "scene" | "manuel";
+  /** Durée jouée (s, défaut 4) ; fondus d'entrée et de sortie (s). */
+  durationSec?: number;
+  fadeInSec?: number;
+  fadeOutSec?: number;
 };
 
 export type SfxSettings = {
@@ -359,6 +376,8 @@ export type SfxSettings = {
   onCaptionPop: boolean;
   /** Sons des scènes graphiques : transition à l'entrée, « pop » à l'apparition de chaque élément. */
   onScenes: boolean;
+  /** Nappe d'ambiance (rôle « ambiance ») sous les scènes plein écran, très basse, avec fondus. */
+  ambianceUnderScenes: boolean;
   minGapSec: number;
   maxPerMinute: number;
   /** Décalage global (négatif = avance le son). */
@@ -430,7 +449,7 @@ export type ScenePresetId = "editorialBlanc" | "premiumSombre" | "information" |
  * Ce que montre la scène. « nom » est un bandeau sur la vidéo (le visage reste visible) ;
  * toutes les autres remplacent l'image de la personne, plein écran, pendant leur intervalle.
  */
-export type SceneLayout = "titre" | "motCle" | "phrase" | "chiffre" | "etapes" | "carte" | "nom" | "murCartes" | "pageProfil" | "manifeste" | "chrono" | "filConducteur" | "logoFin";
+export type SceneLayout = "titre" | "motCle" | "phrase" | "chiffre" | "etapes" | "carte" | "nom" | "murCartes" | "pageProfil" | "manifeste" | "chrono" | "filConducteur" | "logoFin" | "depart" | "commentaire";
 export type ScenePalette = { background: string; text: string; accent: string; secondary: string };
 export type SceneEnter = "fondu" | "montee" | "revelation";
 export type SceneExit = "fondu" | "rapide";

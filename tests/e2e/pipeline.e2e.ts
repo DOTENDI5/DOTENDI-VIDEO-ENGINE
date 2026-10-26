@@ -113,15 +113,22 @@ assert.equal(plan.face?.source, "auto", "en mode Automatique, le plan suit le vi
 const proposals = proposeScenes(sanitizeWords(transcript.words), plan.timeline, []);
 step(`scènes proposées : ${proposals.map((p) => `${p.visual} « ${p.scene?.title ?? p.sentence} » ${p.edit.start.toFixed(2)}-${p.edit.end.toFixed(2)}`).join(" | ") || "aucune"}`);
 const withScenes = await loadProject(created.id);
-// Aucune règle déclenchée sur cette transcription (phrases longues, nom mal transcrit) : on crée à la
-// main, comme un utilisateur, une carte sur des mots réels de la 2e phrase pour valider l'export.
+// Une carte créée à la main, comme un utilisateur, sur des mots réels de la fin, avec un dégradé explicite :
+// elle est TOUJOURS ajoutée. Avant le 25/10 elle ne l'était que si aucune proposition n'existait ; or les
+// propositions dépendent de la transcription (le 25/10 : un seul bandeau « nom », fond uni par construction),
+// et la vérification du dégradé échouait sans défaut du moteur.
 const ws = sanitizeWords(transcript.words);
 const manual = { id: "e2e-carte", proposalId: null, layout: "carte" as const, preset: null, title: "DOTENDI", subtitle: "Communication digitale", items: [], media: null, fromWordId: ws[ws.length - 12].id, toWordId: ws[ws.length - 6].id, keepFace: false, palette: null, enter: "montee" as const, exit: "fondu" as const, gradient: "mint-eclipse", grid: null };
-withScenes.settings.graphics = { ...withScenes.settings.graphics, enabled: true, preset: "premiumSombre", scenes: [...proposals.flatMap((p) => (p.scene ? [p.scene] : [])), ...(proposals.some((p) => p.scene) ? [] : [manual])] };
+withScenes.settings.graphics = { ...withScenes.settings.graphics, enabled: true, preset: "premiumSombre", scenes: [...proposals.flatMap((p) => (p.scene ? [p.scene] : [])), manual] };
 await saveProject(withScenes);
 const scenePlan = await planForProject(withScenes);
-step(`scènes placées : ${scenePlan.scenes.map((s) => `${s.layout}/${s.style.preset}/${s.grid}/${s.background.kind} ${s.start.toFixed(2)}+${s.duration.toFixed(2)}`).join(" | ")}`);
-assert.ok(scenePlan.scenes.some((s) => s.background.kind === "degrade"), "le dégradé est bien dans le plan exporté");
+step(`scènes placées : ${scenePlan.scenes.map((s) => `${s.id} ${s.layout}/${s.style.preset}/${s.grid}/${s.background.kind} ${s.start.toFixed(2)}+${s.duration.toFixed(2)}`).join(" | ")}`);
+for (const w of scenePlan.warnings.filter((x) => /[Ss]cène/.test(x))) step(`  avertissement scène : ${w}`);
+const card = scenePlan.scenes.find((s) => s.id === "e2e-carte");
+assert.ok(card, "la carte avec dégradé est placée (ni retirée ni recouverte)");
+assert.ok(card.background.kind === "degrade" && card.background.id === "mint-eclipse", "le dégradé est bien dans le plan exporté");
+// Les bandeaux « nom » gardent un fond uni : le dégradé n'est pas imposé à toutes les scènes.
+for (const s of scenePlan.scenes) if (s.layout === "nom") assert.equal(s.background.kind, "uni", "un bandeau de nom reste uni");
 assert.ok(scenePlan.scenes.length > 0, "au moins une scène placée");
 assert.equal(scenePlan.durationInFrames, plan.durationInFrames, "les scènes ne changent pas la durée du montage");
 assert.deepEqual(scenePlan.voiceIntervals, plan.voiceIntervals, "la voix n'est pas modifiée par les scènes");

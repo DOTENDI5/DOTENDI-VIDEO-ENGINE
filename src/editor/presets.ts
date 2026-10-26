@@ -155,6 +155,7 @@ export const defaultSettings = (): ProjectSettings => ({
     onPunchline: true,
     onCaptionPop: false,
     onScenes: true,
+    ambianceUnderScenes: false,
     minGapSec: 0.6,
     maxPerMinute: 12,
     offsetSec: 0,

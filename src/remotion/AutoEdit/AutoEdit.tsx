@@ -133,11 +133,18 @@ export const AutoEdit: React.FC<AutoEditProps> = ({ plan, media }) => {
         ))}
       {plan.captions.settings.enabled ? <Captions pages={plan.captions.pages} s={plan.captions.settings} theme={plan.theme} /> : null}
       <Logo plan={plan} media={media} />
-      {plan.sfx.map((e) => (
-        <Sequence key={e.id} from={Math.round(e.time * fps)} durationInFrames={Math.round(4 * fps)} layout="none">
-          <Audio src={mediaUrl(media, e.media)} volume={() => clamp(e.volume, 0, 2)} />
-        </Sequence>
-      ))}
+      {plan.sfx.map((e) => {
+        // Durée utile du son (catalogue des rôles, défaut 4 s) ; fondus pour éviter clics et coupures sèches.
+        // Gain jusqu'à ×20 (+26 dB) : les fichiers très faibles sont remontés à −3 dBFS par le catalogue.
+        const frames = Math.max(1, Math.round((e.durationSec ?? 4) * fps));
+        const fadeIn = (e.fadeInSec ?? 0) * fps;
+        const fadeOut = (e.fadeOutSec ?? 0) * fps;
+        return (
+          <Sequence key={e.id} from={Math.round(e.time * fps)} durationInFrames={frames} layout="none">
+            <Audio src={mediaUrl(media, e.media)} volume={(f) => clamp(e.volume, 0, 20) * (fadeIn > 0 ? clamp(f / fadeIn) : 1) * (fadeOut > 0 ? clamp((frames - f) / fadeOut) : 1)} />
+          </Sequence>
+        );
+      })}
       {plan.music.enabled && plan.music.media ? (
         <Audio
           src={mediaUrl(media, plan.music.media)}

@@ -31,7 +31,9 @@ const LAYOUTS: { id: SceneLayout; label: string }[] = [
   { id: "manifeste", label: "Manifeste : négation → affirmation" },
   { id: "chrono", label: "Chrono (nombre + anneau)" },
   { id: "filConducteur", label: "Objet conducteur (prompt 8 : un objet devient chaque élément)" },
+  { id: "depart", label: "Départ : attributs accrochés à une personne qui s'en va (prompt 20)" },
   { id: "logoFin", label: "Carte de fin : l'objet devient le logo (prompts 8 et 20)" },
+  { id: "commentaire", label: "CTA en fenêtre de chat : la question s'écrit, barre de réponse + bouton d'envoi" },
 ];
 const PRESET_OPTIONS = SCENE_PRESET_IDS.map((id) => ({ id, label: SCENE_PRESETS[id].label }));
 const COLOR_FIELDS: { key: keyof ScenePalette; label: string }[] = [

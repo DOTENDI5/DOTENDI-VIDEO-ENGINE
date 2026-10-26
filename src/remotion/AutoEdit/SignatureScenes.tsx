@@ -6,6 +6,7 @@ import React from "react";
 import { Img } from "remotion";
 import { MAX_WALL_CARDS, wallCameraKeys, wallLayout } from "../../editor/card-wall.ts";
 import { revealTimes, throughLineAt } from "../../editor/through-line.ts";
+import { departureAt } from "../../editor/departure.ts";
 import { fallbackStack, sceneEnvelope } from "../../editor/scenes.ts";
 import type { PlannedScene, SceneStyle } from "../../editor/types.ts";
 
@@ -39,6 +40,9 @@ const ICONS: { re: RegExp; d: string[] }[] = [
   { re: /expert|savoir|compéten|competen/i, d: ["M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"] },
   { re: /valeur|engagement|confiance/i, d: ["M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"] },
   { re: /environ|locaux|bureau|lieu de travail/i, d: ["M4 20V8l8-4 8 4v12", "M9 20v-5h6v5", "M8 10h2", "M14 10h2"] },
+  { re: /visage|portrait|photo/i, d: ["M12 4a4 4 0 1 1 0 8a4 4 0 1 1 0-8", "M4.5 20c1.3-3.6 4.2-5.5 7.5-5.5s6.2 1.9 7.5 5.5"] },
+  { re: /voix|audio|parole/i, d: ["M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z", "M6 11a6 6 0 0 0 12 0", "M12 17v4"] },
+  { re: /vid[ée]o|film/i, d: ["M3 6h13v12H3z", "M16 10l5-3v10l-5-3z"] },
   { re: /histoir|parcours|origine/i, d: ["M4 5c3-1 5-1 8 1v14c-3-2-5-2-8-1z", "M20 5c-3-1-5-1-8 1v14c3-2 5-2 8-1z"] },
 ];
 const Icon: React.FC<{ label: string; size: number; color: string; draw: number }> = ({ label, size, color, draw }) => {
@@ -446,7 +450,155 @@ export const LogoFin: React.FC<Props & { mediaSrc?: string | null }> = ({ scene,
   );
 };
 
-export const SIGNATURE_LAYOUTS = { murCartes: MurCartes, pageProfil: PageProfil, manifeste: Manifeste, chrono: Chrono, filConducteur: FilConducteur, logoFin: LogoFin } as const;
+// ---------------------------------------------------------------- 7. départ : la dépendance à une personne
+/**
+ * Une silhouette dorée ; les attributs (scene.items sauf le dernier) s'y accrochent par un lien qui se trace, au mot
+ * prononcé. Au dernier élément (le départ), la silhouette glisse hors du cadre avec un flou de mouvement, les liens se
+ * rompent, les attributs tombent et un contour pointillé vide prend sa place. Transformations de formes (prompt 20),
+ * sans fondu enchaîné ni lueur.
+ */
+export const Depart: React.FC<Props> = ({ scene, style, t, width, height, k }) => {
+  const gold = style.palette.accent;
+  const attrs = scene.items.slice(0, -1).slice(0, 4);
+  const tt = scene.items.map((_, i) => itemAt(scene, i, 0.6 + i * 1.1));
+  const st = departureAt(t, tt.slice(0, attrs.length).concat(tt[scene.items.length - 1] ?? scene.duration * 0.8));
+  const cx = width / 2;
+  const cy = height * 0.47;
+  const S = 300 * k; // hauteur de la silhouette
+  const slide = st.leave * width * 0.75;
+  // Positions des attributs autour de la silhouette (gauche, droite, bas-gauche, bas-droite).
+  const spots = [
+    [cx - 330 * k, cy - 170 * k],
+    [cx + 330 * k, cy - 70 * k],
+    [cx - 300 * k, cy + 190 * k],
+    [cx + 300 * k, cy + 260 * k],
+  ];
+  const lastLabel = scene.items[scene.items.length - 1] ?? "";
+  return (
+    <Backdrop style={style}>
+      {scene.title ? (
+        <div style={{ position: "absolute", left: 0, right: 0, top: height * 0.12, textAlign: "center", fontFamily: fallbackStack(style.bodyFont), fontStyle: "italic", fontWeight: 600, fontSize: 68 * k, color: style.palette.text, opacity: expoOut(p(t, 0.1, 0.4)) }}>
+          {scene.title}
+        </div>
+      ) : null}
+      <svg width={width} height={height} style={{ position: "absolute", inset: 0 }} aria-hidden>
+        {/* Liens silhouette → attribut : se tracent à l'accroche, se rompent au départ. */}
+        {attrs.map((_, i) => {
+          const [x, y] = spots[i];
+          const a = st.attach[i] ?? 0;
+          const broken = 1 - st.leave;
+          return <line key={i} x1={cx + slide} y1={cy} x2={cx + (x - cx) * a} y2={cy + (y - cy) * a} stroke={gold} strokeWidth={2.5 * k} strokeDasharray={`${6 * k} ${8 * k}`} opacity={a * broken * 0.8} />;
+        })}
+        {/* Contour vide laissé par la personne partie. */}
+        <g opacity={st.absence} transform={`translate(${cx} ${cy})`}>
+          <circle cx={0} cy={-S * 0.28} r={S * 0.17} fill="none" stroke="rgba(154,163,178,0.8)" strokeWidth={3 * k} strokeDasharray={`${10 * k} ${10 * k}`} />
+          <path d={`M ${-S * 0.34} ${S * 0.42} Q ${-S * 0.34} ${-S * 0.02} 0 ${-S * 0.02} Q ${S * 0.34} ${-S * 0.02} ${S * 0.34} ${S * 0.42} Z`} fill="none" stroke="rgba(154,163,178,0.8)" strokeWidth={3 * k} strokeDasharray={`${10 * k} ${10 * k}`} />
+        </g>
+        {/* Silhouette : grandit à l'entrée, glisse hors du cadre au départ. */}
+        <g transform={`translate(${cx + slide} ${cy}) scale(${st.enter})`} opacity={1 - st.leave * 0.9} style={{ filter: st.leave > 0 && st.leave < 1 ? `blur(${Math.sin(Math.PI * st.leave) * 10 * k}px)` : undefined }}>
+          <circle cx={0} cy={-S * 0.28} r={S * 0.17} fill={gold} />
+          <path d={`M ${-S * 0.34} ${S * 0.42} Q ${-S * 0.34} ${-S * 0.02} 0 ${-S * 0.02} Q ${S * 0.34} ${-S * 0.02} ${S * 0.34} ${S * 0.42} Z`} fill={gold} />
+        </g>
+      </svg>
+      {attrs.map((label, i) => {
+        const a = st.attach[i] ?? 0;
+        const [x, y] = spots[i];
+        const drop = st.fall * (220 + i * 40) * k;
+        return (
+          <div key={i} style={{ position: "absolute", left: x, top: y + drop, transform: `translate(-50%, -50%) scale(${0.6 + 0.4 * a}) rotate(${st.fall * (i % 2 ? 14 : -12)}deg)`, opacity: a * (1 - st.fall * 0.85), display: "flex", alignItems: "center", gap: 12 * k, padding: `${14 * k}px ${26 * k}px`, borderRadius: 999, border: `${2.5 * k}px solid ${gold}`, background: "rgba(10,31,68,0.85)" }}>
+            <Icon label={label} size={52 * k} color={gold} draw={a} />
+            <span style={{ fontFamily: fallbackStack(style.titleFont), fontWeight: 700, fontSize: 40 * k, letterSpacing: "0.04em", textTransform: "uppercase", color: style.palette.text, whiteSpace: "nowrap" }}>{label}</span>
+          </div>
+        );
+      })}
+      {/* Après le départ : le dernier élément (ex. « … quitte l'entreprise ») s'inscrit sous le contour vide. */}
+      <div style={{ position: "absolute", left: 0, right: 0, top: cy + S * 0.62, height: 100 * k, overflow: "hidden", textAlign: "center" }}>
+        <div style={{ fontFamily: fallbackStack(style.bodyFont), fontStyle: "italic", fontWeight: 600, fontSize: 64 * k, color: gold, transform: `translateY(${(1 - st.absence) * 100 * k}px)` }}>{lastLabel}</div>
+      </div>
+    </Backdrop>
+  );
+};
+
+// ---------------------------------------------------------------- 8. commentaire : le CTA devient une conversation
+/**
+ * CTA en fenêtre de message. La question finale (uniquement les mots du discours, rien n'est ajouté) s'écrit mot à mot
+ * au rythme de la voix dans une bulle ; puis la barre de réponse s'ouvre (curseur qui clignote) et le bouton d'envoi
+ * rebondit et émet des ondes : on voit où répondre. `title` = mot clé facultatif mis en or dans la question.
+ * Éléments : 1 ou 2 lignes (le temps de la 2e ligne = son mot prononcé).
+ */
+export const Commentaire: React.FC<Props> = ({ scene, style, t, width, height, k }) => {
+  const gold = style.palette.accent;
+  const D = scene.duration;
+  const lines = scene.items.slice(0, 2);
+  const t0 = itemAt(scene, 0, 0.3);
+  const t1 = itemAt(scene, 1, Math.min(t0 + 1.1, D * 0.6));
+  const words0 = (lines[0] ?? "").split(/\s+/).filter(Boolean);
+  const words1 = (lines[1] ?? "").split(/\s+/).filter(Boolean);
+  const reveal = (n: number, a: number, b: number) => Array.from({ length: n }, (_, i) => expoOut(p(t, a + ((b - a) * i) / Math.max(1, n), 0.16)));
+  const r0 = reveal(words0.length, t0, Math.max(t0 + 0.2, t1));
+  const r1 = reveal(words1.length, t1, Math.max(t1 + 0.4, D - 0.55));
+  const key = scene.title.trim().toLocaleLowerCase("fr-FR");
+  const isKey = (w: string) => key !== "" && w.toLocaleLowerCase("fr-FR").replace(/[^\p{L}\p{N}'’-]/gu, "") === key;
+  const pop = spring((t - 0.02) * 1.4);
+  const typingDots = t < t0 + 0.12;
+  const tBar = lines.length > 1 ? t1 + 0.1 : t0 + 0.5;
+  const tSend = Math.max(tBar + 0.45, D - 1.0);
+  const bar = expoOut(p(t, tBar, 0.4));
+  const send = spring((t - tSend) * 1.5);
+  const push = 1 + 0.045 * inOut(p(t, 0, D));
+  const BW = Math.min(width * 0.9, 960 * k);
+  const left = (width - BW) / 2;
+  const renderWords = (ws: string[], rs: number[]) =>
+    ws.map((w, i) => (
+      <span key={i} style={{ display: "inline-block", marginRight: 18 * k, opacity: rs[i], transform: `translateY(${(1 - rs[i]) * 22 * k}px)`, color: isKey(w) ? gold : style.palette.text, fontWeight: isKey(w) ? 700 : 600 }}>
+        {w}
+      </span>
+    ));
+  return (
+    <Backdrop style={style}>
+      <div style={{ position: "absolute", inset: 0, transform: `scale(${push})`, transformOrigin: "50% 45%" }}>
+        {/* Expéditeur : monogramme DR (identité, pas du texte du discours) */}
+        <div style={{ position: "absolute", left, top: height * 0.25, display: "flex", alignItems: "center", gap: 22 * k, opacity: c01(pop) }}>
+          <div style={{ width: 112 * k, height: 112 * k, borderRadius: "50%", background: gold, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: fallbackStack(style.titleFont), fontWeight: 700, fontSize: 46 * k, color: style.palette.background }}>DR</div>
+          <div style={{ fontFamily: fallbackStack(style.titleFont), fontWeight: 700, fontSize: 40 * k, letterSpacing: "0.14em", color: style.palette.text }}>DR STUDIO</div>
+        </div>
+        {/* Bulle : la question s'écrit */}
+        <div style={{ position: "absolute", left, top: height * 0.25 + 150 * k, width: BW, minHeight: 470 * k, boxSizing: "border-box", padding: `${46 * k}px ${50 * k}px`, borderRadius: `${52 * k}px ${52 * k}px ${52 * k}px ${10 * k}px`, background: "linear-gradient(160deg, #17387a, #0f2a5c)", border: `${3.5 * k}px solid ${gold}`, boxShadow: `0 ${24 * k}px ${60 * k}px rgba(0,0,0,0.45)`, transform: `scale(${0.82 + 0.18 * pop})`, transformOrigin: "0% 0%", opacity: c01(pop * 1.4) }}>
+          {typingDots ? (
+            <div style={{ display: "flex", gap: 16 * k, height: 110 * k, alignItems: "center" }}>
+              {[0, 1, 2].map((i) => (
+                <div key={i} style={{ width: 24 * k, height: 24 * k, borderRadius: "50%", background: gold, transform: `translateY(${-Math.abs(Math.sin(t * 9 - i * 0.7)) * 16 * k}px)` }} />
+              ))}
+            </div>
+          ) : (
+            <div style={{ fontFamily: fallbackStack(style.bodyFont), fontStyle: "italic", fontSize: 96 * k, lineHeight: 1.2 }}>
+              <div>{renderWords(words0, r0)}</div>
+              <div>{renderWords(words1, r1)}</div>
+            </div>
+          )}
+        </div>
+        {/* Barre de réponse + bouton d'envoi : le geste attendu devient visible */}
+        <div style={{ position: "absolute", left, top: height * 0.25 + 150 * k + 470 * k + 150 * k, width: BW, height: 140 * k, boxSizing: "border-box", borderRadius: 999, border: `${3.5 * k}px solid ${gold}`, background: "rgba(8,22,52,0.9)", opacity: bar, transform: `translateY(${(1 - bar) * 40 * k}px)`, display: "flex", alignItems: "center", paddingLeft: 48 * k }}>
+          <div style={{ width: 5 * k, height: 62 * k, background: gold, opacity: Math.floor(t * 2.4) % 2 === 0 ? 1 : 0.15 }} />
+          <div style={{ position: "absolute", right: 16 * k, top: "50%", width: 108 * k, height: 108 * k, marginTop: -54 * k }}>
+            {send > 0 &&
+              [0, 1].map((i) => {
+                const ph = ((t - tSend - i * 0.35) % 0.9) / 0.9;
+                return t - tSend - i * 0.35 > 0 ? <div key={i} style={{ position: "absolute", inset: 0, borderRadius: "50%", border: `${4 * k}px solid ${gold}`, transform: `scale(${1 + ph * 1.1})`, opacity: 0.8 * (1 - ph) }} /> : null;
+              })}
+            <div style={{ position: "absolute", inset: 0, borderRadius: "50%", background: gold, display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${1 + 0.18 * c01(send) + 0.1 * (send - c01(send))})` }}>
+              <svg width={52 * k} height={52 * k} viewBox="0 0 24 24" aria-hidden>
+                <path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke={style.palette.background} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </Backdrop>
+  );
+};
+
+export const SIGNATURE_LAYOUTS = { murCartes: MurCartes, pageProfil: PageProfil, manifeste: Manifeste, chrono: Chrono, filConducteur: FilConducteur, logoFin: LogoFin, depart: Depart, commentaire: Commentaire } as const;
 
 /** Enveloppe d'opacité commune (entrée / sortie de la scène). */
 export const signatureOpacity = (scene: PlannedScene, t: number) => sceneEnvelope(t, scene.duration, scene.enter, scene.exit).opacity;

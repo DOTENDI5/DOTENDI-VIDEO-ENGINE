@@ -1,0 +1,143 @@
+{
+  "$doc": "Registre des ressources tierces téléchargées pour les montages DOTENDI / DR STUDIO. Une entrée par fichier présent dans la bibliothèque. Licence relevée sur la page de chaque ressource ; ne pas supposer plus que ce qui est écrit ici.",
+  "version": 1,
+  "assets": [
+    {
+      "fichier": "assets/videos/b-roll/tiers/pixabay/atelier-couture-ouvrieres-115790.mp4",
+      "source": "Pixabay",
+      "url": "https://pixabay.com/videos/fabric-sewing-machine-seamstress-115790/",
+      "cdn": "https://cdn.pixabay.com/video/2022/05/02/115790-705553537_large.mp4",
+      "auteur": "non relevé de façon fiable (à compléter depuis la page)",
+      "licence": "Pixabay Content License (mention affichée sur la page : « Free for use under the Pixabay Content License »)",
+      "telecharge": "2026-10-26",
+      "sujetVerifie": "atelier de couture : rangées d'ouvrières devant des machines à coudre",
+      "motsCles": [
+        "atelier",
+        "couture",
+        "travail",
+        "coulisses",
+        "production"
+      ],
+      "traitement": "converti en 1920x1080, 30 i/s, sans audio (H.264)",
+      "duree": 10,
+      "utilisePar": [
+        "VIDEO 10 pilote v2"
+      ]
+    },
+    {
+      "fichier": "assets/videos/b-roll/tiers/pixabay/entrepot-rayonnages-colis-43658.mp4",
+      "source": "Pixabay",
+      "url": "https://pixabay.com/videos/amazon-box-parcels-warehouse-post-43658/",
+      "cdn": "https://cdn.pixabay.com/video/2020/07/02/43658-436719135_large.mp4",
+      "auteur": "Exceptional_3D (vu sur la page)",
+      "licence": "Pixabay Content License (mention affichée sur la page)",
+      "telecharge": "2026-10-26",
+      "sujetVerifie": "entrepôt sombre : allées de rayonnages chargés de colis, plan en mouvement",
+      "motsCles": [
+        "entrepôt",
+        "colis",
+        "stock",
+        "produits",
+        "commande",
+        "livraison"
+      ],
+      "traitement": "converti en 1920x1080, 30 i/s, sans audio (H.264)",
+      "duree": 10.43,
+      "utilisePar": [
+        "VIDEO 10 pilote v2"
+      ]
+    },
+    {
+      "fichier": "assets/videos/b-roll/tiers/pixabay/service-client-casque-appel-370570.mp4",
+      "source": "Pixabay",
+      "url": "https://pixabay.com/videos/man-call-service-370570/",
+      "cdn": "https://cdn.pixabay.com/video/2026/08/14/370570_large.mp4",
+      "auteur": "non relevé de façon fiable (à compléter depuis la page)",
+      "licence": "Pixabay Content License (mention affichée sur la page)",
+      "telecharge": "2026-10-26",
+      "sujetVerifie": "homme barbu avec casque-micro, au travail dans un bureau (service client)",
+      "motsCles": [
+        "service client",
+        "accueil",
+        "équipe",
+        "appel",
+        "support"
+      ],
+      "traitement": "converti de 4K en 1920x1080, 30 i/s, sans audio (H.264). Personne reconnaissable : éviter tout usage trompeur (licence).",
+      "duree": 11.07,
+      "utilisePar": [
+        "VIDEO 10 pilote v2"
+      ]
+    },
+    {
+      "fichier": "assets/videos/b-roll/tiers/pixabay/laboratoire-controle-qualite-197483.mp4",
+      "source": "Pixabay",
+      "url": "https://pixabay.com/videos/sample-laboratory-quality-science-197483/",
+      "cdn": "https://cdn.pixabay.com/video/2024/01/20/197483-905015011_large.mp4",
+      "auteur": "non relevé de façon fiable (à compléter depuis la page)",
+      "licence": "Pixabay Content License (mention affichée sur la page)",
+      "telecharge": "2026-10-26",
+      "sujetVerifie": "personne en blouse blanche, gants et lunettes qui examine un flacon de liquide jaune (contrôle en laboratoire)",
+      "motsCles": [
+        "qualité",
+        "contrôle",
+        "laboratoire",
+        "analyse",
+        "inspection"
+      ],
+      "traitement": "converti de 4K en 1920x1080, 30 i/s, sans audio (H.264). Personne reconnaissable : éviter tout usage trompeur (licence).",
+      "duree": 8.03,
+      "utilisePar": [
+        "VIDEO 10 pilote v2"
+      ]
+    },
+    {
+      "fichier": "assets/videos/b-roll/tiers/pixabay/accueil-poignee-de-main-318026.mp4",
+      "source": "Pixabay",
+      "url": "https://pixabay.com/videos/handshake-business-meeting-318026/",
+      "cdn": "https://cdn.pixabay.com/video/2025/11/25/318026_large.mp4",
+      "auteur": "non relevé de façon fiable (à compléter depuis la page)",
+      "licence": "Pixabay Content License (mention affichée sur la page)",
+      "telecharge": "2026-10-26",
+      "sujetVerifie": "deux hommes d'affaires se serrent la main sur une terrasse, plan large cadré 9:16 par recadrage centré",
+      "motsCles": [
+        "accueil",
+        "client",
+        "clients",
+        "poignée de main",
+        "partenaire",
+        "confiance",
+        "rencontre"
+      ],
+      "traitement": "converti de 4K en 1920x1080, 30 i/s, sans audio (H.264) ; variante « -sombre » eq=brightness -0.12. Personnes reconnaissables : éviter tout usage trompeur (licence).",
+      "utilisePar": [
+        "VIDEO 10 pilote v4"
+      ]
+    },
+    {
+      "fichier": "assets/videos/b-roll/tiers/pixabay/stock-chariot-palettes-154950.mp4",
+      "source": "Pixabay",
+      "url": "https://pixabay.com/videos/employee-entrepreneur-cement-loader-154950/",
+      "cdn": "https://cdn.pixabay.com/video/2023/03/16/154950-809834548_large.mp4",
+      "auteur": "non relevé de façon fiable (à compléter depuis la page)",
+      "licence": "Pixabay Content License (mention affichée sur la page)",
+      "telecharge": "2026-10-26",
+      "sujetVerifie": "employé à côté d'un chariot élévateur devant des palettes de marchandises empilées (stock en entrepôt)",
+      "motsCles": [
+        "stock",
+        "entrepôt",
+        "palettes",
+        "marchandises",
+        "produits",
+        "contrôle du stock",
+        "réception"
+      ],
+      "traitement": "converti de 4K en 1920x1080, 30 i/s, sans audio (H.264) ; variante « -sombre » eq=brightness -0.1. Personnes reconnaissables : éviter tout usage trompeur (licence).",
+      "utilisePar": [
+        "VIDEO 10 pilote v4"
+      ]
+    }
+  ],
+  "variantes": "Pour chaque fichier ci-dessus existe une variante « -sombre.mp4 » (assombrie par FFmpeg eq=brightness, -0,30 laboratoire, -0,14 service client, -0,12 atelier, 0 entrepôt) créée le 26/10/2026 pour garder les sous-titres blancs lisibles. Le montage de la VIDEO 10 utilise les variantes sombres.",
+  "candidatsNonRetenus": "workspace/productions/2026-10-26-dotendi-montage-octobre/candidats-pixabay/ (6 autres clips 4K ou HD téléchargés pour le choix : café, magasin, supermarché, bureau, équipe, téléphone) ; originaux Pixabay, non convertis, non enregistrés ci-dessus."
+}

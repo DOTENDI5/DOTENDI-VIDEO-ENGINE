@@ -146,7 +146,8 @@ describe("E. SFX reliés aux événements visibles", () => {
     const scene = { start: 3, duration: 5, fullScreen: true, itemTimes: [0.5, 1.5, 2.5] };
     const ev = buildSfxEvents([z(4)], [], [], lib, s, 20, [], [scene]).events;
     assert.ok(!ev.some((e) => e.trigger === "zoom"));
-    assert.deepEqual(ev.filter((e) => e.trigger === "scene").map((e) => [e.category, Math.round(e.time * 100) / 100]), [["transition", 2.95], ["pop", 3.5], ["pop", 4.5], ["pop", 5.5]]);
+    // Entrée (transition), éléments (pops), puis retour à la facecam (whoosh discret, ajouté le 25/10).
+    assert.deepEqual(ev.filter((e) => e.trigger === "scene").map((e) => [e.category, Math.round(e.time * 100) / 100]), [["transition", 2.95], ["pop", 3.5], ["pop", 4.5], ["pop", 5.5], ["whoosh", 7.95]]);
   });
   it("sons de scènes désactivables", () => {
     const ev = buildSfxEvents([], [], [], lib, { ...s, onScenes: false }, 20, [], [{ start: 3, duration: 5, fullScreen: true, itemTimes: [1] }]).events;

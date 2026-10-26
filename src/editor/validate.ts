@@ -130,6 +130,7 @@ export const sanitizeSettings = (raw: unknown): ProjectSettings => {
   s.sfx.maxPerMinute = Math.round(num(s.sfx.maxPerMinute, d.sfx.maxPerMinute, 0, 120));
   s.sfx.offsetSec = num(s.sfx.offsetSec, 0, -1, 1);
   s.sfx.onScenes = typeof s.sfx.onScenes === "boolean" ? s.sfx.onScenes : d.sfx.onScenes;
+  s.sfx.ambianceUnderScenes = s.sfx.ambianceUnderScenes === true;
   s.sfx.categories = { ...d.sfx.categories, ...(s.sfx.categories ?? {}) };
   s.sfx.manual = Array.isArray(s.sfx.manual)
     ? s.sfx.manual
@@ -215,7 +216,7 @@ export const sanitizeSettings = (raw: unknown): ProjectSettings => {
         .map((x) => ({
           id: x.id,
           proposalId: typeof x.proposalId === "string" ? x.proposalId : null,
-          layout: oneOf(x.layout, ["titre", "motCle", "phrase", "chiffre", "etapes", "carte", "nom", "murCartes", "pageProfil", "manifeste", "chrono", "filConducteur", "logoFin"] as const, "phrase"),
+          layout: oneOf(x.layout, ["titre", "motCle", "phrase", "chiffre", "etapes", "carte", "nom", "murCartes", "pageProfil", "manifeste", "chrono", "filConducteur", "logoFin", "depart", "commentaire"] as const, "phrase"),
           preset: x.preset === null ? null : oneOf(x.preset, SCENE_PRESET_IDS, g.preset),
           title: text(x.title, 120),
           subtitle: text(x.subtitle, 160),

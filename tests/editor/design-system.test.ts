@@ -172,6 +172,15 @@ describe("système de design : dans le plan de montage", () => {
     assert.equal(plan({ gradient: "lime-crush", scenes: [scene({ gradient: "uni" })] }).scenes[0].background.kind, "uni");
     assert.equal(plan({ gradient: null, scenes: [scene({ layout: "phrase", gradient: "solar-pop" })] }).scenes[0].background.kind, "degrade");
   });
+  it("bandeau de nom : jamais de fond dégradé, même demandé (le visage reste visible) ; une carte garde le sien", () => {
+    // Cas réel du test E2E du 25/10 : la seule proposition était un bandeau « nom » (fond uni par construction).
+    const p = plan({ gradient: "lime-crush", scenes: [scene({ layout: "nom", gradient: "mint-eclipse" }), scene({ id: "c", layout: "carte", gradient: "mint-eclipse", fromWordId: "w4", toWordId: "w5" })] });
+    const byId = new Map(p.scenes.map((s) => [s.id, s]));
+    assert.equal(byId.get("s")?.background.kind, "uni");
+    const bg = byId.get("c")?.background;
+    assert.equal(bg?.kind, "degrade");
+    assert.equal(bg?.kind === "degrade" ? bg.id : null, "mint-eclipse");
+  });
   it("dégradé clair : le texte passe en encre sombre ; dégradé peu contrasté : avertissement", () => {
     assert.equal(plan({ gradient: "lime-crush", scenes: [scene({})] }).scenes[0].style.palette.text, "#111111");
     assert.ok(plan({ gradient: "neon-pulse", scenes: [scene({})] }).warnings.some((w) => w.includes("peu contrasté")));

@@ -10,6 +10,7 @@ import { detectSilences, encodeAudioAac, extractSpeechWav, limitPeaks, measureLo
 import { EXPORTS_DIR, PUBLIC_DIR, UserError, WORKSPACE, safeFileName } from "./paths.ts";
 import { readCatalog } from "../library/catalog-build.ts";
 import { ROLE_TO_CATEGORY } from "../library/classify.ts";
+import type { SoundRoleCatalog } from "../library/sfx-roles.ts";
 import { fontsFromCatalog } from "../library/fonts.ts";
 import { type ProjectFile, listAssets, loadProject, projectPaths, readFace, readSilences, readTranscript, saveProject, writeFace, writeJson, writeSilences, writeTranscript } from "./projects.ts";
 import { detectFaces } from "./face-detect.ts";
@@ -41,6 +42,31 @@ export const projectSfxLibrary = async (id: string): Promise<SfxAsset[]> => {
  * confiance est indiqué dans le libellé. Sans catalogue, on retombe sur les sons intégrés.
  */
 const catalogSfx = async (): Promise<SfxAsset[]> => {
+  // Catalogue des rôles sonores (scripts/build-sfx-roles.ts) : rôle choisi par fonction, gain, transitoire, durée utile.
+  // Prioritaire sur les rôles devinés par l'analyse automatique (qui classait p. ex. une boucle de frappe en « pop »).
+  const roles = await readFile(path.join(PUBLIC_DIR, "assets", "sfx-roles.json"), "utf8")
+    .then((t) => JSON.parse(t) as SoundRoleCatalog)
+    .catch(() => null);
+  if (roles?.entries.length) {
+    return roles.entries
+      .filter((e) => existsSync(path.join(PUBLIC_DIR, ...e.path.split("/"))))
+      // À rôle égal, le fichier qui demande le MOINS de gain passe en premier (signal natif plus propre) : la rotation
+      // commence par lui (sinon chime.wav, à −42 dB, ouvrait la révélation du logo).
+      .sort((a, b) => a.gainDb - b.gainDb)
+      .flatMap((e) =>
+        e.categories.map((category) => ({
+          id: `role-${e.name}-${category}`,
+          category,
+          label: `${e.name} (${e.roles.join(", ")})`,
+          media: { kind: "builtin" as const, path: e.path },
+          durationSec: e.durationSec,
+          gainDb: e.gainDb,
+          hitSec: e.hitSec,
+          ...(e.maxSec !== null ? { maxSec: e.maxSec } : {}),
+          ...(e.fadeOutSec !== null ? { fadeOutSec: e.fadeOutSec } : {}),
+        })),
+      );
+  }
   const catalog = await readCatalog(PUBLIC_DIR).catch(() => null);
   const sfx = catalog?.assets.filter((a) => a.type === "sfx" && a.validation.errors.length === 0) ?? [];
   if (!sfx.length) return BUILTIN_SFX;
@@ -391,6 +417,9 @@ export const runRender = async (id: string, mode: "apercu" | "final", ctx: JobCo
   check.ok = check.problems.length === 0;
   for (const pb of check.problems) await ctx.log(`vérification : ${pb}`);
   if (loudness) await ctx.log(`sonie finale : ${loudness.integratedLufs} LUFS, crête ${loudness.truePeakDb} dBTP`);
+  // Plan exact de cet export (SFX, scènes, zooms, timecodes) à côté du MP4 : le contrôle qualité
+  // (scripts/studio-sfx-verif.ts) mesure ce qui a VRAIMENT été rendu, même si les réglages changent ensuite.
+  if (mode === "final") await writeJson(`${output}.plan.json`, plan).catch((err) => ctx.log(`plan non enregistré : ${(err as Error).message}`));
 
   const fresh = await loadProject(id);
   fresh.renders.unshift({ id: path.basename(output), mode, file: output, createdAt: new Date().toISOString(), elapsedMs: result.elapsedMs, check, loudness, normalized, limited });
