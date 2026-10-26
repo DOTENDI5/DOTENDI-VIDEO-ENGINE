@@ -1,6 +1,6 @@
 # Inventaire des ressources DR STUDIO
 
-> **Fichier généré** par `node --no-warnings scripts/studio-inventaire.ts` le 2026-10-23 — ne pas modifier à la main.
+> **Fichier généré** par `node --no-warnings scripts/studio-inventaire.ts` le 2026-10-25 — ne pas modifier à la main.
 > Source : `public/assets/asset-catalog.json` (généré le 2026-10-22 par `npm run catalog`).
 > Licence « à vérifier » = provenance déduite du nom du fichier, non confirmée ; « inconnue » = rien de documenté.
 > Avant usage commercial, une licence doit être confirmée par l'utilisateur et notée dans `public/assets/asset-metadata.json`.
@@ -94,6 +94,44 @@ Une police `.woff2` n'a pas de famille lue (le catalogue ne lit que ttf/otf) : u
 | `assets/sound-effects/riser.wav` | 0.80 s | rise (hypothèse 85 %) | inconnue | oui |
 | `assets/sound-effects/tick.wav` | 0.06 s | click (hypothèse 75 %) | inconnue | oui |
 | `assets/sound-effects/whoosh.wav` | 0.25 s | whoosh (hypothèse 40 %) | inconnue | oui |
+
+## Rôles sonores retenus par le moteur (20 sons, 9 exclus)
+
+Source : `public/assets/sfx-roles.json` (`node --no-warnings scripts/build-sfx-roles.ts`). Classement d'après le nom et les mesures : **sons non écoutés**.
+
+| Fichier | Rôle | Gain (dB) | Transitoire (s) | Durée jouée | Usage |
+|---|---|---|---|---|---|
+| chime.wav | revelation | 26 | 0.15 | entier | carillon (0,5 s) ; crête −42 dB, remonté au maximum (+26 dB) : reste faible ; licence inconnue |
+| impact.wav | impact | 26 | 0 | entier | impact court (0,3 s) ; fichier très faible (crête −32 dB), remonté de +26 dB ; licence inconnue |
+| mixkit-air-woosh-1489.wav | whoosh-long | -1.4 | 0.7 | 1.6 s | souffle d'air (2,3 s), joué 1,6 s |
+| mixkit-air-zoom-vacuum-2608.wav | zoom | -1.8 | 0.45 | entier | aspiration de zoom (1,3 s) |
+| mixkit-arrow-whoosh-1491.wav | whoosh-court | -1.9 | 0.29 | entier | flèche rapide (1,1 s) |
+| mixkit-cinematic-trailer-riser-790.wav | riser | 5.4 | 2.52 | entier | montée de bande-annonce : pic à la fin (2,52 s) = aboutit sur la révélation |
+| mixkit-cinematic-tunnel-reverb-woosh-1486.wav | whoosh-long | -1.6 | 0.61 | 2.4 s | whoosh à réverbération (6,7 s), joué 2,4 s avec fondu |
+| mixkit-cinematic-whoosh-fast-transition-1492.wav | whoosh-court | -0.9 | 1.07 | entier | transition cinématique, souffle qui culmine en fin (pic à 1,07 s) : placé sur le changement de plan |
+| mixkit-cybernetic-technology-affirmation-3116.wav | revelation | 11 | 0.08 | entier | affirmation technologique, attaque immédiate (crête −14 dB remontée) |
+| mixkit-fast-small-sweep-transition-166.wav | whoosh-court | 0.9 | 0.32 | entier | balayage court (0,78 s) |
+| mixkit-fast-whoosh-transition-1490.wav | whoosh-long | 3.2 | 0.72 | 1.5 s | whoosh de transition (1,8 s) |
+| mixkit-futuristic-sci-fi-computer-ambience-2507.wav | ambiance | 5.6 | 0 | entier | ambiance informatique (23,5 s) : nappe sous les scènes plein écran, si activée |
+| mixkit-futuristic-zoom-move-2626.wav | zoom | 2.3 | 0.63 | 1.4 s | mouvement de zoom futuriste (2,2 s) |
+| mixkit-high-tech-notification-bleep-2519.wav | pop | 0.6 | 0.24 | entier | bip high-tech court (0,56 s) |
+| mixkit-interface-device-click-2577.wav | pop | -0.3 | 0 | 0.6 s | clic d'interface, attaque immédiate |
+| mixkit-mechanical-technology-movements-3117.wav | accent | 1.3 | 0.22 | 1.2 s | accent mécanique à attaque rapide (pic à 0,22 s), seconde voix d'impact pour varier |
+| mixkit-sci-fi-futuristic-object-open-2528.wav | revelation | 3.7 | 0.6 | 2.5 s | ouverture d'objet (4 s), jouée 2,5 s |
+| mixkit-ui-zoom-in-2617.wav | zoom | 16.2 | 0.11 | entier | zoom d'interface court (0,66 s, crête −19 dB remontée) |
+| mixkit-ui-zoom-in-long-sound-2621.wav | zoom | 16.5 | 0.24 | entier | zoom d'interface (1,15 s, crête −19,5 dB remontée) |
+| riser.wav | riser | 17.3 | 0.59 | entier | montée courte (0,8 s) ; licence inconnue |
+
+Exclus :
+- `mixkit-cinematic-riser-helicopter-engine-2719.wav` : moteur d'hélicoptère de 13,4 s : hors sujet et trop long pour un accent
+- `mixkit-game-show-suspense-waiting-667.wav` : attente de jeu télévisé (42 s) : hors direction artistique
+- `mixkit-keyboard-typing-1386.wav` : boucle de frappe de 26 s : était classée « clic/pop » à tort
+- `mixkit-light-rain-loop-2393.wav` : pluie en boucle : hors sujet
+- `mixkit-morning-birds-2472.wav` : chants d'oiseaux de 3 min 30 : hors sujet
+- `mixkit-retro-game-notification-212.wav` : notification de jeu rétro : hors direction artistique premium
+- `mixkit-sci-fi-loading-operative-system-2529.wav` : texture très faible (crête −33 dB), pas d'usage identifié
+- `tick.wav` : 0,06 s à −44 dB : inaudible même remonté
+- `whoosh.wav` : crête −72 dB : fichier quasiment silencieux
 
 ## B-rolls vidéo (5)
 

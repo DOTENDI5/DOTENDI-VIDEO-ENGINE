@@ -19,12 +19,20 @@ FFmpeg : skill `dotendi-ffmpeg-audio` ; choix dans la bibliothèque : skill `ass
 4. Écouter l'aperçu : premières secondes, une phrase longue, un moment fort, la fin.
 
 ## SFX
+- **Catalogue des rôles sonores** (25/10) : `public/assets/sfx-roles.json`, régénéré par
+  `node --no-warnings scripts/build-sfx-roles.ts` après `npm run catalog`. Chaque fichier a une fonction (impact,
+  accent, whoosh-court, whoosh-long, zoom, pop, révélation, riser, ambiance), un gain qui ramène sa crête à −3 dBFS, la
+  position de son transitoire et une durée utile avec fondu. Les fichiers inaudibles ou hors sujet sont exclus avec la
+  raison (table `ROLE_RULES` de `src/library/sfx-roles.ts` : l'éditer pour classer un nouveau son ; sons NON écoutés).
+- Événements sonorisés automatiquement : entrée d'insert (transition), chaque élément d'une scène (pop), départ
+  (whoosh), retour à la facecam (whoosh discret), zoom punchline visible (swoosh + impact, un impact au plus toutes les
+  8 s, fichiers alternés), carte de fin (riser qui aboutit sur la révélation du logo, puis accent de révélation). Le
+  transitoire de chaque fichier est placé SUR l'image. Niveaux par rôle : `SFX_LEVELS` (`src/editor/sfx.ts`).
+- Nappe d'ambiance sous les scènes plein écran : `sfx.ambianceUnderScenes` (désactivée par défaut ; à écouter).
+- **Vérifier dans le MP4** (sans écoute) : `node --no-warnings scripts/studio-sfx-verif.ts <id> "<MP4>"` — présence
+  (corrélation), synchronisation (ms) et niveau par rapport à la voix de chaque SFX. Ne remplace pas l'écoute.
 - Catégories autorisées (`profil.son.sfx.categoriesAutorisees`) → `sfx.categories` ; plafond → `sfx.maxPerMinute`.
-- État du moteur au 23/10 : les SFX automatiques ne suivent que les zooms (swoosh avant, impact à la fin de l'entrée),
-  les effets et les coupes avec transition ; **aucun son sur les scènes**. Un son sur une entrée de scène ou un élément
-  qui apparaît = SFX manuel (`sfx.manual`, instant en secondes du montage) placé sur l'image où l'action se voit.
-- Éviter la répétition : varier les fichiers (le moteur fait tourner les fichiers d'une catégorie).
-- Licences : 5 sons racine « inconnue », Mixkit « à vérifier » (inventaire). Pas de remplacement sans accord.
+- Licences : sons racine « inconnue », Mixkit « à vérifier » (inventaire). Pas de remplacement sans accord.
 
 ## Sonie
 `audio.normalize` true, `audio.targetLufs` = `son.lufsCible` (−14 pour les réseaux), crête −1,5 dBTP. Mesure finale
@@ -37,3 +45,23 @@ au contrôle qualité (loudnorm summary sur le MP4).
 - Déclarer la musique intégrée sans l'avoir entendue ; laisser `music.enabled` false.
 - SFX sur une syllabe importante ; même impact répété à chaque mot-clé (constaté sur VIDEO 16).
 - Supposer que le mix sort en pistes séparées : le logiciel exporte une seule piste mixée.
+
+
+## Consigne de l'utilisateur du 26/10/2026 (prime sur les points contraires ci-dessus)
+- **Musique de fond : l'utiliser.** Prendre d'abord la bibliothèque (`assets/music/...`, Mixkit : l'utilisateur a
+  confirmé le 26/10 que leur licence permet l'usage), puis Pixabay si rien ne convient à l'ambiance et au sujet. Après
+  téléchargement tiers, enregistrer le fichier et son registre dans la bibliothèque (`asset-intelligence` § 7).
+- **Réclamations de droits** : l'utilisateur indique que, pour des vidéos de moins de 40 s, il n'y a pas de risque de
+  réclamation. Cette règle n'est pas vérifiée par une source officielle (la page de licence Pixabay ne parle pas de
+  Content ID) : la noter dans le journal comme « affirmation de l'utilisateur » et garder la page de licence de chaque
+  morceau.
+- **Équilibre du mixage** : musique sous la voix (ducking actif, `duckLevel` ≈ 0,35, départ à 12 dB sous la voix selon
+  `asset-intelligence` § 4), jamais devant les SFX. Les SFX doivent **se sentir** : les remonter nettement par rapport à
+  la musique sans toucher à l'intelligibilité de la voix ; mesurer avec `studio-sfx-verif.ts` (niveau de chaque SFX par
+  rapport à la voix) et le dire. Ne pas affirmer qu'ils sont audibles tant que ce n'est pas mesuré ; l'écoute finale reste
+  à l'utilisateur.
+- **Choix** : ambiance cohérente avec le sujet (pas de musique joyeuse sur un propos grave), durée ≥ durée de la vidéo
+  ou boucle propre, fondu d'entrée/sortie. Indiquer fichier, source, licence et page d'origine dans le journal.
+- **Bibliothèque d'abord** : les sons de la bibliothèque (24 effets, rôles dans `sfx-roles.json`, nappes d'ambiance)
+  doivent être exploités avant toute recherche externe ; `sfx.ambianceUnderScenes` peut être activé sous les scènes
+  plein écran si l'écoute confirme que cela sert le propos.

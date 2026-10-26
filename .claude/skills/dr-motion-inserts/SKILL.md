@@ -37,3 +37,23 @@ Les films autonomes (`/motion` : sting, showreel) ne sont pas des inserts de mon
 - Présenter un prompt « documenté » comme fonctionnel ; affirmer qu'un insert est validé sans image de contrôle.
 - Utiliser un B-roll stock générique à la place d'un insert illustratif.
 - Trop d'inserts : le visage du client doit rester présent (la vidéo VIDEO 16 était à ~50 % d'inserts, jugé élevé).
+
+
+## Variété et B-roll (consigne de l'utilisateur, 26/10/2026)
+- **Ne pas tout faire en cartes.** Appliquer les § 10 et 11 de `studio/instructions/SELECTION-INTELLIGENTE-PROMPT-MOTION.md` :
+  cartes ≤ 1/3 des inserts, jamais deux de suite, au moins 2 types visuels par vidéo (3 au-delà de 25 s), test de poids.
+  Choisir la scène signature qui correspond à l'idée (`depart`, `murCartes`, `manifeste`, `filConducteur`, `pageProfil`,
+  `chrono`, `etapes`) avant de retomber sur `phrase` ou `titre`. Les prompts 9, 10, 11, 14, 15, 16, 17 sont éligibles :
+  se référer à leur famille réelle et signaler « développement nécessaire » quand la technique n'existe pas.
+- **B-roll = complément d'un insert, pas son remplaçant.** Le B-roll montre le concret (lieu, geste, objet, ambiance) ;
+  l'insert animé structure l'idée (liste, départ, contraste). Les deux peuvent se suivre, jamais être la même chose.
+- **Où chercher, dans cet ordre** : (1) bibliothèque locale (`asset-catalog.json`, `verifiedSubjects`, tags) ; (2) sources
+  tierces libres de droit (Pixabay en priorité : images et vidéos) ; (3) rien d'adapté → facecam seule.
+- **Après tout téléchargement tiers** : enregistrer le fichier dans la bibliothèque et l'inscrire au registre (voir
+  `asset-intelligence` § 7), pour le retrouver sur un sujet voisin ; ne jamais re-télécharger ce qui existe déjà.
+- **Mise en œuvre dans le logiciel** : `brolls[]` du projet (`mode` : `pleinEcran`, `incrustation` ou `fenetre` ;
+  `linkedWordId` pour suivre les coupes ; `corner` pour ne pas couvrir le visage ; `keepAudio` false). Un clip de la
+  bibliothèque se référence par `{kind:"builtin", path}`, un fichier téléchargé importé dans le projet (`saveAsset`,
+  kind `broll`) ou placé dans la bibliothèque. Vérifier par image fixe que le visage n'est pas masqué sans raison.
+- **Orientation** : la sortie est 9:16 ; un clip 16:9 en `pleinEcran` est recadré (`fit: cover`). Contrôler le cadrage.
+- Au plus un B-roll toutes les 6 s environ, jamais le même clip à moins de 20 s (règles de `asset-intelligence`).

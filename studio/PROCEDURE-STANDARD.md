@@ -69,8 +69,10 @@ Commandes : bash (Git Bash) depuis `C:\Users\PC\DOTENDI`. Celles marquées ✓ o
 
 ## 6. Son et mixage — skill `dr-son-musique`
 - **Entrées** : musique dans `<P>/musique/` (avec sa licence), réglages `son` du profil.
-- **Actions** : musique activée, volume, ducking, fondus ; SFX selon catégories et plafond du profil ; normalisation
-  à `son.lufsCible`. Écouter l'aperçu aux moments forts.
+- **Actions** : musique activée, volume, ducking, fondus ; SFX selon catégories et plafond du profil (rôles et niveaux :
+  `public/assets/sfx-roles.json`, skill `dr-son-musique`) ; normalisation à `son.lufsCible`. Écouter l'aperçu aux
+  moments forts. Après l'export : `node --no-warnings scripts/studio-sfx-verif.ts <id> "<MP4>"` ✓ (présence,
+  synchronisation et niveau de chaque SFX, à partir du plan enregistré à côté du MP4).
 - **Sorties** : réglages et sources (fichier, licence) dans le journal.
 - **Critères** : voix toujours intelligible ; musique présente du début à la fin (sauf choix écrit) ; aucun SFX
   sur une syllabe importante ; licence connue pour chaque fichier.

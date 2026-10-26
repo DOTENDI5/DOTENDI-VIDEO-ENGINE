@@ -85,6 +85,16 @@ scène DOTENDI sans prompt source (`etapes`, `manifeste`, `phrase`…) ou la fac
 6. Pour chaque segment retenu, écrire **l'idée à faire comprendre** en une phrase (« Le spectateur doit retenir
    que… »). Si on ne sait pas l'écrire, pas d'insert.
 
+**Trois temps éditoriaux (règle de planification, pas obligation de remplissage)** :
+- **Temps 1 — après le hook** : en général dans les 3ᵉ ou 4ᵉ phrases, quand le hook a posé le sujet : la promesse,
+  le problème, la révélation ou le concept clé rendu visible. Le hook lui-même reste porté par le visage.
+- **Temps 2 — développement** : les passages les plus riches en idées concrètes (étapes, mécanisme, comparaison,
+  énumération, résultat). Répartir dans le développement plutôt que concentrer ; une représentation qui organise
+  plusieurs idées voisines (rail, liste) plutôt qu'un insert par idée.
+- **Temps 3 — conclusion** : recommandation, punchline ou appel à l'action ; animation finale qui renforce le
+  message (et la marque si c'est pertinent — pas de logo automatique si le message en souffre).
+- Signaler les passages du développement qui mériteraient une illustration sans insert adapté (livrable 7).
+
 **Dosage (repères à ajuster par profil)** : inserts ≤ environ un tiers de la durée ; au moins ~4 s de facecam entre
 deux inserts ; 2 à 7 s par insert ; pas d'insert sur la première phrase si l'accroche repose sur le visage ;
 jamais deux inserts de même apparence de suite.
@@ -175,3 +185,60 @@ Si rien n'a été généré, écrire : « Aucun insert généré à ce stade. »
 - Recopier un nom de produit d'un prompt (AgentHud, Winkz, Quetzal, Dub, @fal, quickdesign) dans un insert client.
 - Mettre un insert sur chaque phrase ; illustrer un récit personnel qui passe mieux par le visage.
 - Écrire « animation générée » après la seule sélection ou adaptation.
+
+
+---
+
+## 10. Variété visuelle : ne pas tout faire en cartes (consigne de l'utilisateur, 26/10/2026)
+
+**Constat** : le premier lot de 11 vidéos (nuit du 25 au 26/10) n'a produit que des cartes plein écran (`phrase`, `chiffre`),
+0 à 2 par vidéo, sans B-roll ni effet. Cette instruction corrige ce défaut. Elle s'ajoute aux sections 0 à 9 ; en cas de
+conflit, c'est la plus exigeante qui s'applique.
+
+**Règles de variété**
+1. Les cartes (`phrase`, `titre`, `motCle`, `carte`, `chiffre`) forment **au plus un tiers** des inserts d'une vidéo,
+   jamais deux de suite, jamais le seul type utilisé. Une carte n'est choisie que si aucune autre méthode n'a plus de
+   poids pour l'idée ; l'écrire dans « Candidats écartés ».
+2. Chaque vidéo combine **au moins deux types visuels différents** parmi : scènes signature, B-roll (image ou vidéo),
+   zoom ou effet ; **au moins trois** au-delà de 25 s. Deux vidéos d'un même lot ne doivent pas avoir la même
+   succession de types : comparer au plan des vidéos déjà montées avant de valider.
+3. **Test de poids** : si remplacer l'insert par une carte de texte dit la même chose, l'insert est trop faible, le
+   changer. Un insert doit montrer l'idée (départ, accumulation, contraste, étapes, lieu, objet), pas la répéter.
+4. Même direction artistique partout (profil : palette, polices) ; seul le dessin de l'animation change.
+5. Les titres des prompts ne prouvent rien (règle absolue 1). Les prompts 9, 10, 11, 14, 15, 16, 17 sont des candidats
+   légitimes : les lire par leur texte, les rattacher à leur famille (§ 1) et, si la technique n'est pas réalisable
+   (interface réelle, curseur, WebGL, capture de site), l'écrire « développement nécessaire » et prendre la scène
+   existante la plus proche ou un B-roll, sans simuler.
+
+**Table idée → méthode (ce que le moteur sait faire aujourd'hui, vérifié dans `ScenesPanel.tsx`)**
+
+| Idée du segment | Méthode préférée | Famille / prompt de référence | Remarque |
+|---|---|---|---|
+| Quelqu'un ou quelque chose qui part, dépendance à une personne | scène `depart` (attributs accrochés à une personne qui s'en va) | D (objet conducteur) | cas typique : un employé quitte l'entreprise |
+| Énumération de 3 à 6 éléments (ce que le client voit, ce qu'on peut faire) | `murCartes` ou `etapes` | B (pm-02) ou propre à DOTENDI | `murCartes` : textes à fournir, pas ceux de VIDEO 16 |
+| Négation puis affirmation (« pas X, mais Y ») | `manifeste` | scène DOTENDI sans prompt source | |
+| Un objet qui devient chaque élément cité | `filConducteur` | D (pm-08) | |
+| Conclusion, marque, appel à l'action | `logoFin` | D (pm-08, pm-20) | seulement si le message ne souffre pas d'un logo |
+| Éléments cités sur un profil ou un réseau | `pageProfil` | scène DOTENDI | |
+| Durée ou compte à rebours | `chrono` | scène DOTENDI | |
+| Chiffre clé **confirmé** | `chiffre` | — | jamais sur un mot douteux de la transcription |
+| Idée concrète (lieu, geste, objet, ambiance, personnes) | **B-roll** bibliothèque puis source tierce (§ 11) | — | complément, pas remplacement d'un insert (skill `dr-motion-inserts`) |
+| Morphing, showreel | développement nécessaire (`src/motion/fx/morph.ts` existe) | A (pm-01/04/07/16/17/22) | ne pas présenter le film `/motion` comme un insert |
+| Survol 3D, plan continu keynote, interface réelle | non réalisable avec le moteur actuel | E, F ; D (pm-10 à 15, 18, 19) | proposer B-roll ou scène plus simple |
+
+**Dans le tableau de sélection (§ 3)** : la colonne « Méthode » doit varier d'un insert au suivant ; ajouter une ligne
+de contrôle « Répartition des types : X cartes / Y signature / Z B-roll / W zooms ». Si la répartition viole les règles
+1 et 2, corriger le plan avant toute exécution.
+
+## 11. B-roll, musique et sons : utiliser la bibliothèque, puis les sources tierces
+
+Les B-rolls et sons de la bibliothèque (`public/assets`, catalogue `asset-catalog.json`) ne doivent plus être ignorés.
+Procédure complète dans les skills `dr-motion-inserts` (B-roll), `dr-son-musique` (musique, SFX) et `asset-intelligence`
+(choix, téléchargement, enregistrement). Résumé :
+1. Pour chaque segment, chercher d'abord dans la bibliothèque (`verifiedSubjects`, tags, mots-clés).
+2. Aucune ressource adaptée : chercher sur Pixabay (images, vidéos, musiques), vérifier la licence sur la page, puis
+   télécharger et **enregistrer dans la bibliothèque avec son registre** (voir `asset-intelligence` § 7) pour la
+   réutiliser sur un sujet voisin.
+3. Un B-roll illustre une phrase précise ; jamais pour cacher une coupe ou une parole fautive.
+4. La musique de fond est utilisée (profil : obligatoire) avec ducking ; elle ne couvre ni la voix ni les SFX ; les SFX
+   doivent rester **perceptibles** (niveau mesuré, pas seulement présent).

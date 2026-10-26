@@ -99,3 +99,26 @@ npm run catalog        # actualiser le catalogue + rapport
 npm test               # inclut tests/library (absents, formats, licences, catalogue vide, chemins)
 npm run editor         # interface : /library et onglet Assistant de /editor
 ```
+
+
+## 9. Sources tierces et enregistrement dans la bibliothèque (consigne de l'utilisateur, 26/10/2026)
+Cette section remplace, pour Pixabay, les interdictions du § 7 (« ne télécharger aucune ressource ») et du § 4 (« ne jamais
+imposer une musique ») : l'utilisateur a autorisé ce fonctionnement le 26/10/2026 pour ses montages.
+
+1. **Ordre** : bibliothèque locale d'abord ; si elle ne couvre pas l'idée ou l'ambiance, chercher sur Pixabay
+   (https://pixabay.com : images, vidéos, musiques). Autres sources libres de droit seulement après vérification de leur
+   licence. Le navigateur intégré peut chercher et lire les pages ; l'API officielle exige une clé gratuite et ne couvre
+   pas la musique.
+2. **Avant chaque téléchargement** : relever sur la page l'auteur, la licence et l'URL. Ne pas utiliser un contenu avec
+   marque, logo ou personne reconnaissable dans un usage commercial ou trompeur (licence Pixabay). Pas de contournement de
+   CAPTCHA : si Pixabay en demande un, le dire à l'utilisateur.
+3. **Après chaque téléchargement** : copier le fichier dans la bibliothèque, sous `assets/videos/b-roll/tiers/pixabay/`,
+   `assets/images/tiers/pixabay/` ou `assets/music/tiers/pixabay/` (dossiers à créer à la première fois, ne rien écraser),
+   avec un nom explicite (`<sujet>-<id-pixabay>.<ext>`), puis inscrire dans `assets/tiers-registre.json` : nom du fichier,
+   URL source, auteur, licence relevée, date de téléchargement, sujet vérifié (ce que l'on voit réellement), mots-clés,
+   durée et dimensions mesurées, vidéos qui l'utilisent. Lancer `npm run catalog` pour qu'il apparaisse dans le
+   catalogue. Ne jamais re-télécharger un fichier déjà au registre.
+4. **Réutilisation** : avant de chercher, consulter `tiers-registre.json` par sujet et mots-clés.
+5. **Limites** : respecter les limites de l'API et du site (pas de téléchargement en masse), ne pas stocker plus que
+   nécessaire, signaler à l'utilisateur tout téléchargement fait (nom, source, taille) dans le journal de la production.
+6. **Ce qui reste interdit** : saisir des identifiants, créer un compte, accepter des conditions au nom de l'utilisateur.
