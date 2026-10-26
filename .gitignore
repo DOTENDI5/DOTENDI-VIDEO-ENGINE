@@ -78,3 +78,32 @@ build
 /studio/**/*.aac
 /studio/**/*.flac
 /studio/**/*.ogg
+
+# Préparation GitHub (25/10/2026, voir studio/CLOUD-PREPARATION.md)
+# Dossiers qui n'appartiennent pas au projet ou sont temporaires / propres à ce PC.
+/carousel-dotendi/
+/bundle-projet/
+/.superpowers/
+/.claude/settings.local.json
+# Médias lourds, archives, modèles : jamais ajoutés par accident, où qu'ils soient. Ces règles ne retirent RIEN de ce qui
+# est déjà suivi (ex. public/audio/*.wav, public/assets/sound-effects/*.wav, LUTs, catalogues JSON) : un fichier suivi
+# le reste. Pour versionner volontairement un nouveau média, ajouter une exception « !chemin » ci-dessous.
+*.mp4
+*.mov
+*.m4v
+*.mkv
+*.avi
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
+*.ogg
+*.zip
+*.7z
+*.rar
+*.onnx
+*.bin
+*.gguf
+*.psd
