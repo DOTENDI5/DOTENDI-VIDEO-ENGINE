@@ -15,3 +15,12 @@
 - Plan sombre ou abstrait (entrepôt noir) que seul le monteur comprend. Clip paysage zoomé au hasard. B-roll décoratif sans lien avec le mot.
 
 ## Étape suivante → `08-son-musique.md`
+
+## Pas de bon B-roll → motion design (règle du 26/10/2026)
+Un B-roll flou, dessiné, mal recadré ou voisin de l'idée est refusé. On crée à la place une illustration en motion design
+à partir des prompts (références : prompt-16, prompt-18, prompt-19, après lecture du texte de toute l'archive). Détail et
+vérifications : skill `dr-broll-pertinence`, section « Règle de repli ».
+
+## Sources libres et clip paysage (26/10/2026)
+Sources à utiliser en permanence : Pexels, Pixabay, Freesound, Wikimedia Commons (licences à relire fichier par fichier).
+Clip paysage dans une vidéo 9:16 : cadre jaune sur fond bleu nuit, jamais de bandes noires. Skill `dr-sources-libres`.

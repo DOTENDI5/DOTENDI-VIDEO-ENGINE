@@ -14,3 +14,7 @@
 - Vidéo sans musique. Musique qui couvre la voix. SFX qui écrase ou clippe. Même SFX à chaque mot.
 
 ## Étape suivante → `09-rendu-export.md`
+
+## Courbe d'émotion (26/10/2026)
+Départ sobre, montée, un pic au point fort (60–80 % de la durée), descente au CTA. SFX ni trop chargés ni trop faibles,
+crête ≤ −1,5 dBTP. Détail : skill `dr-sources-libres` § 4.
