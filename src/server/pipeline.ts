@@ -3,7 +3,7 @@ import { copyFile, mkdir, readFile, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { buildEditPlan } from "../editor/plan.ts";
-import { BUILTIN_SFX } from "../editor/sfx.ts";
+import { BUILTIN_SFX, rotateForProject } from "../editor/sfx.ts";
 import type { EditPlan, MediaRef, SfxAsset, SfxCategory } from "../editor/types.ts";
 import type { JobContext } from "./jobs.ts";
 import { detectSilences, encodeAudioAac, extractSpeechWav, limitPeaks, measureLoudness, normalizeLoudness, probeMedia, verifyExport } from "./media.ts";
@@ -34,7 +34,7 @@ export const projectSfxLibrary = async (id: string): Promise<SfxAsset[]> => {
       const category = cats.find((c) => lower.startsWith(c));
       return category ? [{ id: `p-${a.name}`, category, label: a.name, media: { kind: "project", path: a.path }, durationSec: null }] : [];
     });
-  return [...own, ...(await catalogSfx())];
+  return [...own, ...rotateForProject(await catalogSfx(), id)];
 };
 
 /**

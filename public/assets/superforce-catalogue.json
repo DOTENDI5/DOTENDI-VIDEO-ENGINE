@@ -1,0 +1,3020 @@
+{
+  "version": 1,
+  "generatedAt": "2026-10-27T02:47:43.704Z",
+  "note": "Ressources Superforce retenues le 27/10/2026. « charge-par-le-moteur » = lue au rendu ; « reference » = guide pour Claude ou l'utilisateur, pas exécutée par le moteur.",
+  "licences": {
+    "motion-video-director": {
+      "status": "licence-mono-utilisateur",
+      "summary": "Motion Video Director : usage privé, livrables clients autorisés ; partage, publication, revente et dépôt public interdits."
+    },
+    "sons-superforce-et-earnedits": {
+      "status": "non-confirmee",
+      "summary": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+    }
+  },
+  "entries": [
+    {
+      "id": "sfx-ee-accents-earnedits-brass-accent.mp3",
+      "kind": "sfx",
+      "name": "ee-accents-earnedits-brass-accent.mp3",
+      "path": "assets/sound-effects/superforce/ee-accents-earnedits-brass-accent.mp3",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "earnedits",
+        "accent",
+        "revelation",
+        "licence-a-confirmer"
+      ],
+      "usage": "Révélation du logo ou d'un chiffre-clé.",
+      "constraints": [
+        "joué 2.2 s au plus",
+        "gain catalogue +1.1 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.47 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "revelation"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\earnedits-mp3\\08 Accents\\EarnEdits - Brass Accent.mp3",
+        "sha256": "26BE082A004BF83D7CEC87B58D6B2E0ECA744246A67C590C1A733924712CEA64"
+      }
+    },
+    {
+      "id": "sfx-ee-accents-earnedits-sci-fi-buzz.mp3",
+      "kind": "sfx",
+      "name": "ee-accents-earnedits-sci-fi-buzz.mp3",
+      "path": "assets/sound-effects/superforce/ee-accents-earnedits-sci-fi-buzz.mp3",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "earnedits",
+        "accent",
+        "riser",
+        "licence-a-confirmer"
+      ],
+      "usage": "Montée de tension qui aboutit sur la révélation de la carte finale.",
+      "constraints": [
+        "joué en entier",
+        "gain catalogue -1.9 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 1.85 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "riser"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\earnedits-mp3\\08 Accents\\EarnEdits - Sci-Fi Buzz.mp3",
+        "sha256": "4FB812D2D7F6356C65B219310A788F034339DDD03967DF96CB1EA5F4453F4530"
+      }
+    },
+    {
+      "id": "sfx-ee-impacts-earnedits-dramatic-bass-hit.mp3",
+      "kind": "sfx",
+      "name": "ee-impacts-earnedits-dramatic-bass-hit.mp3",
+      "path": "assets/sound-effects/superforce/ee-impacts-earnedits-dramatic-bass-hit.mp3",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "earnedits",
+        "impact",
+        "impact",
+        "licence-a-confirmer"
+      ],
+      "usage": "Accent grave sur une punchline (zoom punchline ou flash).",
+      "constraints": [
+        "joué 1.4 s au plus",
+        "gain catalogue +4.3 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.34 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "impact"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\earnedits-mp3\\04 Impacts\\EarnEdits - Dramatic Bass Hit.mp3",
+        "sha256": "692C4C060D26A0775434B92DEB53F47597FB755CEB495E00E16FC5F67B7F3DE8"
+      }
+    },
+    {
+      "id": "sfx-ee-impacts-earnedits-firework-impact.mp3",
+      "kind": "sfx",
+      "name": "ee-impacts-earnedits-firework-impact.mp3",
+      "path": "assets/sound-effects/superforce/ee-impacts-earnedits-firework-impact.mp3",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "earnedits",
+        "impact",
+        "impact",
+        "licence-a-confirmer"
+      ],
+      "usage": "Accent grave sur une punchline (zoom punchline ou flash).",
+      "constraints": [
+        "joué 1.2 s au plus",
+        "gain catalogue +3.2 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.19 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "impact"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\earnedits-mp3\\04 Impacts\\EarnEdits - Firework Impact.mp3",
+        "sha256": "5E60C59140FF363C31B178F12606AFD8D370351A61818F85A252956DE2847D15"
+      }
+    },
+    {
+      "id": "sfx-ee-impacts-earnedits-low-bomb-impact.mp3",
+      "kind": "sfx",
+      "name": "ee-impacts-earnedits-low-bomb-impact.mp3",
+      "path": "assets/sound-effects/superforce/ee-impacts-earnedits-low-bomb-impact.mp3",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "earnedits",
+        "impact",
+        "impact",
+        "licence-a-confirmer"
+      ],
+      "usage": "Accent grave sur une punchline (zoom punchline ou flash).",
+      "constraints": [
+        "joué 1.5 s au plus",
+        "gain catalogue +3.3 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.45 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "impact"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\earnedits-mp3\\04 Impacts\\EarnEdits - Low Bomb Impact.mp3",
+        "sha256": "429CF87B65B4E3E8F854C3633F7EE5B403C823F8DC1BD88F94ECEB05B8E4B94B"
+      }
+    },
+    {
+      "id": "sfx-ee-impacts-earnedits-low-hit-01.mp3",
+      "kind": "sfx",
+      "name": "ee-impacts-earnedits-low-hit-01.mp3",
+      "path": "assets/sound-effects/superforce/ee-impacts-earnedits-low-hit-01.mp3",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "earnedits",
+        "impact",
+        "impact",
+        "licence-a-confirmer"
+      ],
+      "usage": "Accent grave sur une punchline (zoom punchline ou flash).",
+      "constraints": [
+        "joué 1.5 s au plus",
+        "gain catalogue +0.4 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.37 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "impact"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\earnedits-mp3\\04 Impacts\\EarnEdits - Low Hit 01.mp3",
+        "sha256": "7DDEEAAD0DAC29D740FD374E8DDDF1CBA7F89F4EDD8C6CB531CDFE0B45E94ECA"
+      }
+    },
+    {
+      "id": "sfx-ee-impacts-earnedits-low-hit-02.mp3",
+      "kind": "sfx",
+      "name": "ee-impacts-earnedits-low-hit-02.mp3",
+      "path": "assets/sound-effects/superforce/ee-impacts-earnedits-low-hit-02.mp3",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "earnedits",
+        "impact",
+        "impact",
+        "licence-a-confirmer"
+      ],
+      "usage": "Accent grave sur une punchline (zoom punchline ou flash).",
+      "constraints": [
+        "joué 1.4 s au plus",
+        "gain catalogue -0.5 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.05 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "impact"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\earnedits-mp3\\04 Impacts\\EarnEdits - Low Hit 02.mp3",
+        "sha256": "DB534B03463C9E2FF9A7C50DA774DC18E9C9CF00F9A7B96504A34B1E4BD72744"
+      }
+    },
+    {
+      "id": "sfx-ee-risers-earnedits-cymbal-riser.mp3",
+      "kind": "sfx",
+      "name": "ee-risers-earnedits-cymbal-riser.mp3",
+      "path": "assets/sound-effects/superforce/ee-risers-earnedits-cymbal-riser.mp3",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "earnedits",
+        "riser",
+        "riser",
+        "licence-a-confirmer"
+      ],
+      "usage": "Montée de tension qui aboutit sur la révélation de la carte finale.",
+      "constraints": [
+        "joué en entier",
+        "gain catalogue +7.9 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 2.76 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "riser"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\earnedits-mp3\\09 Risers\\EarnEdits - Cymbal Riser.mp3",
+        "sha256": "460008E41B8C6B4FCA898B09ACF749BEE663235B8BA6EEDC7C01C2F25892C8D5"
+      }
+    },
+    {
+      "id": "sfx-ee-risers-earnedits-spiritual-riser-01.mp3",
+      "kind": "sfx",
+      "name": "ee-risers-earnedits-spiritual-riser-01.mp3",
+      "path": "assets/sound-effects/superforce/ee-risers-earnedits-spiritual-riser-01.mp3",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "earnedits",
+        "riser",
+        "riser",
+        "licence-a-confirmer"
+      ],
+      "usage": "Montée de tension qui aboutit sur la révélation de la carte finale.",
+      "constraints": [
+        "joué en entier",
+        "gain catalogue +0.2 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 2.87 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "riser"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\earnedits-mp3\\09 Risers\\EarnEdits - Spiritual Riser 01.mp3",
+        "sha256": "BA45942F517213CD5EAC589E07B0E9213935CE8C6CC450F738F217AB816E972A"
+      }
+    },
+    {
+      "id": "sfx-ee-risers-earnedits-whoosh-riser-01.mp3",
+      "kind": "sfx",
+      "name": "ee-risers-earnedits-whoosh-riser-01.mp3",
+      "path": "assets/sound-effects/superforce/ee-risers-earnedits-whoosh-riser-01.mp3",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "earnedits",
+        "riser",
+        "riser",
+        "licence-a-confirmer"
+      ],
+      "usage": "Montée de tension qui aboutit sur la révélation de la carte finale.",
+      "constraints": [
+        "joué en entier",
+        "gain catalogue +12.6 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 2.41 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "riser"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\earnedits-mp3\\09 Risers\\EarnEdits - Whoosh Riser 01.mp3",
+        "sha256": "F0D51A533066E506E9D8E048ABEB5D2C27A1F782ED0CF347F59BF28D10BD0365"
+      }
+    },
+    {
+      "id": "sfx-ee-whooshes-earnedits-cinematic-whoosh-hit.mp3",
+      "kind": "sfx",
+      "name": "ee-whooshes-earnedits-cinematic-whoosh-hit.mp3",
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-cinematic-whoosh-hit.mp3",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "earnedits",
+        "whoosh",
+        "revelation",
+        "licence-a-confirmer"
+      ],
+      "usage": "Révélation du logo ou d'un chiffre-clé.",
+      "constraints": [
+        "joué 2.2 s au plus",
+        "gain catalogue -2.5 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 1.12 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "revelation"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\earnedits-mp3\\10 Whooshes\\EarnEdits - Cinematic Whoosh Hit.mp3",
+        "sha256": "D968DBFCEE369AE87E067DF5AC8288AA12BD51FCC31E7C842FB580B031C91DF2"
+      }
+    },
+    {
+      "id": "sfx-ee-whooshes-earnedits-designed-medium-whoosh-01.mp3",
+      "kind": "sfx",
+      "name": "ee-whooshes-earnedits-designed-medium-whoosh-01.mp3",
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-designed-medium-whoosh-01.mp3",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "earnedits",
+        "whoosh",
+        "whoosh-long",
+        "licence-a-confirmer"
+      ],
+      "usage": "Souffle plus ample : retour à la facecam, sortie d'une scène plein écran.",
+      "constraints": [
+        "joué 1.5 s au plus",
+        "gain catalogue -1.5 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.69 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "whoosh-long"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\earnedits-mp3\\10 Whooshes\\EarnEdits - Designed Medium Whoosh 01.mp3",
+        "sha256": "3F3809318A01578465DEB28506D27B8B518F1D694FA0FF6C214802FE156F1737"
+      }
+    },
+    {
+      "id": "sfx-ee-whooshes-earnedits-designed-medium-whoosh-02.mp3",
+      "kind": "sfx",
+      "name": "ee-whooshes-earnedits-designed-medium-whoosh-02.mp3",
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-designed-medium-whoosh-02.mp3",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "earnedits",
+        "whoosh",
+        "whoosh-long",
+        "licence-a-confirmer"
+      ],
+      "usage": "Souffle plus ample : retour à la facecam, sortie d'une scène plein écran.",
+      "constraints": [
+        "joué 1.6 s au plus",
+        "gain catalogue +0.6 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.85 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "whoosh-long"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\earnedits-mp3\\10 Whooshes\\EarnEdits - Designed Medium Whoosh 02.mp3",
+        "sha256": "F9736D9EE51342A855DACE0FBD731FFC264936BE15995685B834F58B70E510AB"
+      }
+    },
+    {
+      "id": "sfx-ee-whooshes-earnedits-fast-small-whoosh-01.mp3",
+      "kind": "sfx",
+      "name": "ee-whooshes-earnedits-fast-small-whoosh-01.mp3",
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-fast-small-whoosh-01.mp3",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "earnedits",
+        "whoosh",
+        "whoosh-court",
+        "licence-a-confirmer"
+      ],
+      "usage": "Souffle court sur un changement de plan ou l'entrée d'un insert.",
+      "constraints": [
+        "joué en entier",
+        "gain catalogue +0.8 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.46 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "whoosh-court"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\earnedits-mp3\\10 Whooshes\\EarnEdits - Fast Small Whoosh 01.mp3",
+        "sha256": "E29AB82B3D51F49B418D2D71F5522200E9D68E80C6C126A9386E40A736EB2E3B"
+      }
+    },
+    {
+      "id": "sfx-ee-whooshes-earnedits-fast-small-whoosh-02.mp3",
+      "kind": "sfx",
+      "name": "ee-whooshes-earnedits-fast-small-whoosh-02.mp3",
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-fast-small-whoosh-02.mp3",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "earnedits",
+        "whoosh",
+        "whoosh-court",
+        "licence-a-confirmer"
+      ],
+      "usage": "Souffle court sur un changement de plan ou l'entrée d'un insert.",
+      "constraints": [
+        "joué en entier",
+        "gain catalogue -0.2 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.46 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "whoosh-court"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\earnedits-mp3\\10 Whooshes\\EarnEdits - Fast Small Whoosh 02.mp3",
+        "sha256": "95A3B8072CE4BC5C7E3B0551D7A70B6117B2B83BB1C97E5DECCF2562E615886F"
+      }
+    },
+    {
+      "id": "sfx-ee-whooshes-earnedits-fast-small-whoosh-03.mp3",
+      "kind": "sfx",
+      "name": "ee-whooshes-earnedits-fast-small-whoosh-03.mp3",
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-fast-small-whoosh-03.mp3",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "earnedits",
+        "whoosh",
+        "whoosh-court",
+        "licence-a-confirmer"
+      ],
+      "usage": "Souffle court sur un changement de plan ou l'entrée d'un insert.",
+      "constraints": [
+        "joué en entier",
+        "gain catalogue -0.6 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.52 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "whoosh-court"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\earnedits-mp3\\10 Whooshes\\EarnEdits - Fast Small Whoosh 03.mp3",
+        "sha256": "C8DC9EA0B5134770EE6881C1329E188858006E05C5E15693011DF11BA2212694"
+      }
+    },
+    {
+      "id": "sfx-ee-whooshes-earnedits-human-swoosh-long.mp3",
+      "kind": "sfx",
+      "name": "ee-whooshes-earnedits-human-swoosh-long.mp3",
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-human-swoosh-long.mp3",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "earnedits",
+        "whoosh",
+        "zoom",
+        "licence-a-confirmer"
+      ],
+      "usage": "Accompagne une poussée de zoom rapide (entrée ≤ 0,5 s).",
+      "constraints": [
+        "joué 1.2 s au plus",
+        "gain catalogue +15.6 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.64 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "zoom"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\earnedits-mp3\\10 Whooshes\\EarnEdits - Human Swoosh - Long.mp3",
+        "sha256": "AFD680A1AA71E680F7B8DC02F1CD3C55BFB838F8E9E457FAE9E4625F02E51339"
+      }
+    },
+    {
+      "id": "sfx-ee-whooshes-earnedits-large-whoosh-01.mp3",
+      "kind": "sfx",
+      "name": "ee-whooshes-earnedits-large-whoosh-01.mp3",
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-large-whoosh-01.mp3",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "earnedits",
+        "whoosh",
+        "whoosh-long",
+        "licence-a-confirmer"
+      ],
+      "usage": "Souffle plus ample : retour à la facecam, sortie d'une scène plein écran.",
+      "constraints": [
+        "joué 1.8 s au plus",
+        "gain catalogue -0.3 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 1.14 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "whoosh-long"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\earnedits-mp3\\10 Whooshes\\EarnEdits - Large Whoosh 01.mp3",
+        "sha256": "140DA438A65A9C97F230EADF3EB051BC3B23F55E3813581D04599B0CFF1D7595"
+      }
+    },
+    {
+      "id": "sfx-ee-whooshes-earnedits-large-whoosh-02.mp3",
+      "kind": "sfx",
+      "name": "ee-whooshes-earnedits-large-whoosh-02.mp3",
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-large-whoosh-02.mp3",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "earnedits",
+        "whoosh",
+        "whoosh-long",
+        "licence-a-confirmer"
+      ],
+      "usage": "Souffle plus ample : retour à la facecam, sortie d'une scène plein écran.",
+      "constraints": [
+        "joué 1.5 s au plus",
+        "gain catalogue -1.8 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.82 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "whoosh-long"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\earnedits-mp3\\10 Whooshes\\EarnEdits - Large Whoosh 02.mp3",
+        "sha256": "B175A0A63E25B6D10AB3F95D548595A319487E508B24337FAAF71A6C42C9DE50"
+      }
+    },
+    {
+      "id": "sfx-ee-whooshes-earnedits-large-whoosh-03.mp3",
+      "kind": "sfx",
+      "name": "ee-whooshes-earnedits-large-whoosh-03.mp3",
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-large-whoosh-03.mp3",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "earnedits",
+        "whoosh",
+        "whoosh-long",
+        "licence-a-confirmer"
+      ],
+      "usage": "Souffle plus ample : retour à la facecam, sortie d'une scène plein écran.",
+      "constraints": [
+        "joué 1.9 s au plus",
+        "gain catalogue -1.9 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 1.19 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "whoosh-long"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\earnedits-mp3\\10 Whooshes\\EarnEdits - Large Whoosh 03.mp3",
+        "sha256": "6B68D57F169D43FB6BCE30A60C93C5AAAA769600143846509D4A70764784C883"
+      }
+    },
+    {
+      "id": "sfx-ee-whooshes-earnedits-large-whoosh-04.mp3",
+      "kind": "sfx",
+      "name": "ee-whooshes-earnedits-large-whoosh-04.mp3",
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-large-whoosh-04.mp3",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "earnedits",
+        "whoosh",
+        "whoosh-long",
+        "licence-a-confirmer"
+      ],
+      "usage": "Souffle plus ample : retour à la facecam, sortie d'une scène plein écran.",
+      "constraints": [
+        "joué 1.9 s au plus",
+        "gain catalogue -1 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 1.16 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "whoosh-long"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\earnedits-mp3\\10 Whooshes\\EarnEdits - Large Whoosh 04.mp3",
+        "sha256": "C72D838C7551CA741B61C3395BC6F96C9ECF8D44C79A0CDF5B10F1BA8CE8B697"
+      }
+    },
+    {
+      "id": "sfx-ee-whooshes-earnedits-large-whoosh-low-hum.mp3",
+      "kind": "sfx",
+      "name": "ee-whooshes-earnedits-large-whoosh-low-hum.mp3",
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-large-whoosh-low-hum.mp3",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "earnedits",
+        "whoosh",
+        "whoosh-long",
+        "licence-a-confirmer"
+      ],
+      "usage": "Souffle plus ample : retour à la facecam, sortie d'une scène plein écran.",
+      "constraints": [
+        "joué 1.5 s au plus",
+        "gain catalogue +2.6 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.65 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "whoosh-long"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\earnedits-mp3\\10 Whooshes\\EarnEdits - Large Whoosh - Low Hum.mp3",
+        "sha256": "E82755500C58E1156A06A796B685D4224F491C81F06649E15B349F0F364CDD43"
+      }
+    },
+    {
+      "id": "sfx-ee-whooshes-earnedits-low-fast-whoosh.mp3",
+      "kind": "sfx",
+      "name": "ee-whooshes-earnedits-low-fast-whoosh.mp3",
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-low-fast-whoosh.mp3",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "earnedits",
+        "whoosh",
+        "whoosh-court",
+        "licence-a-confirmer"
+      ],
+      "usage": "Souffle court sur un changement de plan ou l'entrée d'un insert.",
+      "constraints": [
+        "joué en entier",
+        "gain catalogue +3.4 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.36 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "whoosh-court"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\earnedits-mp3\\10 Whooshes\\EarnEdits - Low Fast Whoosh.mp3",
+        "sha256": "A5C27E57195CDE8E4FCBC6610FAAC1DD6BDF98A0A3E49193B890D67B595E9C5C"
+      }
+    },
+    {
+      "id": "sfx-ee-whooshes-earnedits-medium-whoosh-01.mp3",
+      "kind": "sfx",
+      "name": "ee-whooshes-earnedits-medium-whoosh-01.mp3",
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-medium-whoosh-01.mp3",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "earnedits",
+        "whoosh",
+        "whoosh-long",
+        "licence-a-confirmer"
+      ],
+      "usage": "Souffle plus ample : retour à la facecam, sortie d'une scène plein écran.",
+      "constraints": [
+        "joué 1.6 s au plus",
+        "gain catalogue +0.8 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.8 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "whoosh-long"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\earnedits-mp3\\10 Whooshes\\EarnEdits - Medium Whoosh 01.mp3",
+        "sha256": "F9CA646598DA45EB417D1C6A97B0FFAD250D36ADBD5934BC8AE2B042EF46C3CB"
+      }
+    },
+    {
+      "id": "sfx-ee-whooshes-earnedits-medium-whoosh-02.mp3",
+      "kind": "sfx",
+      "name": "ee-whooshes-earnedits-medium-whoosh-02.mp3",
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-medium-whoosh-02.mp3",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "earnedits",
+        "whoosh",
+        "whoosh-long",
+        "licence-a-confirmer"
+      ],
+      "usage": "Souffle plus ample : retour à la facecam, sortie d'une scène plein écran.",
+      "constraints": [
+        "joué 1.6 s au plus",
+        "gain catalogue -0.9 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.85 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "whoosh-long"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\earnedits-mp3\\10 Whooshes\\EarnEdits - Medium Whoosh 02.mp3",
+        "sha256": "94BCBAAC48DB59B40E8F0BE48FF5527E86A3D83C86A1AE86AD9B92A42394D979"
+      }
+    },
+    {
+      "id": "sfx-ee-whooshes-earnedits-sci-fi-sweep-ultra-high.mp3",
+      "kind": "sfx",
+      "name": "ee-whooshes-earnedits-sci-fi-sweep-ultra-high.mp3",
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-sci-fi-sweep-ultra-high.mp3",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "earnedits",
+        "whoosh",
+        "zoom",
+        "licence-a-confirmer"
+      ],
+      "usage": "Accompagne une poussée de zoom rapide (entrée ≤ 0,5 s).",
+      "constraints": [
+        "joué 1.2 s au plus",
+        "gain catalogue +10.2 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.7 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "zoom"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\earnedits-mp3\\10 Whooshes\\EarnEdits - Sci-Fi Sweep - Ultra High.mp3",
+        "sha256": "18FDE180D59DEAE465EBA40D734D58A4AAAA6533897A6ECBE18D706202A837C4"
+      }
+    },
+    {
+      "id": "sfx-ee-whooshes-earnedits-sci-fi-whoosh.mp3",
+      "kind": "sfx",
+      "name": "ee-whooshes-earnedits-sci-fi-whoosh.mp3",
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-sci-fi-whoosh.mp3",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "earnedits",
+        "whoosh",
+        "zoom",
+        "licence-a-confirmer"
+      ],
+      "usage": "Accompagne une poussée de zoom rapide (entrée ≤ 0,5 s).",
+      "constraints": [
+        "joué 1.4 s au plus",
+        "gain catalogue +3.1 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.6 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "zoom"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\earnedits-mp3\\10 Whooshes\\EarnEdits - Sci-Fi Whoosh.mp3",
+        "sha256": "1491C7E610BA36FE2D5F74FB8E47630947C1850E1B7D07C90C016C1DBB90410B"
+      }
+    },
+    {
+      "id": "sfx-ee-whooshes-earnedits-whoosh-01.mp3",
+      "kind": "sfx",
+      "name": "ee-whooshes-earnedits-whoosh-01.mp3",
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-whoosh-01.mp3",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "earnedits",
+        "whoosh",
+        "whoosh-long",
+        "licence-a-confirmer"
+      ],
+      "usage": "Souffle plus ample : retour à la facecam, sortie d'une scène plein écran.",
+      "constraints": [
+        "joué 1.5 s au plus",
+        "gain catalogue +7.4 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.28 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "whoosh-long"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\earnedits-mp3\\10 Whooshes\\EarnEdits - Whoosh 01.mp3",
+        "sha256": "E896892CB2F6E0EBA1AC9E13597C4DC9350B526FAEE52D2BF5FEC7F1020AF729"
+      }
+    },
+    {
+      "id": "sfx-ee-whooshes-earnedits-whoosh-02.mp3",
+      "kind": "sfx",
+      "name": "ee-whooshes-earnedits-whoosh-02.mp3",
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-whoosh-02.mp3",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "earnedits",
+        "whoosh",
+        "whoosh-long",
+        "licence-a-confirmer"
+      ],
+      "usage": "Souffle plus ample : retour à la facecam, sortie d'une scène plein écran.",
+      "constraints": [
+        "joué 1.6 s au plus",
+        "gain catalogue -1.8 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.41 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "whoosh-long"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\earnedits-mp3\\10 Whooshes\\EarnEdits - Whoosh 02.mp3",
+        "sha256": "83CB4BF2959BFAA8628946A6AF320E110BDE3AE28E07F46ACBAAF127A4FC9D0C"
+      }
+    },
+    {
+      "id": "sfx-sf-clicks-cinematic-click.wav",
+      "kind": "sfx",
+      "name": "sf-clicks-cinematic-click.wav",
+      "path": "assets/sound-effects/superforce/sf-clicks-cinematic-click.wav",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "superforce",
+        "click",
+        "pop",
+        "licence-a-confirmer"
+      ],
+      "usage": "Apparition d'un élément de scène ou d'une page de sous-titre.",
+      "constraints": [
+        "joué en entier",
+        "gain catalogue +5.1 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "pop"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Clicks\\Cinematic Click.wav",
+        "sha256": "E4566D6D3E62613FEE4B8BF87B239E8FA7166F64360C330EF8DCB1BF905BD9E3"
+      }
+    },
+    {
+      "id": "sfx-sf-clicks-click-1.wav",
+      "kind": "sfx",
+      "name": "sf-clicks-click-1.wav",
+      "path": "assets/sound-effects/superforce/sf-clicks-click-1.wav",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "superforce",
+        "click",
+        "pop",
+        "licence-a-confirmer"
+      ],
+      "usage": "Apparition d'un élément de scène ou d'une page de sous-titre.",
+      "constraints": [
+        "joué 0.5 s au plus",
+        "gain catalogue -3 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.04 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "pop"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Clicks\\Click  (1).wav",
+        "sha256": "62B1D90B63264748EA34D0849CF6D6ADCCFF4C623E19FD4DD87752BA0D5C20CA"
+      }
+    },
+    {
+      "id": "sfx-sf-clicks-click-2.wav",
+      "kind": "sfx",
+      "name": "sf-clicks-click-2.wav",
+      "path": "assets/sound-effects/superforce/sf-clicks-click-2.wav",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "superforce",
+        "click",
+        "pop",
+        "licence-a-confirmer"
+      ],
+      "usage": "Apparition d'un élément de scène ou d'une page de sous-titre.",
+      "constraints": [
+        "joué 0.45 s au plus",
+        "gain catalogue +1.7 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.1 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "pop"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Clicks\\Click 2.wav",
+        "sha256": "2AADF05F1F1976A132FE72A9ADE13B14F1277AAED4F69D4FFD2F5C1F1C9966C7"
+      }
+    },
+    {
+      "id": "sfx-sf-clicks-high-click.wav",
+      "kind": "sfx",
+      "name": "sf-clicks-high-click.wav",
+      "path": "assets/sound-effects/superforce/sf-clicks-high-click.wav",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "superforce",
+        "click",
+        "pop",
+        "licence-a-confirmer"
+      ],
+      "usage": "Apparition d'un élément de scène ou d'une page de sous-titre.",
+      "constraints": [
+        "joué en entier",
+        "gain catalogue -3 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.06 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "pop"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Clicks\\High Click.wav",
+        "sha256": "A38D7A803C955A945E5E569D4C7224EE8AF2E280714716E3784D92C77D5F8B9C"
+      }
+    },
+    {
+      "id": "sfx-sf-data-collect-cinematic-data-collect-2.wav",
+      "kind": "sfx",
+      "name": "sf-data-collect-cinematic-data-collect-2.wav",
+      "path": "assets/sound-effects/superforce/sf-data-collect-cinematic-data-collect-2.wav",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "superforce",
+        "data",
+        "revelation",
+        "licence-a-confirmer"
+      ],
+      "usage": "Révélation du logo ou d'un chiffre-clé.",
+      "constraints": [
+        "joué 2.2 s au plus",
+        "gain catalogue +8.3 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 1.48 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "revelation"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Data Collect\\Cinematic Data Collect 2.wav",
+        "sha256": "FD978CBBA22F6BC416DB8C9D2F361EBA6361F2D36FD0CAF457D7DF1825245064"
+      }
+    },
+    {
+      "id": "sfx-sf-gear-long-speed-gear.wav",
+      "kind": "sfx",
+      "name": "sf-gear-long-speed-gear.wav",
+      "path": "assets/sound-effects/superforce/sf-gear-long-speed-gear.wav",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "superforce",
+        "gear",
+        "accent",
+        "licence-a-confirmer"
+      ],
+      "usage": "Seconde voix d'impact pour varier les accents.",
+      "constraints": [
+        "joué 0.5 s au plus",
+        "gain catalogue +3.2 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.08 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "accent"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Gear\\long speed gear.wav",
+        "sha256": "34161E25C0D9154F922F4E436B163D5CCFAAA61C3E5D6C28FB515D149CA2D7C8"
+      }
+    },
+    {
+      "id": "sfx-sf-gear-middle-gear.wav",
+      "kind": "sfx",
+      "name": "sf-gear-middle-gear.wav",
+      "path": "assets/sound-effects/superforce/sf-gear-middle-gear.wav",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "superforce",
+        "gear",
+        "accent",
+        "licence-a-confirmer"
+      ],
+      "usage": "Seconde voix d'impact pour varier les accents.",
+      "constraints": [
+        "joué 0.7 s au plus",
+        "gain catalogue +3.8 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.29 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "accent"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Gear\\middle gear.wav",
+        "sha256": "2BBEA0FCA96074FC9234BD1AE7FCEEF0E2A5D8A8A0B4A63AF5F49462F1EAB111"
+      }
+    },
+    {
+      "id": "sfx-sf-gear-smooth-and-premium-gear.wav",
+      "kind": "sfx",
+      "name": "sf-gear-smooth-and-premium-gear.wav",
+      "path": "assets/sound-effects/superforce/sf-gear-smooth-and-premium-gear.wav",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "superforce",
+        "gear",
+        "zoom",
+        "licence-a-confirmer"
+      ],
+      "usage": "Accompagne une poussée de zoom rapide (entrée ≤ 0,5 s).",
+      "constraints": [
+        "joué 1.3 s au plus",
+        "gain catalogue -1.8 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 1.14 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "zoom"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Gear\\Smooth And Premium Gear.wav",
+        "sha256": "1B45B9DB2F275487493961F31F08E0EA81F6C439767978A6F70B0762BCC04035"
+      }
+    },
+    {
+      "id": "sfx-sf-pop-meadia-pop.wav",
+      "kind": "sfx",
+      "name": "sf-pop-meadia-pop.wav",
+      "path": "assets/sound-effects/superforce/sf-pop-meadia-pop.wav",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "superforce",
+        "pop",
+        "pop",
+        "licence-a-confirmer"
+      ],
+      "usage": "Apparition d'un élément de scène ou d'une page de sous-titre.",
+      "constraints": [
+        "joué 0.7 s au plus",
+        "gain catalogue -2 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.1 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "pop"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Pop\\Meadia Pop.wav",
+        "sha256": "FC131154C266943ACAB2C4D5CC6F9FA135EE936B1A3A654D55C432201A6F85C9"
+      }
+    },
+    {
+      "id": "sfx-sf-pop-slow-and-smooth-pop.wav",
+      "kind": "sfx",
+      "name": "sf-pop-slow-and-smooth-pop.wav",
+      "path": "assets/sound-effects/superforce/sf-pop-slow-and-smooth-pop.wav",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "superforce",
+        "pop",
+        "pop",
+        "licence-a-confirmer"
+      ],
+      "usage": "Apparition d'un élément de scène ou d'une page de sous-titre.",
+      "constraints": [
+        "joué 0.7 s au plus",
+        "gain catalogue +0.2 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.12 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "pop"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Pop\\Slow And Smooth Pop.wav",
+        "sha256": "19AB7193F626FF57FDEEF60B45543BAC416FCBCEC803CFB417ABE4B271C1B352"
+      }
+    },
+    {
+      "id": "sfx-sf-pop-smooth-pop.wav",
+      "kind": "sfx",
+      "name": "sf-pop-smooth-pop.wav",
+      "path": "assets/sound-effects/superforce/sf-pop-smooth-pop.wav",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "superforce",
+        "pop",
+        "pop",
+        "licence-a-confirmer"
+      ],
+      "usage": "Apparition d'un élément de scène ou d'une page de sous-titre.",
+      "constraints": [
+        "joué 0.5 s au plus",
+        "gain catalogue +1.9 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "pop"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Pop\\Smooth Pop.wav",
+        "sha256": "00270A1847195CDDB82D1B10C9407880CE311F522284AFAEFDC218FBBA70D3ED"
+      }
+    },
+    {
+      "id": "sfx-sf-pop-sweet-ui-open.wav",
+      "kind": "sfx",
+      "name": "sf-pop-sweet-ui-open.wav",
+      "path": "assets/sound-effects/superforce/sf-pop-sweet-ui-open.wav",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "superforce",
+        "pop",
+        "pop",
+        "licence-a-confirmer"
+      ],
+      "usage": "Apparition d'un élément de scène ou d'une page de sous-titre.",
+      "constraints": [
+        "joué 0.9 s au plus",
+        "gain catalogue -1.9 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.02 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "pop"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Pop\\Sweet UI Open.wav",
+        "sha256": "4FE7615AD809646BC6EDDBD5A2088A970A160842A710328B3F27810C323B173B"
+      }
+    },
+    {
+      "id": "sfx-sf-risers-riser-2.wav",
+      "kind": "sfx",
+      "name": "sf-risers-riser-2.wav",
+      "path": "assets/sound-effects/superforce/sf-risers-riser-2.wav",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "superforce",
+        "riser",
+        "riser",
+        "licence-a-confirmer"
+      ],
+      "usage": "Montée de tension qui aboutit sur la révélation de la carte finale.",
+      "constraints": [
+        "joué en entier",
+        "gain catalogue -1.8 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 3.01 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "riser"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Risers\\Riser 2.wav",
+        "sha256": "486815823E5AFBB4815BC24C8BCAB02806E23FF3982467A89E723CC5CB5951FB"
+      }
+    },
+    {
+      "id": "sfx-sf-risers-riser.wav",
+      "kind": "sfx",
+      "name": "sf-risers-riser.wav",
+      "path": "assets/sound-effects/superforce/sf-risers-riser.wav",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "superforce",
+        "riser",
+        "riser",
+        "licence-a-confirmer"
+      ],
+      "usage": "Montée de tension qui aboutit sur la révélation de la carte finale.",
+      "constraints": [
+        "joué en entier",
+        "gain catalogue +9.2 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.77 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "riser"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Risers\\Riser.wav",
+        "sha256": "2F84374B5AEA190C64D6011D06B8405C4DCA25BB3CC3319A832105D9DCBC1CE4"
+      }
+    },
+    {
+      "id": "sfx-sf-risers-smooth-riser.wav",
+      "kind": "sfx",
+      "name": "sf-risers-smooth-riser.wav",
+      "path": "assets/sound-effects/superforce/sf-risers-smooth-riser.wav",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "superforce",
+        "riser",
+        "riser",
+        "licence-a-confirmer"
+      ],
+      "usage": "Montée de tension qui aboutit sur la révélation de la carte finale.",
+      "constraints": [
+        "joué en entier",
+        "gain catalogue +16 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 1.92 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "riser"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Risers\\Smooth Riser.wav",
+        "sha256": "336347ADC52B79F523737F635A351D249AF53624E6ACA48AA586CDF9E19D4533"
+      }
+    },
+    {
+      "id": "sfx-sf-whooshes-cinematic-fast-normal-whoosh.wav",
+      "kind": "sfx",
+      "name": "sf-whooshes-cinematic-fast-normal-whoosh.wav",
+      "path": "assets/sound-effects/superforce/sf-whooshes-cinematic-fast-normal-whoosh.wav",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "superforce",
+        "whoosh",
+        "whoosh-court",
+        "licence-a-confirmer"
+      ],
+      "usage": "Souffle court sur un changement de plan ou l'entrée d'un insert.",
+      "constraints": [
+        "joué en entier",
+        "gain catalogue +8.2 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.31 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "whoosh-court"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Whooshes\\Cinematic Fast Normal Whoosh.wav",
+        "sha256": "75823C41721666A7DEF049D3BDC791866D1393DA2DB597F3CAC027A235BEA493"
+      }
+    },
+    {
+      "id": "sfx-sf-whooshes-cinematic-fast-whoosh.wav",
+      "kind": "sfx",
+      "name": "sf-whooshes-cinematic-fast-whoosh.wav",
+      "path": "assets/sound-effects/superforce/sf-whooshes-cinematic-fast-whoosh.wav",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "superforce",
+        "whoosh",
+        "whoosh-court",
+        "licence-a-confirmer"
+      ],
+      "usage": "Souffle court sur un changement de plan ou l'entrée d'un insert.",
+      "constraints": [
+        "joué 1.3 s au plus",
+        "gain catalogue +13.9 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.51 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "whoosh-court"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Whooshes\\Cinematic Fast Whoosh.wav",
+        "sha256": "5490ED933586242C446D0164DBA28F307511DEF88EBE9BAD08BB4083A5BC5FFF"
+      }
+    },
+    {
+      "id": "sfx-sf-whooshes-cinematic-low-whoosh.wav",
+      "kind": "sfx",
+      "name": "sf-whooshes-cinematic-low-whoosh.wav",
+      "path": "assets/sound-effects/superforce/sf-whooshes-cinematic-low-whoosh.wav",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "superforce",
+        "whoosh",
+        "whoosh-long",
+        "licence-a-confirmer"
+      ],
+      "usage": "Souffle plus ample : retour à la facecam, sortie d'une scène plein écran.",
+      "constraints": [
+        "joué 1.6 s au plus",
+        "gain catalogue +8.8 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.77 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "whoosh-long"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Whooshes\\Cinematic Low Whoosh.wav",
+        "sha256": "ADBBA3542F582F7A1DE7F8DA0FB0B1D749AA70D9746E9FFE8D7F18653EB60FC1"
+      }
+    },
+    {
+      "id": "sfx-sf-whooshes-cinematic-mediam-whoosh.wav",
+      "kind": "sfx",
+      "name": "sf-whooshes-cinematic-mediam-whoosh.wav",
+      "path": "assets/sound-effects/superforce/sf-whooshes-cinematic-mediam-whoosh.wav",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "superforce",
+        "whoosh",
+        "whoosh-long",
+        "licence-a-confirmer"
+      ],
+      "usage": "Souffle plus ample : retour à la facecam, sortie d'une scène plein écran.",
+      "constraints": [
+        "joué 1.6 s au plus",
+        "gain catalogue +9.4 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.72 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "whoosh-long"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Whooshes\\Cinematic Mediam Whoosh.wav",
+        "sha256": "3BFB72178B473AC26E4B1B8677CE59049CE95BCA7D3E977E93AF30197BE8C8E2"
+      }
+    },
+    {
+      "id": "sfx-sf-whooshes-data-whoosh.wav",
+      "kind": "sfx",
+      "name": "sf-whooshes-data-whoosh.wav",
+      "path": "assets/sound-effects/superforce/sf-whooshes-data-whoosh.wav",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "superforce",
+        "whoosh",
+        "zoom",
+        "licence-a-confirmer"
+      ],
+      "usage": "Accompagne une poussée de zoom rapide (entrée ≤ 0,5 s).",
+      "constraints": [
+        "joué 1.4 s au plus",
+        "gain catalogue +13.7 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.77 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "zoom"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Whooshes\\Data_Whoosh.wav",
+        "sha256": "897C66FB40B7548C0A9733C9592FB58D52BD44C67162E77D7284CAFC9F87B64E"
+      }
+    },
+    {
+      "id": "sfx-sf-whooshes-epic-fast-whoosh-345469.mp3",
+      "kind": "sfx",
+      "name": "sf-whooshes-epic-fast-whoosh-345469.mp3",
+      "path": "assets/sound-effects/superforce/sf-whooshes-epic-fast-whoosh-345469.mp3",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "superforce",
+        "whoosh",
+        "whoosh-court",
+        "licence-a-confirmer"
+      ],
+      "usage": "Souffle court sur un changement de plan ou l'entrée d'un insert.",
+      "constraints": [
+        "joué en entier",
+        "gain catalogue +1.9 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.24 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "whoosh-court"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Whooshes\\epic-fast-whoosh-345469.mp3",
+        "sha256": "9E9FA204924B7E5E977A10800203B3EFDC57B7098644DFEE670ABE6C825A0052"
+      }
+    },
+    {
+      "id": "sfx-sf-whooshes-fast-whoosh.wav",
+      "kind": "sfx",
+      "name": "sf-whooshes-fast-whoosh.wav",
+      "path": "assets/sound-effects/superforce/sf-whooshes-fast-whoosh.wav",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "superforce",
+        "whoosh",
+        "whoosh-long",
+        "licence-a-confirmer"
+      ],
+      "usage": "Souffle plus ample : retour à la facecam, sortie d'une scène plein écran.",
+      "constraints": [
+        "joué 1.5 s au plus",
+        "gain catalogue +10.8 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.78 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "whoosh-long"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Whooshes\\Fast Whoosh.wav",
+        "sha256": "4077FE5E9818D79394C704968DE55A1F5C05E8E69B16DBC575F06FC15564EEDB"
+      }
+    },
+    {
+      "id": "sfx-sf-whooshes-high-and-fast-whoosh.wav",
+      "kind": "sfx",
+      "name": "sf-whooshes-high-and-fast-whoosh.wav",
+      "path": "assets/sound-effects/superforce/sf-whooshes-high-and-fast-whoosh.wav",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "superforce",
+        "whoosh",
+        "whoosh-long",
+        "licence-a-confirmer"
+      ],
+      "usage": "Souffle plus ample : retour à la facecam, sortie d'une scène plein écran.",
+      "constraints": [
+        "joué 1.4 s au plus",
+        "gain catalogue -1.8 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.5 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "whoosh-long"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Whooshes\\High And Fast Whoosh.wav",
+        "sha256": "B9F531720C530044CC49944544867DE47C1620EB3FC231090FA9928591474855"
+      }
+    },
+    {
+      "id": "sfx-sf-whooshes-high-and-fast-woosh.wav",
+      "kind": "sfx",
+      "name": "sf-whooshes-high-and-fast-woosh.wav",
+      "path": "assets/sound-effects/superforce/sf-whooshes-high-and-fast-woosh.wav",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "superforce",
+        "whoosh",
+        "whoosh-long",
+        "licence-a-confirmer"
+      ],
+      "usage": "Souffle plus ample : retour à la facecam, sortie d'une scène plein écran.",
+      "constraints": [
+        "joué 1.6 s au plus",
+        "gain catalogue +0 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.86 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "whoosh-long"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Whooshes\\High And Fast Woosh.wav",
+        "sha256": "EEEE9E9A55D230ED1802D49F3D702E503016D9A47A25B273C87077926E4EE79A"
+      }
+    },
+    {
+      "id": "sfx-sf-whooshes-long-whoosh.wav",
+      "kind": "sfx",
+      "name": "sf-whooshes-long-whoosh.wav",
+      "path": "assets/sound-effects/superforce/sf-whooshes-long-whoosh.wav",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "superforce",
+        "whoosh",
+        "whoosh-long",
+        "licence-a-confirmer"
+      ],
+      "usage": "Souffle plus ample : retour à la facecam, sortie d'une scène plein écran.",
+      "constraints": [
+        "joué 2 s au plus",
+        "gain catalogue +2.5 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.77 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "whoosh-long"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Whooshes\\Long Whoosh.wav",
+        "sha256": "DB4F3D03B94697DC0851151ABB93F9FB2F2E26E98A07D3DD8F076511ED8D5E4A"
+      }
+    },
+    {
+      "id": "sfx-sf-whooshes-simple-whoosh-2.wav",
+      "kind": "sfx",
+      "name": "sf-whooshes-simple-whoosh-2.wav",
+      "path": "assets/sound-effects/superforce/sf-whooshes-simple-whoosh-2.wav",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "superforce",
+        "whoosh",
+        "whoosh-long",
+        "licence-a-confirmer"
+      ],
+      "usage": "Souffle plus ample : retour à la facecam, sortie d'une scène plein écran.",
+      "constraints": [
+        "joué 1.6 s au plus",
+        "gain catalogue -1 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.55 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "whoosh-long"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Whooshes\\Simple Whoosh 2.wav",
+        "sha256": "121FED8451989DA05AC383650983EE077CE537D9B1824AC1624EBD86657ED4A2"
+      }
+    },
+    {
+      "id": "sfx-sf-whooshes-simple-whoosh.wav",
+      "kind": "sfx",
+      "name": "sf-whooshes-simple-whoosh.wav",
+      "path": "assets/sound-effects/superforce/sf-whooshes-simple-whoosh.wav",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "superforce",
+        "whoosh",
+        "whoosh-long",
+        "licence-a-confirmer"
+      ],
+      "usage": "Souffle plus ample : retour à la facecam, sortie d'une scène plein écran.",
+      "constraints": [
+        "joué 1.4 s au plus",
+        "gain catalogue +8.1 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.69 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "whoosh-long"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Whooshes\\Simple Whoosh.wav",
+        "sha256": "26C339BD1865078BC93F718304D8DB9EB3D590AB1EBFC4955115F516D143DF4E"
+      }
+    },
+    {
+      "id": "sfx-sf-whooshes-smooth-and-fast-whoosh.wav",
+      "kind": "sfx",
+      "name": "sf-whooshes-smooth-and-fast-whoosh.wav",
+      "path": "assets/sound-effects/superforce/sf-whooshes-smooth-and-fast-whoosh.wav",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "superforce",
+        "whoosh",
+        "whoosh-long",
+        "licence-a-confirmer"
+      ],
+      "usage": "Souffle plus ample : retour à la facecam, sortie d'une scène plein écran.",
+      "constraints": [
+        "joué 1.6 s au plus",
+        "gain catalogue -2.4 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.67 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "whoosh-long"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Whooshes\\Smooth And Fast Whoosh.wav",
+        "sha256": "CD08E7011CF2544409A30D5D72E25E4B17DA2F2154B2281A0533E70E46083B10"
+      }
+    },
+    {
+      "id": "sfx-sf-whooshes-smooth-like-a-butter-whoosh.wav",
+      "kind": "sfx",
+      "name": "sf-whooshes-smooth-like-a-butter-whoosh.wav",
+      "path": "assets/sound-effects/superforce/sf-whooshes-smooth-like-a-butter-whoosh.wav",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "superforce",
+        "whoosh",
+        "whoosh-long",
+        "licence-a-confirmer"
+      ],
+      "usage": "Souffle plus ample : retour à la facecam, sortie d'une scène plein écran.",
+      "constraints": [
+        "joué 1.8 s au plus",
+        "gain catalogue +1.1 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.75 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "whoosh-long"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Whooshes\\Smooth Like A Butter Whoosh.wav",
+        "sha256": "7DF71C70578A53F40445E7C436D0EBBA62F35D721C422D7F3CBE2769986DA4BD"
+      }
+    },
+    {
+      "id": "sfx-sf-whooshes-whoosh-deep-light-2.wav",
+      "kind": "sfx",
+      "name": "sf-whooshes-whoosh-deep-light-2.wav",
+      "path": "assets/sound-effects/superforce/sf-whooshes-whoosh-deep-light-2.wav",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "superforce",
+        "whoosh",
+        "whoosh-long",
+        "licence-a-confirmer"
+      ],
+      "usage": "Souffle plus ample : retour à la facecam, sortie d'une scène plein écran.",
+      "constraints": [
+        "joué 1.8 s au plus",
+        "gain catalogue -0.1 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.83 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "whoosh-long"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Whooshes\\Whoosh Deep Light 2.wav",
+        "sha256": "E7931E32687BF37EAC74038266BF05A512416339D311FCD22DAD9EB04FA2A5A4"
+      }
+    },
+    {
+      "id": "sfx-sf-whooshes-whoosh-deep-short.wav",
+      "kind": "sfx",
+      "name": "sf-whooshes-whoosh-deep-short.wav",
+      "path": "assets/sound-effects/superforce/sf-whooshes-whoosh-deep-short.wav",
+      "where": "depot",
+      "engine": "charge-par-le-moteur",
+      "tags": [
+        "superforce",
+        "whoosh",
+        "whoosh-long",
+        "licence-a-confirmer"
+      ],
+      "usage": "Souffle plus ample : retour à la facecam, sortie d'une scène plein écran.",
+      "constraints": [
+        "joué 1.4 s au plus",
+        "gain catalogue +0.8 dB (crête ramenée à -3 dBFS)",
+        "transitoire à 0.26 s",
+        "son non écouté : rôle déduit du nom et des mesures"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [
+        "whoosh-long"
+      ],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Whooshes\\Whoosh Deep Short.wav",
+        "sha256": "49032D04DF33694D5A8490352E93D24EA1282A802CBD67213EACF88CF80425E1"
+      }
+    },
+    {
+      "id": "sfx-ee-impacts-earnedits-creepy-impact.mp3",
+      "kind": "sfx",
+      "name": "ee-impacts-earnedits-creepy-impact.mp3",
+      "path": "assets/sound-effects/superforce/ee-impacts-earnedits-creepy-impact.mp3",
+      "where": "depot",
+      "engine": "reference",
+      "tags": [
+        "earnedits",
+        "impact",
+        "exclu-du-choix-automatique"
+      ],
+      "usage": "Son conservé dans la bibliothèque mais jamais choisi automatiquement ; usage manuel possible.",
+      "constraints": [
+        "exclu : ambiance « creepy » : hors direction artistique premium"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [],
+      "origin": {
+        "libraryPath": "04-assets-sons\\earnedits-mp3\\04 Impacts\\EarnEdits - Creepy Impact.mp3",
+        "sha256": "80BDC3B1DBBB32AD5CF5557F1757DC4A979D86ABEAA053A53A961214D1A739E4"
+      }
+    },
+    {
+      "id": "sfx-ee-impacts-earnedits-repeating-thud-bumps.mp3",
+      "kind": "sfx",
+      "name": "ee-impacts-earnedits-repeating-thud-bumps.mp3",
+      "path": "assets/sound-effects/superforce/ee-impacts-earnedits-repeating-thud-bumps.mp3",
+      "where": "depot",
+      "engine": "reference",
+      "tags": [
+        "earnedits",
+        "impact",
+        "exclu-du-choix-automatique"
+      ],
+      "usage": "Son conservé dans la bibliothèque mais jamais choisi automatiquement ; usage manuel possible.",
+      "constraints": [
+        "exclu : série de coups répétés : un seul accent est voulu, pas un rythme"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [],
+      "origin": {
+        "libraryPath": "04-assets-sons\\earnedits-mp3\\04 Impacts\\EarnEdits - Repeating Thud Bumps.mp3",
+        "sha256": "0BF43117E66CEC5FB9BF75505CE89670201FB383B291C5FE7D01948323118CE4"
+      }
+    },
+    {
+      "id": "sfx-ee-impacts-earnedits-repeating-thud-knocks.mp3",
+      "kind": "sfx",
+      "name": "ee-impacts-earnedits-repeating-thud-knocks.mp3",
+      "path": "assets/sound-effects/superforce/ee-impacts-earnedits-repeating-thud-knocks.mp3",
+      "where": "depot",
+      "engine": "reference",
+      "tags": [
+        "earnedits",
+        "impact",
+        "exclu-du-choix-automatique"
+      ],
+      "usage": "Son conservé dans la bibliothèque mais jamais choisi automatiquement ; usage manuel possible.",
+      "constraints": [
+        "exclu : série de coups répétés : un seul accent est voulu, pas un rythme"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [],
+      "origin": {
+        "libraryPath": "04-assets-sons\\earnedits-mp3\\04 Impacts\\EarnEdits - Repeating Thud Knocks.mp3",
+        "sha256": "122AEAADC808A951FA7C9874EF887C2074946187BFC848DA7CD2D7A3BEEA7419"
+      }
+    },
+    {
+      "id": "sfx-ee-risers-earnedits-spiritual-riser-02.mp3",
+      "kind": "sfx",
+      "name": "ee-risers-earnedits-spiritual-riser-02.mp3",
+      "path": "assets/sound-effects/superforce/ee-risers-earnedits-spiritual-riser-02.mp3",
+      "where": "depot",
+      "engine": "reference",
+      "tags": [
+        "earnedits",
+        "riser",
+        "exclu-du-choix-automatique"
+      ],
+      "usage": "Son conservé dans la bibliothèque mais jamais choisi automatiquement ; usage manuel possible.",
+      "constraints": [
+        "exclu : montée de 6 s au pic à 5,5 s : trop longue pour la carte de fin"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [],
+      "origin": {
+        "libraryPath": "04-assets-sons\\earnedits-mp3\\09 Risers\\EarnEdits - Spiritual Riser 02.mp3",
+        "sha256": "7A8711F92BA3BB1F3734C46B6D9DF7E1DAA74EEBE45974EA82ED8D458E15D69C"
+      }
+    },
+    {
+      "id": "sfx-ee-risers-earnedits-whoosh-riser-02.mp3",
+      "kind": "sfx",
+      "name": "ee-risers-earnedits-whoosh-riser-02.mp3",
+      "path": "assets/sound-effects/superforce/ee-risers-earnedits-whoosh-riser-02.mp3",
+      "where": "depot",
+      "engine": "reference",
+      "tags": [
+        "earnedits",
+        "riser",
+        "exclu-du-choix-automatique"
+      ],
+      "usage": "Son conservé dans la bibliothèque mais jamais choisi automatiquement ; usage manuel possible.",
+      "constraints": [
+        "exclu : montée de 5,8 s, crête −14 dB : double emploi"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [],
+      "origin": {
+        "libraryPath": "04-assets-sons\\earnedits-mp3\\09 Risers\\EarnEdits - Whoosh Riser 02.mp3",
+        "sha256": "B7062DD7BDD17D6C6EF3DF03A4EBAAF2D6F9DEC11B6BA56A9B197D5650C1DEF6"
+      }
+    },
+    {
+      "id": "sfx-ee-whooshes-earnedits-human-whoosh.mp3",
+      "kind": "sfx",
+      "name": "ee-whooshes-earnedits-human-whoosh.mp3",
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-human-whoosh.mp3",
+      "where": "depot",
+      "engine": "reference",
+      "tags": [
+        "earnedits",
+        "whoosh",
+        "exclu-du-choix-automatique"
+      ],
+      "usage": "Son conservé dans la bibliothèque mais jamais choisi automatiquement ; usage manuel possible.",
+      "constraints": [
+        "exclu : crête −21 dB, double emploi avec le swoosh retenu"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [],
+      "origin": {
+        "libraryPath": "04-assets-sons\\earnedits-mp3\\10 Whooshes\\EarnEdits - Human Whoosh.mp3",
+        "sha256": "14379645B8AC0CE71A45CCE647A8169540C87359C4CD98499D079173E10AA1F9"
+      }
+    },
+    {
+      "id": "sfx-ee-whooshes-earnedits-jet-takeoff.mp3",
+      "kind": "sfx",
+      "name": "ee-whooshes-earnedits-jet-takeoff.mp3",
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-jet-takeoff.mp3",
+      "where": "depot",
+      "engine": "reference",
+      "tags": [
+        "earnedits",
+        "whoosh",
+        "exclu-du-choix-automatique"
+      ],
+      "usage": "Son conservé dans la bibliothèque mais jamais choisi automatiquement ; usage manuel possible.",
+      "constraints": [
+        "exclu : décollage de jet : hors sujet"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [],
+      "origin": {
+        "libraryPath": "04-assets-sons\\earnedits-mp3\\10 Whooshes\\EarnEdits - Jet Takeoff.mp3",
+        "sha256": "36723043D01131404C56E26B5F67A3391538BB2C5AD9719EB79EA88901E32CD6"
+      }
+    },
+    {
+      "id": "sfx-ee-whooshes-earnedits-metal-string-rise.mp3",
+      "kind": "sfx",
+      "name": "ee-whooshes-earnedits-metal-string-rise.mp3",
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-metal-string-rise.mp3",
+      "where": "depot",
+      "engine": "reference",
+      "tags": [
+        "earnedits",
+        "whoosh",
+        "exclu-du-choix-automatique"
+      ],
+      "usage": "Son conservé dans la bibliothèque mais jamais choisi automatiquement ; usage manuel possible.",
+      "constraints": [
+        "exclu : corde métallique (4,8 s) : double emploi avec les risers retenus"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [],
+      "origin": {
+        "libraryPath": "04-assets-sons\\earnedits-mp3\\10 Whooshes\\EarnEdits - Metal String Rise.mp3",
+        "sha256": "C0CC358F8ED19CA4C3DFCF5DA24BAB041351EB1205F93E556B4AFA949BF910B8"
+      }
+    },
+    {
+      "id": "sfx-ee-whooshes-earnedits-ultra-fast-whistle.mp3",
+      "kind": "sfx",
+      "name": "ee-whooshes-earnedits-ultra-fast-whistle.mp3",
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-ultra-fast-whistle.mp3",
+      "where": "depot",
+      "engine": "reference",
+      "tags": [
+        "earnedits",
+        "whoosh",
+        "exclu-du-choix-automatique"
+      ],
+      "usage": "Son conservé dans la bibliothèque mais jamais choisi automatiquement ; usage manuel possible.",
+      "constraints": [
+        "exclu : sifflement très court : effet cartoon, hors direction artistique"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [],
+      "origin": {
+        "libraryPath": "04-assets-sons\\earnedits-mp3\\10 Whooshes\\EarnEdits - Ultra Fast Whistle.mp3",
+        "sha256": "AAB8042298754A9020C98AB801E11036EEC9FB7C2D8573A389BC22F6D42850A2"
+      }
+    },
+    {
+      "id": "sfx-ee-whooshes-earnedits-whoosh-03.mp3",
+      "kind": "sfx",
+      "name": "ee-whooshes-earnedits-whoosh-03.mp3",
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-whoosh-03.mp3",
+      "where": "depot",
+      "engine": "reference",
+      "tags": [
+        "earnedits",
+        "whoosh",
+        "exclu-du-choix-automatique"
+      ],
+      "usage": "Son conservé dans la bibliothèque mais jamais choisi automatiquement ; usage manuel possible.",
+      "constraints": [
+        "exclu : crête −25 dB et très bruité : remonté de +22 dB il ferait du souffle"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [],
+      "origin": {
+        "libraryPath": "04-assets-sons\\earnedits-mp3\\10 Whooshes\\EarnEdits - Whoosh 03.mp3",
+        "sha256": "E1E318F2720FAE35C0B643DC574076C0ABBFA636606935229C064C7F20185206"
+      }
+    },
+    {
+      "id": "sfx-sf-camera-shutters-camera-shutter.wav",
+      "kind": "sfx",
+      "name": "sf-camera-shutters-camera-shutter.wav",
+      "path": "assets/sound-effects/superforce/sf-camera-shutters-camera-shutter.wav",
+      "where": "depot",
+      "engine": "reference",
+      "tags": [
+        "superforce",
+        "shutter",
+        "exclu-du-choix-automatique"
+      ],
+      "usage": "Son conservé dans la bibliothèque mais jamais choisi automatiquement ; usage manuel possible.",
+      "constraints": [
+        "exclu : obturateur : réservé à un usage manuel (photo, capture), jamais automatique"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Camera Shutters\\Camera Shutter.wav",
+        "sha256": "0A38265F932837141D9FC6A1DA560A919139ED621D330418090D4DDF6CB8E824"
+      }
+    },
+    {
+      "id": "sfx-sf-camera-shutters-little-bit-hard-cammera-shutter.wav",
+      "kind": "sfx",
+      "name": "sf-camera-shutters-little-bit-hard-cammera-shutter.wav",
+      "path": "assets/sound-effects/superforce/sf-camera-shutters-little-bit-hard-cammera-shutter.wav",
+      "where": "depot",
+      "engine": "reference",
+      "tags": [
+        "superforce",
+        "shutter",
+        "exclu-du-choix-automatique"
+      ],
+      "usage": "Son conservé dans la bibliothèque mais jamais choisi automatiquement ; usage manuel possible.",
+      "constraints": [
+        "exclu : obturateur : usage manuel uniquement"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Camera Shutters\\Little Bit Hard Cammera Shutter.wav",
+        "sha256": "2CFB785EB275971C91C25E9775B1A6EA728BE16296FEEF821541C9DCD99CF77E"
+      }
+    },
+    {
+      "id": "sfx-sf-camera-shutters-smooth-cammera-shutter.wav",
+      "kind": "sfx",
+      "name": "sf-camera-shutters-smooth-cammera-shutter.wav",
+      "path": "assets/sound-effects/superforce/sf-camera-shutters-smooth-cammera-shutter.wav",
+      "where": "depot",
+      "engine": "reference",
+      "tags": [
+        "superforce",
+        "shutter",
+        "exclu-du-choix-automatique"
+      ],
+      "usage": "Son conservé dans la bibliothèque mais jamais choisi automatiquement ; usage manuel possible.",
+      "constraints": [
+        "exclu : obturateur : usage manuel uniquement"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Camera Shutters\\Smooth Cammera Shutter.wav",
+        "sha256": "53A94316B1DC1B55F6EE36BE8100D3F183391AF0BEAA4FE6705823F01C137E85"
+      }
+    },
+    {
+      "id": "sfx-sf-clicks-mouse-click-198485.wav",
+      "kind": "sfx",
+      "name": "sf-clicks-mouse-click-198485.wav",
+      "path": "assets/sound-effects/superforce/sf-clicks-mouse-click-198485.wav",
+      "where": "depot",
+      "engine": "reference",
+      "tags": [
+        "superforce",
+        "click",
+        "exclu-du-choix-automatique"
+      ],
+      "usage": "Son conservé dans la bibliothèque mais jamais choisi automatiquement ; usage manuel possible.",
+      "constraints": [
+        "exclu : fichier de 28,8 s : clics multiples, hors usage"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Clicks\\mouse-click-198485.wav",
+        "sha256": "D311C61EE7920781BA04DE0B1FDD1CC772FD713EB10661F5ED1D343DC8C98E11"
+      }
+    },
+    {
+      "id": "sfx-sf-data-collect-cinematic-data.wav",
+      "kind": "sfx",
+      "name": "sf-data-collect-cinematic-data.wav",
+      "path": "assets/sound-effects/superforce/sf-data-collect-cinematic-data.wav",
+      "where": "depot",
+      "engine": "reference",
+      "tags": [
+        "superforce",
+        "data",
+        "exclu-du-choix-automatique"
+      ],
+      "usage": "Son conservé dans la bibliothèque mais jamais choisi automatiquement ; usage manuel possible.",
+      "constraints": [
+        "exclu : crête −29 dB : trop faible"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Data Collect\\Cinematic data.wav",
+        "sha256": "0B11459EC9BEA672DC6814FCAD204050EB4DCB349BD83FDB34431C0A1F399C48"
+      }
+    },
+    {
+      "id": "sfx-sf-data-collect-data-collect.mp3",
+      "kind": "sfx",
+      "name": "sf-data-collect-data-collect.mp3",
+      "path": "assets/sound-effects/superforce/sf-data-collect-data-collect.mp3",
+      "where": "depot",
+      "engine": "reference",
+      "tags": [
+        "superforce",
+        "data",
+        "exclu-du-choix-automatique"
+      ],
+      "usage": "Son conservé dans la bibliothèque mais jamais choisi automatiquement ; usage manuel possible.",
+      "constraints": [
+        "exclu : deux fichiers portent ce nom normalisé : classement ambigu, à trier à l'écoute"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Data Collect\\Data Collect.mp3",
+        "sha256": "7DDC81FB2B2023C74C71F827759DF29D8A5FA778BE3790590C7048BCED832A3E"
+      }
+    },
+    {
+      "id": "sfx-sf-data-collect-data-collect.wav",
+      "kind": "sfx",
+      "name": "sf-data-collect-data-collect.wav",
+      "path": "assets/sound-effects/superforce/sf-data-collect-data-collect.wav",
+      "where": "depot",
+      "engine": "reference",
+      "tags": [
+        "superforce",
+        "data",
+        "exclu-du-choix-automatique"
+      ],
+      "usage": "Son conservé dans la bibliothèque mais jamais choisi automatiquement ; usage manuel possible.",
+      "constraints": [
+        "exclu : deux fichiers portent ce nom normalisé : classement ambigu, à trier à l'écoute"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Data Collect\\Data Collect.wav",
+        "sha256": "D6D0DD42375A7EC6CA9F9940C9C3660B236A3F469191C18D02006F559E85AACF"
+      }
+    },
+    {
+      "id": "sfx-sf-data-collect-ma-tuttkile-stopwatch-3.wav",
+      "kind": "sfx",
+      "name": "sf-data-collect-ma-tuttkile-stopwatch-3.wav",
+      "path": "assets/sound-effects/superforce/sf-data-collect-ma-tuttkile-stopwatch-3.wav",
+      "where": "depot",
+      "engine": "reference",
+      "tags": [
+        "superforce",
+        "data",
+        "exclu-du-choix-automatique"
+      ],
+      "usage": "Son conservé dans la bibliothèque mais jamais choisi automatiquement ; usage manuel possible.",
+      "constraints": [
+        "exclu : chronomètre de 5,6 s : hors usage"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Data Collect\\MA_Tuttkile_Stopwatch_3.wav",
+        "sha256": "56AF947BCDAB26993AC90B89E7F699BA974228391473B31BA2B462A320FC2AB8"
+      }
+    },
+    {
+      "id": "sfx-sf-gear-fast-gear-2.mp3",
+      "kind": "sfx",
+      "name": "sf-gear-fast-gear-2.mp3",
+      "path": "assets/sound-effects/superforce/sf-gear-fast-gear-2.mp3",
+      "where": "depot",
+      "engine": "reference",
+      "tags": [
+        "superforce",
+        "gear",
+        "exclu-du-choix-automatique"
+      ],
+      "usage": "Son conservé dans la bibliothèque mais jamais choisi automatiquement ; usage manuel possible.",
+      "constraints": [
+        "exclu : engrenage en accélération de 2,2 s : double emploi"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Gear\\Fast Gear 2.mp3",
+        "sha256": "AB228E979755255C702522DA202D72256D461430466C36768147F5A4F22B895B"
+      }
+    },
+    {
+      "id": "sfx-sf-gear-fast-gear.wav",
+      "kind": "sfx",
+      "name": "sf-gear-fast-gear.wav",
+      "path": "assets/sound-effects/superforce/sf-gear-fast-gear.wav",
+      "where": "depot",
+      "engine": "reference",
+      "tags": [
+        "superforce",
+        "gear",
+        "exclu-du-choix-automatique"
+      ],
+      "usage": "Son conservé dans la bibliothèque mais jamais choisi automatiquement ; usage manuel possible.",
+      "constraints": [
+        "exclu : engrenage en accélération de 2,9 s : double emploi"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Gear\\Fast Gear.wav",
+        "sha256": "8A8B8EFA756FE91047EAB61E513E73EFFA2E3CFC38196F05D14A2E1BC72464F2"
+      }
+    },
+    {
+      "id": "sfx-sf-gear-soft-gear-1.wav",
+      "kind": "sfx",
+      "name": "sf-gear-soft-gear-1.wav",
+      "path": "assets/sound-effects/superforce/sf-gear-soft-gear-1.wav",
+      "where": "depot",
+      "engine": "reference",
+      "tags": [
+        "superforce",
+        "gear",
+        "exclu-du-choix-automatique"
+      ],
+      "usage": "Son conservé dans la bibliothèque mais jamais choisi automatiquement ; usage manuel possible.",
+      "constraints": [
+        "exclu : crête −18 dB : trop faible"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Gear\\Soft Gear 1.wav",
+        "sha256": "678A95776F950A6285871779B5F70D070EF5A815507A4F53B7A54270189309A9"
+      }
+    },
+    {
+      "id": "sfx-sf-gear-soft-gear-2.wav",
+      "kind": "sfx",
+      "name": "sf-gear-soft-gear-2.wav",
+      "path": "assets/sound-effects/superforce/sf-gear-soft-gear-2.wav",
+      "where": "depot",
+      "engine": "reference",
+      "tags": [
+        "superforce",
+        "gear",
+        "exclu-du-choix-automatique"
+      ],
+      "usage": "Son conservé dans la bibliothèque mais jamais choisi automatiquement ; usage manuel possible.",
+      "constraints": [
+        "exclu : crête −14 dB, 2,2 s : double emploi"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Gear\\Soft Gear 2.wav",
+        "sha256": "1E14B615AFD6F5A343096635CEE754575C393E9672A580F2624D0BB14CA9FB51"
+      }
+    },
+    {
+      "id": "sfx-sf-pop-normal-pop.wav",
+      "kind": "sfx",
+      "name": "sf-pop-normal-pop.wav",
+      "path": "assets/sound-effects/superforce/sf-pop-normal-pop.wav",
+      "where": "depot",
+      "engine": "reference",
+      "tags": [
+        "superforce",
+        "pop",
+        "exclu-du-choix-automatique"
+      ],
+      "usage": "Son conservé dans la bibliothèque mais jamais choisi automatiquement ; usage manuel possible.",
+      "constraints": [
+        "exclu : attaque lente (0,8 s) : pas un pop"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Pop\\Normal Pop.wav",
+        "sha256": "930C6F2204B7E616E38F849955F719881FBA8238C058E793895ECF5E1A9A1044"
+      }
+    },
+    {
+      "id": "sfx-sf-pop-premium-and-smooth-pop.wav",
+      "kind": "sfx",
+      "name": "sf-pop-premium-and-smooth-pop.wav",
+      "path": "assets/sound-effects/superforce/sf-pop-premium-and-smooth-pop.wav",
+      "where": "depot",
+      "engine": "reference",
+      "tags": [
+        "superforce",
+        "pop",
+        "exclu-du-choix-automatique"
+      ],
+      "usage": "Son conservé dans la bibliothèque mais jamais choisi automatiquement ; usage manuel possible.",
+      "constraints": [
+        "exclu : pic à 3 s sur 4 s : pas un pop"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Pop\\Premium And Smooth Pop.wav",
+        "sha256": "B63F0224F1980CA8F28BF5DA33E2F563DE1044366BEB7EB1AA0EEE5F75739DC7"
+      }
+    },
+    {
+      "id": "sfx-sf-risers-premium-riser.wav",
+      "kind": "sfx",
+      "name": "sf-risers-premium-riser.wav",
+      "path": "assets/sound-effects/superforce/sf-risers-premium-riser.wav",
+      "where": "depot",
+      "engine": "reference",
+      "tags": [
+        "superforce",
+        "riser",
+        "exclu-du-choix-automatique"
+      ],
+      "usage": "Son conservé dans la bibliothèque mais jamais choisi automatiquement ; usage manuel possible.",
+      "constraints": [
+        "exclu : pic immédiat (2 % de la durée) : ce n'est pas une montée"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Risers\\Premium Riser.wav",
+        "sha256": "90D1E0A6F3CE8FABB8E3628D4599548BCCD9BCB770B084BFA464E94398830357"
+      }
+    },
+    {
+      "id": "sfx-sf-risers-rjd-riser.wav",
+      "kind": "sfx",
+      "name": "sf-risers-rjd-riser.wav",
+      "path": "assets/sound-effects/superforce/sf-risers-rjd-riser.wav",
+      "where": "depot",
+      "engine": "reference",
+      "tags": [
+        "superforce",
+        "riser",
+        "exclu-du-choix-automatique"
+      ],
+      "usage": "Son conservé dans la bibliothèque mais jamais choisi automatiquement ; usage manuel possible.",
+      "constraints": [
+        "exclu : montée de 1 s au pic précoce : double emploi"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Risers\\RJD Riser.wav",
+        "sha256": "5C1E78F8639D51A10BD6C5AA23F6308344D8C78312341FC672183B7C0A0E26DC"
+      }
+    },
+    {
+      "id": "sfx-sf-whooshes-cinematic-long-whoosh.wav",
+      "kind": "sfx",
+      "name": "sf-whooshes-cinematic-long-whoosh.wav",
+      "path": "assets/sound-effects/superforce/sf-whooshes-cinematic-long-whoosh.wav",
+      "where": "depot",
+      "engine": "reference",
+      "tags": [
+        "superforce",
+        "whoosh",
+        "exclu-du-choix-automatique"
+      ],
+      "usage": "Son conservé dans la bibliothèque mais jamais choisi automatiquement ; usage manuel possible.",
+      "constraints": [
+        "exclu : 12 s : trop long, hors usage court"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Aucun texte de licence dans le pack ; page officielle non lue. Usage commercial à confirmer avant publication client."
+      },
+      "roles": [],
+      "origin": {
+        "libraryPath": "04-assets-sons\\superforce-wav\\Whooshes\\Cinematic Long Whoosh.wav",
+        "sha256": "F4C158F4128C6C1A6BD2A197797333764822CBD0FC4F5530842EA08E548534F2"
+      }
+    },
+    {
+      "id": "style-art-deco",
+      "kind": "style-motion",
+      "name": "motion-art-deco",
+      "path": "02-styles-motion/A-indispensables/motion-art-deco",
+      "where": "bibliotheque",
+      "engine": "reference",
+      "tags": [
+        "motion-design",
+        "luxe",
+        "or",
+        "titre",
+        "ornement"
+      ],
+      "usage": "Révélation de titre or sur noir : cadre, arches, rayons ; proche de l'identité bleu nuit + jaune.",
+      "constraints": [
+        "modèle HTML + render.py (Playwright) : NON chargé par Remotion ; à porter en composition Remotion pour servir au rendu",
+        "fond noir #0b0a08 par défaut : à remplacer par le bleu nuit #0A1F44 et l'or #E8C547"
+      ],
+      "licence": {
+        "status": "licence-mono-utilisateur",
+        "note": "Motion Video Director : usage privé, livrables clients autorisés ; partage, publication, revente et dépôt public interdits."
+      }
+    },
+    {
+      "id": "style-kinetic-type",
+      "kind": "style-motion",
+      "name": "motion-kinetic-type",
+      "path": "02-styles-motion/A-indispensables/motion-kinetic-type",
+      "where": "bibliotheque",
+      "engine": "reference",
+      "tags": [
+        "motion-design",
+        "typographie",
+        "mots-cles",
+        "rythme"
+      ],
+      "usage": "Typographie cinétique pour mots-clés et phrases fortes.",
+      "constraints": [
+        "modèle HTML + render.py (Playwright) : NON chargé par Remotion ; à porter en composition Remotion pour servir au rendu",
+        "vérifier les polices : celles du dépôt sont prioritaires"
+      ],
+      "licence": {
+        "status": "licence-mono-utilisateur",
+        "note": "Motion Video Director : usage privé, livrables clients autorisés ; partage, publication, revente et dépôt public interdits."
+      }
+    },
+    {
+      "id": "style-split-flap",
+      "kind": "style-motion",
+      "name": "motion-split-flap",
+      "path": "02-styles-motion/A-indispensables/motion-split-flap",
+      "where": "bibliotheque",
+      "engine": "reference",
+      "tags": [
+        "motion-design",
+        "chiffres",
+        "compteur",
+        "tableau"
+      ],
+      "usage": "Compteur à palettes pour un chiffre-clé ou une date.",
+      "constraints": [
+        "modèle HTML + render.py (Playwright) : NON chargé par Remotion ; à porter en composition Remotion pour servir au rendu",
+        "à ne jamais utiliser pour du texte long"
+      ],
+      "licence": {
+        "status": "licence-mono-utilisateur",
+        "note": "Motion Video Director : usage privé, livrables clients autorisés ; partage, publication, revente et dépôt public interdits."
+      }
+    },
+    {
+      "id": "style-gradient-mesh",
+      "kind": "style-motion",
+      "name": "motion-gradient-mesh",
+      "path": "02-styles-motion/A-indispensables/motion-gradient-mesh",
+      "where": "bibliotheque",
+      "engine": "reference",
+      "tags": [
+        "motion-design",
+        "fond",
+        "degrade",
+        "arriere-plan"
+      ],
+      "usage": "Fond dégradé animé derrière une scène ou un titre.",
+      "constraints": [
+        "modèle HTML + render.py (Playwright) : NON chargé par Remotion ; à porter en composition Remotion pour servir au rendu",
+        "palette à forcer sur bleu nuit / jaune"
+      ],
+      "licence": {
+        "status": "licence-mono-utilisateur",
+        "note": "Motion Video Director : usage privé, livrables clients autorisés ; partage, publication, revente et dépôt public interdits."
+      }
+    },
+    {
+      "id": "style-particles",
+      "kind": "style-motion",
+      "name": "motion-particles",
+      "path": "02-styles-motion/A-indispensables/motion-particles",
+      "where": "bibliotheque",
+      "engine": "reference",
+      "tags": [
+        "motion-design",
+        "fond",
+        "ambiance",
+        "arriere-plan"
+      ],
+      "usage": "Particules d'ambiance légères derrière un titre.",
+      "constraints": [
+        "modèle HTML + render.py (Playwright) : NON chargé par Remotion ; à porter en composition Remotion pour servir au rendu",
+        "à garder discret : ne doit pas concurrencer le texte"
+      ],
+      "licence": {
+        "status": "licence-mono-utilisateur",
+        "note": "Motion Video Director : usage privé, livrables clients autorisés ; partage, publication, revente et dépôt public interdits."
+      }
+    },
+    {
+      "id": "style-glassmorphism",
+      "kind": "style-motion",
+      "name": "motion-glassmorphism",
+      "path": "02-styles-motion/A-indispensables/motion-glassmorphism",
+      "where": "bibliotheque",
+      "engine": "reference",
+      "tags": [
+        "motion-design",
+        "carte",
+        "interface",
+        "flou"
+      ],
+      "usage": "Cartes translucides pour interfaces, chiffres, citations.",
+      "constraints": [
+        "modèle HTML + render.py (Playwright) : NON chargé par Remotion ; à porter en composition Remotion pour servir au rendu",
+        "lisibilité du texte à vérifier sur fond clair"
+      ],
+      "licence": {
+        "status": "licence-mono-utilisateur",
+        "note": "Motion Video Director : usage privé, livrables clients autorisés ; partage, publication, revente et dépôt public interdits."
+      }
+    },
+    {
+      "id": "style-blueprint",
+      "kind": "style-motion",
+      "name": "motion-blueprint",
+      "path": "02-styles-motion/B-utiles/motion-blueprint",
+      "where": "bibliotheque",
+      "engine": "reference",
+      "tags": [
+        "motion-design",
+        "technique",
+        "schema"
+      ],
+      "usage": "Style plan technique pour explications méthodiques.",
+      "constraints": [
+        "modèle HTML + render.py (Playwright) : NON chargé par Remotion ; à porter en composition Remotion pour servir au rendu",
+        "identité à adapter"
+      ],
+      "licence": {
+        "status": "licence-mono-utilisateur",
+        "note": "Motion Video Director : usage privé, livrables clients autorisés ; partage, publication, revente et dépôt public interdits."
+      }
+    },
+    {
+      "id": "style-isometric",
+      "kind": "style-motion",
+      "name": "motion-isometric",
+      "path": "02-styles-motion/B-utiles/motion-isometric",
+      "where": "bibliotheque",
+      "engine": "reference",
+      "tags": [
+        "motion-design",
+        "schema",
+        "3d",
+        "produit"
+      ],
+      "usage": "Illustrations isométriques pour process ou architecture.",
+      "constraints": [
+        "modèle HTML + render.py (Playwright) : NON chargé par Remotion ; à porter en composition Remotion pour servir au rendu",
+        "identité à adapter"
+      ],
+      "licence": {
+        "status": "licence-mono-utilisateur",
+        "note": "Motion Video Director : usage privé, livrables clients autorisés ; partage, publication, revente et dépôt public interdits."
+      }
+    },
+    {
+      "id": "style-wireframe-3d",
+      "kind": "style-motion",
+      "name": "motion-wireframe-3d",
+      "path": "02-styles-motion/B-utiles/motion-wireframe-3d",
+      "where": "bibliotheque",
+      "engine": "reference",
+      "tags": [
+        "motion-design",
+        "3d",
+        "tech"
+      ],
+      "usage": "Maillage 3D filaire pour sujets technologiques.",
+      "constraints": [
+        "modèle HTML + render.py (Playwright) : NON chargé par Remotion ; à porter en composition Remotion pour servir au rendu",
+        "identité à adapter"
+      ],
+      "licence": {
+        "status": "licence-mono-utilisateur",
+        "note": "Motion Video Director : usage privé, livrables clients autorisés ; partage, publication, revente et dépôt public interdits."
+      }
+    },
+    {
+      "id": "style-neon-glow",
+      "kind": "style-motion",
+      "name": "motion-neon-glow",
+      "path": "02-styles-motion/B-utiles/motion-neon-glow",
+      "where": "bibliotheque",
+      "engine": "reference",
+      "tags": [
+        "motion-design",
+        "neon",
+        "nuit"
+      ],
+      "usage": "Néon lumineux pour sujets nocturnes ou tech.",
+      "constraints": [
+        "modèle HTML + render.py (Playwright) : NON chargé par Remotion ; à porter en composition Remotion pour servir au rendu",
+        "éloigné de l'identité sobre : usage ponctuel"
+      ],
+      "licence": {
+        "status": "licence-mono-utilisateur",
+        "note": "Motion Video Director : usage privé, livrables clients autorisés ; partage, publication, revente et dépôt public interdits."
+      }
+    },
+    {
+      "id": "style-holographic",
+      "kind": "style-motion",
+      "name": "motion-holographic",
+      "path": "02-styles-motion/B-utiles/motion-holographic",
+      "where": "bibliotheque",
+      "engine": "reference",
+      "tags": [
+        "motion-design",
+        "tech",
+        "futur"
+      ],
+      "usage": "Reflets holographiques pour sujets innovation.",
+      "constraints": [
+        "modèle HTML + render.py (Playwright) : NON chargé par Remotion ; à porter en composition Remotion pour servir au rendu",
+        "éloigné de l'identité sobre : usage ponctuel"
+      ],
+      "licence": {
+        "status": "licence-mono-utilisateur",
+        "note": "Motion Video Director : usage privé, livrables clients autorisés ; partage, publication, revente et dépôt public interdits."
+      }
+    },
+    {
+      "id": "style-liquid-morph",
+      "kind": "style-motion",
+      "name": "motion-liquid-morph",
+      "path": "02-styles-motion/B-utiles/motion-liquid-morph",
+      "where": "bibliotheque",
+      "engine": "reference",
+      "tags": [
+        "motion-design",
+        "fond",
+        "organique"
+      ],
+      "usage": "Formes liquides qui se transforment.",
+      "constraints": [
+        "modèle HTML + render.py (Playwright) : NON chargé par Remotion ; à porter en composition Remotion pour servir au rendu",
+        "identité à adapter"
+      ],
+      "licence": {
+        "status": "licence-mono-utilisateur",
+        "note": "Motion Video Director : usage privé, livrables clients autorisés ; partage, publication, revente et dépôt public interdits."
+      }
+    },
+    {
+      "id": "style-halftone",
+      "kind": "style-motion",
+      "name": "motion-halftone",
+      "path": "02-styles-motion/B-utiles/motion-halftone",
+      "where": "bibliotheque",
+      "engine": "reference",
+      "tags": [
+        "motion-design",
+        "texture",
+        "editorial"
+      ],
+      "usage": "Trame de points pour un rendu éditorial.",
+      "constraints": [
+        "modèle HTML + render.py (Playwright) : NON chargé par Remotion ; à porter en composition Remotion pour servir au rendu",
+        "identité à adapter"
+      ],
+      "licence": {
+        "status": "licence-mono-utilisateur",
+        "note": "Motion Video Director : usage privé, livrables clients autorisés ; partage, publication, revente et dépôt public interdits."
+      }
+    },
+    {
+      "id": "style-bauhaus",
+      "kind": "style-motion",
+      "name": "motion-bauhaus",
+      "path": "02-styles-motion/B-utiles/motion-bauhaus",
+      "where": "bibliotheque",
+      "engine": "reference",
+      "tags": [
+        "motion-design",
+        "geometrie",
+        "editorial"
+      ],
+      "usage": "Compositions géométriques primaires.",
+      "constraints": [
+        "modèle HTML + render.py (Playwright) : NON chargé par Remotion ; à porter en composition Remotion pour servir au rendu",
+        "identité à adapter"
+      ],
+      "licence": {
+        "status": "licence-mono-utilisateur",
+        "note": "Motion Video Director : usage privé, livrables clients autorisés ; partage, publication, revente et dépôt public interdits."
+      }
+    },
+    {
+      "id": "style-neo-brutalism",
+      "kind": "style-motion",
+      "name": "motion-neo-brutalism",
+      "path": "02-styles-motion/B-utiles/motion-neo-brutalism",
+      "where": "bibliotheque",
+      "engine": "reference",
+      "tags": [
+        "motion-design",
+        "contraste",
+        "affiche"
+      ],
+      "usage": "Blocs contrastés, ombres dures.",
+      "constraints": [
+        "modèle HTML + render.py (Playwright) : NON chargé par Remotion ; à porter en composition Remotion pour servir au rendu",
+        "éloigné de l'identité premium : usage ponctuel"
+      ],
+      "licence": {
+        "status": "licence-mono-utilisateur",
+        "note": "Motion Video Director : usage privé, livrables clients autorisés ; partage, publication, revente et dépôt public interdits."
+      }
+    },
+    {
+      "id": "skill-motion-video-director",
+      "kind": "skill",
+      "name": "motion-video-director",
+      "path": "01-skills/motion-video-director",
+      "where": "bibliotheque",
+      "engine": "reference",
+      "tags": [
+        "skill",
+        "motion-design",
+        "methode"
+      ],
+      "usage": "Méthode de direction motion design (recettes, design visuel, sons) lue par Claude ; référence pour décider quand et comment animer.",
+      "constraints": [
+        "guide Claude : le moteur ne l'exécute pas",
+        "ses scripts de rendu dépendent de Playwright : non installé volontairement"
+      ],
+      "licence": {
+        "status": "licence-mono-utilisateur",
+        "note": "Motion Video Director : usage privé, livrables clients autorisés ; partage, publication, revente et dépôt public interdits."
+      }
+    },
+    {
+      "id": "guide-agents-ia",
+      "kind": "guide",
+      "name": "guides-agents-ia",
+      "path": "03-ressources-techniques/guides-agents-ia",
+      "where": "bibliotheque",
+      "engine": "reference",
+      "tags": [
+        "agents",
+        "prompts",
+        "checklist"
+      ],
+      "usage": "Trois checklists de prompts pour agents de code : utiles pour écrire des consignes, étrangères au montage.",
+      "constraints": [
+        "la bibliothèque de prompts n'expose que 2 exemples sur les 60 annoncés"
+      ],
+      "licence": {
+        "status": "non-confirmee",
+        "note": "Licence non précisée."
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-10-25T12:49:40.585Z",
+  "generatedAt": "2026-10-27T02:47:43.366Z",
   "targetPeakDb": -3,
   "entries": [
     {
@@ -21,6 +21,539 @@
       "fadeOutSec": null,
       "license": "inconnue",
       "note": "carillon (0,5 s) ; crête −42 dB, remonté au maximum (+26 dB) : reste faible ; licence inconnue"
+    },
+    {
+      "path": "assets/sound-effects/superforce/ee-accents-earnedits-brass-accent.mp3",
+      "name": "ee-accents-earnedits-brass-accent.mp3",
+      "roles": [
+        "revelation"
+      ],
+      "categories": [
+        "revelation",
+        "validation"
+      ],
+      "durationSec": 3.885,
+      "peakDb": -4.1,
+      "gainDb": 1.1,
+      "hitSec": 0.47,
+      "maxSec": 2.2,
+      "fadeOutSec": 0.8,
+      "license": "inconnue",
+      "note": "accent de cuivres (3,9 s), pic à 0,5 s, joué 2,2 s ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/ee-accents-earnedits-sci-fi-buzz.mp3",
+      "name": "ee-accents-earnedits-sci-fi-buzz.mp3",
+      "roles": [
+        "riser"
+      ],
+      "categories": [
+        "riser"
+      ],
+      "durationSec": 2.102,
+      "peakDb": -1.1,
+      "gainDb": -1.9,
+      "hitSec": 1.85,
+      "maxSec": null,
+      "fadeOutSec": 0.2,
+      "license": "inconnue",
+      "note": "bourdonnement sci-fi qui monte (2,1 s), pic à 1,85 s ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/ee-impacts-earnedits-dramatic-bass-hit.mp3",
+      "name": "ee-impacts-earnedits-dramatic-bass-hit.mp3",
+      "roles": [
+        "impact"
+      ],
+      "categories": [
+        "impact",
+        "hit"
+      ],
+      "durationSec": 3.378,
+      "peakDb": -7.3,
+      "gainDb": 4.3,
+      "hitSec": 0.34,
+      "maxSec": 1.4,
+      "fadeOutSec": 0.6,
+      "license": "inconnue",
+      "note": "impact de basse dramatique (3,4 s), pic à 0,3 s, joué 1,4 s ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/ee-impacts-earnedits-firework-impact.mp3",
+      "name": "ee-impacts-earnedits-firework-impact.mp3",
+      "roles": [
+        "impact"
+      ],
+      "categories": [
+        "impact",
+        "hit"
+      ],
+      "durationSec": 2.152,
+      "peakDb": -6.2,
+      "gainDb": 3.2,
+      "hitSec": 0.19,
+      "maxSec": 1.2,
+      "fadeOutSec": 0.5,
+      "license": "inconnue",
+      "note": "impact « feu d'artifice » (2,15 s), pic à 0,2 s ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/ee-impacts-earnedits-low-bomb-impact.mp3",
+      "name": "ee-impacts-earnedits-low-bomb-impact.mp3",
+      "roles": [
+        "impact"
+      ],
+      "categories": [
+        "impact",
+        "hit"
+      ],
+      "durationSec": 3.444,
+      "peakDb": -6.3,
+      "gainDb": 3.3,
+      "hitSec": 0.45,
+      "maxSec": 1.5,
+      "fadeOutSec": 0.6,
+      "license": "inconnue",
+      "note": "impact grave de type bombe (3,4 s), pic à 0,45 s ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/ee-impacts-earnedits-low-hit-01.mp3",
+      "name": "ee-impacts-earnedits-low-hit-01.mp3",
+      "roles": [
+        "impact"
+      ],
+      "categories": [
+        "impact",
+        "hit"
+      ],
+      "durationSec": 12.385,
+      "peakDb": -3.4,
+      "gainDb": 0.4,
+      "hitSec": 0.37,
+      "maxSec": 1.5,
+      "fadeOutSec": 0.6,
+      "license": "inconnue",
+      "note": "coup grave (12 s dont queue) : seule la première seconde et demie est jouée ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/ee-impacts-earnedits-low-hit-02.mp3",
+      "name": "ee-impacts-earnedits-low-hit-02.mp3",
+      "roles": [
+        "impact"
+      ],
+      "categories": [
+        "impact",
+        "hit"
+      ],
+      "durationSec": 5.208,
+      "peakDb": -2.5,
+      "gainDb": -0.5,
+      "hitSec": 0.05,
+      "maxSec": 1.4,
+      "fadeOutSec": 0.6,
+      "license": "inconnue",
+      "note": "coup grave (5,2 s), pic immédiat ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/ee-risers-earnedits-cymbal-riser.mp3",
+      "name": "ee-risers-earnedits-cymbal-riser.mp3",
+      "roles": [
+        "riser"
+      ],
+      "categories": [
+        "riser"
+      ],
+      "durationSec": 2.968,
+      "peakDb": -10.9,
+      "gainDb": 7.9,
+      "hitSec": 2.76,
+      "maxSec": null,
+      "fadeOutSec": 0.3,
+      "license": "inconnue",
+      "note": "montée de cymbale (3 s), pic en fin ; crête −11 dB remontée ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/ee-risers-earnedits-spiritual-riser-01.mp3",
+      "name": "ee-risers-earnedits-spiritual-riser-01.mp3",
+      "roles": [
+        "riser"
+      ],
+      "categories": [
+        "riser"
+      ],
+      "durationSec": 2.987,
+      "peakDb": -3.2,
+      "gainDb": 0.2,
+      "hitSec": 2.87,
+      "maxSec": null,
+      "fadeOutSec": 0.3,
+      "license": "inconnue",
+      "note": "montée « spirituelle » (3 s), pic en fin ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/ee-risers-earnedits-whoosh-riser-01.mp3",
+      "name": "ee-risers-earnedits-whoosh-riser-01.mp3",
+      "roles": [
+        "riser"
+      ],
+      "categories": [
+        "riser"
+      ],
+      "durationSec": 4.088,
+      "peakDb": -15.6,
+      "gainDb": 12.6,
+      "hitSec": 2.41,
+      "maxSec": null,
+      "fadeOutSec": 0.3,
+      "license": "inconnue",
+      "note": "whoosh qui monte (4,1 s), pic à 2,4 s ; crête −16 dB remontée ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-cinematic-whoosh-hit.mp3",
+      "name": "ee-whooshes-earnedits-cinematic-whoosh-hit.mp3",
+      "roles": [
+        "revelation"
+      ],
+      "categories": [
+        "revelation",
+        "validation"
+      ],
+      "durationSec": 6.601,
+      "peakDb": -0.5,
+      "gainDb": -2.5,
+      "hitSec": 1.12,
+      "maxSec": 2.2,
+      "fadeOutSec": 0.8,
+      "license": "inconnue",
+      "note": "souffle qui culmine en coup à 1,1 s (6,6 s) : réservé à la révélation (en accent, il tombait 1,1 s trop tard près du début de la vidéo, constaté sur le rendu test VIDEO 17), joué 2,2 s ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-designed-medium-whoosh-01.mp3",
+      "name": "ee-whooshes-earnedits-designed-medium-whoosh-01.mp3",
+      "roles": [
+        "whoosh-long"
+      ],
+      "categories": [
+        "whoosh"
+      ],
+      "durationSec": 1.558,
+      "peakDb": -1.5,
+      "gainDb": -1.5,
+      "hitSec": 0.69,
+      "maxSec": 1.5,
+      "fadeOutSec": 0.4,
+      "license": "inconnue",
+      "note": "whoosh dessiné moyen (1,6 s) ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-designed-medium-whoosh-02.mp3",
+      "name": "ee-whooshes-earnedits-designed-medium-whoosh-02.mp3",
+      "roles": [
+        "whoosh-long"
+      ],
+      "categories": [
+        "whoosh"
+      ],
+      "durationSec": 2.504,
+      "peakDb": -3.6,
+      "gainDb": 0.6,
+      "hitSec": 0.85,
+      "maxSec": 1.6,
+      "fadeOutSec": 0.5,
+      "license": "inconnue",
+      "note": "whoosh dessiné moyen (2,5 s), joué 1,6 s ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-fast-small-whoosh-01.mp3",
+      "name": "ee-whooshes-earnedits-fast-small-whoosh-01.mp3",
+      "roles": [
+        "whoosh-court"
+      ],
+      "categories": [
+        "transition",
+        "whoosh"
+      ],
+      "durationSec": 1.002,
+      "peakDb": -3.8,
+      "gainDb": 0.8,
+      "hitSec": 0.46,
+      "maxSec": null,
+      "fadeOutSec": null,
+      "license": "inconnue",
+      "note": "petit whoosh rapide (1,0 s), crête −4 dB ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-fast-small-whoosh-02.mp3",
+      "name": "ee-whooshes-earnedits-fast-small-whoosh-02.mp3",
+      "roles": [
+        "whoosh-court"
+      ],
+      "categories": [
+        "transition",
+        "whoosh"
+      ],
+      "durationSec": 0.984,
+      "peakDb": -2.8,
+      "gainDb": -0.2,
+      "hitSec": 0.46,
+      "maxSec": null,
+      "fadeOutSec": null,
+      "license": "inconnue",
+      "note": "petit whoosh rapide (1,0 s) ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-fast-small-whoosh-03.mp3",
+      "name": "ee-whooshes-earnedits-fast-small-whoosh-03.mp3",
+      "roles": [
+        "whoosh-court"
+      ],
+      "categories": [
+        "transition",
+        "whoosh"
+      ],
+      "durationSec": 1.113,
+      "peakDb": -2.4,
+      "gainDb": -0.6,
+      "hitSec": 0.52,
+      "maxSec": null,
+      "fadeOutSec": null,
+      "license": "inconnue",
+      "note": "petit whoosh rapide (1,1 s) ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-human-swoosh-long.mp3",
+      "name": "ee-whooshes-earnedits-human-swoosh-long.mp3",
+      "roles": [
+        "zoom"
+      ],
+      "categories": [
+        "swoosh"
+      ],
+      "durationSec": 2.292,
+      "peakDb": -18.6,
+      "gainDb": 15.6,
+      "hitSec": 0.64,
+      "maxSec": 1.2,
+      "fadeOutSec": 0.4,
+      "license": "inconnue",
+      "note": "swoosh (2,3 s, crête −19 dB remontée), joué 1,2 s ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-large-whoosh-01.mp3",
+      "name": "ee-whooshes-earnedits-large-whoosh-01.mp3",
+      "roles": [
+        "whoosh-long"
+      ],
+      "categories": [
+        "whoosh"
+      ],
+      "durationSec": 2.478,
+      "peakDb": -2.7,
+      "gainDb": -0.3,
+      "hitSec": 1.14,
+      "maxSec": 1.8,
+      "fadeOutSec": 0.6,
+      "license": "inconnue",
+      "note": "grand whoosh (2,5 s), joué 1,8 s ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-large-whoosh-02.mp3",
+      "name": "ee-whooshes-earnedits-large-whoosh-02.mp3",
+      "roles": [
+        "whoosh-long"
+      ],
+      "categories": [
+        "whoosh"
+      ],
+      "durationSec": 1.58,
+      "peakDb": -1.2,
+      "gainDb": -1.8,
+      "hitSec": 0.82,
+      "maxSec": 1.5,
+      "fadeOutSec": 0.4,
+      "license": "inconnue",
+      "note": "grand whoosh (1,6 s) ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-large-whoosh-03.mp3",
+      "name": "ee-whooshes-earnedits-large-whoosh-03.mp3",
+      "roles": [
+        "whoosh-long"
+      ],
+      "categories": [
+        "whoosh"
+      ],
+      "durationSec": 2.697,
+      "peakDb": -1.1,
+      "gainDb": -1.9,
+      "hitSec": 1.19,
+      "maxSec": 1.9,
+      "fadeOutSec": 0.6,
+      "license": "inconnue",
+      "note": "grand whoosh (2,7 s), joué 1,9 s ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-large-whoosh-04.mp3",
+      "name": "ee-whooshes-earnedits-large-whoosh-04.mp3",
+      "roles": [
+        "whoosh-long"
+      ],
+      "categories": [
+        "whoosh"
+      ],
+      "durationSec": 2.697,
+      "peakDb": -2,
+      "gainDb": -1,
+      "hitSec": 1.16,
+      "maxSec": 1.9,
+      "fadeOutSec": 0.6,
+      "license": "inconnue",
+      "note": "grand whoosh (2,7 s), joué 1,9 s ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-large-whoosh-low-hum.mp3",
+      "name": "ee-whooshes-earnedits-large-whoosh-low-hum.mp3",
+      "roles": [
+        "whoosh-long"
+      ],
+      "categories": [
+        "whoosh"
+      ],
+      "durationSec": 1.722,
+      "peakDb": -5.6,
+      "gainDb": 2.6,
+      "hitSec": 0.65,
+      "maxSec": 1.5,
+      "fadeOutSec": 0.5,
+      "license": "inconnue",
+      "note": "grand whoosh avec bourdon grave (1,7 s) ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-low-fast-whoosh.mp3",
+      "name": "ee-whooshes-earnedits-low-fast-whoosh.mp3",
+      "roles": [
+        "whoosh-court"
+      ],
+      "categories": [
+        "transition",
+        "whoosh"
+      ],
+      "durationSec": 1.038,
+      "peakDb": -6.4,
+      "gainDb": 3.4,
+      "hitSec": 0.36,
+      "maxSec": null,
+      "fadeOutSec": null,
+      "license": "inconnue",
+      "note": "whoosh grave rapide (1,0 s) ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-medium-whoosh-01.mp3",
+      "name": "ee-whooshes-earnedits-medium-whoosh-01.mp3",
+      "roles": [
+        "whoosh-long"
+      ],
+      "categories": [
+        "whoosh"
+      ],
+      "durationSec": 2.096,
+      "peakDb": -3.8,
+      "gainDb": 0.8,
+      "hitSec": 0.8,
+      "maxSec": 1.6,
+      "fadeOutSec": 0.5,
+      "license": "inconnue",
+      "note": "whoosh moyen (2,1 s) ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-medium-whoosh-02.mp3",
+      "name": "ee-whooshes-earnedits-medium-whoosh-02.mp3",
+      "roles": [
+        "whoosh-long"
+      ],
+      "categories": [
+        "whoosh"
+      ],
+      "durationSec": 1.847,
+      "peakDb": -2.1,
+      "gainDb": -0.9,
+      "hitSec": 0.85,
+      "maxSec": 1.6,
+      "fadeOutSec": 0.5,
+      "license": "inconnue",
+      "note": "whoosh moyen (1,85 s) ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-sci-fi-sweep-ultra-high.mp3",
+      "name": "ee-whooshes-earnedits-sci-fi-sweep-ultra-high.mp3",
+      "roles": [
+        "zoom"
+      ],
+      "categories": [
+        "swoosh"
+      ],
+      "durationSec": 1.243,
+      "peakDb": -13.2,
+      "gainDb": 10.2,
+      "hitSec": 0.7,
+      "maxSec": 1.2,
+      "fadeOutSec": 0.3,
+      "license": "inconnue",
+      "note": "balayage très aigu (1,2 s, crête −13 dB remontée) ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-sci-fi-whoosh.mp3",
+      "name": "ee-whooshes-earnedits-sci-fi-whoosh.mp3",
+      "roles": [
+        "zoom"
+      ],
+      "categories": [
+        "swoosh"
+      ],
+      "durationSec": 1.667,
+      "peakDb": -6.1,
+      "gainDb": 3.1,
+      "hitSec": 0.6,
+      "maxSec": 1.4,
+      "fadeOutSec": 0.4,
+      "license": "inconnue",
+      "note": "whoosh sci-fi (1,7 s) ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-whoosh-01.mp3",
+      "name": "ee-whooshes-earnedits-whoosh-01.mp3",
+      "roles": [
+        "whoosh-long"
+      ],
+      "categories": [
+        "whoosh"
+      ],
+      "durationSec": 2,
+      "peakDb": -10.4,
+      "gainDb": 7.4,
+      "hitSec": 0.28,
+      "maxSec": 1.5,
+      "fadeOutSec": 0.5,
+      "license": "inconnue",
+      "note": "whoosh (2,0 s), attaque rapide ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-whoosh-02.mp3",
+      "name": "ee-whooshes-earnedits-whoosh-02.mp3",
+      "roles": [
+        "whoosh-long"
+      ],
+      "categories": [
+        "whoosh"
+      ],
+      "durationSec": 2.144,
+      "peakDb": -1.2,
+      "gainDb": -1.8,
+      "hitSec": 0.41,
+      "maxSec": 1.6,
+      "fadeOutSec": 0.5,
+      "license": "inconnue",
+      "note": "whoosh (2,1 s), crête −1 dB ; licence non confirmée"
     },
     {
       "path": "assets/sound-effects/impact.wav",
@@ -372,9 +905,621 @@
       "fadeOutSec": null,
       "license": "inconnue",
       "note": "montée courte (0,8 s) ; licence inconnue"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-clicks-cinematic-click.wav",
+      "name": "sf-clicks-cinematic-click.wav",
+      "roles": [
+        "pop"
+      ],
+      "categories": [
+        "pop",
+        "click"
+      ],
+      "durationSec": 0.094,
+      "peakDb": -8.1,
+      "gainDb": 5.1,
+      "hitSec": 0,
+      "maxSec": null,
+      "fadeOutSec": null,
+      "license": "inconnue",
+      "note": "clic cinématique très court (0,09 s) ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-clicks-click-1.wav",
+      "name": "sf-clicks-click-1.wav",
+      "roles": [
+        "pop"
+      ],
+      "categories": [
+        "pop",
+        "click"
+      ],
+      "durationSec": 0.84,
+      "peakDb": 0,
+      "gainDb": -3,
+      "hitSec": 0.04,
+      "maxSec": 0.5,
+      "fadeOutSec": 0.15,
+      "license": "inconnue",
+      "note": "clic tonal (0,84 s), joué 0,5 s ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-clicks-click-2.wav",
+      "name": "sf-clicks-click-2.wav",
+      "roles": [
+        "pop"
+      ],
+      "categories": [
+        "pop",
+        "click"
+      ],
+      "durationSec": 0.465,
+      "peakDb": -4.7,
+      "gainDb": 1.7,
+      "hitSec": 0.1,
+      "maxSec": 0.45,
+      "fadeOutSec": 0.1,
+      "license": "inconnue",
+      "note": "clic (0,47 s) ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-clicks-high-click.wav",
+      "name": "sf-clicks-high-click.wav",
+      "roles": [
+        "pop"
+      ],
+      "categories": [
+        "pop",
+        "click"
+      ],
+      "durationSec": 0.148,
+      "peakDb": 0,
+      "gainDb": -3,
+      "hitSec": 0.06,
+      "maxSec": null,
+      "fadeOutSec": null,
+      "license": "inconnue",
+      "note": "clic aigu court (0,15 s) ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-data-collect-cinematic-data-collect-2.wav",
+      "name": "sf-data-collect-cinematic-data-collect-2.wav",
+      "roles": [
+        "revelation"
+      ],
+      "categories": [
+        "revelation",
+        "validation"
+      ],
+      "durationSec": 3.258,
+      "peakDb": -11.3,
+      "gainDb": 8.3,
+      "hitSec": 1.48,
+      "maxSec": 2.2,
+      "fadeOutSec": 0.8,
+      "license": "inconnue",
+      "note": "collecte de données cinématique (3,3 s), pic à 1,4 s ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-gear-long-speed-gear.wav",
+      "name": "sf-gear-long-speed-gear.wav",
+      "roles": [
+        "accent"
+      ],
+      "categories": [
+        "impact",
+        "hit"
+      ],
+      "durationSec": 0.467,
+      "peakDb": -6.2,
+      "gainDb": 3.2,
+      "hitSec": 0.08,
+      "maxSec": 0.5,
+      "fadeOutSec": 0.15,
+      "license": "inconnue",
+      "note": "déclic mécanique court (0,47 s) ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-gear-middle-gear.wav",
+      "name": "sf-gear-middle-gear.wav",
+      "roles": [
+        "accent"
+      ],
+      "categories": [
+        "impact",
+        "hit"
+      ],
+      "durationSec": 0.717,
+      "peakDb": -6.8,
+      "gainDb": 3.8,
+      "hitSec": 0.29,
+      "maxSec": 0.7,
+      "fadeOutSec": 0.2,
+      "license": "inconnue",
+      "note": "mécanisme moyen (0,72 s) ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-gear-smooth-and-premium-gear.wav",
+      "name": "sf-gear-smooth-and-premium-gear.wav",
+      "roles": [
+        "zoom"
+      ],
+      "categories": [
+        "swoosh"
+      ],
+      "durationSec": 1.342,
+      "peakDb": -1.2,
+      "gainDb": -1.8,
+      "hitSec": 1.14,
+      "maxSec": 1.3,
+      "fadeOutSec": 0.3,
+      "license": "inconnue",
+      "note": "mécanisme qui monte vers un pic (1,34 s) : aspiration de zoom ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-pop-meadia-pop.wav",
+      "name": "sf-pop-meadia-pop.wav",
+      "roles": [
+        "pop"
+      ],
+      "categories": [
+        "pop",
+        "click"
+      ],
+      "durationSec": 1.25,
+      "peakDb": -1,
+      "gainDb": -2,
+      "hitSec": 0.1,
+      "maxSec": 0.7,
+      "fadeOutSec": 0.2,
+      "license": "inconnue",
+      "note": "pop moyen (1,25 s), joué 0,7 s ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-pop-slow-and-smooth-pop.wav",
+      "name": "sf-pop-slow-and-smooth-pop.wav",
+      "roles": [
+        "pop"
+      ],
+      "categories": [
+        "pop",
+        "click"
+      ],
+      "durationSec": 0.72,
+      "peakDb": -3.2,
+      "gainDb": 0.2,
+      "hitSec": 0.12,
+      "maxSec": 0.7,
+      "fadeOutSec": 0.2,
+      "license": "inconnue",
+      "note": "pop lent et doux (0,72 s) ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-pop-smooth-pop.wav",
+      "name": "sf-pop-smooth-pop.wav",
+      "roles": [
+        "pop"
+      ],
+      "categories": [
+        "pop",
+        "click"
+      ],
+      "durationSec": 0.5,
+      "peakDb": -4.9,
+      "gainDb": 1.9,
+      "hitSec": 0,
+      "maxSec": 0.5,
+      "fadeOutSec": 0.1,
+      "license": "inconnue",
+      "note": "pop doux (0,5 s), attaque immédiate ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-pop-sweet-ui-open.wav",
+      "name": "sf-pop-sweet-ui-open.wav",
+      "roles": [
+        "pop"
+      ],
+      "categories": [
+        "pop",
+        "click"
+      ],
+      "durationSec": 1.076,
+      "peakDb": -1.1,
+      "gainDb": -1.9,
+      "hitSec": 0.02,
+      "maxSec": 0.9,
+      "fadeOutSec": 0.25,
+      "license": "inconnue",
+      "note": "ouverture d'interface douce (1,1 s) ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-risers-riser-2.wav",
+      "name": "sf-risers-riser-2.wav",
+      "roles": [
+        "riser"
+      ],
+      "categories": [
+        "riser"
+      ],
+      "durationSec": 6.011,
+      "peakDb": -1.2,
+      "gainDb": -1.8,
+      "hitSec": 3.01,
+      "maxSec": null,
+      "fadeOutSec": 0.3,
+      "license": "inconnue",
+      "note": "montée de 6 s dont le pic est à 3 s ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-risers-riser.wav",
+      "name": "sf-risers-riser.wav",
+      "roles": [
+        "riser"
+      ],
+      "categories": [
+        "riser"
+      ],
+      "durationSec": 2.069,
+      "peakDb": -12.2,
+      "gainDb": 9.2,
+      "hitSec": 0.77,
+      "maxSec": null,
+      "fadeOutSec": 0.3,
+      "license": "inconnue",
+      "note": "montée (2 s), crête −12 dB remontée ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-risers-smooth-riser.wav",
+      "name": "sf-risers-smooth-riser.wav",
+      "roles": [
+        "riser"
+      ],
+      "categories": [
+        "riser"
+      ],
+      "durationSec": 2.497,
+      "peakDb": -19,
+      "gainDb": 16,
+      "hitSec": 1.92,
+      "maxSec": null,
+      "fadeOutSec": 0.3,
+      "license": "inconnue",
+      "note": "montée douce (2,5 s), pic à 1,9 s ; crête −19 dB remontée ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-whooshes-cinematic-fast-normal-whoosh.wav",
+      "name": "sf-whooshes-cinematic-fast-normal-whoosh.wav",
+      "roles": [
+        "whoosh-court"
+      ],
+      "categories": [
+        "transition",
+        "whoosh"
+      ],
+      "durationSec": 0.856,
+      "peakDb": -11.2,
+      "gainDb": 8.2,
+      "hitSec": 0.31,
+      "maxSec": null,
+      "fadeOutSec": null,
+      "license": "inconnue",
+      "note": "whoosh cinématique rapide (0,86 s) ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-whooshes-cinematic-fast-whoosh.wav",
+      "name": "sf-whooshes-cinematic-fast-whoosh.wav",
+      "roles": [
+        "whoosh-court"
+      ],
+      "categories": [
+        "transition",
+        "whoosh"
+      ],
+      "durationSec": 1.371,
+      "peakDb": -16.9,
+      "gainDb": 13.9,
+      "hitSec": 0.51,
+      "maxSec": 1.3,
+      "fadeOutSec": 0.3,
+      "license": "inconnue",
+      "note": "whoosh cinématique rapide (1,4 s), joué 1,3 s ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-whooshes-cinematic-low-whoosh.wav",
+      "name": "sf-whooshes-cinematic-low-whoosh.wav",
+      "roles": [
+        "whoosh-long"
+      ],
+      "categories": [
+        "whoosh"
+      ],
+      "durationSec": 2.211,
+      "peakDb": -11.8,
+      "gainDb": 8.8,
+      "hitSec": 0.77,
+      "maxSec": 1.6,
+      "fadeOutSec": 0.5,
+      "license": "inconnue",
+      "note": "whoosh cinématique grave (2,2 s) ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-whooshes-cinematic-mediam-whoosh.wav",
+      "name": "sf-whooshes-cinematic-mediam-whoosh.wav",
+      "roles": [
+        "whoosh-long"
+      ],
+      "categories": [
+        "whoosh"
+      ],
+      "durationSec": 2.002,
+      "peakDb": -12.4,
+      "gainDb": 9.4,
+      "hitSec": 0.72,
+      "maxSec": 1.6,
+      "fadeOutSec": 0.5,
+      "license": "inconnue",
+      "note": "whoosh cinématique moyen (2,0 s) ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-whooshes-data-whoosh.wav",
+      "name": "sf-whooshes-data-whoosh.wav",
+      "roles": [
+        "zoom"
+      ],
+      "categories": [
+        "swoosh"
+      ],
+      "durationSec": 2.848,
+      "peakDb": -16.7,
+      "gainDb": 13.7,
+      "hitSec": 0.77,
+      "maxSec": 1.4,
+      "fadeOutSec": 0.4,
+      "license": "inconnue",
+      "note": "whoosh « data » (2,85 s), joué 1,4 s ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-whooshes-epic-fast-whoosh-345469.mp3",
+      "name": "sf-whooshes-epic-fast-whoosh-345469.mp3",
+      "roles": [
+        "whoosh-court"
+      ],
+      "categories": [
+        "transition",
+        "whoosh"
+      ],
+      "durationSec": 0.552,
+      "peakDb": -4.9,
+      "gainDb": 1.9,
+      "hitSec": 0.24,
+      "maxSec": null,
+      "fadeOutSec": null,
+      "license": "inconnue",
+      "note": "whoosh rapide (0,55 s), très court ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-whooshes-fast-whoosh.wav",
+      "name": "sf-whooshes-fast-whoosh.wav",
+      "roles": [
+        "whoosh-long"
+      ],
+      "categories": [
+        "whoosh"
+      ],
+      "durationSec": 2.616,
+      "peakDb": -13.8,
+      "gainDb": 10.8,
+      "hitSec": 0.78,
+      "maxSec": 1.5,
+      "fadeOutSec": 0.5,
+      "license": "inconnue",
+      "note": "whoosh rapide (2,6 s, crête −14 dB remontée), joué 1,5 s ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-whooshes-high-and-fast-whoosh.wav",
+      "name": "sf-whooshes-high-and-fast-whoosh.wav",
+      "roles": [
+        "whoosh-long"
+      ],
+      "categories": [
+        "whoosh"
+      ],
+      "durationSec": 1.611,
+      "peakDb": -1.2,
+      "gainDb": -1.8,
+      "hitSec": 0.5,
+      "maxSec": 1.4,
+      "fadeOutSec": 0.4,
+      "license": "inconnue",
+      "note": "whoosh aigu et rapide (1,6 s) ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-whooshes-high-and-fast-woosh.wav",
+      "name": "sf-whooshes-high-and-fast-woosh.wav",
+      "roles": [
+        "whoosh-long"
+      ],
+      "categories": [
+        "whoosh"
+      ],
+      "durationSec": 2.386,
+      "peakDb": -3,
+      "gainDb": 0,
+      "hitSec": 0.86,
+      "maxSec": 1.6,
+      "fadeOutSec": 0.5,
+      "license": "inconnue",
+      "note": "whoosh aigu et rapide (2,4 s) ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-whooshes-long-whoosh.wav",
+      "name": "sf-whooshes-long-whoosh.wav",
+      "roles": [
+        "whoosh-long"
+      ],
+      "categories": [
+        "whoosh"
+      ],
+      "durationSec": 4.259,
+      "peakDb": -5.5,
+      "gainDb": 2.5,
+      "hitSec": 0.77,
+      "maxSec": 2,
+      "fadeOutSec": 0.8,
+      "license": "inconnue",
+      "note": "long whoosh (4,3 s), joué 2,0 s ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-whooshes-simple-whoosh-2.wav",
+      "name": "sf-whooshes-simple-whoosh-2.wav",
+      "roles": [
+        "whoosh-long"
+      ],
+      "categories": [
+        "whoosh"
+      ],
+      "durationSec": 2.033,
+      "peakDb": -2,
+      "gainDb": -1,
+      "hitSec": 0.55,
+      "maxSec": 1.6,
+      "fadeOutSec": 0.5,
+      "license": "inconnue",
+      "note": "whoosh simple (2,0 s) ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-whooshes-simple-whoosh.wav",
+      "name": "sf-whooshes-simple-whoosh.wav",
+      "roles": [
+        "whoosh-long"
+      ],
+      "categories": [
+        "whoosh"
+      ],
+      "durationSec": 1.531,
+      "peakDb": -11.1,
+      "gainDb": 8.1,
+      "hitSec": 0.69,
+      "maxSec": 1.4,
+      "fadeOutSec": 0.4,
+      "license": "inconnue",
+      "note": "whoosh simple (1,5 s) ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-whooshes-smooth-and-fast-whoosh.wav",
+      "name": "sf-whooshes-smooth-and-fast-whoosh.wav",
+      "roles": [
+        "whoosh-long"
+      ],
+      "categories": [
+        "whoosh"
+      ],
+      "durationSec": 1.75,
+      "peakDb": -0.6,
+      "gainDb": -2.4,
+      "hitSec": 0.67,
+      "maxSec": 1.6,
+      "fadeOutSec": 0.5,
+      "license": "inconnue",
+      "note": "whoosh doux et rapide (1,75 s) ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-whooshes-smooth-like-a-butter-whoosh.wav",
+      "name": "sf-whooshes-smooth-like-a-butter-whoosh.wav",
+      "roles": [
+        "whoosh-long"
+      ],
+      "categories": [
+        "whoosh"
+      ],
+      "durationSec": 3.75,
+      "peakDb": -4.1,
+      "gainDb": 1.1,
+      "hitSec": 0.75,
+      "maxSec": 1.8,
+      "fadeOutSec": 0.7,
+      "license": "inconnue",
+      "note": "whoosh très doux (3,75 s), joué 1,8 s ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-whooshes-whoosh-deep-light-2.wav",
+      "name": "sf-whooshes-whoosh-deep-light-2.wav",
+      "roles": [
+        "whoosh-long"
+      ],
+      "categories": [
+        "whoosh"
+      ],
+      "durationSec": 3.75,
+      "peakDb": -2.9,
+      "gainDb": -0.1,
+      "hitSec": 0.83,
+      "maxSec": 1.8,
+      "fadeOutSec": 0.7,
+      "license": "inconnue",
+      "note": "whoosh profond léger (3,75 s), joué 1,8 s ; licence non confirmée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-whooshes-whoosh-deep-short.wav",
+      "name": "sf-whooshes-whoosh-deep-short.wav",
+      "roles": [
+        "whoosh-long"
+      ],
+      "categories": [
+        "whoosh"
+      ],
+      "durationSec": 2.344,
+      "peakDb": -3.8,
+      "gainDb": 0.8,
+      "hitSec": 0.26,
+      "maxSec": 1.4,
+      "fadeOutSec": 0.4,
+      "license": "inconnue",
+      "note": "whoosh profond court (2,3 s), attaque rapide ; licence non confirmée"
     }
   ],
   "excluded": [
+    {
+      "path": "assets/sound-effects/superforce/ee-impacts-earnedits-creepy-impact.mp3",
+      "reason": "ambiance « creepy » : hors direction artistique premium"
+    },
+    {
+      "path": "assets/sound-effects/superforce/ee-impacts-earnedits-repeating-thud-bumps.mp3",
+      "reason": "série de coups répétés : un seul accent est voulu, pas un rythme"
+    },
+    {
+      "path": "assets/sound-effects/superforce/ee-impacts-earnedits-repeating-thud-knocks.mp3",
+      "reason": "série de coups répétés : un seul accent est voulu, pas un rythme"
+    },
+    {
+      "path": "assets/sound-effects/superforce/ee-risers-earnedits-spiritual-riser-02.mp3",
+      "reason": "montée de 6 s au pic à 5,5 s : trop longue pour la carte de fin"
+    },
+    {
+      "path": "assets/sound-effects/superforce/ee-risers-earnedits-whoosh-riser-02.mp3",
+      "reason": "montée de 5,8 s, crête −14 dB : double emploi"
+    },
+    {
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-human-whoosh.mp3",
+      "reason": "crête −21 dB, double emploi avec le swoosh retenu"
+    },
+    {
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-jet-takeoff.mp3",
+      "reason": "décollage de jet : hors sujet"
+    },
+    {
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-metal-string-rise.mp3",
+      "reason": "corde métallique (4,8 s) : double emploi avec les risers retenus"
+    },
+    {
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-ultra-fast-whistle.mp3",
+      "reason": "sifflement très court : effet cartoon, hors direction artistique"
+    },
+    {
+      "path": "assets/sound-effects/superforce/ee-whooshes-earnedits-whoosh-03.mp3",
+      "reason": "crête −25 dB et très bruité : remonté de +22 dB il ferait du souffle"
+    },
     {
       "path": "assets/sound-effects/dr-studio/mixkit-cinematic-riser-helicopter-engine-2719.wav",
       "reason": "moteur d'hélicoptère de 13,4 s : hors sujet et trop long pour un accent"
@@ -402,6 +1547,74 @@
     {
       "path": "assets/sound-effects/dr-studio/mixkit-sci-fi-loading-operative-system-2529.wav",
       "reason": "texture très faible (crête −33 dB), pas d'usage identifié"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-camera-shutters-camera-shutter.wav",
+      "reason": "obturateur : réservé à un usage manuel (photo, capture), jamais automatique"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-camera-shutters-little-bit-hard-cammera-shutter.wav",
+      "reason": "obturateur : usage manuel uniquement"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-camera-shutters-smooth-cammera-shutter.wav",
+      "reason": "obturateur : usage manuel uniquement"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-clicks-mouse-click-198485.wav",
+      "reason": "fichier de 28,8 s : clics multiples, hors usage"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-data-collect-cinematic-data.wav",
+      "reason": "crête −29 dB : trop faible"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-data-collect-data-collect.mp3",
+      "reason": "deux fichiers portent ce nom normalisé : classement ambigu, à trier à l'écoute"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-data-collect-data-collect.wav",
+      "reason": "deux fichiers portent ce nom normalisé : classement ambigu, à trier à l'écoute"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-data-collect-ma-tuttkile-stopwatch-3.wav",
+      "reason": "chronomètre de 5,6 s : hors usage"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-gear-fast-gear-2.mp3",
+      "reason": "engrenage en accélération de 2,2 s : double emploi"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-gear-fast-gear.wav",
+      "reason": "engrenage en accélération de 2,9 s : double emploi"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-gear-soft-gear-1.wav",
+      "reason": "crête −18 dB : trop faible"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-gear-soft-gear-2.wav",
+      "reason": "crête −14 dB, 2,2 s : double emploi"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-pop-normal-pop.wav",
+      "reason": "attaque lente (0,8 s) : pas un pop"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-pop-premium-and-smooth-pop.wav",
+      "reason": "pic à 3 s sur 4 s : pas un pop"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-risers-premium-riser.wav",
+      "reason": "pic immédiat (2 % de la durée) : ce n'est pas une montée"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-risers-rjd-riser.wav",
+      "reason": "montée de 1 s au pic précoce : double emploi"
+    },
+    {
+      "path": "assets/sound-effects/superforce/sf-whooshes-cinematic-long-whoosh.wav",
+      "reason": "12 s : trop long, hors usage court"
     },
     {
       "path": "assets/sound-effects/tick.wav",

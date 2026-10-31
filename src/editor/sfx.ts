@@ -199,3 +199,29 @@ export const buildSfxEvents = (
   }
   return { events, skipped: [...skipped] };
 };
+
+/** Au-delà de ce gain, un fichier est trop faible à l'origine pour ouvrir une rotation (le chime à −42 dB ouvrait les révélations). */
+export const CLEAN_GAIN_DB_MAX = 12;
+const fnv1a = (t: string) => {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 0x01000193) >>> 0;
+  return h;
+};
+/**
+ * Variété d'une vidéo à l'autre : sans cela, la rotation de buildSfxEvents commençait toujours par le même fichier de chaque
+ * catégorie et toutes les productions s'ouvraient avec les mêmes sons. Le décalage est déterminé par l'identifiant du projet
+ * (donc identique pour l'aperçu, les images fixes et l'export d'un même projet). Seuls les fichiers « propres » (gain ≤
+ * CLEAN_GAIN_DB_MAX) tournent ; les plus faibles restent en fin de liste, jamais en tête.
+ */
+export const rotateForProject = (library: SfxAsset[], seed: string): SfxAsset[] => {
+  const cats = [...new Set(library.map((a) => a.category))];
+  const out: SfxAsset[] = [];
+  for (const c of cats) {
+    const all = library.filter((a) => a.category === c);
+    const clean = all.filter((a) => (a.gainDb ?? 0) <= CLEAN_GAIN_DB_MAX);
+    const weak = all.filter((a) => (a.gainDb ?? 0) > CLEAN_GAIN_DB_MAX);
+    const k = clean.length > 1 ? fnv1a(`${seed}|${c}`) % clean.length : 0;
+    out.push(...clean.slice(k), ...clean.slice(0, k), ...weak);
+  }
+  return out;
+};

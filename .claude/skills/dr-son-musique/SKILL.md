@@ -62,6 +62,6 @@ au contrôle qualité (loudnorm summary sur le MP4).
   à l'utilisateur.
 - **Choix** : ambiance cohérente avec le sujet (pas de musique joyeuse sur un propos grave), durée ≥ durée de la vidéo
   ou boucle propre, fondu d'entrée/sortie. Indiquer fichier, source, licence et page d'origine dans le journal.
-- **Bibliothèque d'abord** : les sons de la bibliothèque (24 effets, rôles dans `sfx-roles.json`, nappes d'ambiance)
+- **Bibliothèque d'abord** : les sons de la bibliothèque (80 effets classés dont 60 Superforce/EarnEdits, licence à confirmer : skill dr-superforce, rôles dans `sfx-roles.json`, nappes d'ambiance)
   doivent être exploités avant toute recherche externe ; `sfx.ambianceUnderScenes` peut être activé sous les scènes
   plein écran si l'écoute confirme que cela sert le propos.

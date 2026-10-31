@@ -136,6 +136,485 @@
       "utilisePar": [
         "VIDEO 10 pilote v4"
       ]
+    },
+    {
+      "fichier": "assets/videos/b-roll/tiers/pixabay/reseaux-sociaux-publier-1360.mp4",
+      "source": "Pixabay",
+      "url": "https://pixabay.com/videos/social-media-smart-phone-mobile-1360/",
+      "cdn": "https://cdn.pixabay.com/video/2015/11/25/1360-147055409_large.mp4",
+      "auteur": "non relevé de façon fiable (à compléter depuis la page)",
+      "licence": "Pixabay Content License (mention affichée sur la page)",
+      "telecharge": "2026-10-26",
+      "sujetVerifie": "main qui fait défiler un smartphone, icônes de réseau social qui s'élèvent (publier sur les réseaux)",
+      "motsCles": [
+        "publier",
+        "réseaux sociaux",
+        "contenu",
+        "publication"
+      ],
+      "traitement": "converti en 1920x1080 (recadrage centré), 30 i/s, sans audio, 10 s max (H.264) ; variante « -sombre » eq=brightness -0.05.",
+      "utilisePar": [
+        "lot 2 (VIDEO 11 à 24)"
+      ]
+    },
+    {
+      "fichier": "assets/videos/b-roll/tiers/pixabay/centre-commercial-clients-24114.mp4",
+      "source": "Pixabay",
+      "url": "https://pixabay.com/videos/mall-shop-store-department-store-24114/",
+      "cdn": "https://cdn.pixabay.com/video/2019/06/01/24114-340421422_large.mp4",
+      "auteur": "non relevé de façon fiable (à compléter depuis la page)",
+      "licence": "Pixabay Content License (mention affichée sur la page)",
+      "telecharge": "2026-10-26",
+      "sujetVerifie": "grand centre commercial avec escalators et clients qui circulent (magasins, clientèle)",
+      "motsCles": [
+        "clients",
+        "magasin",
+        "produits",
+        "boutique"
+      ],
+      "traitement": "converti en 1920x1080 (recadrage centré), 30 i/s, sans audio, 10 s max (H.264) ; variante « -sombre » eq=brightness -0.2.",
+      "utilisePar": [
+        "lot 2 (VIDEO 11 à 24)"
+      ]
+    },
+    {
+      "fichier": "assets/videos/b-roll/tiers/pixabay/commandes-en-ligne-illustration-59093.mp4",
+      "source": "Pixabay",
+      "url": "https://pixabay.com/videos/woman-shopping-e-commerce-online-59093/",
+      "cdn": "https://cdn.pixabay.com/video/2020/12/13/59093-490977482_large.mp4",
+      "auteur": "non relevé de façon fiable (à compléter depuis la page)",
+      "licence": "Pixabay Content License (mention affichée sur la page)",
+      "telecharge": "2026-10-26",
+      "sujetVerifie": "illustration animée : main qui sélectionne des produits (cosmétiques, chaussure, robe) pour une commande en ligne",
+      "motsCles": [
+        "commande",
+        "commandes",
+        "achat en ligne",
+        "e-commerce"
+      ],
+      "traitement": "converti en 1920x1080 (recadrage centré), 30 i/s, sans audio, 10 s max (H.264) ; variante « -sombre » eq=brightness -0.35.",
+      "utilisePar": [
+        "lot 2 (VIDEO 11 à 24)"
+      ]
+    },
+    {
+      "fichier": "assets/videos/b-roll/tiers/pixabay/livraison-scooter-illustration-34109.mp4",
+      "source": "Pixabay",
+      "url": "https://pixabay.com/videos/delivery-courier-street-city-work-34109/",
+      "cdn": "https://cdn.pixabay.com/video/2020/03/22/34109-399913657_large.mp4",
+      "auteur": "non relevé de façon fiable (à compléter depuis la page)",
+      "licence": "Pixabay Content License (mention affichée sur la page)",
+      "telecharge": "2026-10-26",
+      "sujetVerifie": "illustration animée : livreur à scooter avec un colis qui traverse un quartier",
+      "motsCles": [
+        "livraison",
+        "livraisons",
+        "livreur",
+        "colis"
+      ],
+      "traitement": "converti en 1920x1080 (recadrage centré), 30 i/s, sans audio, 10 s max (H.264) ; variante « -sombre » eq=brightness -0.35.",
+      "utilisePar": [
+        "lot 2 (VIDEO 11 à 24)"
+      ]
+    },
+    {
+      "fichier": "assets/videos/b-roll/tiers/pixabay/itineraire-carte-pin-291713.mp4",
+      "source": "Pixabay",
+      "url": "https://pixabay.com/videos/routemap-location-map-fromlocation-291713/",
+      "cdn": "https://cdn.pixabay.com/video/2025/07/16/291713_large.mp4",
+      "auteur": "non relevé de façon fiable (à compléter depuis la page)",
+      "licence": "Pixabay Content License (mention affichée sur la page)",
+      "telecharge": "2026-10-26",
+      "sujetVerifie": "animation : carte de ville avec pin de localisation et tracé d'itinéraire",
+      "motsCles": [
+        "emplacement",
+        "où",
+        "venir",
+        "route",
+        "itinéraire",
+        "localisation"
+      ],
+      "traitement": "converti en 1920x1080 (recadrage centré), 30 i/s, sans audio, 10 s max (H.264) ; variante « -sombre » eq=brightness -0.55.",
+      "utilisePar": [
+        "lot 2 (VIDEO 11 à 24)"
+      ]
+    },
+    {
+      "fichier": "assets/videos/b-roll/tiers/pixabay/rue-passants-999.mp4",
+      "source": "Pixabay",
+      "url": "https://pixabay.com/videos/city-people-walking-shopping-urban-999/",
+      "cdn": "https://cdn.pixabay.com/video/2015/10/16/999-142621149_large.mp4",
+      "auteur": "non relevé de façon fiable (à compléter depuis la page)",
+      "licence": "Pixabay Content License (mention affichée sur la page)",
+      "telecharge": "2026-10-26",
+      "sujetVerifie": "passants dans une rue de ville animée",
+      "motsCles": [
+        "ville",
+        "rue",
+        "quartier",
+        "proximité",
+        "passants"
+      ],
+      "traitement": "converti en 1920x1080 (recadrage centré), 30 i/s, sans audio, 10 s max (H.264) ; variante « -sombre » eq=brightness -0.12.",
+      "utilisePar": [
+        "lot 2 (VIDEO 11 à 24)"
+      ]
+    },
+    {
+      "fichier": "assets/videos/b-roll/tiers/pixabay/whatsapp-main-telephone-191049.mp4",
+      "source": "Pixabay",
+      "url": "https://pixabay.com/videos/smartphone-whatsapp-mobile-191049/",
+      "cdn": "https://cdn.pixabay.com/video/2023/11/27/191049-888878515_large.mp4",
+      "auteur": "non relevé de façon fiable (à compléter depuis la page)",
+      "licence": "Pixabay Content License (mention affichée sur la page)",
+      "telecharge": "2026-10-26",
+      "sujetVerifie": "main qui tient un smartphone avec une conversation de messagerie",
+      "motsCles": [
+        "whatsapp",
+        "messages",
+        "conversation",
+        "client"
+      ],
+      "traitement": "converti en 1920x1080 (recadrage centré), 30 i/s, sans audio, 10 s max (H.264) ; variante « -sombre » eq=brightness -0.3.",
+      "utilisePar": [
+        "lot 2 (VIDEO 11 à 24)"
+      ]
+    },
+    {
+      "fichier": "assets/videos/b-roll/tiers/pixabay/whatsapp-logo-ecrans-9720.mp4",
+      "source": "Pixabay",
+      "url": "https://pixabay.com/videos/whatsapp-mobile-phone-chat-app-9720/",
+      "cdn": "https://cdn.pixabay.com/video/2017/06/08/9720-220808858_large.mp4",
+      "auteur": "non relevé de façon fiable (à compléter depuis la page)",
+      "licence": "Pixabay Content License (mention affichée sur la page)",
+      "telecharge": "2026-10-26",
+      "sujetVerifie": "animation : logo WhatsApp sur écran d'ordinateur et smartphone, bulles d'appel",
+      "motsCles": [
+        "whatsapp",
+        "messagerie",
+        "contact"
+      ],
+      "traitement": "converti en 1920x1080 (recadrage centré), 30 i/s, sans audio, 10 s max (H.264) ; variante « -sombre » eq=brightness -0.5.",
+      "utilisePar": [
+        "lot 2 (VIDEO 11 à 24)"
+      ]
+    },
+    {
+      "fichier": "assets/videos/b-roll/tiers/pexels/commandes-colis-telephone-7287315.mp4",
+      "source": "Pexels",
+      "url": "https://www.pexels.com/video/7287315/",
+      "cdn": "https://www.pexels.com/download/video/7287315/",
+      "auteur": "non relevé (à compléter depuis la page Pexels)",
+      "licence": "Pexels License (usage gratuit, y compris commercial, sans attribution obligatoire ; ne pas suggérer que les personnes montrées cautionnent la marque). Licence lue sur le site, page du clip non relue clip par clip.",
+      "telecharge": "2026-10-26",
+      "sujetVerifie": "femme préparant un colis sur une table en consultant son téléphone",
+      "motsCles": [
+        "commandes",
+        "colis",
+        "préparation"
+      ],
+      "traitement": "converti en 1080x1920, 30 i/s, sans audio, 10 s max (H.264)",
+      "duree": 10,
+      "utilisePar": [
+        "VIDEO 14 refonte"
+      ]
+    },
+    {
+      "fichier": "assets/videos/b-roll/tiers/pexels/livraison-livreur-colis-6868233.mp4",
+      "source": "Pexels",
+      "url": "https://www.pexels.com/video/6868233/",
+      "cdn": "https://www.pexels.com/download/video/6868233/",
+      "auteur": "non relevé (à compléter depuis la page Pexels)",
+      "licence": "Pexels License (usage gratuit, y compris commercial, sans attribution obligatoire ; ne pas suggérer que les personnes montrées cautionnent la marque). Licence lue sur le site, page du clip non relue clip par clip.",
+      "telecharge": "2026-10-26",
+      "sujetVerifie": "livreur en t-shirt rouge « DELIVERY » portant un carton devant des maisons",
+      "motsCles": [
+        "livraison",
+        "livreur",
+        "colis"
+      ],
+      "traitement": "converti en 1080x1920, 30 i/s, sans audio, 10 s max (H.264)",
+      "duree": 10,
+      "utilisePar": [
+        "VIDEO 14 refonte"
+      ]
+    },
+    {
+      "fichier": "assets/videos/b-roll/tiers/pexels/tournage-telephone-trepied-6325290.mp4",
+      "source": "Pexels",
+      "url": "https://www.pexels.com/video/6325290/",
+      "cdn": "https://www.pexels.com/download/video/6325290/",
+      "auteur": "non relevé (à compléter depuis la page Pexels)",
+      "licence": "Pexels License (usage gratuit, y compris commercial, sans attribution obligatoire ; ne pas suggérer que les personnes montrées cautionnent la marque). Licence lue sur le site, page du clip non relue clip par clip.",
+      "telecharge": "2026-10-26",
+      "sujetVerifie": "téléphone sur trépied filmant un homme, intérieur lumineux",
+      "motsCles": [
+        "filmer",
+        "témoignage",
+        "vidéo"
+      ],
+      "traitement": "converti en 1080x1920, 30 i/s, sans audio, 10 s max (H.264)",
+      "duree": 10,
+      "utilisePar": [
+        "VIDEO 14 refonte"
+      ]
+    },
+    {
+      "fichier": "assets/videos/b-roll/tiers/pexels/identite-planche-marque-7598767.mp4",
+      "source": "Pexels",
+      "url": "https://www.pexels.com/video/7598767/",
+      "cdn": "https://www.pexels.com/download/video/7598767/",
+      "auteur": "non relevé (à compléter depuis la page Pexels)",
+      "licence": "Pexels License (usage gratuit, y compris commercial, sans attribution obligatoire ; ne pas suggérer que les personnes montrées cautionnent la marque). Licence lue sur le site, page du clip non relue clip par clip.",
+      "telecharge": "2026-10-26",
+      "sujetVerifie": "vue de dessus : planches de stratégie de marque et palettes de couleurs sur une table",
+      "motsCles": [
+        "identité",
+        "marque",
+        "style visuel"
+      ],
+      "traitement": "converti en 1080x1920, 30 i/s, sans audio, 10 s max (H.264)",
+      "duree": 10,
+      "utilisePar": [
+        "VIDEO 17 refonte"
+      ]
+    },
+    {
+      "fichier": "assets/videos/b-roll/tiers/pexels/contenu-ordinateur-clavier-7818620.mp4",
+      "source": "Pexels",
+      "url": "https://www.pexels.com/video/7818620/",
+      "cdn": "https://www.pexels.com/download/video/7818620/",
+      "auteur": "non relevé (à compléter depuis la page Pexels)",
+      "licence": "Pexels License (usage gratuit, y compris commercial, sans attribution obligatoire ; ne pas suggérer que les personnes montrées cautionnent la marque). Licence lue sur le site, page du clip non relue clip par clip.",
+      "telecharge": "2026-10-26",
+      "sujetVerifie": "mains sur un clavier d'ordinateur portable, enseigne lumineuse « Click with love »",
+      "motsCles": [
+        "contenu",
+        "publication",
+        "ordinateur"
+      ],
+      "traitement": "converti en 1080x1920, 30 i/s, sans audio, 10 s max (H.264)",
+      "duree": 10,
+      "utilisePar": [
+        "VIDEO 17 refonte"
+      ]
+    },
+    {
+      "fichier": "assets/videos/b-roll/tiers/pexels/reseaux-defilement-telephone-38410498.mp4",
+      "source": "Pexels",
+      "url": "https://www.pexels.com/video/38410498/",
+      "cdn": "https://www.pexels.com/download/video/38410498/",
+      "auteur": "non relevé (à compléter depuis la page Pexels)",
+      "licence": "Pexels License (usage gratuit, y compris commercial, sans attribution obligatoire ; ne pas suggérer que les personnes montrées cautionnent la marque). Licence lue sur le site, page du clip non relue clip par clip.",
+      "telecharge": "2026-10-26",
+      "sujetVerifie": "main tenant un téléphone dont le fil d'actualité de vidéos défile, fond bleu",
+      "motsCles": [
+        "réseaux sociaux",
+        "publication",
+        "téléphone"
+      ],
+      "traitement": "converti en 1080x1920, 30 i/s, sans audio, 10 s max (H.264)",
+      "duree": 10,
+      "utilisePar": [
+        "VIDEO 17 refonte"
+      ]
+    },
+    {
+      "fichier": "assets/videos/b-roll/tiers/pexels/paiement-carte-telephone-7534961.mp4",
+      "source": "Pexels",
+      "url": "https://www.pexels.com/video/7534961/",
+      "cdn": "https://www.pexels.com/download/video/7534961/",
+      "auteur": "non relevé (à compléter depuis la page Pexels)",
+      "licence": "Pexels License (usage gratuit, y compris commercial, sans attribution obligatoire ; ne pas suggérer que les personnes montrées cautionnent la marque). Licence lue sur le site, page du clip non relue clip par clip.",
+      "telecharge": "2026-10-26",
+      "sujetVerifie": "homme tenant un téléphone et une carte bancaire pour payer en ligne",
+      "motsCles": [
+        "prix",
+        "paiement",
+        "acheter"
+      ],
+      "traitement": "converti en 1080x1920, 30 i/s, sans audio, 10 s max (H.264)",
+      "duree": 10,
+      "utilisePar": [
+        "VIDEO 18 refonte"
+      ]
+    },
+    {
+      "fichier": "assets/videos/b-roll/tiers/pexels/chaussures-essayage-5704909.mp4",
+      "source": "Pexels",
+      "url": "https://www.pexels.com/video/5704909/",
+      "cdn": "https://www.pexels.com/download/video/5704909/",
+      "auteur": "non relevé (à compléter depuis la page Pexels)",
+      "licence": "Pexels License (usage gratuit, y compris commercial, sans attribution obligatoire ; ne pas suggérer que les personnes montrées cautionnent la marque). Licence lue sur le site, page du clip non relue clip par clip.",
+      "telecharge": "2026-10-26",
+      "sujetVerifie": "gros plan : femme essayant des escarpins blancs, boîtes à chaussures",
+      "motsCles": [
+        "chaussures",
+        "produit"
+      ],
+      "traitement": "converti en 1080x1920, 30 i/s, sans audio, 10 s max (H.264)",
+      "duree": 10,
+      "utilisePar": [
+        "VIDEO 18 refonte"
+      ]
+    },
+    {
+      "fichier": "assets/videos/b-roll/tiers/pexels/boutique-en-ligne-telephone-7568746.mp4",
+      "source": "Pexels",
+      "url": "https://www.pexels.com/video/7568746/",
+      "cdn": "https://www.pexels.com/download/video/7568746/",
+      "auteur": "non relevé (à compléter depuis la page Pexels)",
+      "licence": "Pexels License (usage gratuit, y compris commercial, sans attribution obligatoire ; ne pas suggérer que les personnes montrées cautionnent la marque). Licence lue sur le site, page du clip non relue clip par clip.",
+      "telecharge": "2026-10-26",
+      "sujetVerifie": "téléphone affichant une boutique en ligne de vêtements, doigt qui parcourt les produits",
+      "motsCles": [
+        "boutique en ligne",
+        "produits",
+        "téléphone"
+      ],
+      "traitement": "converti en 1080x1920, 30 i/s, sans audio, 10 s max (H.264)",
+      "duree": 10,
+      "utilisePar": [
+        "VIDEO 18 refonte"
+      ]
+    },
+    {
+      "fichier": "assets/videos/b-roll/tiers/pexels/devanture-boutique-25798875.mp4",
+      "source": "Pexels",
+      "url": "https://www.pexels.com/video/25798875/",
+      "cdn": "https://www.pexels.com/download/video/25798875/",
+      "auteur": "non relevé (à compléter depuis la page Pexels)",
+      "licence": "Pexels License (usage gratuit, y compris commercial, sans attribution obligatoire ; ne pas suggérer que les personnes montrées cautionnent la marque). Licence lue sur le site, page du clip non relue clip par clip.",
+      "telecharge": "2026-10-26",
+      "sujetVerifie": "devanture d'une boutique de rue avec un commerçant assis à l'intérieur",
+      "motsCles": [
+        "devanture",
+        "boutique",
+        "emplacement"
+      ],
+      "traitement": "converti en 1080x1920, 30 i/s, sans audio, 10 s max (H.264)",
+      "duree": 10,
+      "utilisePar": [
+        "VIDEO 19 refonte"
+      ]
+    },
+    {
+      "fichier": "assets/videos/b-roll/tiers/pexels/carte-telephone-itineraire-4546853.mp4",
+      "source": "Pexels",
+      "url": "https://www.pexels.com/video/4546853/",
+      "cdn": "https://www.pexels.com/download/video/4546853/",
+      "auteur": "non relevé (à compléter depuis la page Pexels)",
+      "licence": "Pexels License (usage gratuit, y compris commercial, sans attribution obligatoire ; ne pas suggérer que les personnes montrées cautionnent la marque). Licence lue sur le site, page du clip non relue clip par clip.",
+      "telecharge": "2026-10-26",
+      "sujetVerifie": "doigt parcourant une carte routière sur un smartphone",
+      "motsCles": [
+        "route",
+        "carte",
+        "itinéraire"
+      ],
+      "traitement": "converti en 1080x1920, 30 i/s, sans audio, 10 s max (H.264)",
+      "duree": 10,
+      "utilisePar": [
+        "VIDEO 19 refonte"
+      ]
+    },
+    {
+      "fichier": "assets/videos/b-roll/tiers/pexels/rue-facades-commerces-31983540.mp4",
+      "source": "Pexels",
+      "url": "https://www.pexels.com/video/31983540/",
+      "cdn": "https://www.pexels.com/download/video/31983540/",
+      "auteur": "non relevé (à compléter depuis la page Pexels)",
+      "licence": "Pexels License (usage gratuit, y compris commercial, sans attribution obligatoire ; ne pas suggérer que les personnes montrées cautionnent la marque). Licence lue sur le site, page du clip non relue clip par clip.",
+      "telecharge": "2026-10-26",
+      "sujetVerifie": "rue animée avec façades de commerces et enseignes",
+      "motsCles": [
+        "point connu",
+        "rue",
+        "proximité"
+      ],
+      "traitement": "converti en 1080x1920, 30 i/s, sans audio, 10 s max (H.264)",
+      "duree": 10,
+      "utilisePar": [
+        "VIDEO 19 refonte"
+      ]
+    },
+    {
+      "fichier": "assets/videos/b-roll/tiers/pexels/messages-telephone-saisie-9898435.mp4",
+      "source": "Pexels",
+      "url": "https://www.pexels.com/video/9898435/",
+      "cdn": "https://www.pexels.com/download/video/9898435/",
+      "auteur": "non relevé (à compléter depuis la page Pexels)",
+      "licence": "Pexels License (usage gratuit, y compris commercial, sans attribution obligatoire ; ne pas suggérer que les personnes montrées cautionnent la marque). Licence lue sur le site, page du clip non relue clip par clip.",
+      "telecharge": "2026-10-26",
+      "sujetVerifie": "mains saisissant un message sur un smartphone",
+      "motsCles": [
+        "messages",
+        "WhatsApp",
+        "discussion"
+      ],
+      "traitement": "converti en 1080x1920, 30 i/s, sans audio, 10 s max (H.264)",
+      "duree": 10,
+      "utilisePar": [
+        "VIDEO 20 refonte"
+      ]
+    },
+    {
+      "fichier": "assets/videos/b-roll/tiers/pexels/photo-produit-telephone-7308225.mp4",
+      "source": "Pexels",
+      "url": "https://www.pexels.com/video/7308225/",
+      "cdn": "https://www.pexels.com/download/video/7308225/",
+      "auteur": "non relevé (à compléter depuis la page Pexels)",
+      "licence": "Pexels License (usage gratuit, y compris commercial, sans attribution obligatoire ; ne pas suggérer que les personnes montrées cautionnent la marque). Licence lue sur le site, page du clip non relue clip par clip.",
+      "telecharge": "2026-10-26",
+      "sujetVerifie": "téléphone photographiant un produit (tasse bleue) et saisissant un texte",
+      "motsCles": [
+        "produits",
+        "présenter",
+        "photo"
+      ],
+      "traitement": "converti en 1080x1920, 30 i/s, sans audio, 10 s max (H.264)",
+      "duree": 10,
+      "utilisePar": [
+        "VIDEO 20 refonte"
+      ]
+    },
+    {
+      "fichier": "assets/videos/b-roll/tiers/pexels/livraison-ouverture-colis-7362709.mp4",
+      "source": "Pexels",
+      "url": "https://www.pexels.com/video/7362709/",
+      "cdn": "https://www.pexels.com/download/video/7362709/",
+      "auteur": "non relevé (à compléter depuis la page Pexels)",
+      "licence": "Pexels License (usage gratuit, y compris commercial, sans attribution obligatoire ; ne pas suggérer que les personnes montrées cautionnent la marque). Licence lue sur le site, page du clip non relue clip par clip.",
+      "telecharge": "2026-10-26",
+      "sujetVerifie": "livreur penché sur un colis sur un perron, enveloppe jaune",
+      "motsCles": [
+        "livraison",
+        "colis"
+      ],
+      "traitement": "converti en 1080x1920, 30 i/s, sans audio, 10 s max (H.264)",
+      "duree": 10,
+      "utilisePar": [
+        "VIDEO 20 refonte"
+      ]
+    },
+    {
+      "fichier": "assets/videos/b-roll/tiers/pexels/paiement-carte-telephone-2-6898096.mp4",
+      "source": "Pexels",
+      "url": "https://www.pexels.com/video/6898096/",
+      "cdn": "https://www.pexels.com/download/video/6898096/",
+      "auteur": "non relevé (à compléter depuis la page Pexels)",
+      "licence": "Pexels License (usage gratuit, y compris commercial, sans attribution obligatoire ; ne pas suggérer que les personnes montrées cautionnent la marque). Licence lue sur le site, page du clip non relue clip par clip.",
+      "telecharge": "2026-10-26",
+      "sujetVerifie": "homme debout payant avec une carte bancaire et un téléphone",
+      "motsCles": [
+        "paiement",
+        "acheter"
+      ],
+      "traitement": "converti en 1080x1920, 30 i/s, sans audio, 10 s max (H.264)",
+      "duree": 10,
+      "utilisePar": [
+        "VIDEO 20 refonte"
+      ]
     }
   ],
   "variantes": "Pour chaque fichier ci-dessus existe une variante « -sombre.mp4 » (assombrie par FFmpeg eq=brightness, -0,30 laboratoire, -0,14 service client, -0,12 atelier, 0 entrepôt) créée le 26/10/2026 pour garder les sous-titres blancs lisibles. Le montage de la VIDEO 10 utilise les variantes sombres.",
