@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "agents": {
+    "cr-stratege": { "categories": ["strategie", "storytelling", "motion", "affiches", "avatars"], "statuts": ["valide", "teste"] },
+    "cr-scenariste": { "categories": ["strategie", "storytelling", "son-voix", "avatars"], "statuts": ["valide", "teste"] },
+    "cr-controle-creatif": { "categories": ["strategie", "motion", "affiches", "camera", "avatars", "storytelling", "direction-artistique", "son-voix"], "statuts": ["valide", "teste", "a_etudier", "rejete"] },
+    "cr-directeur-motion": { "categories": ["motion", "direction-artistique", "son-voix", "camera"], "statuts": ["valide", "teste"] }
+  }
+}

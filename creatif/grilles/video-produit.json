@@ -1,0 +1,15 @@
+{
+  "id": "video-produit",
+  "format": "video-produit",
+  "version": 1,
+  "source": "notion:40947fe13bb881dc9168d9f6c26a6486",
+  "seuil": 7,
+  "seuilStatut": "provisoire",
+  "criteres": [
+    { "id": "fidelite-produit", "libelle": "Fidélité du produit", "question": "Le produit conserve-t-il forme, logo, couleurs et détails ?", "poids": 0.2, "bloquant": true },
+    { "id": "camera-geometrie", "libelle": "Caméra et géométrie", "question": "Le mouvement caméra est-il cohérent avec la géométrie de la scène ?", "poids": 0.2, "bloquant": false },
+    { "id": "artefacts", "libelle": "Artefacts", "question": "Le plan est-il exempt de déformation, scintillement, morphing ou changement d'étiquette ?", "poids": 0.2, "bloquant": false },
+    { "id": "revelation-utile", "libelle": "Révélation utile", "question": "Le plan révèle-t-il une caractéristique utile du produit ?", "poids": 0.2, "bloquant": false },
+    { "id": "credibilite", "libelle": "Crédibilité", "question": "Le résultat reste-t-il crédible et fidèle aux informations du client ?", "poids": 0.2, "bloquant": false }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "affiche",
+  "format": "affiche",
+  "version": 1,
+  "source": "notion:40947fe13bb881dc9168d9f6c26a6486",
+  "seuil": 7,
+  "seuilStatut": "provisoire",
+  "criteres": [
+    { "id": "offre", "libelle": "Offre et bénéfice", "question": "L'offre et le bénéfice sont-ils compris en quelques secondes ?", "poids": 0.2, "bloquant": false },
+    { "id": "hierarchie", "libelle": "Hiérarchie visuelle", "question": "La hiérarchie visuelle est-elle évidente ?", "poids": 0.2, "bloquant": false },
+    { "id": "lisibilite-mobile", "libelle": "Lisibilité mobile", "question": "Texte, contraste et composition restent-ils lisibles sur mobile ?", "poids": 0.2, "bloquant": false },
+    { "id": "marque-canal", "libelle": "Marque et canal", "question": "Le visuel respecte-t-il la marque et les contraintes du canal ?", "poids": 0.2, "bloquant": false },
+    { "id": "exactitude", "libelle": "Exactitude commerciale", "question": "Les informations commerciales sont-elles exactes ?", "poids": 0.2, "bloquant": true }
+  ]
+}

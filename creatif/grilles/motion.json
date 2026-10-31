@@ -1,0 +1,15 @@
+{
+  "id": "motion",
+  "format": "motion",
+  "version": 1,
+  "source": "notion:40947fe13bb881dc9168d9f6c26a6486",
+  "seuil": 7,
+  "seuilStatut": "provisoire",
+  "criteres": [
+    { "id": "message", "libelle": "Message", "question": "Le message est-il compris sans effort ?", "poids": 0.2, "bloquant": true },
+    { "id": "regard", "libelle": "Guidage du regard", "question": "Le mouvement guide-t-il le regard au lieu de le distraire ?", "poids": 0.2, "bloquant": false },
+    { "id": "timing", "libelle": "Timing et hiérarchie", "question": "Timing, easing, transitions et hiérarchie sont-ils cohérents ?", "poids": 0.2, "bloquant": false },
+    { "id": "lisibilite-mobile", "libelle": "Lisibilité mobile", "question": "La typographie reste-t-elle lisible sur mobile ?", "poids": 0.2, "bloquant": false },
+    { "id": "son", "libelle": "Design sonore", "question": "Le design sonore soutient-il les moments importants sans surcharge ?", "poids": 0.2, "bloquant": false }
+  ]
+}

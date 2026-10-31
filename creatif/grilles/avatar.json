@@ -1,0 +1,15 @@
+{
+  "id": "avatar",
+  "format": "avatar",
+  "version": 1,
+  "source": "notion:40947fe13bb881dc9168d9f6c26a6486",
+  "seuil": 7,
+  "seuilStatut": "provisoire",
+  "criteres": [
+    { "id": "credibilite", "libelle": "Crédibilité", "question": "Synchronisation labiale, regard, gestes et expressions sont-ils crédibles ?", "poids": 0.2, "bloquant": false },
+    { "id": "prononciation", "libelle": "Prononciation", "question": "Noms, chiffres et termes locaux sont-ils correctement prononcés ?", "poids": 0.2, "bloquant": false },
+    { "id": "script-naturel", "libelle": "Script naturel", "question": "Le script sonne-t-il naturel et adapté à la cible ?", "poids": 0.2, "bloquant": false },
+    { "id": "autorisation", "libelle": "Autorisation et divulgation", "question": "L'avatar est-il autorisé et son caractère synthétique communiqué lorsque nécessaire ?", "poids": 0.2, "bloquant": true },
+    { "id": "pas-de-faux-temoignage", "libelle": "Pas de faux témoignage", "question": "Le contenu évite-t-il de simuler un vrai témoignage ou une vraie personne sans autorisation ?", "poids": 0.2, "bloquant": true }
+  ]
+}
