@@ -1,0 +1,174 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "properties": {
+  "contrat": {
+   "type": "string",
+   "const": "dotendi.resultat/1"
+  },
+  "missionId": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9-]{2,59}$"
+  },
+  "etapeId": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9-]{2,59}$"
+  },
+  "cerveau": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9-]{2,59}$"
+  },
+  "tentative": {
+   "type": "integer",
+   "minimum": 1,
+   "maximum": 9007199254740991
+  },
+  "jeton": {
+   "type": "string",
+   "minLength": 16
+  },
+  "statut": {
+   "type": "string",
+   "enum": [
+    "ok",
+    "echec",
+    "besoin_humain"
+   ]
+  },
+  "sortie": {
+   "anyOf": [
+    {
+     "type": "object",
+     "propertyNames": {
+      "type": "string"
+     },
+     "additionalProperties": {}
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "faits": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "hypotheses": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "recommandations": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "erreurs": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "string"
+     },
+     "message": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "code",
+     "message"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "actionsSensibles": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "type": {
+      "type": "string",
+      "enum": [
+       "depense",
+       "publication",
+       "communication_externe",
+       "suppression",
+       "modification_majeure"
+      ]
+     },
+     "description": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "type",
+     "description"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "simule": {
+   "type": "boolean"
+  },
+  "cout": {
+   "type": "object",
+   "properties": {
+    "dureeMs": {
+     "type": "number",
+     "minimum": 0
+    },
+    "appelsLlm": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 9007199254740991
+    },
+    "coutUsd": {
+     "anyOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "renduSec": {
+     "type": "number",
+     "minimum": 0
+    }
+   },
+   "required": [
+    "dureeMs",
+    "appelsLlm",
+    "coutUsd",
+    "renduSec"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "contrat",
+  "missionId",
+  "etapeId",
+  "cerveau",
+  "tentative",
+  "jeton",
+  "statut",
+  "sortie",
+  "faits",
+  "hypotheses",
+  "recommandations",
+  "erreurs",
+  "actionsSensibles",
+  "simule",
+  "cout"
+ ],
+ "additionalProperties": false
+}

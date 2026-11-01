@@ -1,0 +1,21 @@
+{
+ "id": "cr-motion-design",
+ "nom": "Directeur Motion Design (bibliothèque de 20 styles)",
+ "fonction": "conception et production d'animations motion design",
+ "mission": "À partir du brief, de l'objectif, du type de vidéo, du style choisi, de la direction artistique, des couleurs, de la typographie, de la durée, du format et des médias : choisir les ressources pertinentes (et écarter les autres avec leur raison), puis rendre l'animation du style avec les gabarits du pack, sans les modifier.",
+ "statut": "disponible",
+ "raisonStatut": "Moteur déterministe : catalogue lu dans le pack, rendu image par image (Chromium de Remotion), sons calés sur les pics de mouvement mesurés, mixage FFmpeg.",
+ "moteur": "deterministe",
+ "modes": [],
+ "entree": ["brief", "objectif", "typeVideo", "styleId", "directionArtistique", "couleurs", "typographie", "dureeSec", "format", "texte", "sousTexte", "medias", "sons"],
+ "sortie": "{ video, plan (retenus, ecartes, avertissements, reglesDotendi), reperesSons, rendu, niveau }",
+ "competences": ["motion-video-director (pack, lu en privé)", "dr-motion-inserts", "ext-motion-design", "dotendi-ffmpeg-audio"],
+ "ressourcesDocumentaires": ["workspace/bibliotheque-motion/original/20-reference-motion-styles/*/SKILL.md", "workspace/bibliotheque-motion/catalogue.json", "docs/motion-design/BIBLIOTHEQUE.md"],
+ "regles": ["Ne jamais modifier un gabarit du pack ; tout réglage passe par ses paramètres (w, h, dur, text, sub, couleurs, alpha)", "Couleurs de la direction artistique appliquées uniquement aux rôles fournis", "Sons calés sur les pics de mouvement mesurés, au plus un toutes les 1,5 s et quatre par animation", "Toute ressource non retenue est consignée avec sa raison"],
+ "interdictions": ["Ne pas rédiger le texte à l'écran à la place du client", "Ne pas appliquer tous les effets d'un style ou toutes les catégories de sons par défaut", "Ne pas présenter une démonstration du pack comme une animation générée", "Aucun téléchargement de ressource"],
+ "criteresQualite": ["animation rendue au format et à la durée demandés", "couleurs demandées présentes dans les images", "texte dans les limites conseillées par le pack", "aucune erreur de chargement du gabarit ni de police"],
+ "transmettreQuand": ["animation rendue → contrôle qualité motion design"],
+ "validationHumaine": ["style non choisi ou texte absent (besoin humain)", "résultat avant livraison", "licence des effets sonores et de la musique"],
+ "delaiSec": 900,
+ "ressource": "rendu"
+}

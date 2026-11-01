@@ -1,0 +1,424 @@
+{
+ "id": "DtdExecEtape0001",
+ "name": "DOTENDI 03 — Exécution d'une étape",
+ "nodes": [
+  {
+   "id": "n0001-dclencheursousworkfl",
+   "name": "Déclencheur (sous-workflow)",
+   "type": "n8n-nodes-base.executeWorkflowTrigger",
+   "typeVersion": 1.1,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "inputSource": "passthrough"
+   }
+  },
+  {
+   "id": "n0002-config",
+   "name": "Config",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    260,
+    0
+   ],
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "cfg-url",
+       "name": "dotendiUrl",
+       "value": "http://127.0.0.1:3000",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   }
+  },
+  {
+   "id": "n0003-rserverltape",
+   "name": "Réserver l'étape",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    520,
+    0
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "={{ $('Config').first().json.dotendiUrl }}/api/missions/{{ $json.missionId }}/etapes/{{ $json.etapeId }}/reserver",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "options": {
+     "timeout": 30000,
+     "response": {
+      "response": {
+       "fullResponse": true,
+       "neverError": true
+      }
+     }
+    }
+   },
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "DtdCleOrch000001",
+     "name": "DOTENDI orchestrateur"
+    }
+   }
+  },
+  {
+   "id": "n0004-rserve",
+   "name": "Réservée ?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    780,
+    0
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose",
+      "version": 2
+     },
+     "conditions": [
+      {
+       "id": "Réservée ?-c",
+       "leftValue": "={{ $json.statusCode }}",
+       "rightValue": 200,
+       "operator": {
+        "type": "number",
+        "operation": "equals"
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "n0005-excuterlecerveau",
+   "name": "Exécuter le cerveau",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1040,
+    0
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "={{ $('Config').first().json.dotendiUrl }}/api/cerveaux/{{ $json.body.data.tache.cerveau }}/executer",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ tache: $json.body.data.tache, executeur: $json.body.data.executeur }) }}",
+    "options": {
+     "timeout": 960000,
+     "response": {
+      "response": {
+       "fullResponse": true,
+       "neverError": true
+      }
+     }
+    }
+   },
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "DtdCleOrch000001",
+     "name": "DOTENDI orchestrateur"
+    }
+   },
+   "onError": "continueRegularOutput"
+  },
+  {
+   "id": "n0006-cerveauarpondu",
+   "name": "Cerveau a répondu ?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1300,
+    0
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose",
+      "version": 2
+     },
+     "conditions": [
+      {
+       "id": "Cerveau a répondu ?-c",
+       "leftValue": "={{ $json.statusCode }}",
+       "rightValue": 200,
+       "operator": {
+        "type": "number",
+        "operation": "equals"
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "n0007-dposerlersultat",
+   "name": "Déposer le résultat",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1560,
+    0
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "={{ $('Config').first().json.dotendiUrl }}/api/missions/{{ $('Déclencheur (sous-workflow)').first().json.missionId }}/etapes/{{ $('Déclencheur (sous-workflow)').first().json.etapeId }}/resultat",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify($json.body.data) }}",
+    "options": {
+     "timeout": 30000,
+     "response": {
+      "response": {
+       "fullResponse": true,
+       "neverError": true
+      }
+     }
+    }
+   },
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "DtdCleOrch000001",
+     "name": "DOTENDI orchestrateur"
+    }
+   }
+  },
+  {
+   "id": "n0008-signalerlchec",
+   "name": "Signaler l'échec",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1560,
+    180
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "={{ $('Config').first().json.dotendiUrl }}/api/missions/{{ $('Déclencheur (sous-workflow)').first().json.missionId }}/etapes/{{ $('Déclencheur (sous-workflow)').first().json.etapeId }}/echec",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ jeton: $('Réserver l\\'étape').first().json.body.data.tache.jeton, code: $json.statusCode === 0 || !$json.statusCode ? 'E_DELAI' : 'E_CERVEAU_INDISPONIBLE', message: 'Cerveau injoignable ou en erreur HTTP ' + ($json.statusCode ?? '?') + ' : ' + JSON.stringify($json.body ?? $json.error ?? '').slice(0, 300) }) }}",
+    "options": {
+     "timeout": 30000,
+     "response": {
+      "response": {
+       "fullResponse": true,
+       "neverError": true
+      }
+     }
+    }
+   },
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "DtdCleOrch000001",
+     "name": "DOTENDI orchestrateur"
+    }
+   }
+  },
+  {
+   "id": "n0009-relancerlorchestrate",
+   "name": "Relancer l'orchestrateur",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1820,
+    0
+   ],
+   "parameters": {
+    "jsCode": "const t = $('Déclencheur (sous-workflow)').first().json;\nreturn [{ json: { missionId: t.missionId, profondeur: Number(t.profondeur ?? 0) + 1, source: 'etape:' + t.etapeId } }];"
+   }
+  },
+  {
+   "id": "n0010-orchestrateursuite",
+   "name": "Orchestrateur (suite)",
+   "type": "n8n-nodes-base.executeWorkflow",
+   "typeVersion": 1.2,
+   "position": [
+    2080,
+    0
+   ],
+   "parameters": {
+    "workflowId": {
+     "__rl": true,
+     "value": "DtdOrchestrer001",
+     "mode": "id"
+    },
+    "workflowInputs": {
+     "mappingMode": "defineBelow",
+     "value": {},
+     "matchingColumns": [],
+     "schema": [],
+     "attemptToConvertTypes": false,
+     "convertFieldsToString": true
+    },
+    "mode": "each",
+    "options": {
+     "waitForSubWorkflow": false
+    }
+   }
+  },
+  {
+   "id": "n0011-djpriseounonprtepasd",
+   "name": "Déjà prise ou non prête (pas de double exécution)",
+   "type": "n8n-nodes-base.noOp",
+   "typeVersion": 1,
+   "position": [
+    1040,
+    180
+   ],
+   "parameters": {}
+  }
+ ],
+ "connections": {
+  "Déclencheur (sous-workflow)": {
+   "main": [
+    [
+     {
+      "node": "Config",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Config": {
+   "main": [
+    [
+     {
+      "node": "Réserver l'étape",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Réserver l'étape": {
+   "main": [
+    [
+     {
+      "node": "Réservée ?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Réservée ?": {
+   "main": [
+    [
+     {
+      "node": "Exécuter le cerveau",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Déjà prise ou non prête (pas de double exécution)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Exécuter le cerveau": {
+   "main": [
+    [
+     {
+      "node": "Cerveau a répondu ?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Cerveau a répondu ?": {
+   "main": [
+    [
+     {
+      "node": "Déposer le résultat",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Signaler l'échec",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Déposer le résultat": {
+   "main": [
+    [
+     {
+      "node": "Relancer l'orchestrateur",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Signaler l'échec": {
+   "main": [
+    [
+     {
+      "node": "Relancer l'orchestrateur",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Relancer l'orchestrateur": {
+   "main": [
+    [
+     {
+      "node": "Orchestrateur (suite)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "errorWorkflow": "DtdErreurs000001",
+  "saveDataErrorExecution": "all",
+  "saveDataSuccessExecution": "all",
+  "saveManualExecutions": true
+ },
+ "active": false,
+ "pinData": {},
+ "meta": {
+  "description": "Réserve une étape (bail, refus si déjà en cours), appelle le cerveau, dépose son résultat (vérifié par le noyau), signale l'échec sinon, puis relance l'orchestrateur."
+ },
+ "tags": []
+}

@@ -1,0 +1,48 @@
+{
+ "id": "cr-directeur-motion",
+ "nom": "Directeur motion et direction artistique",
+ "fonction": "conception créative et direction artistique (motion)",
+ "mission": "Traduire brief + script en paramètres du preset exécutable (textes, liste, palette, polices, rythme, alignement, musique de la bibliothèque).",
+ "statut": "partiel",
+ "raisonStatut": "Moteur LLM à autoriser ; un seul preset exécutable (recette-etapes) : périmètre étroit.",
+ "moteur": "claude-cli",
+ "modes": [],
+ "entree": [
+  "brief",
+  "script",
+  "preset"
+ ],
+ "sortie": "{ params: MotionParams (validateForPreset), intention: string }",
+ "competences": [
+  "dr-direction-artistique",
+  "ext-motion-design",
+  "ext-color-motion"
+ ],
+ "ressourcesDocumentaires": [
+  "creatif/bibliotheque/motion",
+  "creatif/bibliotheque/camera",
+  "docs/motion-library"
+ ],
+ "regles": [
+  "Contraste texte/fond ≥ 4,5:1",
+  "Musique : uniquement assets/music/ (licence à vérifier)",
+  "Rester dans les primitives du preset"
+ ],
+ "interdictions": [
+  "Aucun prix",
+  "Aucune ressource hors bibliothèque",
+  "Aucune image présentée comme produit si elle ne l'est pas"
+ ],
+ "criteresQualite": [
+  "validateForPreset sans erreur",
+  "intention explicite"
+ ],
+ "transmettreQuand": [
+  "paramètres valides → porte-orientation (humain) → cr-production"
+ ],
+ "validationHumaine": [
+  "orientation créative avant rendu"
+ ],
+ "delaiSec": 300,
+ "ressource": null
+}

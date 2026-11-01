@@ -1,0 +1,135 @@
+{
+ "id": "DtdCloture000001",
+ "name": "DOTENDI 05 — Clôture et archivage",
+ "nodes": [
+  {
+   "id": "n0001-dclencheursousworkfl",
+   "name": "Déclencheur (sous-workflow)",
+   "type": "n8n-nodes-base.executeWorkflowTrigger",
+   "typeVersion": 1.1,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "inputSource": "passthrough"
+   }
+  },
+  {
+   "id": "n0002-config",
+   "name": "Config",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    260,
+    0
+   ],
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "cfg-url",
+       "name": "dotendiUrl",
+       "value": "http://127.0.0.1:3000",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   }
+  },
+  {
+   "id": "n0003-cltureretarchiver",
+   "name": "Clôturer et archiver",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    520,
+    0
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "={{ $('Config').first().json.dotendiUrl }}/api/missions/{{ $json.missionId }}/cloturer",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "options": {
+     "timeout": 30000,
+     "response": {
+      "response": {
+       "fullResponse": true,
+       "neverError": true
+      }
+     }
+    }
+   },
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "DtdCleOrch000001",
+     "name": "DOTENDI orchestrateur"
+    }
+   }
+  },
+  {
+   "id": "n0004-vrifierlaclture",
+   "name": "Vérifier la clôture",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    780,
+    0
+   ],
+   "parameters": {
+    "jsCode": "if ($json.statusCode >= 300) throw new Error('clôture refusée : ' + JSON.stringify($json.body).slice(0, 300));\nreturn [{ json: $json.body.data.synthese }];"
+   }
+  }
+ ],
+ "connections": {
+  "Déclencheur (sous-workflow)": {
+   "main": [
+    [
+     {
+      "node": "Config",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Config": {
+   "main": [
+    [
+     {
+      "node": "Clôturer et archiver",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Clôturer et archiver": {
+   "main": [
+    [
+     {
+      "node": "Vérifier la clôture",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "errorWorkflow": "DtdErreurs000001",
+  "saveDataErrorExecution": "all",
+  "saveDataSuccessExecution": "all",
+  "saveManualExecutions": true
+ },
+ "active": false,
+ "pinData": {},
+ "meta": {
+  "description": "Clôt une mission dont la livraison (ou l'archivage sans livraison) a été décidée par un humain : synthèse, archive, plus aucune modification."
+ },
+ "tags": []
+}

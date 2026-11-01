@@ -1,0 +1,278 @@
+{
+ "id": "DtdReception0001",
+ "name": "DOTENDI 01 — Réception des briefs",
+ "nodes": [
+  {
+   "id": "n0001-briefreupostwebhookd",
+   "name": "Brief reçu (POST /webhook/dotendi/brief)",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "dotendi/brief",
+    "responseMode": "responseNode",
+    "options": {}
+   },
+   "webhookId": "dotendi-dotendi-brief"
+  },
+  {
+   "id": "n0002-config",
+   "name": "Config",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    260,
+    0
+   ],
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "cfg-url",
+       "name": "dotendiUrl",
+       "value": "http://127.0.0.1:3000",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   }
+  },
+  {
+   "id": "n0003-enregistrerlamission",
+   "name": "Enregistrer la mission",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    520,
+    0
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "={{ $('Config').first().json.dotendiUrl }}/api/missions",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify($('Brief reçu (POST /webhook/dotendi/brief)').first().json.body) }}",
+    "options": {
+     "timeout": 30000,
+     "response": {
+      "response": {
+       "fullResponse": true,
+       "neverError": true
+      }
+     }
+    }
+   },
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "DtdCleOrch000001",
+     "name": "DOTENDI orchestrateur"
+    }
+   }
+  },
+  {
+   "id": "n0004-missionenregistre",
+   "name": "Mission enregistrée ?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    780,
+    0
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose",
+      "version": 2
+     },
+     "conditions": [
+      {
+       "id": "Mission enregistrée ?-c",
+       "leftValue": "={{ $json.statusCode < 300 }}",
+       "rightValue": "true",
+       "operator": {
+        "type": "boolean",
+        "operation": "equals"
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "n0005-rpondremission",
+   "name": "Répondre : mission",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    1040,
+    0
+   ],
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={{ JSON.stringify({ missionId: $json.body.data.mission.id, deja: $json.body.data.deja, statut: $json.body.data.mission.statut }) }}",
+    "options": {
+     "responseCode": "={{ $json.statusCode }}"
+    }
+   }
+  },
+  {
+   "id": "n0006-prparerlorchestratio",
+   "name": "Préparer l'orchestration",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1300,
+    0
+   ],
+   "parameters": {
+    "jsCode": "return [{ json: { missionId: $('Enregistrer la mission').first().json.body.data.mission.id, profondeur: 0, source: 'reception' } }];"
+   }
+  },
+  {
+   "id": "n0007-lancerlorchestration",
+   "name": "Lancer l'orchestration",
+   "type": "n8n-nodes-base.executeWorkflow",
+   "typeVersion": 1.2,
+   "position": [
+    1560,
+    0
+   ],
+   "parameters": {
+    "workflowId": {
+     "__rl": true,
+     "value": "DtdOrchestrer001",
+     "mode": "id"
+    },
+    "workflowInputs": {
+     "mappingMode": "defineBelow",
+     "value": {},
+     "matchingColumns": [],
+     "schema": [],
+     "attemptToConvertTypes": false,
+     "convertFieldsToString": true
+    },
+    "mode": "each",
+    "options": {
+     "waitForSubWorkflow": false
+    }
+   }
+  },
+  {
+   "id": "n0008-rpondrerefus",
+   "name": "Répondre : refus",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    1040,
+    180
+   ],
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={{ JSON.stringify({ erreur: $json.body.error ?? 'refus' }) }}",
+    "options": {
+     "responseCode": "={{ $json.statusCode }}"
+    }
+   }
+  }
+ ],
+ "connections": {
+  "Brief reçu (POST /webhook/dotendi/brief)": {
+   "main": [
+    [
+     {
+      "node": "Config",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Config": {
+   "main": [
+    [
+     {
+      "node": "Enregistrer la mission",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Enregistrer la mission": {
+   "main": [
+    [
+     {
+      "node": "Mission enregistrée ?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Mission enregistrée ?": {
+   "main": [
+    [
+     {
+      "node": "Répondre : mission",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Répondre : refus",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Répondre : mission": {
+   "main": [
+    [
+     {
+      "node": "Préparer l'orchestration",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Préparer l'orchestration": {
+   "main": [
+    [
+     {
+      "node": "Lancer l'orchestration",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "errorWorkflow": "DtdErreurs000001",
+  "saveDataErrorExecution": "all",
+  "saveDataSuccessExecution": "all",
+  "saveManualExecutions": true
+ },
+ "active": false,
+ "pinData": {},
+ "meta": {
+  "description": "Reçoit un brief, l'enregistre (idempotent), répond, puis lance l'orchestrateur."
+ },
+ "tags": []
+}

@@ -1,0 +1,40 @@
+{
+ "sortie": {
+  "params": {
+   "version": 1,
+   "presetId": "recette-etapes",
+   "format": "vertical",
+   "fps": 30,
+   "durationSec": 10,
+   "texts": {
+    "titre": "Bissap glacé maison",
+    "liste": "Pour 1 litre",
+    "resultat": "1 litre bien frais",
+    "cta": "Partage ta version en commentaire"
+   },
+   "items": [
+    "1 l d'eau",
+    "50 g de fleurs de bissap",
+    "Sucre selon le goût",
+    "Feuilles de menthe"
+   ],
+   "palette": {
+    "background": "#6B0F1A",
+    "text": "#FFF4E0",
+    "accent": "#F2C14E",
+    "secondary": "#E8B4B8"
+   },
+   "titleFont": "Archivo",
+   "bodyFont": "Archivo",
+   "tempo": 1,
+   "brand": "YAAR BISSAP",
+   "align": "centre",
+   "music": {
+    "path": "assets/music/dr-studio/mixkit-happy-home-801.mp3",
+    "volume": 0.5,
+    "startSec": 1.7
+   }
+  },
+  "intention": "Recette en 4 éléments, palette bordeaux / crème / or de la boisson, texte centré, musique douce de la bibliothèque (licence à vérifier)."
+ }
+}

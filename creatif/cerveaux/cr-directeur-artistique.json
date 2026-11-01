@@ -1,0 +1,28 @@
+{
+ "id": "cr-directeur-artistique",
+ "nom": "Directeur artistique (affiches)",
+ "fonction": "direction artistique — affiches",
+ "mission": "Concevoir des affiches publicitaires.",
+ "statut": "indisponible",
+ "raisonStatut": "Aucun moteur d'affiche dans DOTENDI ; outil non choisi.",
+ "moteur": "aucun",
+ "modes": [],
+ "entree": [],
+ "sortie": "(à définir)",
+ "competences": [],
+ "ressourcesDocumentaires": [
+  "creatif/bibliotheque/affiches",
+  "creatif/grilles/affiche.json"
+ ],
+ "regles": [],
+ "interdictions": [
+  "Ne pas être sélectionné tant qu'un moteur n'existe pas"
+ ],
+ "criteresQualite": [],
+ "transmettreQuand": [],
+ "validationHumaine": [
+  "choix de l'outil (dépense possible)"
+ ],
+ "delaiSec": 60,
+ "ressource": null
+}

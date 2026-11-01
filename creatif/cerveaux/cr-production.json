@@ -1,0 +1,41 @@
+{
+ "id": "cr-production",
+ "nom": "Direction de production (rendu)",
+ "fonction": "direction de production",
+ "mission": "Exporter la vidéo à partir des paramètres validés par le vrai chemin d'export (rendu, normalisation −14 LUFS / −1,5 dBTP mesurée, vérification, blocage de livraison).",
+ "statut": "disponible",
+ "raisonStatut": "Moteur déterministe : runPresetExport (testé).",
+ "moteur": "deterministe",
+ "modes": [],
+ "entree": [
+  "params"
+ ],
+ "sortie": "{ video, rapportExport, livraison: { autorisee: false, raisons } }",
+ "competences": [
+  "dr-controle-qualite",
+  "dotendi-ffmpeg-audio"
+ ],
+ "ressourcesDocumentaires": [
+  "docs/VALIDATION-PERF-RENDU.md"
+ ],
+ "regles": [
+  "Un seul rendu à la fois (ressource « rendu »)",
+  "Livraison jamais autorisée par l'export"
+ ],
+ "interdictions": [
+  "Aucune publication, aucun envoi externe",
+  "Aucune suppression de fichier source"
+ ],
+ "criteresQualite": [
+  "fichier vérifié par ffprobe",
+  "sonie et crête mesurées"
+ ],
+ "transmettreQuand": [
+  "vidéo exportée → contrôle vidéo"
+ ],
+ "validationHumaine": [
+  "droits musicaux non vérifiés (blocage de livraison)"
+ ],
+ "delaiSec": 900,
+ "ressource": "rendu"
+}

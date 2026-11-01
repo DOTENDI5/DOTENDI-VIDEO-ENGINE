@@ -1,0 +1,43 @@
+{
+ "id": "cr-scenariste",
+ "nom": "Concepteur-rédacteur",
+ "fonction": "rédaction et scénarisation",
+ "mission": "Écrire le hook, les répliques (texte à l'écran ou voix off avec intention) et le CTA à partir du brief.",
+ "statut": "partiel",
+ "raisonStatut": "Moteur LLM à autoriser (DOTENDI_LLM=claude-cli).",
+ "moteur": "claude-cli",
+ "modes": [],
+ "entree": [
+  "brief"
+ ],
+ "sortie": "{ script: Script }",
+ "competences": [
+  "social-media-skills:hook-writer",
+  "social-media-skills:short-form-video-script"
+ ],
+ "ressourcesDocumentaires": [
+  "creatif/bibliotheque/storytelling",
+  "creatif/bibliotheque/son-voix"
+ ],
+ "regles": [
+  "7 mots par ligne au plus",
+  "durée cible dans les bornes du preset (5 à 10 s pour recette-etapes)",
+  "débit voix off ≤ 2,8 mots/s"
+ ],
+ "interdictions": [
+  "Aucun prix",
+  "Aucune promesse absente du brief"
+ ],
+ "criteresQualite": [
+  "validateScript sans problème",
+  "contrôle du script conforme"
+ ],
+ "transmettreQuand": [
+  "script valide → cr-directeur-motion et contrôle du script (en parallèle)"
+ ],
+ "validationHumaine": [
+  "orientation créative (porte-orientation)"
+ ],
+ "delaiSec": 300,
+ "ressource": null
+}

@@ -1,0 +1,104 @@
+{
+ "id": "DtdValidation001",
+ "name": "DOTENDI 04 — Validation humaine (notification)",
+ "nodes": [
+  {
+   "id": "n0001-dclencheursousworkfl",
+   "name": "Déclencheur (sous-workflow)",
+   "type": "n8n-nodes-base.executeWorkflowTrigger",
+   "typeVersion": 1.1,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "inputSource": "passthrough"
+   }
+  },
+  {
+   "id": "n0002-prparerlanotificatio",
+   "name": "Préparer la notification",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    260,
+    0
+   ],
+   "parameters": {
+    "jsCode": "return [{ json: { missionId: $json.missionId, validationId: $json.validationId, sujet: 'DOTENDI — validation demandée (' + $json.missionId + ')', message: $json.question + '\\n\\nDécider : npm run missions -- decider ' + $json.missionId + ' ' + $json.validationId + ' <choix> \"<commentaire>\"' } }];"
+   }
+  },
+  {
+   "id": "n0003-envoyerunemailsmtpco",
+   "name": "Envoyer un e-mail (SMTP à configurer)",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    520,
+    0
+   ],
+   "parameters": {
+    "fromEmail": "dotendi@localhost",
+    "toEmail": "a-configurer@exemple.invalid",
+    "subject": "={{ $json.sujet }}",
+    "emailFormat": "text",
+    "text": "={{ $json.message }}",
+    "options": {}
+   },
+   "disabled": true
+  },
+  {
+   "id": "n0004-notificationconsigne",
+   "name": "Notification consignée (notifications.jsonl côté DOTENDI)",
+   "type": "n8n-nodes-base.noOp",
+   "typeVersion": 1,
+   "position": [
+    520,
+    180
+   ],
+   "parameters": {}
+  }
+ ],
+ "connections": {
+  "Déclencheur (sous-workflow)": {
+   "main": [
+    [
+     {
+      "node": "Préparer la notification",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Préparer la notification": {
+   "main": [
+    [
+     {
+      "node": "Envoyer un e-mail (SMTP à configurer)",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Notification consignée (notifications.jsonl côté DOTENDI)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "errorWorkflow": "DtdErreurs000001",
+  "saveDataErrorExecution": "all",
+  "saveDataSuccessExecution": "all",
+  "saveManualExecutions": true
+ },
+ "active": false,
+ "pinData": {},
+ "meta": {
+  "description": "Prévient l'humain qu'une validation l'attend. Ne décide jamais : n8n ne possède pas la clé humaine. Nœud e-mail désactivé tant que le SMTP n'est pas configuré."
+ },
+ "tags": []
+}

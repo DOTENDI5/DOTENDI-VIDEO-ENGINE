@@ -1,0 +1,19 @@
+{
+ "sortie": {
+  "mode": "video",
+  "controles": [
+   {
+    "id": "format",
+    "ok": true,
+    "message": "1080×1920, 10 s"
+   }
+  ],
+  "notes": null,
+  "decision": "conforme",
+  "corrections": [],
+  "blocagesLivraison": [
+   "Droits de la musique non vérifiés.",
+   "Visionnage et écoute humains sur téléphone requis avant toute livraison client."
+  ]
+ }
+}

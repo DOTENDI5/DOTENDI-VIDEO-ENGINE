@@ -1,0 +1,182 @@
+{
+ "id": "DtdSurveillanc01",
+ "name": "DOTENDI 06 — Surveillance et reprise",
+ "nodes": [
+  {
+   "id": "n0001-toutesles2minutes",
+   "name": "Toutes les 2 minutes",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.2,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "minutes",
+       "minutesInterval": 2
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "n0002-config",
+   "name": "Config",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    260,
+    0
+   ],
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "cfg-url",
+       "name": "dotendiUrl",
+       "value": "http://127.0.0.1:3000",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   }
+  },
+  {
+   "id": "n0003-maintenancedunoyau",
+   "name": "Maintenance du noyau",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    520,
+    0
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "={{ $('Config').first().json.dotendiUrl }}/api/missions/maintenance",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "options": {
+     "timeout": 30000,
+     "response": {
+      "response": {
+       "fullResponse": true,
+       "neverError": true
+      }
+     }
+    }
+   },
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "DtdCleOrch000001",
+     "name": "DOTENDI orchestrateur"
+    }
+   }
+  },
+  {
+   "id": "n0004-missionsreprendre",
+   "name": "Missions à reprendre",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    780,
+    0
+   ],
+   "parameters": {
+    "jsCode": "if ($json.statusCode >= 300) throw new Error('maintenance : ' + $json.statusCode);\nconst ids = $json.body.data.actionnables;\nreturn ids.map((missionId) => ({ json: { missionId, profondeur: 0, source: 'surveillance' } }));"
+   }
+  },
+  {
+   "id": "n0005-reprendreorchestrate",
+   "name": "Reprendre (orchestrateur)",
+   "type": "n8n-nodes-base.executeWorkflow",
+   "typeVersion": 1.2,
+   "position": [
+    1040,
+    0
+   ],
+   "parameters": {
+    "workflowId": {
+     "__rl": true,
+     "value": "DtdOrchestrer001",
+     "mode": "id"
+    },
+    "workflowInputs": {
+     "mappingMode": "defineBelow",
+     "value": {},
+     "matchingColumns": [],
+     "schema": [],
+     "attemptToConvertTypes": false,
+     "convertFieldsToString": true
+    },
+    "mode": "each",
+    "options": {
+     "waitForSubWorkflow": false
+    }
+   }
+  }
+ ],
+ "connections": {
+  "Toutes les 2 minutes": {
+   "main": [
+    [
+     {
+      "node": "Config",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Config": {
+   "main": [
+    [
+     {
+      "node": "Maintenance du noyau",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Maintenance du noyau": {
+   "main": [
+    [
+     {
+      "node": "Missions à reprendre",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Missions à reprendre": {
+   "main": [
+    [
+     {
+      "node": "Reprendre (orchestrateur)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "errorWorkflow": "DtdErreurs000001",
+  "saveDataErrorExecution": "all",
+  "saveDataSuccessExecution": "all",
+  "saveManualExecutions": true
+ },
+ "active": false,
+ "pinData": {},
+ "meta": {
+  "description": "Toutes les 2 minutes : baux expirés → échec E_DELAI, validations sans réponse → expirées (jamais approuvées), missions en suspens → orchestrateur."
+ },
+ "tags": []
+}

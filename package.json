@@ -77,10 +77,13 @@
     "editor": "next dev -H 127.0.0.1 -p 3000",
     "editor:reseau": "next dev -H 0.0.0.0 -p 3000",
     "editor:rapide": "next build && next start -H 127.0.0.1 -p 3000",
-    "test": "node --test --no-warnings \"tests/editor/*.test.ts\" \"tests/server/*.test.ts\" \"tests/library/*.test.ts\" \"tests/creatif/*.test.ts\"",
+    "test": "node --test --no-warnings \"tests/editor/*.test.ts\" \"tests/server/*.test.ts\" \"tests/library/*.test.ts\" \"tests/creatif/*.test.ts\" \"tests/missions/*.test.ts\" \"tests/motion-pack/*.test.ts\"",
     "creatif:biblio": "node --no-warnings scripts/creatif-biblio.ts",
     "test:e2e": "node --no-warnings tests/e2e/pipeline.e2e.ts",
     "typecheck": "tsc --noEmit --incremental false",
-    "catalog": "node --no-warnings scripts/build-catalog.ts"
+    "catalog": "node --no-warnings scripts/build-catalog.ts",
+    "missions": "node --no-warnings scripts/missions.ts",
+    "n8n:workflows": "node scripts/n8n-workflows.mjs",
+    "motion:catalogue": "node --no-warnings scripts/motion-catalogue.ts"
   }
 }

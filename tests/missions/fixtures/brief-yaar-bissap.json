@@ -1,0 +1,11 @@
+{
+ "typeProduction": "motion-preset",
+ "objectif": "Recette Yaar Bissap",
+ "demande": "Une vidéo courte de recette pour notre page Facebook : le bissap glacé à la maison, avec notre nom à la fin.",
+ "references": ["workspace/creatif/test-e2e-yaar-bissap"],
+ "executeurs": {
+  "cr-stratege": { "type": "fixture", "source": "C:/Users/PC/DOTENDI/tests/missions/fixtures/yaar-bissap" },
+  "cr-scenariste": { "type": "fixture", "source": "C:/Users/PC/DOTENDI/tests/missions/fixtures/yaar-bissap" },
+  "cr-directeur-motion": { "type": "fixture", "source": "C:/Users/PC/DOTENDI/tests/missions/fixtures/yaar-bissap" }
+ }
+}

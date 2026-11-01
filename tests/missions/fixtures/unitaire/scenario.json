@@ -1,0 +1,44 @@
+{
+ "sortie": {
+  "script": {
+   "version": 1,
+   "dossierId": "test-e2e-yaar-bissap",
+   "format": "motion",
+   "hook": "Bissap glacé maison",
+   "repliques": [
+    {
+     "texte": "Bissap glacé maison",
+     "intention": "enthousiasme",
+     "voixOff": false
+    },
+    {
+     "texte": "1 l d'eau",
+     "intention": "neutre",
+     "voixOff": false
+    },
+    {
+     "texte": "50 g de fleurs de bissap",
+     "intention": "neutre",
+     "voixOff": false
+    },
+    {
+     "texte": "Sucre selon le goût",
+     "intention": "neutre",
+     "voixOff": false
+    },
+    {
+     "texte": "Feuilles de menthe",
+     "intention": "neutre",
+     "voixOff": false
+    },
+    {
+     "texte": "1 litre bien frais",
+     "intention": "proximite",
+     "voixOff": false
+    }
+   ],
+   "cta": "Partage ta version en commentaire.",
+   "dureeCibleSec": 10
+  }
+ }
+}

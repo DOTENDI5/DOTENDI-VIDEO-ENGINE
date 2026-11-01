@@ -1,0 +1,11 @@
+{
+ "sortie": {
+  "script": {
+   "version": 1,
+   "dossierId": "test-e2e-yaar-bissap",
+   "format": "motion",
+   "hook": "Bissap glacé maison",
+   "dureeCibleSec": 10
+  }
+ }
+}

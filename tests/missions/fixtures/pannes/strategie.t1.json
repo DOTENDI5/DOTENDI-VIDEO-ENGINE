@@ -1,0 +1,28 @@
+{
+ "sortie": {
+  "brief": {
+   "version": 1,
+   "dossierId": "test-e2e-yaar-bissap",
+   "demande": "Une vidéo courte de recette pour notre page Facebook : le bissap glacé à la maison, avec notre nom à la fin.",
+   "format": "motion",
+   "cible": 42,
+   "tension": "On aime le bissap maison, mais on oublie les quantités.",
+   "promesse": "La recette du bissap glacé en quatre étapes simples.",
+   "preuves": [],
+   "objections": [],
+   "cta": "Partage ta version en commentaire.",
+   "canaux": [
+    "facebook"
+   ],
+   "faits": [
+    "Publication de recette demandée par le client (fictif)."
+   ],
+   "hypotheses": [],
+   "manquants": []
+  },
+  "ambiguites": []
+ },
+ "hypotheses": [
+  "Les quantités proposées conviennent à un litre (à faire valider par le client)."
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "id": "cr-controle-creatif",
+ "nom": "Contrôle qualité créatif",
+ "fonction": "contrôle qualité",
+ "mission": "Contrôler le script (mode script) ou la vidéo (mode video) par des mesures indépendantes ; demander des corrections ciblées ; ne jamais valider seul.",
+ "statut": "partiel",
+ "raisonStatut": "Contrôles déterministes réels ; aucune note créative automatique (le jugement créatif reste humain).",
+ "moteur": "deterministe",
+ "modes": [
+  "script",
+  "video"
+ ],
+ "entree": [
+  "brief",
+  "script",
+  "params",
+  "video",
+  "rapportExport",
+  "livraison"
+ ],
+ "sortie": "{ mode, controles, notes: null|NoteCritere[], decision, corrections, blocagesLivraison }",
+ "competences": [
+  "dr-controle-qualite",
+  "ext-review-loop"
+ ],
+ "ressourcesDocumentaires": [
+  "creatif/grilles/motion.json",
+  "creatif/bibliotheque/son-voix/mesures-sonie-references.md"
+ ],
+ "regles": [
+  "Refaire les mesures (ne pas croire le rapport du producteur)",
+  "Une correction vise une étape en amont précise"
+ ],
+ "interdictions": [
+  "Ne jamais décider « validé » : au mieux « conforme », la décision finale est humaine",
+  "Ne pas inventer de notes créatives"
+ ],
+ "criteresQualite": [
+  "chaque contrôle a un identifiant, un résultat et un message mesuré"
+ ],
+ "transmettreQuand": [
+  "conforme → porte humaine",
+  "à corriger → correction automatique (3 cycles au plus) puis arbitrage humain"
+ ],
+ "validationHumaine": [
+  "résultat avant livraison",
+  "désaccord persistant (arbitrage)"
+ ],
+ "delaiSec": 300,
+ "ressource": null
+}

@@ -1,0 +1,28 @@
+{
+ "id": "cr-avatar",
+ "nom": "Réalisateur avatar IA",
+ "fonction": "vidéo avatar IA",
+ "mission": "Vidéos avec avatar IA.",
+ "statut": "indisponible",
+ "raisonStatut": "Aucun outil d'avatar choisi ni financé.",
+ "moteur": "aucun",
+ "modes": [],
+ "entree": [],
+ "sortie": "(à définir)",
+ "competences": [],
+ "ressourcesDocumentaires": [
+  "creatif/bibliotheque/avatars",
+  "creatif/grilles/avatar.json"
+ ],
+ "regles": [],
+ "interdictions": [
+  "Aucune dépense sans autorisation"
+ ],
+ "criteresQualite": [],
+ "transmettreQuand": [],
+ "validationHumaine": [
+  "choix et coût de l'outil"
+ ],
+ "delaiSec": 60,
+ "ressource": null
+}

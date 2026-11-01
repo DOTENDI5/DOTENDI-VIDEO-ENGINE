@@ -1,0 +1,111 @@
+{
+ "id": "DtdErreurs000001",
+ "name": "DOTENDI 07 — Gestion des erreurs",
+ "nodes": [
+  {
+   "id": "n0001-erreurdunworkflow",
+   "name": "Erreur d'un workflow",
+   "type": "n8n-nodes-base.errorTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "n0002-config",
+   "name": "Config",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    260,
+    0
+   ],
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "cfg-url",
+       "name": "dotendiUrl",
+       "value": "http://127.0.0.1:3000",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   }
+  },
+  {
+   "id": "n0003-consignerlincident",
+   "name": "Consigner l'incident",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    520,
+    0
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "={{ $('Config').first().json.dotendiUrl }}/api/missions/incidents",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ workflow: $('Erreur d\\'un workflow').first().json.workflow?.name, noeud: $('Erreur d\\'un workflow').first().json.execution?.lastNodeExecuted, message: $('Erreur d\\'un workflow').first().json.execution?.error?.message, execution: String($('Erreur d\\'un workflow').first().json.execution?.id ?? '') }) }}",
+    "options": {
+     "timeout": 30000,
+     "response": {
+      "response": {
+       "fullResponse": true,
+       "neverError": true
+      }
+     }
+    }
+   },
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "DtdCleOrch000001",
+     "name": "DOTENDI orchestrateur"
+    }
+   }
+  }
+ ],
+ "connections": {
+  "Erreur d'un workflow": {
+   "main": [
+    [
+     {
+      "node": "Config",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Config": {
+   "main": [
+    [
+     {
+      "node": "Consigner l'incident",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "saveDataErrorExecution": "all",
+  "saveDataSuccessExecution": "all",
+  "saveManualExecutions": true
+ },
+ "active": false,
+ "pinData": {},
+ "meta": {
+  "description": "Error Trigger de tous les workflows DOTENDI : incident consigné et notifié ; la mission reste dans son état (rien n'est perdu), la surveillance la reprendra."
+ },
+ "tags": []
+}

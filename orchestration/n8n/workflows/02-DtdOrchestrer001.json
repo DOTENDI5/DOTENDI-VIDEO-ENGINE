@@ -1,0 +1,463 @@
+{
+ "id": "DtdOrchestrer001",
+ "name": "DOTENDI 02 — Orchestrateur",
+ "nodes": [
+  {
+   "id": "n0001-dclencheursousworkfl",
+   "name": "Déclencheur (sous-workflow)",
+   "type": "n8n-nodes-base.executeWorkflowTrigger",
+   "typeVersion": 1.1,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "inputSource": "passthrough"
+   }
+  },
+  {
+   "id": "n0002-rveilpostwebhookdote",
+   "name": "Réveil (POST /webhook/dotendi/evenement)",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    180
+   ],
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "dotendi/evenement",
+    "responseMode": "onReceived",
+    "options": {}
+   },
+   "webhookId": "dotendi-dotendi-evenement"
+  },
+  {
+   "id": "n0003-normaliserlerveil",
+   "name": "Normaliser le réveil",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    260,
+    0
+   ],
+   "parameters": {
+    "jsCode": "const b = $json.body ?? {};\nreturn [{ json: { missionId: String(b.missionId ?? ''), profondeur: 0, source: b.source ?? 'evenement' } }];"
+   }
+  },
+  {
+   "id": "n0004-config",
+   "name": "Config",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    520,
+    0
+   ],
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "cfg-url",
+       "name": "dotendiUrl",
+       "value": "http://127.0.0.1:3000",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   }
+  },
+  {
+   "id": "n0005-gardefoudeprofondeur",
+   "name": "Garde-fou de profondeur",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    780,
+    0
+   ],
+   "parameters": {
+    "jsCode": "const p = Number($json.profondeur ?? 0);\nif (!/^[a-z0-9][a-z0-9-]{2,59}$/.test(String($json.missionId))) throw new Error('missionId invalide : ' + $json.missionId);\nif (p > 60) throw new Error('Boucle d\\'orchestration suspecte : profondeur ' + p + ' pour ' + $json.missionId);\nreturn [{ json: { missionId: $json.missionId, profondeur: p, dotendiUrl: $json.dotendiUrl } }];"
+   }
+  },
+  {
+   "id": "n0006-avancerlamission",
+   "name": "Avancer la mission",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1040,
+    0
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "={{ $('Config').first().json.dotendiUrl }}/api/missions/{{ $json.missionId }}/avancer",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "options": {
+     "timeout": 30000,
+     "response": {
+      "response": {
+       "fullResponse": true,
+       "neverError": true
+      }
+     }
+    }
+   },
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "DtdCleOrch000001",
+     "name": "DOTENDI orchestrateur"
+    }
+   }
+  },
+  {
+   "id": "n0007-rpartirlesactions",
+   "name": "Répartir les actions",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1300,
+    0
+   ],
+   "parameters": {
+    "jsCode": "const r = $json;\nif (r.statusCode >= 300) throw new Error('avancer : ' + r.statusCode + ' ' + JSON.stringify(r.body).slice(0, 300));\nconst ctx = $('Garde-fou de profondeur').first().json;\nconst actions = r.body.data.actions;\nif (!actions.length) return [{ json: { type: 'attente', missionId: ctx.missionId, statut: r.body.data.mission.statut } }];\nreturn actions.map((a) => ({ json: { ...a, missionId: ctx.missionId, profondeur: ctx.profondeur + 1 } }));"
+   }
+  },
+  {
+   "id": "n0008-typedaction",
+   "name": "Type d'action",
+   "type": "n8n-nodes-base.switch",
+   "typeVersion": 3.2,
+   "position": [
+    1560,
+    0
+   ],
+   "parameters": {
+    "rules": {
+     "values": [
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "strict",
+         "version": 2
+        },
+        "conditions": [
+         {
+          "leftValue": "={{ $json.type }}",
+          "rightValue": "executer_etape",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ],
+        "combinator": "and"
+       },
+       "renameOutput": true,
+       "outputKey": "executer_etape"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "strict",
+         "version": 2
+        },
+        "conditions": [
+         {
+          "leftValue": "={{ $json.type }}",
+          "rightValue": "demander_validation",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ],
+        "combinator": "and"
+       },
+       "renameOutput": true,
+       "outputKey": "demander_validation"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "strict",
+         "version": 2
+        },
+        "conditions": [
+         {
+          "leftValue": "={{ $json.type }}",
+          "rightValue": "cloturer",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ],
+        "combinator": "and"
+       },
+       "renameOutput": true,
+       "outputKey": "cloturer"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "strict",
+         "version": 2
+        },
+        "conditions": [
+         {
+          "leftValue": "={{ $json.type }}",
+          "rightValue": "attente",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ],
+        "combinator": "and"
+       },
+       "renameOutput": true,
+       "outputKey": "attente"
+      }
+     ]
+    },
+    "options": {
+     "fallbackOutput": "none"
+    }
+   }
+  },
+  {
+   "id": "n0009-excuterltapeparallle",
+   "name": "Exécuter l'étape (parallèle)",
+   "type": "n8n-nodes-base.executeWorkflow",
+   "typeVersion": 1.2,
+   "position": [
+    1820,
+    0
+   ],
+   "parameters": {
+    "workflowId": {
+     "__rl": true,
+     "value": "DtdExecEtape0001",
+     "mode": "id"
+    },
+    "workflowInputs": {
+     "mappingMode": "defineBelow",
+     "value": {},
+     "matchingColumns": [],
+     "schema": [],
+     "attemptToConvertTypes": false,
+     "convertFieldsToString": true
+    },
+    "mode": "each",
+    "options": {
+     "waitForSubWorkflow": false
+    }
+   }
+  },
+  {
+   "id": "n0010-demanderlavalidation",
+   "name": "Demander la validation",
+   "type": "n8n-nodes-base.executeWorkflow",
+   "typeVersion": 1.2,
+   "position": [
+    1820,
+    180
+   ],
+   "parameters": {
+    "workflowId": {
+     "__rl": true,
+     "value": "DtdValidation001",
+     "mode": "id"
+    },
+    "workflowInputs": {
+     "mappingMode": "defineBelow",
+     "value": {},
+     "matchingColumns": [],
+     "schema": [],
+     "attemptToConvertTypes": false,
+     "convertFieldsToString": true
+    },
+    "mode": "each",
+    "options": {
+     "waitForSubWorkflow": true
+    }
+   }
+  },
+  {
+   "id": "n0011-clturer",
+   "name": "Clôturer",
+   "type": "n8n-nodes-base.executeWorkflow",
+   "typeVersion": 1.2,
+   "position": [
+    1820,
+    360
+   ],
+   "parameters": {
+    "workflowId": {
+     "__rl": true,
+     "value": "DtdCloture000001",
+     "mode": "id"
+    },
+    "workflowInputs": {
+     "mappingMode": "defineBelow",
+     "value": {},
+     "matchingColumns": [],
+     "schema": [],
+     "attemptToConvertTypes": false,
+     "convertFieldsToString": true
+    },
+    "mode": "each",
+    "options": {
+     "waitForSubWorkflow": true
+    }
+   }
+  },
+  {
+   "id": "n0012-rienfaireattentehuma",
+   "name": "Rien à faire (attente humaine ou étapes en cours)",
+   "type": "n8n-nodes-base.noOp",
+   "typeVersion": 1,
+   "position": [
+    1820,
+    540
+   ],
+   "parameters": {}
+  }
+ ],
+ "connections": {
+  "Déclencheur (sous-workflow)": {
+   "main": [
+    [
+     {
+      "node": "Config",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Réveil (POST /webhook/dotendi/evenement)": {
+   "main": [
+    [
+     {
+      "node": "Normaliser le réveil",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Normaliser le réveil": {
+   "main": [
+    [
+     {
+      "node": "Config",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Config": {
+   "main": [
+    [
+     {
+      "node": "Garde-fou de profondeur",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Garde-fou de profondeur": {
+   "main": [
+    [
+     {
+      "node": "Avancer la mission",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Avancer la mission": {
+   "main": [
+    [
+     {
+      "node": "Répartir les actions",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Répartir les actions": {
+   "main": [
+    [
+     {
+      "node": "Type d'action",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Type d'action": {
+   "main": [
+    [
+     {
+      "node": "Exécuter l'étape (parallèle)",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Demander la validation",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Clôturer",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Rien à faire (attente humaine ou étapes en cours)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "errorWorkflow": "DtdErreurs000001",
+  "saveDataErrorExecution": "all",
+  "saveDataSuccessExecution": "all",
+  "saveManualExecutions": true
+ },
+ "active": false,
+ "pinData": {},
+ "meta": {
+  "description": "Boucle de coordination : avancer → distribuer (étapes en parallèle, validations, clôture). Relancé à chaque fin d'étape, décision humaine ou passage de surveillance."
+ },
+ "tags": []
+}

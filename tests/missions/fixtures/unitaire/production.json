@@ -1,0 +1,13 @@
+{
+ "sortie": {
+  "video": "C:/inexistant/video-test.mp4",
+  "rapportExport": "C:/inexistant/video-test.mp4.controle.json",
+  "livraison": {
+   "autorisee": false,
+   "raisons": [
+    "Droits de la musique non vérifiés.",
+    "Visionnage et écoute humains sur téléphone requis avant toute livraison client."
+   ]
+  }
+ }
+}

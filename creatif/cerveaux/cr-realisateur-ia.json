@@ -1,0 +1,28 @@
+{
+ "id": "cr-realisateur-ia",
+ "nom": "Réalisateur vidéo IA",
+ "fonction": "vidéo produit IA",
+ "mission": "Découpage, cadrages et prompts pour un modèle vidéo IA.",
+ "statut": "indisponible",
+ "raisonStatut": "Aucun outil vidéo IA choisi ni financé (budget 0).",
+ "moteur": "aucun",
+ "modes": [],
+ "entree": [],
+ "sortie": "(à définir)",
+ "competences": [],
+ "ressourcesDocumentaires": [
+  "creatif/bibliotheque/camera",
+  "creatif/grilles/video-produit.json"
+ ],
+ "regles": [],
+ "interdictions": [
+  "Aucune dépense sans autorisation"
+ ],
+ "criteresQualite": [],
+ "transmettreQuand": [],
+ "validationHumaine": [
+  "choix et coût de l'outil"
+ ],
+ "delaiSec": 60,
+ "ressource": null
+}
