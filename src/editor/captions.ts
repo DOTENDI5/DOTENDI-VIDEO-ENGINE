@@ -118,6 +118,15 @@ export const buildCaptionPages = (
 
 /** Découpe une page en lignes d'au plus `maxChars` caractères (un mot trop long reste seul). */
 export const splitLines = (words: CaptionWord[], maxChars: number): CaptionWord[][] => {
+  const withGlue = splitLinesWith(words, maxChars, true);
+  if (withGlue.length <= 2) return withGlue;
+  // Règle DOTENDI : deux lignes maximum. Si la soudure des mots fait déborder sur une 3e ligne
+  // (ex. « SI / VOTRE ENTREPRISE / EST »), on retombe sur un découpage simple quand il tient en moins de lignes.
+  const plain = splitLinesWith(words, maxChars, false);
+  return plain.length < withGlue.length ? plain : withGlue;
+};
+
+const splitLinesWith = (words: CaptionWord[], maxChars: number, carryGlue: boolean): CaptionWord[][] => {
   const lines: CaptionWord[][] = [];
   let line: CaptionWord[] = [];
   let len = 0;
@@ -126,7 +135,7 @@ export const splitLines = (words: CaptionWord[], maxChars: number): CaptionWord[
     if (line.length && len + add > maxChars) {
       // Un mot soudé au suivant (« DR » de « DR Studio », « de ») descend avec lui sur la ligne suivante.
       const carried: CaptionWord[] = [];
-      while (line.length > 1 && line[line.length - 1].glue) carried.unshift(line.pop()!);
+      while (carryGlue && line.length > 1 && line[line.length - 1].glue) carried.unshift(line.pop()!);
       lines.push(line);
       line = carried;
       len = carried.reduce((n, x, i) => n + (i ? 1 : 0) + x.text.length, 0);

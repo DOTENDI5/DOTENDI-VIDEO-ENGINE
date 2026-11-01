@@ -6,6 +6,7 @@ import { buildEditPlan } from "../editor/plan.ts";
 import { BUILTIN_SFX, rotateForProject } from "../editor/sfx.ts";
 import type { EditPlan, MediaRef, SfxAsset, SfxCategory } from "../editor/types.ts";
 import type { JobContext } from "./jobs.ts";
+import { qcVideo } from "./qc-video.ts";
 import { detectSilences, encodeAudioAac, extractSpeechWav, limitPeaks, measureLoudness, normalizeLoudness, probeMedia, verifyExport } from "./media.ts";
 import { EXPORTS_DIR, PUBLIC_DIR, UserError, WORKSPACE, safeFileName } from "./paths.ts";
 import { readCatalog } from "../library/catalog-build.ts";
@@ -413,6 +414,20 @@ export const runRender = async (id: string, mode: "apercu" | "final", ctx: JobCo
   const loudness = await measureLoudness(output, ctx.signal);
   if (loudness && mode === "final" && (normalized || limited) && loudness.truePeakDb > a.truePeakDb + 0.5) {
     check.problems.push(`Crête audio encore à ${loudness.truePeakDb} dBTP après traitement (objectif ${a.truePeakDb} dBTP).`);
+  }
+  // Contrôle qualité complémentaire (final seulement) : cadence, image noire au début, images figées, silences longs.
+  // Les erreurs bloquent (check.problems) ; les avertissements sont journalisés pour un regard humain.
+  if (mode === "final") {
+    ctx.progress(0.98, "Contrôle qualité (image noire, silences, cadence)…");
+    try {
+      const qc = await qcVideo(output, { width: plan.width, height: plan.height, fps: plan.fps, durationSec: expectedDuration }, ctx.signal, { skipBase: true });
+      for (const i of qc.issues) {
+        await ctx.log(`contrôle qualité ${i.level} [${i.where}] : ${i.message}`);
+        if (i.level === "erreur") check.problems.push(`${i.where} : ${i.message}`);
+      }
+    } catch (err) {
+      await ctx.log(`contrôle qualité non exécuté : ${(err as Error).message}`);
+    }
   }
   check.ok = check.problems.length === 0;
   for (const pb of check.problems) await ctx.log(`vérification : ${pb}`);
