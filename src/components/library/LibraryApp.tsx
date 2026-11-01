@@ -38,7 +38,7 @@ const StatusBadge: React.FC<{ a: AssetEntry }> = ({ a }) =>
   a.validation.status === "ok" ? <Badge tone="ok">complet</Badge> : a.validation.status === "erreur" ? <Badge tone="err">erreur</Badge> : <Badge tone="warn">à compléter</Badge>;
 
 const LicenseBadge: React.FC<{ a: AssetEntry }> = ({ a }) =>
-  a.origin === "systeme" ? <Badge tone="info">police système</Badge> : a.license.status === "documentee" ? <Badge tone="ok">licence documentée</Badge> : <Badge tone="err">licence inconnue</Badge>;
+  a.origin === "systeme" ? <Badge tone="info">police système</Badge> : a.verified && a.license.name && a.license.url ? <Badge tone="ok">licence vérifiée</Badge> : a.autorisationProprietaire ? <Badge tone="warn">autorisée par le propriétaire · licence non vérifiée</Badge> : a.license.status === "documentee" ? <Badge tone="ok">licence documentée</Badge> : <Badge tone="err">licence inconnue</Badge>;
 
 /** Formulaire des métadonnées saisies : seule source qui peut confirmer ce qu'un fichier contient. */
 const MetadataForm: React.FC<{ a: AssetEntry; onSaved: () => void }> = ({ a, onSaved }) => {

@@ -14,6 +14,7 @@ import { TYPO_PRESETS, applyTypoPreset, fontIsAvailable } from "../../editor/typ
 import { TRANSCRIPTION_MODES, type TranscriptionMode } from "../../editor/transcription-mode";
 import { DENOISE_LABELS } from "../../editor/denoise";
 import { CaptionPaletteSection } from "./DesignSwatches";
+import { choisirMusique, droitsAudio } from "../../library/musique";
 import { recommendMusicVolume } from "../../library/recommend";
 import type { AssetEntry } from "../../library/types";
 import { Badge, Button, ColorInput, ProgressBar, Row, Section, Select, Slider, TextInput, Toggle, Unavailable } from "./ui";
@@ -724,7 +725,11 @@ export const AudioPanel: React.FC<P & { state: ProjectState; currentEdit: number
   const [msg, setMsg] = useState<string | null>(null);
   const [folderMsg, setFolderMsg] = useState<string | null>(null);
   const musics = state.assets.filter((a) => a.kind === "musique");
-  const libraryMusicCount = (catalog ?? []).filter((a) => a.type === "music").length;
+  const libraryMusic = (catalog ?? []).filter((a) => a.type === "music" && a.validation.errors.length === 0);
+  const libraryMusicCount = libraryMusic.length;
+  const [autoMsg, setAutoMsg] = useState<string | null>(null);
+  // Durée du montage (choix automatique : un morceau qui la couvre est préféré, sinon boucle).
+  const autoDurationSec = plan ? plan.durationInFrames / plan.fps : 60;
   // Mesures de la musique choisie (faites une fois, gardées dans le projet) et volume proposé.
   const musicKey = m.media ? `${m.media.kind}:${m.media.path}` : null;
   const measured = musicKey ? (state.project.musicLoudness?.[musicKey] ?? null) : null;
@@ -817,7 +822,8 @@ export const AudioPanel: React.FC<P & { state: ProjectState; currentEdit: number
               value={m.media ? `${m.media.kind}:${m.media.path}` : ""}
               options={[
                 { id: "", label: musics.length || m.media ? "— choisir —" : "— aucune musique importée —" },
-                ...(m.media?.kind === "builtin" ? [{ id: `builtin:${m.media.path}`, label: `${m.media.path.split("/").pop()} (bibliothèque)` }] : []),
+                ...libraryMusic.map((a) => ({ id: `builtin:${a.path}`, label: `${a.name} (bibliothèque · ${droitsAudio(a).libelle})` })),
+                ...(m.media?.kind === "builtin" && !libraryMusic.some((a) => a.path === m.media!.path) ? [{ id: `builtin:${m.media.path}`, label: `${m.media.path.split("/").pop()} (bibliothèque)` }] : []),
                 ...musics.map((a) => ({ id: `project:${a.path}`, label: `${a.name} (importée dans le projet)` })),
               ]}
               onChange={(v) => {
@@ -826,6 +832,23 @@ export const AudioPanel: React.FC<P & { state: ProjectState; currentEdit: number
                 setM({ media: { kind: kind as "project" | "builtin", path: rest.join(":") } });
               }}
             />
+            {libraryMusic.length ? (
+              <Button
+                variant="secondary"
+                className="w-fit"
+                onClick={() => {
+                  // Choix automatique parmi les morceaux utilisables (droits vérifiés ou autorisés par le propriétaire).
+                  const c = choisirMusique(libraryMusic, { dureeSec: Math.max(1, autoDurationSec), graine: state.project.id, mots: state.project.name });
+                  if (!c) return setAutoMsg("Aucun morceau utilisable : droits ni vérifiés ni autorisés par le propriétaire.");
+                  setM({ enabled: true, media: { kind: "builtin", path: c.morceau.path }, loop: c.morceau.durationSec !== null && c.morceau.durationSec < autoDurationSec ? true : m.loop });
+                  setAutoMsg(`« ${c.morceau.name} » choisie automatiquement : ${c.raison}.`);
+                }}
+              >
+                Choisir automatiquement
+              </Button>
+            ) : null}
+            {autoMsg ? <span className="text-xs text-zinc-400">{autoMsg}</span> : null}
+            {m.media?.kind === "builtin" ? <span className="text-xs text-zinc-400">Droits : {droitsAudio(libraryMusic.find((a) => a.path === m.media!.path)).libelle}</span> : null}
             <label className="cursor-pointer text-xs text-brand underline">
               {busy === "musique" ? "Import…" : "Importer une musique (MP3, WAV, M4A…)"}
               <input type="file" accept=".mp3,.wav,.m4a,.aac,.ogg,.flac" className="hidden" onChange={(e) => e.target.files?.[0] && void upload("musique", e.target.files[0])} />
@@ -1068,7 +1091,7 @@ const LibraryMusicPicker: React.FC<P & { state: ProjectState; catalog: AssetEntr
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-sm text-white">{a.name}</span>
               <span className="flex gap-1">
-                {a.license.status === "documentee" ? <Badge tone="ok">licence : {a.license.name}</Badge> : <Badge tone="err">licence inconnue</Badge>}
+                {droitsAudio(a).statut === "verifiee" ? <Badge tone="ok">{droitsAudio(a).libelle}</Badge> : droitsAudio(a).statut === "autorisee_proprietaire" ? <Badge tone="warn">{droitsAudio(a).libelle}</Badge> : <Badge tone="err">{droitsAudio(a).libelle}</Badge>}
                 {active ? <Badge tone="info">utilisée</Badge> : null}
               </span>
             </div>

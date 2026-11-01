@@ -16,7 +16,7 @@ test("export Motion Library : seule une composition de la liste est acceptée", 
   for (const spec of Object.values(MOTION_EXPORTS)) assert.ok(worker.includes(`"${spec.composition}"`), `${spec.composition} absente de la liste du worker`);
 });
 
-test("export d'un preset : livraison bloquée tant que les droits de la musique ne sont pas vérifiés à la main", async () => {
+test("export d'un preset : livraison bloquée tant que les droits de la musique ne sont ni vérifiés ni autorisés par le propriétaire", async () => {
   const { musicRightsProblem, HUMAN_REVIEW } = await import("../../src/server/motion-export.ts");
   const p = "assets/music/dr-studio/mixkit-happy-home-801.mp3";
   const lic = (o: object) => ({ status: "documentee" as const, name: null, source: null, url: null, restrictions: null, ...o });
@@ -26,6 +26,8 @@ test("export d'un preset : livraison bloquée tant que les droits de la musique 
   assert.match(musicRightsProblem(p, { license: lic({ name: "Mixkit License", url: "https://mixkit.co/license/" }), verified: false })!, /non vérifiés/);
   assert.match(musicRightsProblem(p, { license: lic({ name: "Mixkit License" }), verified: true })!, /non vérifiés/);
   assert.equal(musicRightsProblem(p, { license: lic({ name: "Mixkit License", url: "https://mixkit.co/license/" }), verified: true }), null);
+  // Autorisation du propriétaire (01/11/2026) : lève le blocage sans valoir vérification juridique.
+  assert.equal(musicRightsProblem(p, { license: lic({ source: "Mixkit, d'après le nom du fichier" }), verified: false, autorisationProprietaire: { par: "propriétaire", le: "2026-11-01", portee: "productions", note: "licence non vérifiée juridiquement" } }), null);
   assert.match(HUMAN_REVIEW, /humains/);
 });
 

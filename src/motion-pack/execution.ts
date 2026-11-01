@@ -2,6 +2,8 @@
 // des missions (même chemin que n8n). Quand n8n n'est pas configuré, l'orchestration locale prend le relais.
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { droitsAudio } from "../library/musique.ts";
+import type { AssetEntry } from "../library/types.ts";
 import { MOTION_FONTS } from "../motion/schema.ts";
 import { executerCerveau } from "../missions/cerveaux.ts";
 import { urlEvenementN8n } from "../missions/reveil.ts";
@@ -12,7 +14,7 @@ import { FORMATS_MD } from "./cerveau.ts";
 
 /** Catalogue présenté à l'interface : aucune adresse de fichier absolue, les images passent par une route dédiée. */
 export const catalogueInterface = () => {
-  const assets = existsSync(path.join(PUBLIC_DIR, "assets", "asset-catalog.json")) ? (JSON.parse(readFileSync(path.join(PUBLIC_DIR, "assets", "asset-catalog.json"), "utf8")) as { assets: { type: string; path: string; name: string; durationSec: number | null; license: { status: string; name: string | null }; verified: boolean }[] }) : { assets: [] };
+  const assets = existsSync(path.join(PUBLIC_DIR, "assets", "asset-catalog.json")) ? (JSON.parse(readFileSync(path.join(PUBLIC_DIR, "assets", "asset-catalog.json"), "utf8")) as { assets: { type: string; path: string; name: string; durationSec: number | null; license: AssetEntry["license"]; verified: boolean; autorisationProprietaire?: AssetEntry["autorisationProprietaire"] }[] }) : { assets: [] };
   const effets = chargerEffets(assets as never);
   return {
     styles: chargerStyles().map((f) => {
@@ -25,7 +27,7 @@ export const catalogueInterface = () => {
     effets: Object.entries(effets.reduce<Record<string, number>>((t, e) => ((t[e.categorie] = (t[e.categorie] ?? 0) + 1), t), {})).map(([categorie, nombre]) => ({ categorie, nombre })),
     polices: MOTION_FONTS,
     formats: Object.entries(FORMATS_MD).map(([id, [w, h]]) => ({ id, largeur: w, hauteur: h })),
-    medias: assets.assets.filter((a) => ["broll", "image", "music"].includes(a.type)).map((a) => ({ type: a.type === "broll" ? "video" : a.type === "music" ? "musique" : "image", chemin: a.path, nom: a.name, dureeSec: a.durationSec, licence: a.verified && a.license.name ? a.license.name : "à vérifier" })),
+    medias: assets.assets.filter((a) => ["broll", "image", "music"].includes(a.type)).map((a) => ({ type: a.type === "broll" ? "video" : a.type === "music" ? "musique" : "image", chemin: a.path, nom: a.name, dureeSec: a.durationSec, licence: droitsAudio(a).libelle })),
     orchestration: urlEvenementN8n() ? "n8n" : "locale",
   };
 };

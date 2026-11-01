@@ -7,7 +7,10 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { contrastRatio } from "../editor/color.ts";
 import { defaultSettings } from "../editor/presets.ts";
+import { droitsAudio } from "../library/musique.ts";
+import type { AssetEntry } from "../library/types.ts";
 import { measureLoudness, verifyExport } from "../server/media.ts";
+import { PUBLIC_DIR } from "../server/paths.ts";
 import { toolPaths } from "../server/tools.ts";
 import { racinePack, type FicheStyle } from "./catalogue.ts";
 import { FORMATS_MD, type EntreeMotionDesign, type ResultatMotionDesign } from "./cerveau.ts";
@@ -163,8 +166,25 @@ export const controlerMotionDesign = async (demande: EntreeMotionDesign, prod: R
   controles.push({ id: "ressources-gabarit", ok: attendue === reelle, message: attendue === reelle ? "gabarit identique au pack d'origine (SHA-256)" : "gabarit différent du manifeste ou manifeste absent" });
   const manquants = prod.reperesSons.filter((x) => !existsSync(x.fichier));
   controles.push({ id: "ressources-sons", ok: !manquants.length, message: manquants.length ? `sons introuvables : ${manquants.map((x) => x.nom).join(", ")}` : `${prod.reperesSons.length} son(s) présents` });
-  if (prod.reperesSons.length) blocages.push("Effets sonores du pack : licence inconnue (aucune information de licence dans le pack ni dans le catalogue DOTENDI).");
-  if (p.musique) blocages.push(`Musique « ${path.basename(p.musique.chemin)} » : droits à vérifier.`);
+  const catalogue = existsSync(path.join(PUBLIC_DIR, "assets", "asset-catalog.json")) ? (JSON.parse(readFileSync(path.join(PUBLIC_DIR, "assets", "asset-catalog.json"), "utf8")) as { assets: AssetEntry[] }).assets : [];
+  if (prod.reperesSons.length) {
+    // Droits de chaque son : fiche du catalogue DOTENDI (son identique déjà présent) ou déclaration enregistrée pour les
+    // sons du pack absents du catalogue. Une déclaration du propriétaire n'est pas une vérification juridique.
+    const fichierPack = path.join(path.dirname(racinePack()), "autorisations-sfx.json");
+    const pack = existsSync(fichierPack) ? (JSON.parse(readFileSync(fichierPack, "utf8")) as Record<string, { autorisationProprietaire: AssetEntry["autorisationProprietaire"] }>) : {};
+    const sansLicence: AssetEntry["license"] = { status: "inconnue", name: null, source: null, url: null, restrictions: null };
+    const droits = prod.reperesSons.map((r) => ({ r, d: droitsAudio(r.doublonDotendi ? catalogue.find((a) => a.path === r.doublonDotendi) : r.sha1 && pack[r.sha1] ? { license: sansLicence, verified: false, autorisationProprietaire: pack[r.sha1].autorisationProprietaire } : undefined) }));
+    const refuses = droits.filter((x) => !x.d.utilisable);
+    controles.push({ id: "ressources-sons-droits", ok: !refuses.length, message: refuses.length ? `sans autorisation : ${refuses.map((x) => x.r.nom).join(", ")}` : `${droits.length} son(s) : ${[...new Set(droits.map((x) => x.d.libelle))].join(" ; ")}` });
+    if (refuses.length) blocages.push(`Effets sonores sans licence vérifiée ni autorisation du propriétaire : ${refuses.map((x) => x.r.nom).join(", ")}.`);
+  }
+  if (p.musique) {
+    // Droits de la musique : licence vérifiée, ou autorisation du propriétaire (pas une vérification juridique), sinon blocage.
+    const rel = path.relative(PUBLIC_DIR, p.musique.chemin).split(path.sep).join("/");
+    const d = droitsAudio(catalogue.find((a) => a.path === rel));
+    controles.push({ id: "ressources-musique", ok: d.utilisable, message: `« ${path.basename(p.musique.chemin)} » : ${d.libelle}${d.note ? ` (${d.note})` : ""}` });
+    if (!d.utilisable) blocages.push(`Musique « ${path.basename(p.musique.chemin)} » : droits non vérifiés et non autorisés par le propriétaire.`);
+  }
   blocages.push("Visionnage et écoute humains requis avant toute livraison client.");
 
   const ko = controles.filter((c) => !c.ok);

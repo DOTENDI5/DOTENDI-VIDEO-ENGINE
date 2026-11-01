@@ -12,6 +12,8 @@ import { limitPeaks, measureLoudness, normalizeWithCeiling, type LoudnessReport 
 import { PUBLIC_DIR, ROOT } from "../server/paths.ts";
 import { runProcess } from "../server/proc.ts";
 import { toolPaths } from "../server/tools.ts";
+import { choisirMusique } from "../library/musique.ts";
+import type { AssetEntry } from "../library/types.ts";
 import { chargerEffets, chargerStyles, type CleCouleur, type EffetSonore, type FamillePolice, type FicheStyle } from "./catalogue.ts";
 import { instantsForts, rendreStyle, type RapportRendu } from "./rendu.ts";
 
@@ -143,8 +145,8 @@ export const planifier = (e: EntreeMotionDesign, fiches = chargerStyles()): Plan
   let fond: PlanMotionDesign["fond"] = null;
   let musique: PlanMotionDesign["musique"] = null;
   for (const m of e.medias ?? []) {
-    const chemin = resoudre(m.chemin);
-    if (!dansLeProjet(chemin) || !existsSync(chemin)) {
+    const chemin = m.chemin === "auto" ? "auto" : resoudre(m.chemin);
+    if (chemin !== "auto" && (!dansLeProjet(chemin) || !existsSync(chemin))) {
       ecartes.push({ element: `média ${m.type}`, valeur: m.chemin, raison: "fichier introuvable ou hors du projet" });
       continue;
     }
@@ -152,6 +154,14 @@ export const planifier = (e: EntreeMotionDesign, fiches = chargerStyles()): Plan
       fond = { type: m.type, chemin };
       retenus.push({ element: "fond média", valeur: m.chemin, raison: "style rendu en transparence (option --alpha du pack) puis superposé" });
       if (!f.contrat.some((x) => /transparent|overlay/i.test(x))) avertissements.push(`${f.nom} est conçu avec son propre fond : vérifier la lisibilité sur le média.`);
+    } else if (m.type === "musique" && !musique && m.chemin === "auto") {
+      const catalogue = existsSync(path.join(PUBLIC_DIR, "assets", "asset-catalog.json")) ? (JSON.parse(readFileSync(path.join(PUBLIC_DIR, "assets", "asset-catalog.json"), "utf8")) as { assets: AssetEntry[] }).assets : [];
+      const c = choisirMusique(catalogue, { dureeSec: duree, graine: `${e.brief}|${e.objectif}`, mots: `${e.brief} ${e.objectif} ${e.directionArtistique} ${e.typeVideo}` });
+      if (!c) ecartes.push({ element: "musique automatique", valeur: "auto", raison: "aucun morceau utilisable (droits vérifiés ou autorisés par le propriétaire) dans la bibliothèque" });
+      else {
+        musique = { chemin: path.join(PUBLIC_DIR, c.morceau.path), volume: 0.35 };
+        retenus.push({ element: "musique (choix automatique)", valeur: c.morceau.path, raison: c.raison });
+      }
     } else if (m.type === "musique" && !musique) {
       if (!/[\\/]assets[\\/]music[\\/]/.test(chemin)) ecartes.push({ element: "musique", valeur: m.chemin, raison: "musique hors de la bibliothèque assets/music" });
       else {
@@ -187,7 +197,7 @@ const choisirEffet = (effets: EffetSonore[], categorie: string, graine: string, 
   return c[h % c.length];
 };
 
-export type RepereSon = { t: number; fichier: string; categorie: string; nom: string; doublonDotendi: string | null; raison: string };
+export type RepereSon = { t: number; fichier: string; sha1?: string; categorie: string; nom: string; doublonDotendi: string | null; raison: string };
 
 /** Mixage : sons placés aux instants mesurés (adelay), musique éventuelle, puis niveau : −14 LUFS avec musique, plafond de crête sinon. */
 const mixer = async (video: string, sortie: string, reperes: RepereSon[], musique: PlanMotionDesign["musique"], dureeSec: number) => {
@@ -240,7 +250,7 @@ export const produire = async (e: EntreeMotionDesign, espace: string, graine: st
       // Catégories alternées dans l'ordre du style ; le premier pic reçoit la catégorie la plus caractéristique.
       const categorie = plan.categoriesSons[i % plan.categoriesSons.length];
       const x = choisirEffet(effets, categorie, graine, i);
-      if (x) reperes.push({ t: Math.round(p.t * 100) / 100, fichier: x.chemin, categorie, nom: x.nom, doublonDotendi: x.doublonDotendi, raison: `pic de mouvement mesuré à ${p.t.toFixed(2)} s (énergie ${p.energie})` });
+      if (x) reperes.push({ t: Math.round(p.t * 100) / 100, fichier: x.chemin, sha1: x.sha1, categorie, nom: x.nom, doublonDotendi: x.doublonDotendi, raison: `pic de mouvement mesuré à ${p.t.toFixed(2)} s (énergie ${p.energie})` });
     });
   }
   const finale = path.join(espace, `${plan.styleId}.mp4`);

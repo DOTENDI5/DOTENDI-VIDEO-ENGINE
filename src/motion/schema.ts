@@ -124,7 +124,7 @@ export const validateMotionParams = (raw: unknown, preset: { id: string; duratio
     else {
       music = { path: m.path, volume: vol, ...(m.startSec !== undefined ? { startSec: Number(m.startSec) } : {}) };
       // L'inventaire classe les musiques de la bibliothèque « à vérifier » : rien n'est publié sans licence confirmée.
-      warnings.push("Musique de la bibliothèque : licence à confirmer avant publication (studio/inventaire/INVENTAIRE-RESSOURCES.md).");
+      warnings.push("Musique de la bibliothèque : vérifier son statut de droits avant publication (licence vérifiée, ou autorisation du propriétaire, qui n'est pas une vérification juridique).");
     }
   }
 

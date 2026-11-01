@@ -64,8 +64,8 @@ au mieux « conforme » ; la porte « résultat » puis la porte « livraison »
 sans licence vérifiée → seule l'option « archiver sans livrer » est proposée.
 
 ## 6. Limites
-- Effets sonores : **licence inconnue** (aucune information dans le pack) → livraison bloquée tant qu'elle n'est pas
-  vérifiée et saisie dans `asset-metadata.json`.
+- Effets sonores : autorisés par déclaration du propriétaire (01/11/2026), licence de chaque fichier **non vérifiée** ;
+  voir docs/MUSIQUE-AUTORISATION-2026-11-01.md.
 - Sons choisis par catégorie et calés sur le mouvement, **non écoutés** ; jugement esthétique non automatisé.
 - Le cerveau est déterministe : il applique la demande, il ne réécrit pas un texte ni ne réinterprète une consigne libre ;
   une correction se fait en modifiant la demande.

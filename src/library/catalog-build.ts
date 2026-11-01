@@ -202,6 +202,7 @@ export const applyUserMetadata = (e: AssetEntry, m: UserMetadata | undefined): A
       : e.license,
     roleHypotheses: e.type === "sfx" && m.role ? inferSfxRoles(e.name, e.audio, e.durationSec, m.role) : e.roleHypotheses,
     verified: m.verified ?? e.verified,
+    autorisationProprietaire: m.autorisationProprietaire ?? e.autorisationProprietaire ?? null,
     notes: m.notes ?? e.notes,
   };
 };
@@ -243,6 +244,7 @@ const baseEntry = (type: AssetType, name: string, p: string, origin: AssetEntry[
   lottie: null,
   lut: null,
   verified: false,
+  autorisationProprietaire: null,
   validation: { status: "ok", missing: [], errors: [] },
   duplicateOf: [],
   notes: null,

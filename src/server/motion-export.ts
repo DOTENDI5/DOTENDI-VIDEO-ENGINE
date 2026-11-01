@@ -9,6 +9,7 @@ import { planFromParams } from "../motion/library.ts";
 import { tmixArgs } from "../motion/fx/tmix.ts";
 import type { JobContext } from "./jobs.ts";
 import { EXPORTS_DIR, PUBLIC_DIR, UserError, WORKSPACE } from "./paths.ts";
+import { droitsAudio } from "../library/musique.ts";
 import { encodeAudioAac, measureLoudness, normalizeWithCeiling, verifyExport } from "./media.ts";
 import { runProcess } from "./proc.ts";
 import { renderPlan } from "./render.ts";
@@ -84,12 +85,13 @@ export const runMotionExport = async (id: MotionExportId, ctx: JobContext) => {
 };
 
 /**
- * Droits d'une musique pour une LIVRAISON : seule une licence saisie à la main (public/assets/asset-metadata.json :
- * nom, adresse et `verified: true`) compte. Le nom du fichier (« mixkit-… ») ne prouve rien.
+ * Droits d'une musique pour une LIVRAISON. Lèvent le blocage : une licence vérifiée (nom, adresse et `verified: true` dans
+ * public/assets/asset-metadata.json) OU une autorisation du propriétaire du projet (`autorisationProprietaire`), qui
+ * n'est PAS une vérification juridique et reste signalée comme telle. Le nom du fichier (« mixkit-… ») ne prouve rien.
  */
-export const musicRightsProblem = (path: string, entry: Pick<AssetEntry, "license" | "verified"> | undefined): string | null => {
+export const musicRightsProblem = (path: string, entry: Pick<AssetEntry, "license" | "verified" | "autorisationProprietaire"> | undefined): string | null => {
   if (!entry) return `Musique « ${path} » absente du catalogue : droits inconnus.`;
-  if (!entry.verified || !entry.license.name || !entry.license.url) return `Droits de la musique « ${path} » non vérifiés (licence, adresse et vérification humaine à saisir dans asset-metadata.json).`;
+  if (!droitsAudio(entry).utilisable) return `Droits de la musique « ${path} » non vérifiés et non autorisés par le propriétaire (à saisir dans asset-metadata.json).`;
   return null;
 };
 
@@ -144,9 +146,11 @@ export const runPresetExport = async (raw: unknown, ctx: JobContext, outDir = pa
   problems.push(...check.problems);
   const loudness = plan.music ? await measureLoudness(output, ctx.signal) : null;
   if (loudness && Math.abs(loudness.integratedLufs - a.targetLufs) > 1) problems.push(`Sonie ${loudness.integratedLufs} LUFS hors de ±1 LU de l'objectif ${a.targetLufs}.`);
-  const rights = plan.music ? musicRightsProblem(plan.music.path, (await readCatalog()).find((e) => e.path === plan.music!.path)) : null;
+  const entree = plan.music ? (await readCatalog()).find((e) => e.path === plan.music!.path) : undefined;
+  const rights = plan.music ? musicRightsProblem(plan.music.path, entree) : null;
   const blocking = [...(rights ? [rights] : []), HUMAN_REVIEW];
-  const report = { output, presetId, elapsedMs: result.elapsedMs, audio, loudness, check, problems, livraison: { autorisee: false, raisons: blocking } };
+  const droitsMusique = plan.music ? droitsAudio(entree) : null;
+  const report = { output, presetId, elapsedMs: result.elapsedMs, audio, loudness, check, problems, droitsMusique, livraison: { autorisee: false, raisons: blocking } };
   await writeFile(`${output}.controle.json`, JSON.stringify(report, null, 1), "utf8");
   for (const x of [...problems, ...blocking]) await ctx.log(x);
   return report;

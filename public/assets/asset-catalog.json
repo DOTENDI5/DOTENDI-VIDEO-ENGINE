@@ -1,7 +1,7 @@
 {
  "version": 1,
  "analyzerVersion": 3,
- "generatedAt": "2026-10-27T02:27:29.230Z",
+ "generatedAt": "2026-11-01T15:05:21.302Z",
  "root": "public/assets",
  "assets": [
   {
@@ -69,6 +69,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -143,6 +144,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -221,6 +223,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -295,6 +298,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -369,6 +373,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -443,6 +448,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -521,6 +527,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -595,6 +602,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -665,6 +673,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -739,6 +748,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -817,6 +827,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -891,6 +902,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -965,6 +977,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -1035,6 +1048,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -1113,6 +1127,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -1187,6 +1202,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -1261,6 +1277,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -1339,6 +1356,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -1413,6 +1431,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -1491,6 +1510,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -1569,6 +1589,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -1643,6 +1664,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -1717,6 +1739,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -1791,6 +1814,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -1869,6 +1893,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -1943,6 +1968,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -2017,6 +2043,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -2107,6 +2134,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -2184,6 +2212,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -2273,6 +2302,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -2366,6 +2396,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -2447,6 +2478,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -2520,6 +2552,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -2594,6 +2627,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -2668,6 +2702,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -2742,6 +2777,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -2820,6 +2856,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -2894,6 +2931,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -2968,6 +3006,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -3042,6 +3081,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -3112,6 +3152,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -3194,6 +3235,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -3272,6 +3314,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -3350,6 +3393,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -3424,6 +3468,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -3498,6 +3543,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -3576,6 +3622,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -3650,6 +3697,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -3728,6 +3776,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -3802,6 +3851,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -3882,6 +3932,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -3963,6 +4014,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -4044,6 +4096,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -4125,6 +4178,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -4206,6 +4260,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -4287,6 +4342,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -4368,6 +4424,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -4449,6 +4506,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -4530,6 +4588,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -4611,6 +4670,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -4692,6 +4752,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -4773,6 +4834,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -4854,6 +4916,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -4935,6 +4998,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -5016,6 +5080,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -5097,6 +5162,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -5178,6 +5244,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -5259,6 +5326,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -5340,6 +5408,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -5421,6 +5490,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -5502,6 +5572,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -5583,6 +5654,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -5664,6 +5736,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -5745,6 +5818,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -5826,6 +5900,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -5907,6 +5982,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -5988,6 +6064,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -6069,6 +6146,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -6150,6 +6228,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -6231,6 +6310,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -6312,6 +6392,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -6393,6 +6474,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -6474,6 +6556,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -6555,6 +6638,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -6636,6 +6720,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -6717,6 +6802,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -6798,6 +6884,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -6879,6 +6966,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -6960,6 +7048,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -7041,6 +7130,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -7122,6 +7212,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -7203,6 +7294,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -7284,6 +7376,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -7365,6 +7458,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -7446,6 +7540,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -7527,6 +7622,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -7608,6 +7704,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -7689,6 +7786,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -7770,6 +7868,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -7851,6 +7950,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -7932,6 +8032,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -8013,6 +8114,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -8094,6 +8196,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -8175,6 +8278,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -8256,6 +8360,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -8337,6 +8442,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -8418,6 +8524,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -8499,6 +8606,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -8580,6 +8688,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -8661,6 +8770,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -8742,6 +8852,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -8823,6 +8934,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -8904,6 +9016,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -8985,6 +9098,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -9066,6 +9180,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -9147,6 +9262,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -9228,6 +9344,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -9309,6 +9426,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -9390,6 +9508,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -9471,6 +9590,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -9552,6 +9672,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -9633,6 +9754,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -9714,6 +9836,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -9795,6 +9918,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -9876,6 +10000,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -9957,6 +10082,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -10038,6 +10164,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -10119,6 +10246,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -10200,6 +10328,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -10281,6 +10410,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -10362,6 +10492,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -10443,6 +10574,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -10524,6 +10656,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -10605,6 +10738,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -10686,6 +10820,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -10767,6 +10902,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -10848,6 +10984,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -10929,6 +11066,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -11010,6 +11148,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -11091,6 +11230,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -11172,6 +11312,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -11249,6 +11390,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -11326,6 +11468,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -11403,6 +11546,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -11480,6 +11624,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -11557,6 +11702,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -11634,6 +11780,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -11711,6 +11858,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -11788,6 +11936,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -11865,6 +12014,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -11942,6 +12092,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -12019,6 +12170,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -12096,6 +12248,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -12173,6 +12326,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -12250,6 +12404,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -12327,6 +12482,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -12404,6 +12560,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -12481,6 +12638,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -12558,6 +12716,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -12631,6 +12790,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -12708,6 +12868,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -12785,6 +12946,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -12862,6 +13024,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -12939,6 +13102,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -13016,6 +13180,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -13093,6 +13258,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -13170,6 +13336,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -13247,6 +13414,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -13324,6 +13492,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -13401,6 +13570,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -13474,6 +13644,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -13548,6 +13719,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -13617,6 +13789,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -13695,6 +13868,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -13773,6 +13947,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -13838,6 +14013,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -13916,6 +14092,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -13989,6 +14166,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -14062,6 +14240,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -14139,6 +14318,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -14212,6 +14392,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -14285,6 +14466,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -14358,6 +14540,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -14435,6 +14618,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -14508,6 +14692,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -14581,6 +14766,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -14641,6 +14827,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -14714,6 +14901,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -14787,6 +14975,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -14856,6 +15045,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -14917,6 +15107,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -14978,6 +15169,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -15035,6 +15227,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -15092,6 +15285,7 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -15179,6 +15373,7 @@
    },
    "lut": null,
    "verified": true,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "ok",
     "missing": [],
@@ -15251,6 +15446,7 @@
     "guessReason": null
    },
    "verified": true,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "ok",
     "missing": [],
@@ -15323,6 +15519,7 @@
     "guessReason": null
    },
    "verified": true,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "ok",
     "missing": [],
@@ -15392,6 +15589,7 @@
     "guessReason": null
    },
    "verified": true,
+   "autorisationProprietaire": null,
    "validation": {
     "status": "ok",
     "missing": [],
@@ -15466,6 +15664,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (note de validation approuvée)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Autorisation du propriétaire uniquement : la licence n'a pas été vérifiée juridiquement (verified reste faux)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -15543,6 +15747,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (note de validation approuvée)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Autorisation du propriétaire uniquement : la licence n'a pas été vérifiée juridiquement (verified reste faux)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -15620,6 +15830,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (note de validation approuvée)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Autorisation du propriétaire uniquement : la licence n'a pas été vérifiée juridiquement (verified reste faux)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -15697,6 +15913,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (note de validation approuvée)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Autorisation du propriétaire uniquement : la licence n'a pas été vérifiée juridiquement (verified reste faux)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -15786,6 +16008,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (note de validation approuvée)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Autorisation du propriétaire uniquement : la licence n'a pas été vérifiée juridiquement (verified reste faux)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -15863,6 +16091,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (note de validation approuvée)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Autorisation du propriétaire uniquement : la licence n'a pas été vérifiée juridiquement (verified reste faux)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -15940,6 +16174,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (note de validation approuvée)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Autorisation du propriétaire uniquement : la licence n'a pas été vérifiée juridiquement (verified reste faux)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -16025,6 +16265,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (note de validation approuvée)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Autorisation du propriétaire uniquement : la licence n'a pas été vérifiée juridiquement (verified reste faux)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -16103,6 +16349,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -16184,6 +16436,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -16274,6 +16532,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -16364,6 +16628,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -16465,6 +16735,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -16555,6 +16831,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -16649,6 +16931,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -16746,6 +17034,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -16850,6 +17144,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -16944,6 +17244,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -17038,6 +17344,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -17129,6 +17441,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -17226,6 +17544,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -17315,6 +17639,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -17412,6 +17742,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -17509,6 +17845,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -17610,6 +17952,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -17704,6 +18052,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -17798,6 +18152,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -17893,6 +18253,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -17987,6 +18353,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -18081,6 +18453,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -18174,6 +18552,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -18264,6 +18648,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -18354,6 +18744,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -18444,6 +18840,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -18534,6 +18936,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -18624,6 +19032,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -18714,6 +19128,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -18812,6 +19232,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -18906,6 +19332,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -18996,6 +19428,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -19086,6 +19524,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -19187,6 +19631,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -19286,6 +19736,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -19375,6 +19831,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -19469,6 +19931,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -19555,6 +20023,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -19641,6 +20115,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -19728,6 +20208,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -19813,6 +20299,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -19898,6 +20390,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -19987,6 +20485,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -20072,6 +20576,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -20172,6 +20682,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -20270,6 +20786,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -20362,6 +20884,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -20470,6 +20998,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -20550,6 +21084,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -20643,6 +21183,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -20739,6 +21285,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -20832,6 +21384,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -20913,6 +21471,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -21006,6 +21570,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -21099,6 +21669,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -21202,6 +21778,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -21294,6 +21876,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -21383,6 +21971,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -21464,6 +22058,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -21541,6 +22141,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -21630,6 +22236,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -21715,6 +22327,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -21808,6 +22426,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -21881,6 +22505,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -21962,6 +22592,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -22047,6 +22683,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -22132,6 +22774,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -22226,6 +22874,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -22320,6 +22974,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -22407,6 +23067,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -22495,6 +23161,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -22584,6 +23256,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -22670,6 +23348,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -22756,6 +23440,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -22834,6 +23524,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -22912,6 +23608,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -22986,6 +23688,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -23060,6 +23768,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -23142,6 +23856,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -23216,6 +23936,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -23290,6 +24016,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -23376,6 +24108,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -23458,6 +24196,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -23548,6 +24292,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -23622,6 +24372,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -23696,6 +24452,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -23778,6 +24540,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -23860,6 +24628,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -23950,6 +24724,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -24040,6 +24820,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -24122,6 +24908,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -24208,6 +25000,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -24294,6 +25092,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -24376,6 +25180,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -24458,6 +25268,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -24544,6 +25360,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -24638,6 +25460,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -24731,6 +25559,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -24821,6 +25655,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -24911,6 +25751,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -25001,6 +25847,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -25091,6 +25943,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -25177,6 +26035,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -25267,6 +26131,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -25353,6 +26223,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -25447,6 +26323,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -25541,6 +26423,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -25627,6 +26515,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -25713,6 +26607,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -25799,6 +26699,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -25893,6 +26799,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -25987,6 +26899,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -26077,6 +26995,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -26167,6 +27091,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -26246,6 +27176,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -26323,6 +27259,12 @@
    "lottie": null,
    "lut": null,
    "verified": false,
+   "autorisationProprietaire": {
+    "par": "propriétaire du projet DOTENDI (déclaration du 01/11/2026)",
+    "le": "2026-11-01",
+    "portee": "utilisation dans les productions et montages DOTENDI, y compris la livraison",
+    "note": "Déclaration du propriétaire : effets téléchargés depuis des sources gratuites sous licence libre. Licence de chaque fichier non vérifiée juridiquement (conditions d'attribution ou d'usage commercial non contrôlées)."
+   },
    "validation": {
     "status": "incomplet",
     "missing": [
@@ -26337,7 +27279,7 @@
   }
  ],
  "report": {
-  "generatedAt": "2026-10-27T02:27:29.230Z",
+  "generatedAt": "2026-11-01T15:05:21.302Z",
   "counts": {
    "sfx": 116,
    "music": 8,
@@ -26387,6 +27329,14 @@
    },
    {
     "path": "assets/sfx-roles.json",
+    "reason": "Hors des dossiers de type (sound-effects, music, lottie, videos/b-roll, images, fonts)."
+   },
+   {
+    "path": "assets/superforce-catalogue.json",
+    "reason": "Hors des dossiers de type (sound-effects, music, lottie, videos/b-roll, images, fonts)."
+   },
+   {
+    "path": "assets/superforce-sources.json",
     "reason": "Hors des dossiers de type (sound-effects, music, lottie, videos/b-roll, images, fonts)."
    },
    {

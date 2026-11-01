@@ -136,6 +136,8 @@ export type AssetEntry = {
   /** LUT 3D .cube : taille, titre, catégorie supposée d'après le nom (à confirmer). */
   lut: { size: number; title: string | null; guessedCategory: string | null; guessReason: string | null } | null;
   verified: boolean;
+  /** Autorisation d'usage donnée par le propriétaire du projet : ce n'est PAS une vérification juridique de la licence. */
+  autorisationProprietaire?: AutorisationProprietaire | null;
   validation: { status: ValidationStatus; missing: string[]; errors: string[] };
   duplicateOf: string[];
   notes: string | null;
@@ -157,8 +159,12 @@ export type UserMetadata = {
   momentsOfInterest?: number[];
   license?: { name?: string; source?: string; url?: string; restrictions?: string };
   verified?: boolean;
+  autorisationProprietaire?: AutorisationProprietaire;
   notes?: string;
 };
+
+/** Décision du propriétaire du projet (qui, quand, pour quel usage). N'établit pas que la licence est valide. */
+export type AutorisationProprietaire = { par: string; le: string; portee: string; note: string };
 
 export type CatalogReport = {
   generatedAt: string;

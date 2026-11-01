@@ -2,7 +2,7 @@
 import { existsSync } from "node:fs";
 import { readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { PACKS_FILE, buildCatalog, readCatalog, saveUserMetadata } from "../library/catalog-build.ts";
+import { PACKS_FILE, buildCatalog, readCatalog, readUserMetadata, saveUserMetadata } from "../library/catalog-build.ts";
 import { brollPacks, fontPacks, musicPacks } from "../library/packs.ts";
 import type { AssetEntry, Catalog, Pack, UserMetadata } from "../library/types.ts";
 import { PUBLIC_DIR, UserError } from "./paths.ts";
@@ -70,7 +70,9 @@ export const sanitizeUserMetadata = (raw: unknown): UserMetadata => {
 export const updateMetadata = async (id: string, raw: unknown) => {
   const a = await findAsset(id);
   if (a.origin === "systeme") throw new UserError("Les polices système ne sont pas modifiables ici.");
-  await saveUserMetadata(PUBLIC_DIR, a.path, sanitizeUserMetadata(raw));
+  const avant = (await readUserMetadata(PUBLIC_DIR))[a.path];
+  const meta = sanitizeUserMetadata(raw);
+  await saveUserMetadata(PUBLIC_DIR, a.path, avant?.autorisationProprietaire ? { ...meta, autorisationProprietaire: avant.autorisationProprietaire } : meta);
   return scanLibrary();
 };
 
