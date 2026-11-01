@@ -330,7 +330,21 @@ export const fitTitleSize = (title: string, preferredPx: number, availableWidthP
 
 /** Taille voulue des éléments d'une liste en ligne (avant ajustement à la largeur) ; échelle 1 = valeurs historiques. */
 export const clampItemScale = (scale?: number) => Math.min(2, Math.max(1, scale ?? 1));
-export const listItemPreferredSize = (longest: string, k: number, scale?: number) => (longest.length <= 12 ? 60 : 46) * k * clampItemScale(scale);
+/**
+ * Largeur de la plus longue ligne d'une liste dont chaque élément occupe `lines[i]` lignes (1 ou 2) équilibrées : sur
+ * deux lignes, coupure entre deux mots qui minimise la plus longue des deux (comme `text-wrap: balance`). `measure` :
+ * largeur réelle d'un texte (canvas au rendu). Bornée par la largeur disponible. Sert seulement à centrer le bloc :
+ * la largeur de mise en page (donc les retours à la ligne) ne change pas, une erreur décale sans jamais couper.
+ */
+export const listContentWidth = (items: string[], lines: number[], measure: (text: string) => number, avail: number, scales: number[] = []) =>
+  Math.min(avail, Math.max(0, ...items.map((it, i) => {
+    const words = it.split(" ");
+    const k = scales[i] ?? 1;
+    if ((lines[i] ?? 1) < 2 || words.length < 2) return measure(it) * k;
+    return k * Math.min(...words.slice(1).map((_, k) => Math.max(measure(words.slice(0, k + 1).join(" ")), measure(words.slice(k + 1).join(" ")))));
+  })));
+
+export const listItemPreferredSize =(longest: string, k: number, scale?: number) => (longest.length <= 12 ? 60 : 46) * k * clampItemScale(scale);
 
 export const sceneFontFamilies = (scenes: PlannedScene[]) => [...new Set(scenes.flatMap((s) => [s.style.titleFont, s.style.bodyFont]))];
 

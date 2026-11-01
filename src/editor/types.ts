@@ -540,6 +540,10 @@ export type PlannedScene = {
   itemTimes?: number[] | null;
   /** Agrandissement des éléments d'une liste (presets plein écran de la Motion Library) ; absent = 1, rendu inchangé. */
   itemScale?: number;
+  /** Liste synchronisée centrée comme un bloc (presets de la Motion Library) ; absent = alignée à gauche, rendu inchangé. */
+  listAlign?: "centre";
+  /** Agrandissement du texte secondaire de la mise en page hiérarchique (1 à 2) ; absent = 1, rendu inchangé. */
+  subtitleScale?: number;
 };
 
 // ---------- Formats ----------

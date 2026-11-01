@@ -4,13 +4,14 @@ import { mkdir, statfs } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import type { EditPlan, ExportSettings } from "../editor/types.ts";
+import type { MotionPlan } from "../motion/library.ts";
 import { PUBLIC_DIR, ROOT, WORKSPACE } from "./paths.ts";
 
 export type RenderRequest = {
-  /** Plan de montage (AutoEdit) ; null pour une composition de la Motion Library, qui n'en a pas besoin. */
-  plan: EditPlan | null;
-  /** Composition à exporter ; absente = AutoEdit (le worker refuse tout identifiant hors de sa liste). */
-  compositionId?: "StingProduit" | "ShowreelBoucleSousImages";
+  /** Plan de montage (AutoEdit), plan d'un preset paramétré (MotionPreset), ou null pour les films fixes de la Motion Library. */
+  plan: EditPlan | MotionPlan | null;
+  /** Composition à exporter ; absente = AutoEdit (le worker refuse tout identifiant hors de sa liste, qui inclut MotionPreset). */
+  compositionId?: "StingProduit" | "ShowreelBoucleSousImages" | "MotionPreset";
   projectDir: string;
   output: string;
   mode: "apercu" | "final";

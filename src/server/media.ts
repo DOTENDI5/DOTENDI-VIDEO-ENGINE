@@ -158,6 +158,38 @@ export const normalizeLoudness = async (input: string, output: string, targetLuf
   return true;
 };
 
+/** Marges successives du limiteur sous la crête visée : l'encodage AAC fait remonter la crête vraie (mesuré le 31/10 :
+ * −1,0 dBTP pour −1,5 visé sans limiteur, −1,43 avec 0,5 dB de marge). */
+export const CEILING_MARGINS_DB = [0.5, 1, 1.5] as const;
+
+export type CeilingResult = { done: false } | { done: true; marginDb: number; loudness: LoudnessReport | null; withinTarget: boolean };
+
+/**
+ * Normalisation en deux passes puis limiteur suréchantillonné, en UN seul encodage AAC depuis la source à chaque essai
+ * (aucune perte de génération). La crête vraie est MESURÉE sur le fichier encodé ; si elle dépasse l'objectif, nouvel
+ * essai avec une marge plus grande. `withinTarget` faux = objectif non atteint après tous les essais (à signaler).
+ */
+export const normalizeWithCeiling = async (input: string, output: string, targetLufs: number, truePeakDb: number, signal?: AbortSignal): Promise<CeilingResult> => {
+  const p = toolPaths();
+  const first = await runProcess(p.ffmpeg, ["-hide_banner", "-nostats", "-i", input, "-vn", "-af", `loudnorm=I=${targetLufs}:TP=${truePeakDb}:LRA=11:print_format=json`, "-f", "null", "-"], { signal });
+  if (first.cancelled) return { done: false };
+  const m = /\{[\s\S]*?"input_i"[\s\S]*?\}/.exec(first.stderr);
+  if (!m) throw new Error("Mesure de sonie impossible (première passe loudnorm).");
+  const j = JSON.parse(m[0]) as Record<string, string>;
+  let last: CeilingResult = { done: false };
+  for (const marginDb of CEILING_MARGINS_DB) {
+    const limit = Math.pow(10, (truePeakDb - marginDb) / 20).toFixed(4);
+    const filter = `loudnorm=I=${targetLufs}:TP=${truePeakDb}:LRA=11:measured_I=${j.input_i}:measured_TP=${j.input_tp}:measured_LRA=${j.input_lra}:measured_thresh=${j.input_thresh}:offset=${j.target_offset}:linear=true,aresample=192000,alimiter=limit=${limit}:level=false:attack=5:release=50,aresample=48000`;
+    const second = await runProcess(p.ffmpeg, ["-hide_banner", "-loglevel", "error", "-y", "-i", input, "-map", "0", "-c:v", "copy", "-af", filter, "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", output], { signal });
+    if (second.cancelled) return { done: false };
+    if (second.code !== 0) throw new Error(`Normalisation impossible : ${second.stderr.trim()}`);
+    const loudness = await measureLoudness(output, signal);
+    last = { done: true, marginDb, loudness, withinTarget: loudness !== null && loudness.truePeakDb <= truePeakDb };
+    if (last.withinTarget) return last;
+  }
+  return last;
+};
+
 /**
  * Limiteur anti-saturation : l'audio est suréchantillonné (×4) pour attraper les crêtes
  * inter-échantillons, limité sous l'objectif, puis ramené à 48 kHz. La vidéo est copiée telle quelle.

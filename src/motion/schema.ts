@@ -45,7 +45,18 @@ export type MotionParams = {
   tempo: number;
   /** Signature de marque facultative (texte), affichée à la fin si non vide. */
   brand: string;
+  /** Alignement des textes (facultatif) ; absent = alignement du style de scène. */
+  align?: MotionAlign;
+  /** Musique de fond facultative : fichier de la bibliothèque public/assets/music, volume 0 à 1. */
+  music?: MotionMusic | null;
 };
+
+export const MOTION_ALIGNS = ["gauche", "centre"] as const;
+export type MotionAlign = (typeof MOTION_ALIGNS)[number];
+/** startSec : point de départ dans le fichier (certains fichiers commencent par un silence). */
+export type MotionMusic = { path: string; volume: number; startSec?: number };
+/** Seuls les fichiers audio de la bibliothèque (public/assets/music) sont acceptés : pas de chemin libre. */
+const MUSIC_PATH = /^assets\/music\/(?!.*\.\.)[^\\:*?"<>|]+\.(mp3|wav|m4a|ogg)$/i;
 
 /** Identité DR STUDIO : valeur par défaut seulement. */
 export const DR_STUDIO_PALETTE: ScenePalette = { background: "#0A1F44", text: "#FFFFFF", accent: "#FFD23F", secondary: "#9AA3B2" };
@@ -102,12 +113,26 @@ export const validateMotionParams = (raw: unknown, preset: { id: string; duratio
   if (!MOTION_FONTS.includes(r.bodyFont as MotionFont)) errors.push(`Police de texte non disponible : ${String(r.bodyFont)}.`);
   const brand = typeof r.brand === "string" ? r.brand.trim() : "";
   if (brand.length > MOTION_LIMITS.brandMax) errors.push(`Signature trop longue (> ${MOTION_LIMITS.brandMax} caractères).`);
+  if (r.align !== undefined && !MOTION_ALIGNS.includes(r.align as MotionAlign)) errors.push(`Alignement non pris en charge : ${String(r.align)} (gauche ou centre).`);
+  let music: MotionMusic | null = null;
+  if (r.music !== undefined && r.music !== null) {
+    const m = r.music as Record<string, unknown>;
+    const vol = Number(m.volume);
+    if (typeof m.path !== "string" || !MUSIC_PATH.test(m.path)) errors.push(`Musique refusée : fichier attendu dans assets/music/ (reçu ${String(m.path)}).`);
+    else if (!Number.isFinite(vol) || vol < 0 || vol > 1) errors.push(`Volume de musique hors limites (0 à 1) : ${String(m.volume)}.`);
+    else if (m.startSec !== undefined && !(Number.isFinite(Number(m.startSec)) && Number(m.startSec) >= 0 && Number(m.startSec) <= 600)) errors.push(`Départ de musique hors limites (0 à 600 s) : ${String(m.startSec)}.`);
+    else {
+      music = { path: m.path, volume: vol, ...(m.startSec !== undefined ? { startSec: Number(m.startSec) } : {}) };
+      // L'inventaire classe les musiques de la bibliothèque « à vérifier » : rien n'est publié sans licence confirmée.
+      warnings.push("Musique de la bibliothèque : licence à confirmer avant publication (studio/inventaire/INVENTAIRE-RESSOURCES.md).");
+    }
+  }
 
   if (errors.length) return { ok: false, errors };
   return {
     ok: true,
     warnings,
-    params: { version: MOTION_SCHEMA_VERSION, presetId: preset.id, format: r.format as FormatId, fps: r.fps as 30, durationSec: d, texts, items, palette, titleFont: r.titleFont as MotionFont, bodyFont: r.bodyFont as MotionFont, tempo, brand },
+    params: { version: MOTION_SCHEMA_VERSION, presetId: preset.id, format: r.format as FormatId, fps: r.fps as 30, durationSec: d, texts, items, palette, titleFont: r.titleFont as MotionFont, bodyFont: r.bodyFont as MotionFont, tempo, brand, ...(r.align !== undefined ? { align: r.align as MotionAlign } : {}), ...(music ? { music } : {}) },
   };
 };
 

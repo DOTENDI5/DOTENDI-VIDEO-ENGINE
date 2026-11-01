@@ -1,10 +1,22 @@
 import React from "react";
 import { AbsoluteFill, Img, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
 import { safeAreaFor } from "../../editor/design-system.ts";
-import { charWidthEm, fallbackStack, fitTitleSize, itemReveal, clampItemScale, keepNumbersTogether, listItemPreferredSize, readableOn, sceneEnvelope } from "../../editor/scenes.ts";
+import { charWidthEm, fallbackStack, fitTitleSize, itemReveal, clampItemScale, keepNumbersTogether, listContentWidth, listItemPreferredSize, readableOn, sceneEnvelope } from "../../editor/scenes.ts";
 import type { PlannedScene, SceneStyle } from "../../editor/types.ts";
 import { SIGNATURE_LAYOUTS } from "./SignatureScenes.tsx";
 import { type MediaBase, mediaUrl } from "./media.ts";
+
+/** Réduction d'un élément déjà lu de la liste synchronisée. */
+const PAST_SHRINK = 0.12;
+
+let measureCtx: CanvasRenderingContext2D | null | undefined;
+/** Largeur réelle d'un texte (canvas de Chrome, polices déjà chargées par AssetFonts) ; estimation sans document. */
+const textWidth = (text: string, family: string, weight: number | string, size: number, em: number) => {
+  if (measureCtx === undefined) measureCtx = typeof document === "undefined" ? null : document.createElement("canvas").getContext("2d");
+  if (!measureCtx) return text.length * em * size;
+  measureCtx.font = `${weight} ${size}px ${fallbackStack(family)}`;
+  return measureCtx.measureText(text).width;
+};
 
 type Ctx = { k: number; width: number; height: number; style: SceneStyle; scene: PlannedScene; t: number };
 
@@ -153,9 +165,12 @@ const SpokenList: React.FC<Ctx & { zone: Zone; landscape: boolean; soft: string 
   // Rail jaune : du centre du premier élément jusqu'au centre de l'élément en cours, au rythme de son apparition.
   const fill = active <= 0 ? 0 : centers[active - 1] - centers[0] + (centers[active] - centers[active - 1]) * reveal(active);
   const ghost = Math.min(zone.width * 0.62, zone.height * 0.5, 620 * k);
+  // Bloc centré (option des presets), sur l'état final (éléments lus réduits, dernier en entier), le plus longtemps visible : décalage seul, la largeur de mise en page et les retours à la ligne ne changent pas.
+  const lines = items.map((it) => Math.min(2, Math.max(1, Math.ceil((it.length * em * S) / (avail * 0.94)))));
+  const shift = scene.listAlign === "centre" ? Math.max(0, (zone.width - numCol - listContentWidth(items, lines, (x) => textWidth(x, style.titleFont, style.titleWeight, S, em), avail, items.map((_, i) => (i < items.length - 1 ? 1 - PAST_SHRINK : 1)))) / 2) : 0;
   const dot = 17 * k;
   return (
-    <div style={{ position: "relative", opacity: env, transform: `translateY(${(1 - env) * -36 * k}px)` }}>
+    <div style={{ position: "relative", opacity: env, transform: `${shift ? `translateX(${shift}px) ` : ""}translateY(${(1 - env) * -36 * k}px)` }}>
       {active >= 0 ? (
         <div key={active} style={{ position: "absolute", right: -24 * k, top: "50%", transform: `translateY(calc(-50% + ${(1 - reveal(active)) * 60 * k}px))`, fontFamily: fallbackStack(style.titleFont), fontWeight: 800, fontSize: ghost, lineHeight: 1, color: "transparent", WebkitTextStroke: `${2 * k}px ${style.palette.accent}`, opacity: 0.2 * reveal(active), pointerEvents: "none" }}>
           {String(active + 1).padStart(2, "0")}
@@ -174,7 +189,7 @@ const SpokenList: React.FC<Ctx & { zone: Zone; landscape: boolean; soft: string 
               <div style={{ marginLeft: 44 * k, width: numCol - 44 * k, flex: "none", fontFamily: fallbackStack(style.bodyFont), fontWeight: 700, fontSize: Math.max(22 * k, S * 0.3), letterSpacing: "0.08em", color: style.palette.accent, opacity: r }}>{String(i + 1).padStart(2, "0")}</div>
               {/* Masque : le texte monte de sous sa ligne au moment où il est prononcé. */}
               <div style={{ overflow: "hidden", height: L.rows[i], display: "flex", alignItems: "center", flex: 1, minWidth: 0 }}>
-                <div style={{ fontFamily: fallbackStack(style.titleFont), fontWeight: style.titleWeight, fontSize: S, lineHeight: `${L.lineH}px`, textWrap: "balance", color: style.palette.text, transform: `translateY(${(1 - r) * L.rows[i]}px) scale(${1 - 0.12 * past})`, transformOrigin: "0 50%", opacity: 1 - 0.45 * past }}>
+                <div style={{ fontFamily: fallbackStack(style.titleFont), fontWeight: style.titleWeight, fontSize: S, lineHeight: `${L.lineH}px`, textWrap: "balance", color: style.palette.text, transform: `translateY(${(1 - r) * L.rows[i]}px) scale(${1 - PAST_SHRINK * past})`, transformOrigin: "0 50%", opacity: 1 - 0.45 * past }}>
                   {it}
                 </div>
               </div>
@@ -373,7 +388,7 @@ const FullScene: React.FC<Ctx & { media: MediaBase }> = (c) => {
             {keepNumbersTogether(heading)}
           </div>
           {style.ornament !== "aucun" && !isNumber ? <Rule {...c} reveal={env(1)} /> : null}
-          {scene.subtitle ? <div style={font(false, 38 * k, { color: soft, lineHeight: 1.3, marginTop: 26 * k, textAlign: centre ? "center" : "left", opacity: env(2), transform: `translateY(${(1 - env(2)) * 14 * k}px)` })}>{scene.subtitle}</div> : null}
+          {scene.subtitle ? <div style={font(false, 38 * k * (scene.subtitleScale ? Math.min(2, Math.max(1, scene.subtitleScale)) : 1), { color: soft, lineHeight: 1.3, marginTop: 26 * k, textAlign: centre ? "center" : "left", opacity: env(2), transform: `translateY(${(1 - env(2)) * 14 * k}px)` })}>{scene.subtitle}</div> : null}
         </div>
       );
     }
