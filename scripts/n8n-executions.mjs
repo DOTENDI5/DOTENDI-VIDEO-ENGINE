@@ -12,7 +12,7 @@ const detail = process.argv.includes("--detail") ? process.argv[process.argv.ind
 const req = createRequire(path.join(process.env.APPDATA, "npm", "node_modules", "n8n", "package.json"));
 const sqlite3 = req("sqlite3");
 const db = new sqlite3.Database(path.join(dir, "database.sqlite"), sqlite3.OPEN_READONLY);
-const noms = { DtdReception0001: "01 réception", DtdOrchestrer001: "02 orchestrateur", DtdExecEtape0001: "03 étape", DtdValidation001: "04 validation", DtdCloture000001: "05 clôture", DtdSurveillanc01: "06 surveillance", DtdErreurs000001: "07 erreurs" };
+const noms = { DtdReception0001: "01 réception", DtdOrchestrer001: "02 orchestrateur", DtdExecEtape0001: "03 étape", DtdValidation001: "04 validation", DtdCloture000001: "05 clôture", DtdSurveillanc01: "06 surveillance", DtdErreurs000001: "07 erreurs", DtdCommandes0001: "08 commandes", DtdManagerMotion: "09 manager motion", DtdWorkerExec001: "10 worker" };
 if (detail) {
   db.get("SELECT data FROM execution_data WHERE executionId = ?", [detail], (err, row) => {
     if (err) throw err;

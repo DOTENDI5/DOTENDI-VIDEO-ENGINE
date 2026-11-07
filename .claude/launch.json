@@ -20,6 +20,17 @@
       ],
       "port": 3000,
       "url": "http://127.0.0.1:3000"
+    },
+    {
+      "name": "site-mvp-test",
+      "runtimeExecutable": "cmd.exe",
+      "runtimeArgs": [
+        "/c",
+        "cd /d C:\\Users\\PC\\business-studio-dotendi-tm && npm run dev:test -- --port 3100 --strictPort"
+      ],
+      "port": 3100,
+      "autoPort": false,
+      "url": "http://127.0.0.1:3100"
     }
   ]
 }

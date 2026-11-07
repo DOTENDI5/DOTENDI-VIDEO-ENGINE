@@ -9,8 +9,11 @@ import path from "node:path";
 
 const URL_DOTENDI = process.argv[2] ?? "http://127.0.0.1:3000";
 const DIR = path.join("orchestration", "n8n", "workflows");
-export const IDS = { reception: "DtdReception0001", orchestrer: "DtdOrchestrer001", etape: "DtdExecEtape0001", validation: "DtdValidation001", cloture: "DtdCloture000001", surveillance: "DtdSurveillanc01", erreurs: "DtdErreurs000001" };
+export const IDS = { reception: "DtdReception0001", orchestrer: "DtdOrchestrer001", etape: "DtdExecEtape0001", validation: "DtdValidation001", cloture: "DtdCloture000001", surveillance: "DtdSurveillanc01", erreurs: "DtdErreurs000001", commandes: "DtdCommandes0001", managerMotion: "DtdManagerMotion", worker: "DtdWorkerExec001" };
 const CRED = { httpHeaderAuth: { id: "DtdCleOrch000001", name: "DOTENDI orchestrateur" } };
+/** Secrets exigés des appelants des webhooks exposés (en-tête X-Dotendi-Webhook-Cle) : un par webhook, jamais dans ce fichier. */
+const AUTH_COMMANDE = { httpHeaderAuth: { id: "DtdWebhookCmd001", name: "DOTENDI webhook commande" } };
+const AUTH_STATUT = { httpHeaderAuth: { id: "DtdWebhookStat01", name: "DOTENDI webhook statut" } };
 /** Profondeur maximale d'une chaîne de relances orchestrateur → étape → orchestrateur (garde-fou contre les boucles). */
 const PROFONDEUR_MAX = 60;
 
@@ -31,7 +34,8 @@ const execWf = (name, workflowId, wait) => node(name, "n8n-nodes-base.executeWor
   mode: "each", options: { waitForSubWorkflow: wait },
 });
 const trigger = () => node("Déclencheur (sous-workflow)", "n8n-nodes-base.executeWorkflowTrigger", 1.1, { inputSource: "passthrough" });
-const webhook = (name, p, responseMode = "responseNode") => node(name, "n8n-nodes-base.webhook", 2, { httpMethod: "POST", path: p, responseMode, options: {} }, { webhookId: `dotendi-${p.replace(/\//g, "-")}` });
+/** Webhook POST ; `auth` : identifiant Header Auth exigé (refus 403 AVANT toute exécution du workflow). */
+const webhook = (name, p, responseMode = "responseNode", auth = null) => node(name, "n8n-nodes-base.webhook", 2, { httpMethod: "POST", path: p, responseMode, ...(auth ? { authentication: "headerAuth" } : {}), options: {} }, { webhookId: `dotendi-${p.replace(/\//g, "-")}`, ...(auth ? { credentials: auth } : {}) });
 const repondre = (name, expr, statusExpr = 200) => node(name, "n8n-nodes-base.respondToWebhook", 1.1, { respondWith: "json", responseBody: expr, options: { responseCode: statusExpr } });
 const egal = (name, left, right, type = "string") => node(name, "n8n-nodes-base.if", 2.2, {
   conditions: { options: { caseSensitive: true, leftValue: "", typeValidation: "loose", version: 2 }, conditions: [{ id: `${name}-c`, leftValue: left, rightValue: right, operator: { type, operation: "equals" } }], combinator: "and" }, options: {},
@@ -41,6 +45,11 @@ const switchType = (name, valeurs) => node(name, "n8n-nodes-base.switch", 3.2, {
   options: { fallbackOutput: "none" },
 });
 const noop = (name) => node(name, "n8n-nodes-base.noOp", 1, {});
+/** Aiguillage sur un champ quelconque ; la dernière sortie reçoit tout le reste (« autre »). */
+const switchSur = (name, champ, valeurs) => node(name, "n8n-nodes-base.switch", 3.2, {
+  rules: { values: valeurs.map(([v, sortie]) => ({ conditions: { options: { caseSensitive: true, leftValue: "", typeValidation: "strict", version: 2 }, conditions: [{ leftValue: `={{ $json.${champ} }}`, rightValue: v, operator: { type: "string", operation: "equals" } }], combinator: "and" }, renameOutput: true, outputKey: sortie })) },
+  options: { fallbackOutput: "extra", renameFallbackOutput: "autre" },
+});
 
 /** Assemble un workflow : `liens` = [source, sortie, cible]. Positions calculées en colonnes pour rester lisibles. */
 const workflow = (id, name, description, nodes, liens) => {
@@ -185,6 +194,102 @@ const W = [];
   ];
   W.push(workflow(IDS.erreurs, "DOTENDI 07 — Gestion des erreurs", "Error Trigger de tous les workflows DOTENDI : incident consigné et notifié ; la mission reste dans son état (rien n'est perdu), la surveillance la reprendra.", n, [
     ["Erreur d'un workflow", 0, "Config"], ["Config", 0, "Consigner l'incident"],
+  ]));
+}
+
+// 08 — ORCHESTRATOR (commandes) : socle de l'orchestrateur central. Reçoit une commande « dotendi.commande/1 », la fait
+// valider, identifier et enregistrer par DOTENDI (qui détermine le service et le manager), lance l'orchestrateur des
+// missions sur la mission de pilotage, et répond au suivi (statut, résultat du manager). Ne décide rien.
+{
+  seq = 0;
+  const n = [
+    webhook("Commande reçue (POST /webhook/dotendi/commande)", "dotendi/commande", "responseNode", AUTH_COMMANDE),
+    webhook("Suivi demandé (POST /webhook/dotendi/commande-statut)", "dotendi/commande-statut", "responseNode", AUTH_STATUT),
+    code("Entrée : commande", "const b = $json.body;\nreturn [{ json: { type: 'commande', body: b && typeof b === 'object' && !Array.isArray(b) ? { ...b, origine: 'site-public' } : null } }];"),
+    // Identifiant mal formé → identifiant inexistant (404), jamais une URL vide qui lirait la liste des commandes.
+    code("Entrée : suivi", "const id = String($json.body?.commandeId ?? '');\nreturn [{ json: { type: 'suivi', commandeId: /^[a-z0-9][a-z0-9-]{2,59}$/.test(id) ? id : 'identifiant-invalide' } }];"),
+    config(),
+    switchType("Type d'entrée", ["commande", "suivi"]),
+    http("Enregistrer la commande", "POST", "/api/commandes", "={{ JSON.stringify($('Config').first().json.body) }}"),
+    egal("Commande acceptée ?", "={{ $json.statusCode < 300 }}", "true", "boolean"),
+    egal("Transmise à un manager ?", "={{ Boolean($json.body.data.commande.missionId) }}", "true", "boolean"),
+    repondre("Répondre : commande transmise", "={{ JSON.stringify({ commandeId: $json.body.data.commande.id, deja: $json.body.data.deja, statut: $json.body.data.commande.statut }) }}", "={{ $json.statusCode }}"),
+    code("Préparer l'orchestration", "const c = $('Enregistrer la commande').first().json.body.data.commande;\nreturn [{ json: { missionId: c.missionId, manager: c.manager, profondeur: 0, source: 'commande:' + c.id } }];"),
+    switchSur("Quel manager ?", "manager", [["mg-motion-design", "Motion Design"]]),
+    execWf("Appeler le manager Motion Design (09)", IDS.managerMotion, false),
+    execWf("Autre service : orchestrateur générique (02)", IDS.orchestrer, false),
+    repondre("Répondre : commande sans manager", "={{ JSON.stringify({ commandeId: $json.body.data.commande.id, deja: $json.body.data.deja, statut: $json.body.data.commande.statut, raison: 'service non disponible pour le moment' }) }}", "={{ $json.statusCode }}"),
+    repondre("Répondre : commande refusée", "={{ JSON.stringify({ erreur: $json.statusCode >= 500 || !$json.statusCode ? 'Erreur interne : réessayer plus tard.' : ($json.body?.error ?? 'refus') }) }}", "={{ $json.statusCode >= 500 || !$json.statusCode ? 502 : $json.statusCode }}"),
+    http("Lire la commande", "GET", "/api/commandes/{{ $('Config').first().json.commandeId }}"),
+    repondre("Répondre : suivi", "={{ JSON.stringify($json.statusCode < 300 ? (({ commande: c, evenements }) => ({ commandeId: c.id, statut: c.statut, service: c.service, test: c.test, creeLe: c.creeLe, majLe: c.majLe, manager: c.resultatManager ? { decision: c.resultatManager.decision, manquants: c.resultatManager.manquants } : null, production: c.resultatProduction ? { renduDisponible: Boolean(c.resultatProduction.video), tentatives: c.resultatProduction.tentatives, erreurs: c.resultatProduction.erreurs.map((e) => e.code), controle: c.resultatProduction.controle ? { decision: c.resultatProduction.controle.decision, echecs: c.resultatProduction.controle.echecs } : null, validationRequise: c.resultatProduction.validationEnAttente ? c.resultatProduction.validationEnAttente.type : null, livree: Boolean(c.resultatProduction.livraison) } : null, evenements: evenements.map((e) => e.type) }))($json.body.data) : { erreur: $json.statusCode === 404 ? 'commande introuvable' : $json.statusCode >= 500 || !$json.statusCode ? 'Erreur interne : réessayer plus tard.' : ($json.body?.error ?? 'refus') }) }}", "={{ $json.statusCode >= 500 || !$json.statusCode ? 502 : $json.statusCode }}"),
+  ];
+  W.push(workflow(IDS.commandes, "DOTENDI 08 — ORCHESTRATOR (commandes)", "Orchestrateur central : réception d'une commande, validation et enregistrement par DOTENDI, routage vers le manager du service, lancement de la mission de pilotage ; suivi du statut et du résultat du manager.", n, [
+    ["Commande reçue (POST /webhook/dotendi/commande)", 0, "Entrée : commande"], ["Suivi demandé (POST /webhook/dotendi/commande-statut)", 0, "Entrée : suivi"],
+    ["Entrée : commande", 0, "Config"], ["Entrée : suivi", 0, "Config"], ["Config", 0, "Type d'entrée"],
+    ["Type d'entrée", 0, "Enregistrer la commande"], ["Enregistrer la commande", 0, "Commande acceptée ?"],
+    ["Commande acceptée ?", 0, "Transmise à un manager ?"], ["Commande acceptée ?", 1, "Répondre : commande refusée"],
+    ["Transmise à un manager ?", 0, "Répondre : commande transmise"], ["Répondre : commande transmise", 0, "Préparer l'orchestration"], ["Préparer l'orchestration", 0, "Quel manager ?"], ["Quel manager ?", 0, "Appeler le manager Motion Design (09)"], ["Quel manager ?", 1, "Autre service : orchestrateur générique (02)"],
+    ["Transmise à un manager ?", 1, "Répondre : commande sans manager"],
+    ["Type d'entrée", 1, "Lire la commande"], ["Lire la commande", 0, "Répondre : suivi"],
+  ]));
+}
+
+// 09 — Manager Motion Design : coordonne la chaîne d'une commande Motion Design. Demande au noyau ce qui est prêt
+// (avancer), confie chaque étape à son unité par le workflow 10 en ATTENDANT le compte-rendu, puis se relance.
+// Le noyau garde l'état et les règles (portes, baux, tentatives) : ce workflow ne décide rien.
+{
+  seq = 0;
+  const n = [
+    trigger(),
+    config(),
+    code("Garde-fou de profondeur", `const p = Number($json.profondeur ?? 0);\nif (!/^[a-z0-9][a-z0-9-]{2,59}$/.test(String($json.missionId))) throw new Error('missionId invalide : ' + $json.missionId);\nif (p > ${PROFONDEUR_MAX}) throw new Error('Boucle suspecte : profondeur ' + p + ' pour ' + $json.missionId);\nreturn [{ json: { missionId: $json.missionId, profondeur: p } }];`),
+    http("Avancer la mission (noyau)", "POST", "/api/missions/{{ $json.missionId }}/avancer"),
+    code("Répartir les actions", "const r = $json;\nif (r.statusCode >= 300) throw new Error('avancer : ' + r.statusCode + ' ' + JSON.stringify(r.body).slice(0, 300));\nconst ctx = $('Garde-fou de profondeur').first().json;\nconst actions = r.body.data.actions;\nif (!actions.length) return [{ json: { type: 'attente', missionId: ctx.missionId, statut: r.body.data.mission.statut } }];\nreturn actions.map((a) => ({ json: { ...a, missionId: ctx.missionId, profondeur: ctx.profondeur + 1 } }));"),
+    switchType("Type d'action", ["executer_etape", "demander_validation", "cloturer", "attente"]),
+    switchSur("Quelle étape ?", "etapeId", [["manager", "manager"], ["motion-design", "production"], ["controle-motion", "controle"]]),
+    execWf("1. Analyse et plan → manager mg-motion-design", IDS.worker, true),
+    execWf("2. Production → worker cr-motion-design", IDS.worker, true),
+    execWf("3. Contrôle technique et créatif → cr-controle-creatif", IDS.worker, true),
+    execWf("Autre étape → son unité", IDS.worker, true),
+    code("Compte-rendu de l'étape", "// Étape non réservée (déjà prise, ressource « rendu » occupée) : pas de relance immédiate, pour ne pas boucler.\n// Le porteur de l'étape relance à sa fin ; sinon la surveillance (06) reprend la mission.\nconst out = [];\nfor (const it of $input.all()) if (it.json.reservee) out.push({ json: { missionId: it.json.missionId, profondeur: Number(it.json.profondeur ?? 0) + 1, source: 'manager:' + it.json.etapeId } });\nreturn out.slice(0, 1);"),
+    execWf("Suite (manager)", IDS.managerMotion, false),
+    execWf("4. Validation humaine → notification (04)", IDS.validation, true),
+    execWf("5. Clôture et archivage (05)", IDS.cloture, true),
+    noop("Attente (décision humaine ou étape en cours)"),
+  ];
+  W.push(workflow(IDS.managerMotion, "DOTENDI 09 — Manager Motion Design", "Chaîne d'une commande Motion Design : analyse et plan (manager), production (worker cr-motion-design), contrôle (cr-controle-creatif), validation humaine, clôture. Chaque étape passe par le workflow 10 et son compte-rendu est attendu.", n, [
+    ["Déclencheur (sous-workflow)", 0, "Config"], ["Config", 0, "Garde-fou de profondeur"], ["Garde-fou de profondeur", 0, "Avancer la mission (noyau)"],
+    ["Avancer la mission (noyau)", 0, "Répartir les actions"], ["Répartir les actions", 0, "Type d'action"],
+    ["Type d'action", 0, "Quelle étape ?"], ["Type d'action", 1, "4. Validation humaine → notification (04)"], ["Type d'action", 2, "5. Clôture et archivage (05)"], ["Type d'action", 3, "Attente (décision humaine ou étape en cours)"],
+    ["Quelle étape ?", 0, "1. Analyse et plan → manager mg-motion-design"], ["Quelle étape ?", 1, "2. Production → worker cr-motion-design"], ["Quelle étape ?", 2, "3. Contrôle technique et créatif → cr-controle-creatif"], ["Quelle étape ?", 3, "Autre étape → son unité"],
+    ["1. Analyse et plan → manager mg-motion-design", 0, "Compte-rendu de l'étape"], ["2. Production → worker cr-motion-design", 0, "Compte-rendu de l'étape"], ["3. Contrôle technique et créatif → cr-controle-creatif", 0, "Compte-rendu de l'étape"], ["Autre étape → son unité", 0, "Compte-rendu de l'étape"],
+    ["Compte-rendu de l'étape", 0, "Suite (manager)"],
+  ]));
+}
+
+// 10 — Exécution par un worker : bail → unité (manager ou worker) → dépôt du résultat vérifié, ou échec signalé.
+// Rend un compte-rendu à l'appelant (09), qui l'attend ; ne relance rien lui-même.
+{
+  seq = 0;
+  const cr = (nom, expr) => code(nom, `const t = $('Déclencheur (sous-workflow)').first().json;\n${expr}`);
+  const n = [
+    trigger(),
+    config(),
+    http("Réserver l'étape (bail)", "POST", "/api/missions/{{ $json.missionId }}/etapes/{{ $json.etapeId }}/reserver"),
+    egal("Réservée ?", "={{ $json.statusCode }}", 200, "number"),
+    http("Appeler l'unité (manager ou worker)", "POST", "/api/cerveaux/{{ $json.body.data.tache.cerveau }}/executer", "={{ JSON.stringify({ tache: $json.body.data.tache, executeur: $json.body.data.executeur }) }}", 960000, { onError: "continueRegularOutput" }),
+    egal("L'unité a répondu ?", "={{ $json.statusCode }}", 200, "number"),
+    http("Déposer le résultat (vérifié par le noyau)", "POST", "/api/missions/{{ $('Déclencheur (sous-workflow)').first().json.missionId }}/etapes/{{ $('Déclencheur (sous-workflow)').first().json.etapeId }}/resultat", "={{ JSON.stringify($json.body.data) }}"),
+    http("Signaler l'échec", "POST", "/api/missions/{{ $('Déclencheur (sous-workflow)').first().json.missionId }}/etapes/{{ $('Déclencheur (sous-workflow)').first().json.etapeId }}/echec", "={{ JSON.stringify({ jeton: $('Réserver l\\'étape (bail)').first().json.body.data.tache.jeton, code: $json.statusCode === 0 || !$json.statusCode ? 'E_DELAI' : 'E_CERVEAU_INDISPONIBLE', message: 'Unité injoignable ou en erreur HTTP ' + ($json.statusCode ?? '?') + ' : ' + JSON.stringify($json.body ?? $json.error ?? '').slice(0, 300) }) }}"),
+    cr("Compte-rendu : résultat déposé", "const r = $('Appeler l\\'unité (manager ou worker)').first().json.body?.data ?? {};\nreturn [{ json: { missionId: t.missionId, etapeId: t.etapeId, cerveau: t.cerveau, profondeur: t.profondeur, reservee: true, depot: $json.statusCode, statutResultat: r.statut ?? null, simule: r.simule ?? null, erreurs: r.erreurs ?? [], dureeMs: r.cout?.dureeMs ?? null, refusDepot: $json.statusCode >= 300 ? JSON.stringify($json.body).slice(0, 300) : null } }];"),
+    cr("Compte-rendu : échec signalé", "return [{ json: { missionId: t.missionId, etapeId: t.etapeId, cerveau: t.cerveau, profondeur: t.profondeur, reservee: true, depot: $json.statusCode, statutResultat: 'echec', erreurs: [{ code: 'E_INJOIGNABLE', message: 'unité injoignable' }] } }];"),
+    cr("Compte-rendu : non réservée (aucune double exécution)", "return [{ json: { missionId: t.missionId, etapeId: t.etapeId, cerveau: t.cerveau, reservee: false, statutHttp: $json.statusCode, raison: String($json.body?.error ?? '').slice(0, 300) } }];"),
+  ];
+  W.push(workflow(IDS.worker, "DOTENDI 10 — Exécution par un worker", "Réserve une étape (bail exclusif ; refus 409 si déjà prise ou si la ressource « rendu » est occupée), appelle son unité (manager ou worker), dépose le résultat (vérifié par le noyau) ou signale l'échec, et rend un compte-rendu à l'appelant.", n, [
+    ["Déclencheur (sous-workflow)", 0, "Config"], ["Config", 0, "Réserver l'étape (bail)"], ["Réserver l'étape (bail)", 0, "Réservée ?"],
+    ["Réservée ?", 0, "Appeler l'unité (manager ou worker)"], ["Réservée ?", 1, "Compte-rendu : non réservée (aucune double exécution)"],
+    ["Appeler l'unité (manager ou worker)", 0, "L'unité a répondu ?"], ["L'unité a répondu ?", 0, "Déposer le résultat (vérifié par le noyau)"], ["L'unité a répondu ?", 1, "Signaler l'échec"],
+    ["Déposer le résultat (vérifié par le noyau)", 0, "Compte-rendu : résultat déposé"], ["Signaler l'échec", 0, "Compte-rendu : échec signalé"],
   ]));
 }
 

@@ -1,0 +1,21 @@
+{
+ "id": "mg-motion-design",
+ "nom": "Manager Motion Design",
+ "fonction": "analyse des commandes Motion Design, vérification des ressources et distribution au worker",
+ "mission": "Recevoir une commande structurée, vérifier qu'elle est productible (données obligatoires, style, worker disponible, capacité de rendu), estimer la durée de rendu d'après l'historique mesuré et préparer la distribution vers cr-motion-design. Ne produit rien.",
+ "statut": "disponible",
+ "raisonStatut": "Moteur déterministe : réutilise la lecture et la planification du cerveau cr-motion-design (aucun rendu), lit la capacité de la ressource « rendu » et l'historique des productions.",
+ "moteur": "deterministe",
+ "modes": [],
+ "entree": ["commandeId", "service", "client", "objectif", "brief", "parametres"],
+ "sortie": "{ commandeId, service, decision (pret|incomplet|refuse), verifications, manquants, distribution, capacite, estimation, plan }",
+ "competences": ["dr-motion-inserts", "ext-motion-design"],
+ "ressourcesDocumentaires": ["docs/motion-design/BIBLIOTHEQUE.md", "docs/orchestration/COMMANDES-ET-MANAGERS.md"],
+ "regles": ["Une donnée indispensable absente est signalée comme manquante, jamais inventée", "La disponibilité du worker est celle de sa carte", "L'estimation de durée vient uniquement de productions réelles mesurées ; sinon aucune estimation"],
+ "interdictions": ["Ne lancer aucun rendu", "N'engager aucune dépense", "Ne pas rédiger le texte à l'écran à la place du client", "Ne pas décider d'une validation humaine"],
+ "criteresQualite": ["décision justifiée par des vérifications traçables", "distribution vide si la commande n'est pas prête"],
+ "transmettreQuand": ["décision « pret » → production motion-design après approbation humaine"],
+ "validationHumaine": ["ouverture de la production", "commande incomplète (données à fournir par le client)"],
+ "delaiSec": 60,
+ "ressource": null
+}

@@ -23,7 +23,7 @@ export type Acteur = `n8n` | `systeme` | `cerveau:${string}` | `humain:${string}
 export type Evenement = { le: string; missionId: string; revision: number; type: string; acteur: Acteur; nature: "fait" | "hypothese" | "recommandation" | "decision_humaine" | "erreur"; details: Record<string, unknown> };
 
 // ---------- Stockage ----------
-const ecrireAtomique = (fichier: string, contenu: string) => {
+export const ecrireAtomique = (fichier: string, contenu: string) => {
   const tmp = `${fichier}.${process.pid}.${randomBytes(3).toString("hex")}.tmp`;
   writeFileSync(tmp, contenu, "utf8");
   renameSync(tmp, fichier);
@@ -31,7 +31,7 @@ const ecrireAtomique = (fichier: string, contenu: string) => {
 
 const VERROU_PERIME_MS = 60_000;
 /** Verrou exclusif par fichier (création exclusive) ; un verrou abandonné depuis plus d'une minute est repris. */
-const avecVerrouFichier = async <T>(verrou: string, fn: () => Promise<T> | T): Promise<T> => {
+export const avecVerrouFichier = async <T>(verrou: string, fn: () => Promise<T> | T): Promise<T> => {
   const debut = Date.now();
   for (;;) {
     try {
@@ -74,8 +74,28 @@ export const notifier = (missionId: string, type: string, message: string, valid
 type Ctx = { m: Mission; evenements: Omit<Evenement, "le" | "missionId" | "revision">[] };
 
 /** Lit, modifie et réécrit une mission sous verrou ; journalise les événements produits ; rien n'est écrit sur erreur. */
-const modifier = async <T>(id: string, fn: (c: Ctx) => T | Promise<T>): Promise<T> =>
-  avecVerrouFichier(path.join(dossier(id), ".verrou"), async () => {
+const modifier = async <T>(id: string, fn: (c: Ctx) => T | Promise<T>): Promise<T> => {
+  const r = await modifierSousVerrou(id, fn);
+  await synchroniserCommande(id);
+  return r;
+};
+
+/** Mission rattachée à une commande : son statut est réenregistré dans la commande après chaque modification. */
+const synchroniserCommande = async (id: string) => {
+  const commandeId = lireMission(id).parametres.commandeId;
+  if (typeof commandeId !== "string") return;
+  try {
+    await (await import("../commandes/service.ts")).synchroniser(commandeId);
+  } catch (e) {
+    // La mission reste la source de vérité : la commande sera resynchronisée à la prochaine lecture.
+    console.error(`Synchronisation de la commande ${commandeId} impossible : ${(e as Error).message}`);
+  }
+};
+
+const modifierSousVerrou = async <T>(id: string, fn: (c: Ctx) => T | Promise<T>): Promise<T> => {
+  // Existence vérifiée AVANT le verrou (pris dans le dossier de la mission) : 404 au lieu d'une erreur ENOENT.
+  lireMission(id);
+  return avecVerrouFichier(path.join(dossier(id), ".verrou"), async () => {
     const c: Ctx = { m: lireMission(id), evenements: [] };
     if (c.m.archiveeLe) throw new UserError(`Mission ${id} archivée : plus aucune modification.`, 409);
     const avant = JSON.stringify(c.m);
@@ -88,8 +108,9 @@ const modifier = async <T>(id: string, fn: (c: Ctx) => T | Promise<T>): Promise<
     for (const e of c.evenements) journaliser({ le: maintenant(), missionId: id, revision: c.m.revision, ...e });
     return r;
   });
+};
 
-const ev = (c: Ctx, type: string, acteur: Acteur, nature: Evenement["nature"], details: Record<string, unknown>) => c.evenements.push({ type, acteur, nature, details });
+const ev =(c: Ctx, type: string, acteur: Acteur, nature: Evenement["nature"], details: Record<string, unknown>) => c.evenements.push({ type, acteur, nature, details });
 
 // ---------- Création ----------
 /** Le rejeu de sorties enregistrées (tests) doit être autorisé explicitement : jamais par défaut. */
@@ -211,10 +232,22 @@ const evaluerPorte = (c: Ctx, p: Mission["portes"][number]) => {
       ouvrir("resultat", "Résultat créatif : visionner et écouter la vidéo, puis approuver, corriger ou abandonner.", [`vidéo : ${String(m.resultatFinal?.fichier ?? "")}`, ...(q?.controles ?? []).map((x) => `${x.ok ? "ok" : "ÉCHEC"} ${x.id} : ${x.message}`), ...(q?.blocagesLivraison ?? []).map((x) => `blocage de livraison : ${x}`)]);
       return;
     }
+    case "distribution": {
+      // Le manager décide si la commande est productible : production seulement si « pret », sinon décision humaine.
+      const a = sortieDe(m, p.dependances[0]) as { decision: string; manquants: string[]; verifications: { id: string; ok: boolean; message: string }[] } | null;
+      if (a?.decision === "pret") {
+        p.statut = "franchie";
+        p.auto = "Manager : commande complète, ressources vérifiées, distribution préparée → production lancée sans intervention.";
+        ev(c, "porte_franchie_auto", "systeme", "fait", { porte: p.id, raison: p.auto });
+      } else ouvrir("blocage", `Commande ${a?.decision === "incomplet" ? "incomplète" : "non productible"} selon le manager : aucune production lancée. Abandonner (le client enverra une commande corrigée).`, [...(a?.manquants ?? []).map((x) => `manquant : ${x}`), ...(a?.verifications ?? []).filter((x) => !x.ok).map((x) => `ÉCHEC ${x.id} : ${x.message}`)], ["abandonner"]);
+      return;
+    }
     case "livraison": {
       const porteResultat = m.portes.find((x) => x.type === "resultat");
       const blocages = (porteResultat ? controle(porteResultat.dependances[0]) : null)?.blocagesLivraison.filter((x) => !/humains? requis/i.test(x)) ?? [];
-      ouvrir("livraison", blocages.length ? "Livraison impossible tant que ces blocages existent : archiver sans livrer ?" : "Autoriser la livraison (copie locale dans livraisons/, aucun envoi externe) ou archiver sans livrer ?", blocages, blocages.length ? ["archiver_sans_livrer"] : OPTIONS.livraison);
+      // Commande client : la validation finale peut aussi demander une correction (nouvelle version).
+      const options = blocages.length ? ["archiver_sans_livrer"] : m.typeProduction === PLAN_COMMANDE_MOTION ? [...OPTIONS.livraison, "corriger"] : OPTIONS.livraison;
+      ouvrir("livraison", blocages.length ? "Livraison impossible tant que ces blocages existent : archiver sans livrer ?" : "Autoriser la livraison (copie locale dans livraisons/, aucun envoi externe) ou archiver sans livrer ?", blocages, options);
       return;
     }
   }
@@ -400,7 +433,32 @@ export const signalerEchec = (id: string, etapeId: string, o: { jeton: string; c
   });
 
 // ---------- Décision humaine ----------
-export type Decision = { choix: string; commentaire?: string; cible?: string | null; decideur: string };
+export type Decision = { choix: string; commentaire?: string; cible?: string | null; decideur: string; parametres?: Record<string, unknown> };
+
+/** Plan des commandes Motion Design : ses corrections passent par des paramètres modifiés (worker déterministe). */
+const PLAN_COMMANDE_MOTION = "commande-motion-design";
+/** Paramètres qu'une correction peut changer ; le manager revérifie tout avant un nouveau rendu. */
+const PARAMETRES_CORRIGEABLES = ["texte", "sousTexte", "styleId", "couleurs", "typographie", "dureeSec", "format", "directionArtistique", "sons"] as const;
+
+/**
+ * Correction d'une commande Motion Design : le worker ne sait pas appliquer une consigne libre (un nouveau rendu serait
+ * identique), donc au moins un paramètre doit changer. Les paramètres sont fusionnés dans la commande, l'historique est
+ * conservé, et la reprise part du manager (nouvelle vérification), ce qui produit une nouvelle version du rendu.
+ */
+const corrigerCommandeMotion = (c: Ctx, d: Decision, commentaire: string) => {
+  const m = c.m;
+  const p = d.parametres;
+  if (!p || typeof p !== "object" || Array.isArray(p) || !Object.keys(p).length) throw new UserError("Correction Motion Design : indiquer au moins un paramètre à changer (texte, style, couleurs, durée, format…). Une consigne seule produirait le même rendu.", 400);
+  const inconnus = Object.keys(p).filter((k) => !(PARAMETRES_CORRIGEABLES as readonly string[]).includes(k));
+  if (inconnus.length) throw new UserError(`Paramètres non modifiables par une correction : ${inconnus.join(", ")} (autorisés : ${PARAMETRES_CORRIGEABLES.join(", ")}).`, 400);
+  const avant = (m.parametres.production ?? {}) as Record<string, unknown>;
+  const apres: Record<string, unknown> = { ...avant, ...p };
+  if (p.couleurs && typeof p.couleurs === "object") apres.couleurs = { ...((avant.couleurs as object) ?? {}), ...(p.couleurs as object) };
+  if (JSON.stringify(apres) === JSON.stringify(avant)) throw new UserError("Correction Motion Design : les paramètres indiqués sont identiques aux actuels.", 400);
+  const historique = Array.isArray(m.parametres.corrections) ? (m.parametres.corrections as unknown[]) : [];
+  m.parametres = { ...m.parametres, production: apres, corrections: [...historique, { cycle: m.cyclesCorrection + 1, decideur: d.decideur.trim(), consigne: commentaire, avant: Object.fromEntries(Object.keys(p).map((k) => [k, avant[k] ?? null])), apres: p, le: maintenant() }] };
+  appliquerCorrection(c, "manager", commentaire, `humain:${d.decideur.trim()}`);
+};
 
 const CIBLE_PAR_DEFAUT: Record<string, string> = { "porte-brief": "strategie", "porte-orientation": "direction-motion", "porte-resultat": "direction-motion" };
 
@@ -425,6 +483,13 @@ export const decider = (id: string, validationId: string, d: Decision) =>
         if (porte) porte.statut = "franchie";
         break;
       case "corriger": {
+        if (m.typeProduction === PLAN_COMMANDE_MOTION) {
+          if (!commentaire) throw new UserError("Une correction exige un commentaire (ce qui ne convient pas).", 400);
+          if (m.cyclesCorrection >= LIMITES.maxCyclesCorrection) throw new UserError(`Limite de ${LIMITES.maxCyclesCorrection} cycles de correction atteinte : approuver ou abandonner.`, 409);
+          corrigerCommandeMotion(c, d, commentaire);
+          cible = "manager";
+          break;
+        }
         const defaut = CIBLE_PAR_DEFAUT[v.objet];
         // Cible par défaut : celle du plan si elle existe, sinon l'étape de production la plus proche en amont.
         cible = d.cible?.trim() || (defaut && m.etapes.some((x) => x.id === defaut) ? defaut : ascendants(m, v.objet).map((a) => m.etapes.find((x) => x.id === a)).find((x) => x && x.cerveau !== "cr-controle-creatif")?.id ?? null);

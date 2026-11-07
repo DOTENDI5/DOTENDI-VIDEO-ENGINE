@@ -88,6 +88,18 @@ export const SORTIES = {
     rendu: z.object({ images: z.number().int().min(1), erreursPage: z.array(z.string()) }).passthrough(),
     niveau: z.unknown(),
   }),
+  /** Manager Motion Design : analyse et plan de distribution d'une commande (aucune production, aucune dépense). */
+  "mg-motion-design": z.object({
+    commandeId: id,
+    service: z.literal("motion-design"),
+    decision: z.enum(["pret", "incomplet", "refuse"]),
+    verifications: z.array(ControleSchema).min(1),
+    manquants: z.array(texte),
+    distribution: z.array(z.object({ typeProduction: z.literal("motion-design"), worker: id, controle: z.string(), ressource: z.string().nullable(), parametres: z.record(z.string(), z.unknown()) })),
+    capacite: z.object({ ressource: z.string().nullable(), places: z.number().int().min(1), occupee: z.boolean(), occupant: z.string().nullable() }),
+    estimation: z.object({ renduSec: z.number().min(0).nullable(), base: z.number().int().min(0), methode: z.string() }),
+    plan: z.unknown(),
+  }),
   "cr-controle-creatif": z.object({
     mode: z.enum(["script", "video", "motion-design"]),
     controles: z.array(ControleSchema).min(1),

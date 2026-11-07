@@ -1,0 +1,91 @@
+{
+ "$doc": "Profil de TEST du socle d'orchestration (05/11/2026) : client fictif « test-socle », aucune donnée réelle. Sert aux commandes de test de n8n.",
+ "version": 1,
+ "statut": "brouillon",
+ "client": {
+  "nom": "Client de test du socle",
+  "slug": "test-socle",
+  "secteur": "test",
+  "langue": "fr",
+  "contact": ""
+ },
+ "objectif": {
+  "message": "",
+  "publicCible": "",
+  "actionAttendue": "",
+  "ton": "nocturne, vibrant",
+  "dureeCibleSec": null
+ },
+ "identite": {
+  "palette": {
+   "fond": "#0b0614",
+   "texte": "#ff3b6b",
+   "accent": "",
+   "secondaire": "#ffd23f"
+  },
+  "polices": {
+   "titre": "Archivo",
+   "texte": "",
+   "accent": ""
+  },
+  "logo": "",
+  "referencesArtistiques": []
+ },
+ "sousTitres": {
+  "style": "",
+  "motsParPage": null,
+  "majuscules": null,
+  "tailleMinPx": null,
+  "couleurMotCle": "",
+  "motsCles": [],
+  "lumiere": "",
+  "positionY": null
+ },
+ "camera": {
+  "intensiteZoom": "",
+  "accroche": "",
+  "alternanceSurCoupes": null,
+  "transitions": []
+ },
+ "emojis": {
+  "actives": false,
+  "maxParMinute": 0,
+  "correspondances": {},
+  "interdits": []
+ },
+ "motion": {
+  "promptsAutorises": [],
+  "intensite": "",
+  "notesDeStyle": ""
+ },
+ "son": {
+  "musique": {
+   "obligatoire": true,
+   "ambiance": "",
+   "volume": null,
+   "ducking": true,
+   "fonduEntreeSec": null,
+   "fonduSortieSec": null
+  },
+  "sfx": {
+   "actives": null,
+   "categoriesAutorisees": [],
+   "maxParMinute": null,
+   "volume": null
+  },
+  "lufsCible": -14
+ },
+ "export": {
+  "plateformes": [],
+  "format": "",
+  "resolution": "",
+  "fps": null,
+  "dureeMaxSec": null
+ },
+ "interdits": [],
+ "validation": {
+  "criteres": [],
+  "approuvePar": "",
+  "dateApprobation": ""
+ }
+}

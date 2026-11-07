@@ -107,3 +107,6 @@ build
 *.bin
 *.gguf
 *.psd
+
+# Base n8n locale (credentials chiffrés, clé de chiffrement) : jamais versionnée
+/.n8n/

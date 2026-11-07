@@ -18,6 +18,7 @@ import { runPresetExport } from "../server/motion-export.ts";
 import { chargerStyles } from "../motion-pack/catalogue.ts";
 import { lireEntreeMotionDesign, produire, type ResultatMotionDesign } from "../motion-pack/cerveau.ts";
 import { controlerMotionDesign } from "../motion-pack/controle.ts";
+import { analyserCommandeMotion, WORKER_MOTION, type EntreeManager } from "../managers/motion-design.ts";
 import { ROOT, UserError } from "../server/paths.ts";
 import { CONTRAT_RESULTAT, SORTIES, TacheSchema, type CerveauAvecSortie, type Resultat, type Tache } from "./contrats.ts";
 
@@ -166,7 +167,18 @@ const controleMotion = async (t: Tache): Promise<Brut> => {
   return { statut: "ok", sortie: q, faits: q.controles.map((c) => `${c.ok ? "ok" : "échec"} ${c.id} : ${c.message}`), hypotheses: ["Aucune note créative automatique : le jugement esthétique reste humain."], recommandations: q.blocagesLivraison.map((x) => `Livraison bloquée : ${x}`) };
 };
 
+const managerMotion = async (t: Tache): Promise<Brut> => {
+  const a = analyserCommandeMotion(t.entree as unknown as EntreeManager, carteCerveau(WORKER_MOTION));
+  return {
+    statut: "ok", sortie: a,
+    faits: a.verifications.map((x) => `${x.ok ? "ok" : "échec"} ${x.id} : ${x.message}`),
+    hypotheses: a.estimation.renduSec === null ? [] : [`Durée de rendu estimée ≈ ${a.estimation.renduSec} s (${a.estimation.methode}).`],
+    recommandations: a.decision === "pret" ? ["Commande distribuable : ouvrir la production motion-design après approbation."] : a.manquants.map((x) => `À fournir : ${x}`),
+  };
+};
+
 const DETERMINISTES: Record<string, (t: Tache) => Promise<Brut>> = {
+  "mg-motion-design": managerMotion,
   "cr-production": production,
   "cr-motion-design": motionDesign,
   "cr-controle-creatif": async (t) => (t.mode === "video" ? controleVideo(t.entree) : t.mode === "motion-design" ? controleMotion(t) : controleScript(t.entree)),

@@ -1,0 +1,668 @@
+{
+ "id": "DtdCommandes0001",
+ "name": "DOTENDI 08 — ORCHESTRATOR (commandes)",
+ "nodes": [
+  {
+   "id": "n0001-commandereuepostwebh",
+   "name": "Commande reçue (POST /webhook/dotendi/commande)",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "dotendi/commande",
+    "responseMode": "responseNode",
+    "authentication": "headerAuth",
+    "options": {}
+   },
+   "webhookId": "dotendi-dotendi-commande",
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "DtdWebhookCmd001",
+     "name": "DOTENDI webhook commande"
+    }
+   }
+  },
+  {
+   "id": "n0002-suividemandpostwebho",
+   "name": "Suivi demandé (POST /webhook/dotendi/commande-statut)",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    180
+   ],
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "dotendi/commande-statut",
+    "responseMode": "responseNode",
+    "authentication": "headerAuth",
+    "options": {}
+   },
+   "webhookId": "dotendi-dotendi-commande-statut",
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "DtdWebhookStat01",
+     "name": "DOTENDI webhook statut"
+    }
+   }
+  },
+  {
+   "id": "n0003-entrecommande",
+   "name": "Entrée : commande",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    260,
+    0
+   ],
+   "parameters": {
+    "jsCode": "const b = $json.body;\nreturn [{ json: { type: 'commande', body: b && typeof b === 'object' && !Array.isArray(b) ? { ...b, origine: 'site-public' } : null } }];"
+   }
+  },
+  {
+   "id": "n0004-entresuivi",
+   "name": "Entrée : suivi",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    260,
+    180
+   ],
+   "parameters": {
+    "jsCode": "const id = String($json.body?.commandeId ?? '');\nreturn [{ json: { type: 'suivi', commandeId: /^[a-z0-9][a-z0-9-]{2,59}$/.test(id) ? id : 'identifiant-invalide' } }];"
+   }
+  },
+  {
+   "id": "n0005-config",
+   "name": "Config",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    520,
+    0
+   ],
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "cfg-url",
+       "name": "dotendiUrl",
+       "value": "http://127.0.0.1:3000",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   }
+  },
+  {
+   "id": "n0006-typedentre",
+   "name": "Type d'entrée",
+   "type": "n8n-nodes-base.switch",
+   "typeVersion": 3.2,
+   "position": [
+    780,
+    0
+   ],
+   "parameters": {
+    "rules": {
+     "values": [
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "strict",
+         "version": 2
+        },
+        "conditions": [
+         {
+          "leftValue": "={{ $json.type }}",
+          "rightValue": "commande",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ],
+        "combinator": "and"
+       },
+       "renameOutput": true,
+       "outputKey": "commande"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "strict",
+         "version": 2
+        },
+        "conditions": [
+         {
+          "leftValue": "={{ $json.type }}",
+          "rightValue": "suivi",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ],
+        "combinator": "and"
+       },
+       "renameOutput": true,
+       "outputKey": "suivi"
+      }
+     ]
+    },
+    "options": {
+     "fallbackOutput": "none"
+    }
+   }
+  },
+  {
+   "id": "n0007-enregistrerlacommand",
+   "name": "Enregistrer la commande",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1040,
+    0
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "={{ $('Config').first().json.dotendiUrl }}/api/commandes",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify($('Config').first().json.body) }}",
+    "options": {
+     "timeout": 30000,
+     "response": {
+      "response": {
+       "fullResponse": true,
+       "neverError": true
+      }
+     }
+    }
+   },
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "DtdCleOrch000001",
+     "name": "DOTENDI orchestrateur"
+    }
+   }
+  },
+  {
+   "id": "n0008-commandeaccepte",
+   "name": "Commande acceptée ?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1300,
+    0
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose",
+      "version": 2
+     },
+     "conditions": [
+      {
+       "id": "Commande acceptée ?-c",
+       "leftValue": "={{ $json.statusCode < 300 }}",
+       "rightValue": "true",
+       "operator": {
+        "type": "boolean",
+        "operation": "equals"
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "n0009-transmiseunmanager",
+   "name": "Transmise à un manager ?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1560,
+    0
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose",
+      "version": 2
+     },
+     "conditions": [
+      {
+       "id": "Transmise à un manager ?-c",
+       "leftValue": "={{ Boolean($json.body.data.commande.missionId) }}",
+       "rightValue": "true",
+       "operator": {
+        "type": "boolean",
+        "operation": "equals"
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "n0010-rpondrecommandetrans",
+   "name": "Répondre : commande transmise",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    1820,
+    0
+   ],
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={{ JSON.stringify({ commandeId: $json.body.data.commande.id, deja: $json.body.data.deja, statut: $json.body.data.commande.statut }) }}",
+    "options": {
+     "responseCode": "={{ $json.statusCode }}"
+    }
+   }
+  },
+  {
+   "id": "n0011-prparerlorchestratio",
+   "name": "Préparer l'orchestration",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    2080,
+    0
+   ],
+   "parameters": {
+    "jsCode": "const c = $('Enregistrer la commande').first().json.body.data.commande;\nreturn [{ json: { missionId: c.missionId, manager: c.manager, profondeur: 0, source: 'commande:' + c.id } }];"
+   }
+  },
+  {
+   "id": "n0012-quelmanager",
+   "name": "Quel manager ?",
+   "type": "n8n-nodes-base.switch",
+   "typeVersion": 3.2,
+   "position": [
+    2340,
+    0
+   ],
+   "parameters": {
+    "rules": {
+     "values": [
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "leftValue": "",
+         "typeValidation": "strict",
+         "version": 2
+        },
+        "conditions": [
+         {
+          "leftValue": "={{ $json.manager }}",
+          "rightValue": "mg-motion-design",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ],
+        "combinator": "and"
+       },
+       "renameOutput": true,
+       "outputKey": "Motion Design"
+      }
+     ]
+    },
+    "options": {
+     "fallbackOutput": "extra",
+     "renameFallbackOutput": "autre"
+    }
+   }
+  },
+  {
+   "id": "n0013-appelerlemanagermoti",
+   "name": "Appeler le manager Motion Design (09)",
+   "type": "n8n-nodes-base.executeWorkflow",
+   "typeVersion": 1.2,
+   "position": [
+    2600,
+    0
+   ],
+   "parameters": {
+    "workflowId": {
+     "__rl": true,
+     "value": "DtdManagerMotion",
+     "mode": "id"
+    },
+    "workflowInputs": {
+     "mappingMode": "defineBelow",
+     "value": {},
+     "matchingColumns": [],
+     "schema": [],
+     "attemptToConvertTypes": false,
+     "convertFieldsToString": true
+    },
+    "mode": "each",
+    "options": {
+     "waitForSubWorkflow": false
+    }
+   }
+  },
+  {
+   "id": "n0014-autreserviceorchestr",
+   "name": "Autre service : orchestrateur générique (02)",
+   "type": "n8n-nodes-base.executeWorkflow",
+   "typeVersion": 1.2,
+   "position": [
+    2600,
+    180
+   ],
+   "parameters": {
+    "workflowId": {
+     "__rl": true,
+     "value": "DtdOrchestrer001",
+     "mode": "id"
+    },
+    "workflowInputs": {
+     "mappingMode": "defineBelow",
+     "value": {},
+     "matchingColumns": [],
+     "schema": [],
+     "attemptToConvertTypes": false,
+     "convertFieldsToString": true
+    },
+    "mode": "each",
+    "options": {
+     "waitForSubWorkflow": false
+    }
+   }
+  },
+  {
+   "id": "n0015-rpondrecommandesansm",
+   "name": "Répondre : commande sans manager",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    1820,
+    180
+   ],
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={{ JSON.stringify({ commandeId: $json.body.data.commande.id, deja: $json.body.data.deja, statut: $json.body.data.commande.statut, raison: 'service non disponible pour le moment' }) }}",
+    "options": {
+     "responseCode": "={{ $json.statusCode }}"
+    }
+   }
+  },
+  {
+   "id": "n0016-rpondrecommanderefus",
+   "name": "Répondre : commande refusée",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    1560,
+    180
+   ],
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={{ JSON.stringify({ erreur: $json.statusCode >= 500 || !$json.statusCode ? 'Erreur interne : réessayer plus tard.' : ($json.body?.error ?? 'refus') }) }}",
+    "options": {
+     "responseCode": "={{ $json.statusCode >= 500 || !$json.statusCode ? 502 : $json.statusCode }}"
+    }
+   }
+  },
+  {
+   "id": "n0017-lirelacommande",
+   "name": "Lire la commande",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1040,
+    180
+   ],
+   "parameters": {
+    "method": "GET",
+    "url": "={{ $('Config').first().json.dotendiUrl }}/api/commandes/{{ $('Config').first().json.commandeId }}",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "options": {
+     "timeout": 30000,
+     "response": {
+      "response": {
+       "fullResponse": true,
+       "neverError": true
+      }
+     }
+    }
+   },
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "DtdCleOrch000001",
+     "name": "DOTENDI orchestrateur"
+    }
+   }
+  },
+  {
+   "id": "n0018-rpondresuivi",
+   "name": "Répondre : suivi",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    1300,
+    180
+   ],
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={{ JSON.stringify($json.statusCode < 300 ? (({ commande: c, evenements }) => ({ commandeId: c.id, statut: c.statut, service: c.service, test: c.test, creeLe: c.creeLe, majLe: c.majLe, manager: c.resultatManager ? { decision: c.resultatManager.decision, manquants: c.resultatManager.manquants } : null, production: c.resultatProduction ? { renduDisponible: Boolean(c.resultatProduction.video), tentatives: c.resultatProduction.tentatives, erreurs: c.resultatProduction.erreurs.map((e) => e.code), controle: c.resultatProduction.controle ? { decision: c.resultatProduction.controle.decision, echecs: c.resultatProduction.controle.echecs } : null, validationRequise: c.resultatProduction.validationEnAttente ? c.resultatProduction.validationEnAttente.type : null, livree: Boolean(c.resultatProduction.livraison) } : null, evenements: evenements.map((e) => e.type) }))($json.body.data) : { erreur: $json.statusCode === 404 ? 'commande introuvable' : $json.statusCode >= 500 || !$json.statusCode ? 'Erreur interne : réessayer plus tard.' : ($json.body?.error ?? 'refus') }) }}",
+    "options": {
+     "responseCode": "={{ $json.statusCode >= 500 || !$json.statusCode ? 502 : $json.statusCode }}"
+    }
+   }
+  }
+ ],
+ "connections": {
+  "Commande reçue (POST /webhook/dotendi/commande)": {
+   "main": [
+    [
+     {
+      "node": "Entrée : commande",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Suivi demandé (POST /webhook/dotendi/commande-statut)": {
+   "main": [
+    [
+     {
+      "node": "Entrée : suivi",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Entrée : commande": {
+   "main": [
+    [
+     {
+      "node": "Config",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Entrée : suivi": {
+   "main": [
+    [
+     {
+      "node": "Config",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Config": {
+   "main": [
+    [
+     {
+      "node": "Type d'entrée",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Type d'entrée": {
+   "main": [
+    [
+     {
+      "node": "Enregistrer la commande",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Lire la commande",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Enregistrer la commande": {
+   "main": [
+    [
+     {
+      "node": "Commande acceptée ?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Commande acceptée ?": {
+   "main": [
+    [
+     {
+      "node": "Transmise à un manager ?",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Répondre : commande refusée",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Transmise à un manager ?": {
+   "main": [
+    [
+     {
+      "node": "Répondre : commande transmise",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Répondre : commande sans manager",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Répondre : commande transmise": {
+   "main": [
+    [
+     {
+      "node": "Préparer l'orchestration",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Préparer l'orchestration": {
+   "main": [
+    [
+     {
+      "node": "Quel manager ?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Quel manager ?": {
+   "main": [
+    [
+     {
+      "node": "Appeler le manager Motion Design (09)",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Autre service : orchestrateur générique (02)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Lire la commande": {
+   "main": [
+    [
+     {
+      "node": "Répondre : suivi",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "errorWorkflow": "DtdErreurs000001",
+  "saveDataErrorExecution": "all",
+  "saveDataSuccessExecution": "all",
+  "saveManualExecutions": true
+ },
+ "active": false,
+ "pinData": {},
+ "meta": {
+  "description": "Orchestrateur central : réception d'une commande, validation et enregistrement par DOTENDI, routage vers le manager du service, lancement de la mission de pilotage ; suivi du statut et du résultat du manager."
+ },
+ "tags": []
+}

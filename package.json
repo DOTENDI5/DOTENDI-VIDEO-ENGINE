@@ -77,7 +77,7 @@
     "editor": "next dev -H 127.0.0.1 -p 3000",
     "editor:reseau": "next dev -H 0.0.0.0 -p 3000",
     "editor:rapide": "next build && next start -H 127.0.0.1 -p 3000",
-    "test": "node --test --no-warnings \"tests/editor/*.test.ts\" \"tests/server/*.test.ts\" \"tests/library/*.test.ts\" \"tests/creatif/*.test.ts\" \"tests/missions/*.test.ts\" \"tests/motion-pack/*.test.ts\"",
+    "test": "node --test --no-warnings \"tests/editor/*.test.ts\" \"tests/server/*.test.ts\" \"tests/library/*.test.ts\" \"tests/creatif/*.test.ts\" \"tests/missions/*.test.ts\" \"tests/motion-pack/*.test.ts\" \"tests/voix/*.test.ts\" \"tests/commandes/*.test.ts\" \"tests/relais/*.test.ts\"",
     "creatif:biblio": "node --no-warnings scripts/creatif-biblio.ts",
     "test:e2e": "node --no-warnings tests/e2e/pipeline.e2e.ts",
     "typecheck": "tsc --noEmit --incremental false",

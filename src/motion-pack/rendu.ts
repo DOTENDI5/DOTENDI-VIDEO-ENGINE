@@ -4,11 +4,25 @@
 import { spawn } from "node:child_process";
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import type { Writable } from "node:stream";
 import { pathToFileURL } from "node:url";
 import type { MotionFont } from "../motion/schema.ts";
 import { PUBLIC_DIR } from "../server/paths.ts";
 import { toolPaths } from "../server/tools.ts";
 import type { CleCouleur, FamillePolice, FicheStyle } from "./catalogue.ts";
+
+/**
+ * Écrit dans l'entrée standard d'un processus en respectant « drain », mais échoue dès que le processus est terminé :
+ * sans cela, un FFmpeg arrêté au démarrage laisse le rendu attendre « drain » pour toujours (constaté le 05/11).
+ */
+export const ecrireDansProcessus = async (stdin: Writable, donnees: Buffer | Uint8Array, fin: Promise<number>, message: () => string) => {
+  let termine = false;
+  const arret = fin.then(() => { termine = true; });
+  if (stdin.destroyed) throw new Error(message());
+  if (stdin.write(donnees)) return;
+  await Promise.race([new Promise((res) => stdin.once("drain", res)), arret]);
+  if (termine) throw new Error(message());
+};
 
 /** Fichiers des polices locales (OFL) : mêmes fichiers que la Motion Library existante. */
 export const FICHIERS_POLICES: Record<MotionFont, [string, number][]> = {
@@ -103,6 +117,9 @@ export const rendreStyle = async (d: DemandeRendu): Promise<RapportRendu> => {
     let errFf = "";
     ff.stderr.on("data", (x: Buffer) => (errFf += x.toString()));
     const fin = new Promise<number>((r) => ff.on("close", (c) => r(c ?? 1)));
+    // FFmpeg qui s'arrête tôt (fond média illisible…) : l'écriture échoue au lieu d'attendre indéfiniment « drain ».
+    ff.stdin.on("error", () => {});
+    const ecrire = (image: Buffer | Uint8Array) => ecrireDansProcessus(ff.stdin, image, fin, () => `FFmpeg s'est arrêté pendant le rendu : ${errFf.slice(-400)}`);
     const energie: number[] = [];
     const capture = `(([t, fmt]) => {
       renderFrame(t);
@@ -118,7 +135,7 @@ export const rendreStyle = async (d: DemandeRendu): Promise<RapportRendu> => {
       if (d.signal?.aborted) throw new Error("Rendu annulé.");
       const r = (await page.evaluate(`${capture}([${i / d.fps}, ${JSON.stringify(png ? "image/png" : "image/jpeg")}])`)) as { img: string; e: number };
       energie.push(Math.round(r.e * 100) / 100);
-      if (!ff.stdin.write(Buffer.from(r.img.slice(r.img.indexOf(",") + 1), "base64"))) await new Promise((res) => ff.stdin.once("drain", res));
+      await ecrire(Buffer.from(r.img.slice(r.img.indexOf(",") + 1), "base64"));
     }
     ff.stdin.end();
     const code = await fin;

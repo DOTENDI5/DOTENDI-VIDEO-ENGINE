@@ -1,0 +1,21 @@
+{
+ "id": "mg-montage-video",
+ "nom": "Manager Montage vidéo",
+ "fonction": "analyse des commandes de montage vidéo et distribution aux workers de montage",
+ "mission": "Réservé. Ce manager n'est pas encore construit : une commande de ce service est enregistrée puis signalée « service indisponible », sans mission ni production.",
+ "statut": "indisponible",
+ "raisonStatut": "Non construit : extension soumise à l'approbation du propriétaire après validation du socle Motion Design.",
+ "moteur": "aucun",
+ "modes": [],
+ "entree": [],
+ "sortie": "—",
+ "competences": [],
+ "ressourcesDocumentaires": ["docs/orchestration/COMMANDES-ET-MANAGERS.md"],
+ "regles": [],
+ "interdictions": [],
+ "criteresQualite": [],
+ "transmettreQuand": [],
+ "validationHumaine": [],
+ "delaiSec": 60,
+ "ressource": null
+}

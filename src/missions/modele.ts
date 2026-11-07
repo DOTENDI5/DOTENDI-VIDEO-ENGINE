@@ -77,7 +77,7 @@ export type Validation = {
   notifiee?: boolean;
 };
 
-export type Porte = { id: string; type: "brief" | "orientation" | "resultat" | "livraison"; dependances: string[]; statut: "fermee" | "en_attente_humain" | "franchie"; validationId: string | null; auto: string | null };
+export type Porte = { id: string; type: "brief" | "orientation" | "resultat" | "livraison" | "distribution"; dependances: string[]; statut: "fermee" | "en_attente_humain" | "franchie"; validationId: string | null; auto: string | null };
 
 export type Mission = {
   version: 1;
@@ -118,6 +118,30 @@ type NoeudPlan = { id: string; cerveau: string; mode?: string; dependances: stri
  * du script tourne EN PARALLÈLE de la direction motion (indépendants, mêmes entrées).
  */
 export const PLANS: Record<string, { format: string; noeuds: NoeudPlan[] }> = {
+  /**
+   * Pilotage d'une commande Motion Design (socle de l'orchestrateur central) : le manager analyse la commande, vérifie
+   * les ressources et prépare la distribution. Il ne produit rien ; la production est une mission « motion-design » distincte.
+   */
+  "pilotage-motion-design": {
+    format: "motion",
+    noeuds: [{ id: "manager", cerveau: "mg-motion-design", dependances: [], phase: "analyse" }],
+  },
+  /**
+   * Commande Motion Design complète : le manager analyse et prépare la distribution ; la porte « distribution » ne
+   * s'ouvre que si sa décision est « pret » (sinon blocage humain, aucune production) ; le worker cr-motion-design
+   * produit avec les paramètres préparés par le manager ; le contrôle vérifie ; l'humain décide du résultat puis de la livraison.
+   */
+  "commande-motion-design": {
+    format: "motion",
+    noeuds: [
+      { id: "manager", cerveau: "mg-motion-design", dependances: [], phase: "analyse" },
+      { porte: "distribution", id: "porte-distribution", dependances: ["manager"] },
+      { id: "motion-design", cerveau: "cr-motion-design", dependances: ["porte-distribution"], phase: "en_production" },
+      { id: "controle-motion", cerveau: "cr-controle-creatif", mode: "motion-design", dependances: ["motion-design"], phase: "controle_qualite" },
+      { porte: "resultat", id: "porte-resultat", dependances: ["controle-motion"] },
+      { porte: "livraison", id: "porte-livraison", dependances: ["porte-resultat"] },
+    ],
+  },
   /** Bibliothèque Motion Design (20 styles du pack) : un cerveau produit, le contrôle vérifie, l'humain décide. */
   "motion-design": {
     format: "motion",
@@ -191,17 +215,25 @@ export const ascendants = (m: Mission, id: string): string[] => {
   return [...out];
 };
 
+/** Paramètres de production : ceux distribués par le manager s'il y en a un, sinon ceux de la mission. */
+const demandeMotion = (m: Mission): Record<string, unknown> => {
+  const d = (sortieDe(m, "manager")?.distribution as { parametres: Record<string, unknown> }[] | undefined)?.[0];
+  return d ? d.parametres : m.parametres;
+};
+
 /** Entrée minimale d'un cerveau, construite UNIQUEMENT à partir des sorties terminées dont il dépend. */
 export const entreeEtape = (m: Mission, e: Etape): Record<string, unknown> => {
   const s = (id: string) => sortieDe(m, id) ?? {};
   switch (e.id) {
+    case "manager": return { commandeId: m.parametres.commandeId, service: m.parametres.service, client: m.parametres.client, objectif: m.objectif, brief: m.demande, parametres: m.parametres.production ?? {} };
     case "strategie": return { demande: m.demande, objectif: m.objectif, typeProduction: m.typeProduction, format: PLANS[m.typeProduction]?.format ?? null, missionId: m.id };
     case "scenario": return { brief: s("strategie").brief };
     case "direction-motion": return { brief: s("strategie").brief, script: s("scenario").script, preset: "recette-etapes" };
     case "controle-script": return { brief: s("strategie").brief, script: s("scenario").script };
     case "production": return { params: s("direction-motion").params };
-    case "motion-design": return { ...m.parametres, brief: m.demande, objectif: m.objectif };
-    case "controle-motion": return { demande: { ...m.parametres, brief: m.demande, objectif: m.objectif }, production: s("motion-design") };
+    // Commande : le worker reçoit les paramètres préparés par le manager (profil client appliqué), pas la commande brute.
+    case "motion-design": return { ...demandeMotion(m), brief: m.demande, objectif: m.objectif };
+    case "controle-motion": return { demande: { ...demandeMotion(m), brief: m.demande, objectif: m.objectif }, production: s("motion-design") };
     case "controle-video": return { brief: s("strategie").brief, script: s("scenario").script, params: s("direction-motion").params, video: s("production").video, rapportExport: s("production").rapportExport, livraison: s("production").livraison };
     default: return {};
   }
@@ -219,6 +251,8 @@ export const etatDeduit = (m: Mission): EtatMission => {
   if (attente.length) return "attente_validation";
   if (m.correctionActive) return "en_correction";
   const actives = m.etapes.filter((e) => e.statut === "en_cours" || etapePrete(m, e));
+  // Plan sans porte entièrement exécuté (pilotage d'une commande) : la suite est planifiée, rien ne reste à faire ici.
+  if (!m.portes.length && m.etapes.length && m.etapes.every((e) => e.statut === "terminee")) return "planifiee";
   if (!actives.length) return m.etapes.every((e) => e.statut === "en_attente") ? "recue" : m.statut;
   if (actives.some((e) => e.phase === "analyse")) return "analyse";
   // Plan figé (brief accepté) mais aucune étape de production encore commencée : planifiée.

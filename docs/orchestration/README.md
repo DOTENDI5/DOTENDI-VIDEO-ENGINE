@@ -13,6 +13,9 @@ indépendants, contrôlée, validée par un humain aux étapes sensibles, corrig
 | [MISSIONS-ETATS-HITL.md](MISSIONS-ETATS-HITL.md) | modèle de données, machine à états, validations humaines, reprises |
 | [N8N-ET-EXPLOITATION.md](N8N-ET-EXPLOITATION.md) | workflows n8n, configuration, identifiants, lancement, exploitation, journaux |
 | [RESULTATS-TESTS.md](RESULTATS-TESTS.md) | tests unitaires et d'intégration réels, résultats, limites |
+| [COMMANDES-ET-MANAGERS.md](COMMANDES-ET-MANAGERS.md) | orchestrateur central (n8n 08) : commandes, managers, socle testé le 04/11 |
+| [CHAINE-MOTION-DESIGN-N8N.md](CHAINE-MOTION-DESIGN-N8N.md) | chaîne Motion Design complète (n8n 08 → 09 → 10), 8 scénarios réels du 05/11, inspection dans n8n |
+| [EXPOSITION-WEBHOOKS.md](EXPOSITION-WEBHOOKS.md) | exposition sécurisée des 2 webhooks (passerelle + Cloudflare Tunnel) : lancement, arrêt, tests, risques |
 
 ## 1. Audit de l'existant (phase A)
 | Élément | Constat vérifié |

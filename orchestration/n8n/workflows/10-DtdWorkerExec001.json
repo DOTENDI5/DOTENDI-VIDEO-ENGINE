@@ -1,0 +1,399 @@
+{
+ "id": "DtdWorkerExec001",
+ "name": "DOTENDI 10 — Exécution par un worker",
+ "nodes": [
+  {
+   "id": "n0001-dclencheursousworkfl",
+   "name": "Déclencheur (sous-workflow)",
+   "type": "n8n-nodes-base.executeWorkflowTrigger",
+   "typeVersion": 1.1,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "inputSource": "passthrough"
+   }
+  },
+  {
+   "id": "n0002-config",
+   "name": "Config",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    260,
+    0
+   ],
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "cfg-url",
+       "name": "dotendiUrl",
+       "value": "http://127.0.0.1:3000",
+       "type": "string"
+      }
+     ]
+    },
+    "includeOtherFields": true,
+    "options": {}
+   }
+  },
+  {
+   "id": "n0003-rserverltapebail",
+   "name": "Réserver l'étape (bail)",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    520,
+    0
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "={{ $('Config').first().json.dotendiUrl }}/api/missions/{{ $json.missionId }}/etapes/{{ $json.etapeId }}/reserver",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "options": {
+     "timeout": 30000,
+     "response": {
+      "response": {
+       "fullResponse": true,
+       "neverError": true
+      }
+     }
+    }
+   },
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "DtdCleOrch000001",
+     "name": "DOTENDI orchestrateur"
+    }
+   }
+  },
+  {
+   "id": "n0004-rserve",
+   "name": "Réservée ?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    780,
+    0
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose",
+      "version": 2
+     },
+     "conditions": [
+      {
+       "id": "Réservée ?-c",
+       "leftValue": "={{ $json.statusCode }}",
+       "rightValue": 200,
+       "operator": {
+        "type": "number",
+        "operation": "equals"
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "n0005-appelerlunitmanagero",
+   "name": "Appeler l'unité (manager ou worker)",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1040,
+    0
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "={{ $('Config').first().json.dotendiUrl }}/api/cerveaux/{{ $json.body.data.tache.cerveau }}/executer",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ tache: $json.body.data.tache, executeur: $json.body.data.executeur }) }}",
+    "options": {
+     "timeout": 960000,
+     "response": {
+      "response": {
+       "fullResponse": true,
+       "neverError": true
+      }
+     }
+    }
+   },
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "DtdCleOrch000001",
+     "name": "DOTENDI orchestrateur"
+    }
+   },
+   "onError": "continueRegularOutput"
+  },
+  {
+   "id": "n0006-lunitarpondu",
+   "name": "L'unité a répondu ?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1300,
+    0
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose",
+      "version": 2
+     },
+     "conditions": [
+      {
+       "id": "L'unité a répondu ?-c",
+       "leftValue": "={{ $json.statusCode }}",
+       "rightValue": 200,
+       "operator": {
+        "type": "number",
+        "operation": "equals"
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "n0007-dposerlersultatvrifi",
+   "name": "Déposer le résultat (vérifié par le noyau)",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1560,
+    0
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "={{ $('Config').first().json.dotendiUrl }}/api/missions/{{ $('Déclencheur (sous-workflow)').first().json.missionId }}/etapes/{{ $('Déclencheur (sous-workflow)').first().json.etapeId }}/resultat",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify($json.body.data) }}",
+    "options": {
+     "timeout": 30000,
+     "response": {
+      "response": {
+       "fullResponse": true,
+       "neverError": true
+      }
+     }
+    }
+   },
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "DtdCleOrch000001",
+     "name": "DOTENDI orchestrateur"
+    }
+   }
+  },
+  {
+   "id": "n0008-signalerlchec",
+   "name": "Signaler l'échec",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1560,
+    180
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "={{ $('Config').first().json.dotendiUrl }}/api/missions/{{ $('Déclencheur (sous-workflow)').first().json.missionId }}/etapes/{{ $('Déclencheur (sous-workflow)').first().json.etapeId }}/echec",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpHeaderAuth",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ jeton: $('Réserver l\\'étape (bail)').first().json.body.data.tache.jeton, code: $json.statusCode === 0 || !$json.statusCode ? 'E_DELAI' : 'E_CERVEAU_INDISPONIBLE', message: 'Unité injoignable ou en erreur HTTP ' + ($json.statusCode ?? '?') + ' : ' + JSON.stringify($json.body ?? $json.error ?? '').slice(0, 300) }) }}",
+    "options": {
+     "timeout": 30000,
+     "response": {
+      "response": {
+       "fullResponse": true,
+       "neverError": true
+      }
+     }
+    }
+   },
+   "credentials": {
+    "httpHeaderAuth": {
+     "id": "DtdCleOrch000001",
+     "name": "DOTENDI orchestrateur"
+    }
+   }
+  },
+  {
+   "id": "n0009-compterendursultatdp",
+   "name": "Compte-rendu : résultat déposé",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1820,
+    0
+   ],
+   "parameters": {
+    "jsCode": "const t = $('Déclencheur (sous-workflow)').first().json;\nconst r = $('Appeler l\\'unité (manager ou worker)').first().json.body?.data ?? {};\nreturn [{ json: { missionId: t.missionId, etapeId: t.etapeId, cerveau: t.cerveau, profondeur: t.profondeur, reservee: true, depot: $json.statusCode, statutResultat: r.statut ?? null, simule: r.simule ?? null, erreurs: r.erreurs ?? [], dureeMs: r.cout?.dureeMs ?? null, refusDepot: $json.statusCode >= 300 ? JSON.stringify($json.body).slice(0, 300) : null } }];"
+   }
+  },
+  {
+   "id": "n0010-compterenduchecsigna",
+   "name": "Compte-rendu : échec signalé",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1820,
+    180
+   ],
+   "parameters": {
+    "jsCode": "const t = $('Déclencheur (sous-workflow)').first().json;\nreturn [{ json: { missionId: t.missionId, etapeId: t.etapeId, cerveau: t.cerveau, profondeur: t.profondeur, reservee: true, depot: $json.statusCode, statutResultat: 'echec', erreurs: [{ code: 'E_INJOIGNABLE', message: 'unité injoignable' }] } }];"
+   }
+  },
+  {
+   "id": "n0011-compterendunonrserve",
+   "name": "Compte-rendu : non réservée (aucune double exécution)",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1040,
+    180
+   ],
+   "parameters": {
+    "jsCode": "const t = $('Déclencheur (sous-workflow)').first().json;\nreturn [{ json: { missionId: t.missionId, etapeId: t.etapeId, cerveau: t.cerveau, reservee: false, statutHttp: $json.statusCode, raison: String($json.body?.error ?? '').slice(0, 300) } }];"
+   }
+  }
+ ],
+ "connections": {
+  "Déclencheur (sous-workflow)": {
+   "main": [
+    [
+     {
+      "node": "Config",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Config": {
+   "main": [
+    [
+     {
+      "node": "Réserver l'étape (bail)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Réserver l'étape (bail)": {
+   "main": [
+    [
+     {
+      "node": "Réservée ?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Réservée ?": {
+   "main": [
+    [
+     {
+      "node": "Appeler l'unité (manager ou worker)",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Compte-rendu : non réservée (aucune double exécution)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Appeler l'unité (manager ou worker)": {
+   "main": [
+    [
+     {
+      "node": "L'unité a répondu ?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "L'unité a répondu ?": {
+   "main": [
+    [
+     {
+      "node": "Déposer le résultat (vérifié par le noyau)",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Signaler l'échec",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Déposer le résultat (vérifié par le noyau)": {
+   "main": [
+    [
+     {
+      "node": "Compte-rendu : résultat déposé",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Signaler l'échec": {
+   "main": [
+    [
+     {
+      "node": "Compte-rendu : échec signalé",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "errorWorkflow": "DtdErreurs000001",
+  "saveDataErrorExecution": "all",
+  "saveDataSuccessExecution": "all",
+  "saveManualExecutions": true
+ },
+ "active": false,
+ "pinData": {},
+ "meta": {
+  "description": "Réserve une étape (bail exclusif ; refus 409 si déjà prise ou si la ressource « rendu » est occupée), appelle son unité (manager ou worker), dépose le résultat (vérifié par le noyau) ou signale l'échec, et rend un compte-rendu à l'appelant."
+ },
+ "tags": []
+}
