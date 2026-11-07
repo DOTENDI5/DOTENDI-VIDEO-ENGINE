@@ -1,0 +1,56 @@
+# Routes API locales (src/app/api)
+
+Généré le 07/11/2026 par parcours des fichiers route.ts : 51 routes. Pages : /, /editor, /library, /motion, /motion-design.
+Les verbes HTTP et les schémas sont dans chaque route.ts (non relus un par un ici).
+
+- `/api/cerveaux`
+- `/api/cerveaux/[id]/executer`
+- `/api/commandes`
+- `/api/commandes/[id]`
+- `/api/editor/jobs/[jobId]`
+- `/api/editor/pick-folder`
+- `/api/editor/presets`
+- `/api/editor/projects`
+- `/api/editor/projects/[id]`
+- `/api/editor/projects/[id]/assets`
+- `/api/editor/projects/[id]/denoise`
+- `/api/editor/projects/[id]/face`
+- `/api/editor/projects/[id]/file/[...path]`
+- `/api/editor/projects/[id]/frame`
+- `/api/editor/projects/[id]/grade`
+- `/api/editor/projects/[id]/log`
+- `/api/editor/projects/[id]/music-loudness`
+- `/api/editor/projects/[id]/open`
+- `/api/editor/projects/[id]/render`
+- `/api/editor/projects/[id]/renders/[renderId]`
+- `/api/editor/projects/[id]/silences`
+- `/api/editor/projects/[id]/transcribe`
+- `/api/editor/projects/[id]/transcript`
+- `/api/editor/projects/[id]/voice-loudness`
+- `/api/editor/tools`
+- `/api/lambda/progress`
+- `/api/lambda/render`
+- `/api/library`
+- `/api/library/file/[id]`
+- `/api/library/metadata`
+- `/api/library/packs`
+- `/api/library/scan`
+- `/api/missions`
+- `/api/missions/[id]`
+- `/api/missions/[id]/avancer`
+- `/api/missions/[id]/cloturer`
+- `/api/missions/[id]/etapes/[etape]/echec`
+- `/api/missions/[id]/etapes/[etape]/reserver`
+- `/api/missions/[id]/etapes/[etape]/resultat`
+- `/api/missions/[id]/evenements`
+- `/api/missions/[id]/validations/[validation]/decision`
+- `/api/missions/incidents`
+- `/api/missions/maintenance`
+- `/api/motion/export`
+- `/api/motion-design/catalogue`
+- `/api/motion-design/fichier`
+- `/api/motion-design/productions`
+- `/api/motion-design/productions/[id]`
+- `/api/motion-design/productions/[id]/reprendre`
+- `/api/motion-design/productions/[id]/video`
+- `/api/voix/diagnostic`

@@ -1,0 +1,18 @@
+flowchart TD
+  A[Rush video - COPIE] --> B[Projet : copie + ffprobe]
+  B --> C[Visage YuNet 5 i/s]
+  B --> D[Silences ffmpeg silencedetect]
+  B --> E[Transcription whisper.cpp]
+  D --> F[CutPlan + Timeline]
+  E --> G[Pages de sous-titres]
+  C --> H[Cadrage / camera]
+  F --> I[EditPlan unique]
+  G --> I
+  H --> I
+  I --> J[Zooms, effets, scenes, B-roll, SFX, musique]
+  J --> K[Remotion AutoEdit : images]
+  J --> L[FFmpeg : piste audio AAC]
+  K --> M[MP4]
+  L --> M
+  M --> N[verifyExport + qcVideo]
+  N --> O[Export versionne + plan.json]

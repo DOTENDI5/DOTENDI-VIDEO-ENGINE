@@ -1,0 +1,14 @@
+flowchart LR
+  UI[Interface Next.js - src/app + src/components/editor] -->|HTTP local| API[Routes API - src/app/api]
+  API --> SRV[Serveur local - src/server]
+  SRV --> ENG[Moteur pur - src/editor]
+  SRV --> FF[FFmpeg / ffprobe]
+  SRV --> WH[whisper.cpp]
+  SRV --> ONNX[YuNet ONNX]
+  SRV --> REM[Remotion AutoEdit - src/remotion/AutoEdit]
+  ENG --> PLAN[(EditPlan)]
+  PLAN --> REM
+  PLAN --> UI
+  SRV --> WS[(workspace/ projets, rendus, caches)]
+  LIB[Bibliotheque src/library + public/assets] --> SRV
+  CRE[Couche creative : missions, creatif, motion-pack, relais, commandes, voix] -.optionnelle.-> API
