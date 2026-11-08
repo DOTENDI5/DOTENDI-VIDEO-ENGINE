@@ -67,3 +67,26 @@ Rends-moi : (a) un résumé de l'état réel en 10 lignes maximum, (b) les écar
 (c) UNE seule prochaine étape concrète (objectif, fichiers, risques, vérifications, résultat attendu).
 Attends mon accord avant toute écriture.
 ```
+
+## 15. Mise à jour du 08/11/2026 — travail pour la plateforme HINAYA (lire aussi le dépôt du site)
+
+Le moteur sert aussi de production à la plateforme **HINAYA** (dépôt séparé `DOTENDI5/business-studio-dotendi-tm`,
+branche `mvp/agent-ia-entreprise`, voir son `HANDOFF_CLAUDE.md`). Ajouts dans ce dépôt :
+
+- `src/relais/` : relais site ↔ moteur (Supabase de TEST uniquement, `config-test.ts` refuse la production) ;
+  `controle-qualite.ts` (QC lié à la version et au fichier examiné, reprise, idempotence) ; `verrou.ts` (instance
+  unique, verrou repris si son processus a disparu) ; e-mails au nom de HINAYA.
+- `src/commandes/`, `src/managers/`, `orchestration/n8n/workflows/08-10` : commandes du site, manager et worker n8n.
+- Scripts : `scripts/relais.ts` (`--une-passe`), `qc-scenarios-test.ts` (8 scénarios QC sur Supabase TEST, relais
+  d'arrière-plan arrêté pendant l'exécution), `relais-qc-etat.ts`, `relais-attendre-version.ts`, `commande-etat.ts`
+  (état de transmission d'une commande, lecture seule), `_lecture-tests-envoi.ts` (commandes de test de l'envoi direct),
+  `apercus-gif-styles.ts` (20 GIF d'aperçu rendus par le moteur), `proposition-correction.ts` (rend et contrôle une
+  correction dans `workspace/propositions/` SANS toucher la mission ni la commande).
+- Ports : application 3000, n8n de TEST 5690 (5678 = production, interdit). Secrets des webhooks n8n :
+  `workspace/orchestration/n8n-test/secrets-webhooks.json` (hors Git, jamais affichés).
+- Tests : `npm test` = 690 réussis au 08/11 (dont 39 relais).
+- Dépôt GitHub du moteur : privé, distinct de HINAYA (voir `README.md` racine pour l'adresse une fois créé).
+- Le pack des 20 styles (acheté) reste dans `workspace/bibliotheque-motion/` : jamais versionné.
+- Constats ouverts : le contrôle « da-couleur-c3 » ne retrouve pas un accent clair sur le style Néon (0 % de pixels)
+  et le QC ne détecte pas un sous-texte qui déborde du cadre ; pic audio parfois au-dessus de −1,5 dBTP selon la
+  sélection de sons (constaté le 08/11 sur des propositions de correction de CMD-7A24FCC4).
